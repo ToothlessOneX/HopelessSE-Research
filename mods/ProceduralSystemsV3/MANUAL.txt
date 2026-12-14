@@ -1,0 +1,41 @@
+PROCEDURAL SYSTEMS V3 — FOUNDATION BUILD 0.1.1
+
+This is a new mod. ProceduralSystems v2 is reference material only and is not modified or included.
+
+WHAT THIS BUILD DOES
+
+- Generates one persistent system with 13 primary planets and occasional moons.
+- Discovers planet generator definitions loaded in the world and selects candidates from them.
+- Ships no planet generator definitions or authored planet terrain.
+- Saves the generated body list and seed before spawning, then spawns bodies in small batches.
+- Creates GPS markers for players as the bodies appear.
+- Stops if a saved generator definition is missing or saved layout data is unreadable, rather than rerolling over it.
+
+PLANET DEFINITION DISCOVERY
+
+The game API provides a combined list of loaded planet generator definitions; v3 cannot yet identify which Workshop item supplied each definition. Discovery therefore examines the loaded list, excludes known base-game planets/examples and specific non-world or unsafe definitions, and pools the remaining definitions. It does not spawn every definition when there are more definitions than system body slots. Each exclusion is written to SpaceEngineers.log with a reason.
+
+The current v3 exclusions are based on documented v2 behavior:
+
+- The eight built-in planets and five base-game teaching/example definitions are excluded because they are present in every world and are not Workshop planets.
+- The legacy `ProcSys_` prefix is excluded to avoid treating the prior mod's authored generators as Workshop planet candidates.
+- `RealStar`, `RealGasGiant`, and names containing `black hole`, `blackhole`, or `singularity` are excluded because those are scenery or exotic bodies requiring dedicated placement support that this foundation does not implement.
+- Names containing `tutorial`, `example`, `debug`, `testmap`, `placeholder`, or `template` are excluded, matching v2's default configurable list for teaching/debug assets. V3 does not yet expose that list as a setting.
+- Gravity above 5g is excluded, matching v2's documented ceiling for ordinary worlds.
+- Atmosphere limits above 1,000,000 m are excluded, matching v2's documented protection against world-scale fog/gravity effects. If the atmosphere field cannot be read, the definition is retained.
+- Missing/invalid gravity metadata falls back to 1g; missing/invalid HillMax falls back to 0.20. A bad HillMax does not disqualify the planet.
+
+These are explicit compatibility rules, not a claim that the excluded Workshop definitions are inherently bad. If a desired planet is skipped, the log identifies why. Per-user include/exclude controls are not implemented yet.
+
+WHAT THIS BUILD DOES NOT DO YET
+
+This foundation does not yet include a physical star, belts, asteroid companions, rings, LCD maps, the command/manual UI, start recommendations, ore tools, v2's optional integrations, or multi-system galaxy generation. Those features are not ported yet. The multi-system count and spiral galaxy are deliberately deferred.
+
+HOW TO TRY IT
+
+1. Enable Experimental Mode so Space Engineers allows script mods.
+2. In New Game, select the local Procedural Systems V3 mod and the Workshop planet mod(s) you want loaded.
+3. Choose an Empty World. This build refuses to generate into a world that already contains planets.
+4. Start the world and check SpaceEngineers.log for [ProcSysV3]. Planet creation is paced at one body every 30 simulation ticks. GPS markers use the [PSV3] prefix.
+
+A given seed and identical loaded definitions produce a stable layout. The generated layout is saved in the world; reloading does not reroll it.

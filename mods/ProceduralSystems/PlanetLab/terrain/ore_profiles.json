@@ -1,0 +1,58 @@
+{
+  "Alien": {
+    "coverage": 0.03455,
+    "deposits_per_2048_face": 5890,
+    "face": 2048,
+    "r_hi": 3.34,
+    "r_lo": 2.11
+  },
+  "EarthLike": {
+    "coverage": 0.03455,
+    "deposits_per_2048_face": 5890,
+    "face": 2048,
+    "r_hi": 3.34,
+    "r_lo": 2.11
+  },
+  "Europa": {
+    "coverage": 0.0143,
+    "deposits_per_2048_face": 576,
+    "face": 2048,
+    "r_hi": 6.82,
+    "r_lo": 4.22
+  },
+  "Mars": {
+    "coverage": 0.04071,
+    "deposits_per_2048_face": 9472,
+    "face": 2048,
+    "r_hi": 3.34,
+    "r_lo": 1.26
+  },
+  "Moon": {
+    "coverage": 0.0143,
+    "deposits_per_2048_face": 576,
+    "face": 2048,
+    "r_hi": 6.82,
+    "r_lo": 4.22
+  },
+  "Pertam": {
+    "coverage": 0.00271,
+    "deposits_per_2048_face": 10052,
+    "face": 2048,
+    "r_hi": 0.56,
+    "r_lo": 0.56
+  },
+  "Titan": {
+    "coverage": 0.0143,
+    "deposits_per_2048_face": 576,
+    "face": 2048,
+    "r_hi": 6.82,
+    "r_lo": 4.22
+  },
+  "Triton": {
+    "coverage": 0.03455,
+    "deposits_per_2048_face": 5890,
+    "face": 2048,
+    "r_hi": 3.34,
+    "r_lo": 2.11
+  }
+}

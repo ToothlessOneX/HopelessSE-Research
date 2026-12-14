@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PluginData xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="GitHubPlugin">
+  <FriendlyName>Hopeless Sun</FriendlyName>
+  <Hidden>false</Hidden>
+  <Tooltip>A realistic sun: the real disc, red at sunset, eclipses with the corona, the eye's glare.</Tooltip>
+  <Author>David Mulkey (Hopeless)</Author>
+  <Description>The sun as it is: a disc 0.53 degrees across (the game's is nine times that), wearing NASA SDO's photograph of the Sun (its prominences and a flare's plume past the limb; courtesy of NASA/SDO and the AIA, EVE and HMI science teams); seen through the air it reddens and dims as it sets (the real air's slant, the planet's own amount of air), and the world's light follows it -- golden low, red at the horizon, gone below it. Any moon or planet in front eclipses it exactly, the light falling with the share covered, and at totality the corona shows round the moon. The eye's own glare (Spencer et al. 1995) replaces the game's sprite flare. Chat: /sun for status, /sun glare n for the glare's strength, /sun off and /sun on to compare with the game's own sun.</Description>
+  <Runtimes>CLR;Mono</Runtimes>
+  <Platforms>Windows;Linux;Proton</Platforms>
+</PluginData>

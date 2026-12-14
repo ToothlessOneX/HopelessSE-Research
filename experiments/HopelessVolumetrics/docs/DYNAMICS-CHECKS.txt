@@ -1,0 +1,43 @@
+=== wind profile (Ekman) ===
+  PASS  surface wind is held back by friction   got 0.8660 want 0.8..0.95
+  PASS  wind strengthens with height   17.3 -> 19.0 -> 20.0 m/s
+  PASS  surface wind is turned across the isobars, within Ekman's 45 deg cap   got 30.0000 want 1..45 deg
+  PASS  the turning straightens out with height   30.0 deg at the surface, 0.07 deg at 6 km
+  PASS  aloft it converges on the geostrophic wind
+=== shear, against the operational thresholds ===
+  PASS  0-6 km bulk shear of a 20 m/s flow   got 9.9742 want 0.5..12 m/s
+  PASS  a light-wind day cannot make a supercell
+  PASS  a strong flow reaches supercell shear   got 22.4420 want 10..30 m/s
+=== advection: the sky moves ===
+  PASS  ten minutes of a 20 m/s wind moves cloud kilometres   got 11782.4221 want 9000..1.3E+04 m
+  PASS  low cloud lags high cloud, so the deck shears apart   10684 m at 200 m vs 11782 m at 2 km
+  PASS  and it is carried in a different DIRECTION, not just slower   20.5 deg apart
+=== life cycle ===
+  PASS  a shallow cumulus lives tens of minutes   got 32.0000 want 5..40 min
+  PASS  an air-mass storm runs the observed 45-60 min   got 60.0000 want 40..60 min
+  PASS  deeper cells live longer
+  PASS  it is born growing
+  PASS  it matures
+  PASS  it dissipates
+  PASS  and it ends
+  PASS  rain only once mature, which is what the stage means
+  PASS  vigour peaks in the middle   got 1.0000 want 0.99..1
+  PASS  and is gone at both ends
+  PASS  the top climbs then sinks
+=== flying through a cloud ===
+  PASS  a path is cleared along the track   0.500 -> 0.000 g/m3
+  PASS  and the cloud well away from it is untouched
+  PASS  drier surrounding air clears more of it   0.000 vs 0.223 g/m3 left
+  PASS  saturated air cannot evaporate anything, so no hole forms
+  PASS  the hole closes as the cloud mixes back   0.000 -> 0.217 g/m3 after 20 s
+  PASS  a hole in supercooled cloud lasts far longer, because the water left as ice   300 s vs 25 s
+  PASS  the disturbed radius spreads with time
+
+ALL 29 DYNAMICS CHECKS PASSED
+
+=== break tests (each check proven change-sensitive) ===
+  Ekman veer removed (wind no longer turns)      -> 25 passed, 4 FAILED
+  surface friction removed (no speed shear)      -> 27 passed, 2 FAILED
+  evaporation no longer limited by the deficit   -> 27 passed, 2 FAILED
+  supercooled holes treated like warm ones       -> 28 passed, 1 FAILED
+  lifetime no longer depends on depth            -> 27 passed, 2 FAILED

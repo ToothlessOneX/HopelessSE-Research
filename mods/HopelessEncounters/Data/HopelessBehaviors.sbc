@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  HOPELESS ENCOUNTERS - behaviour trees for this mod's personnel
+  ===========================================================================
+
+  WHY THESE ARE ANIMAL BOTS, which looks wrong and is not
+
+  These trees run on bots declared as MyObjectBuilder_AnimalBot with a
+  human model. That is not a mistake and it is not laziness. It is forced.
+
+  A mod may spawn a bot through exactly one call:
+  MyVisualScriptLogicProvider.SpawnBot. Disassemble it and both overloads
+  do this:
+
+      ldtoken MyObjectBuilder_AnimalBot
+      ...
+      callvirt MyDefinitionManager::TryGetBotDefinition
+
+  The type is HARDCODED, and TryGetBotDefinition is a strict dictionary
+  hit. So SpawnBot can create animal-typed bots and nothing else - not
+  humanoids, and not even the vanilla Astronaut, which is a HumanoidBot
+  and therefore unspawnable by any mod.
+
+  The humanoid-capable call, MyAIComponent.SpawnNewBot, takes the
+  definition directly and would work perfectly. Sandbox.Game.AI is not on
+  the mod script whitelist.
+
+  An earlier version of this file shipped beautiful humanoid trees using
+  GotoUntilArrival, SitInSeat, GreetPlayer and PlayEmoteAtBlock. Every one
+  of them was correct. Not one of them ever ran, because nothing could
+  spawn a bot to run them on.
+
+  WHAT THAT COSTS, and what it unexpectedly buys
+
+  LOST, with no animal equivalent:
+      SitInSeat                 a pilot can no longer board its own ship
+      GreetPlayer               no greeting a customer
+      PlayEmoteAtBlock          no working at a console
+      GotoUntilArrival          no walking to a specific block
+
+  GAINED, and it is not nothing:
+      Attack                    the wolf actions class HAS an attack, and
+                                the humanoid one does not. Being forced
+                                onto animal bots is what finally armed the
+                                guards.
+
+  WHAT THESE TREES MAY CONTAIN
+
+  A tree may only call actions its bot's actions class exposes. For a
+  <BehaviorType>Wolf</BehaviorType> bot that is:
+
+      MyWolfActions             SpaceEngineers.Game.dll
+      MyAnimalBotActions        Sandbox.Game.dll
+      MyAgentActions            Sandbox.Game.dll
+      MyBotActionsBase          Sandbox.Game.dll
+
+  Note that the chain spans two assemblies. Tools/btverify.py checks these
+  files against both, against YOUR installed version. Run it with the
+  "kind" argument set to wolf and the "game" argument set to your Space
+  Engineers install directory. (The exact command line is in the tool's
+  own header; an XML comment may not contain a double hyphen, so it
+  cannot be written out here.)
+
+  UNPROVEN. Whether a human model on an animal bot animates acceptably is
+  not knowable from the binaries. It is the one thing here that has to be
+  looked at rather than verified.
+-->
+<Definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <AIBehaviors>
+
+    <!--
+      KEEPER - the people whose job is a PLACE.
+
+      Storekeepers, quartermasters, dealers, medics. They stand where they
+      were put and stay findable. A shopkeeper who wanders off is a shop
+      you cannot use.
+
+      Nothing more elaborate is available: greeting a player and playing
+      an emote at a console are ASTRONAUT actions, and these are animal
+      bots by necessity. See the header.
+    -->
+    <AIBehavior xsi:type="MyObjectBuilder_BehaviorTreeDefinition">
+      <Id Type="MyObjectBuilder_BehaviorTreeDefinition" Subtype="HopelessKeeperBehavior" />
+      <ResetMemoryOnNodeExit>true</ResetMemoryOnNodeExit>
+      <FirstNode xsi:type="MyObjectBuilder_BehaviorTreeSequenceNode">
+        <BTNodes>
+          <BTNode xsi:type="MyObjectBuilder_BehaviorTreeActionNode">
+            <ActionName>Stand</ActionName>
+          </BTNode>
+          <BTNode xsi:type="MyObjectBuilder_BehaviorTreeActionNode">
+            <ActionName>Idle</ActionName>
+          </BTNode>
+        </BTNodes>
+        <Name>KeeperSequence</Name>
+      </FirstNode>
+    </AIBehavior>
+
+    <!--
+      WORKER - walks the site.
+
+      Dockhands, engineers, miners, civilians, foremen. Wander is the
+      game's own navmesh roam - the same call the wolves use - so this is
+      real pathfinding rather than a movement vector shoved at a character
+      from outside the game loop.
+
+      42 metres is vanilla's own wander radius for a wolf. Walking pace on
+      purpose: a station full of sprinting staff reads as an emergency.
+    -->
+    <AIBehavior xsi:type="MyObjectBuilder_BehaviorTreeDefinition">
+      <Id Type="MyObjectBuilder_BehaviorTreeDefinition" Subtype="HopelessWorkerBehavior" />
+      <ResetMemoryOnNodeExit>true</ResetMemoryOnNodeExit>
+      <FirstNode xsi:type="MyObjectBuilder_BehaviorTreeSequenceNode">
+        <BTNodes>
+          <BTNode xsi:type="MyObjectBuilder_BehaviorTreeActionNode">
+            <ActionName>SwitchToWalk</ActionName>
+          </BTNode>
+          <BTNode xsi:type="MyObjectBuilder_BehaviorTreeSelectorNode">
+            <BTNodes>
+            <BTNode xsi:type="MyObjectBuilder_BehaviorTreeSequenceNode">
+              <BTNodes>
+              <BTNode xsi:type="MyObjectBuilder_BehaviorTreeActionNode">
+                <ActionName>IsWaitingForTileGeneration</ActionName>
+              </BTNode>
+              <BTNode xsi:type="MyObjectBuilder_BehaviorTreeActionNode">
+                <ActionName>Idle</ActionName>
+              </BTNode>
+              </BTNodes>
+              <Name>WaitForNavmesh</Name>
+            </BTNode>
+            <BTNode xsi:type="MyObjectBuilder_BehaviorTreeActionNode">
+              <ActionName>Wander</ActionName>
+              <Parameters>
+                <Parameter xsi:type="FloatType" FloatValue="42" />
+              </Parameters>
+            </BTNode>
+            <BTNode xsi:type="MyObjectBuilder_BehaviorTreeActionNode">
+              <ActionName>Idle</ActionName>
+            </BTNode>
+            </BTNodes>
+            <Name>WanderOrRest</Name>
+          </BTNode>
+        </BTNodes>
+        <Name>WorkerSequence</Name>
+      </FirstNode>
+    </AIBehavior>
+
+    <!--
+      GUARD - patrols, and fights.
+
+      Security, soldiers, mercenaries. This is the branch that only exists
+      because personnel had to become animal bots: Attack lives in the WOLF
+      actions class, so being forced onto it is what finally put a weapon
+      in a guard's hands. The humanoid vocabulary has no attack at all.
+
+      Structure follows vanilla's own WolfBehavior, with its numbers:
+      acquire within 200 m by priority, close, and strike when in reach.
+      Health threshold and run-away are deliberately omitted - a station
+      guard that flees at 40% health would be worse than none.
+    -->
+    <AIBehavior xsi:type="MyObjectBuilder_BehaviorTreeDefinition">
+      <Id Type="MyObjectBuilder_BehaviorTreeDefinition" Subtype="HopelessGuardBehavior" />
+      <ResetMemoryOnNodeExit>true</ResetMemoryOnNodeExit>
+      <FirstNode xsi:type="MyObjectBuilder_BehaviorTreeSelectorNode">
+        <BTNodes>
+          <BTNode xsi:type="MyObjectBuilder_BehaviorTreeSequenceNode">
+            <BTNodes>
+            <BTNode xsi:type="MyObjectBuilder_BehaviorTreeActionNode">
+              <ActionName>GetTargetWithPriority</ActionName>
+              <Parameters>
+                <Parameter xsi:type="FloatType" FloatValue="200" />
+                <Parameter xsi:type="MemType" MemName="target" />
+                <Parameter xsi:type="MemType" MemName="priority" />
+              </Parameters>
+            </BTNode>
+            <BTNode xsi:type="MyObjectBuilder_BehaviorTreeActionNode">
+              <ActionName>IsTargetValid</ActionName>
+              <Parameters>
+                <Parameter xsi:type="MemType" MemName="target" />
+              </Parameters>
+            </BTNode>
+            <BTNode xsi:type="MyObjectBuilder_BehaviorTreeActionNode">
+              <ActionName>SetTarget</ActionName>
+              <Parameters>
+                <Parameter xsi:type="MemType" MemName="target" />
+              </Parameters>
+            </BTNode>
+            <BTNode xsi:type="MyObjectBuilder_BehaviorTreeActionNode">
+              <ActionName>SwitchToRun</ActionName>
+            </BTNode>
+            <BTNode xsi:type="MyObjectBuilder_BehaviorTreeSelectorNode">
+              <BTNodes>
+              <BTNode xsi:type="MyObjectBuilder_BehaviorTreeSequenceNode">
+                <BTNodes>
+                <BTNode xsi:type="MyObjectBuilder_BehaviorTreeActionNode">
+                  <ActionName>IsAtTargetPosition</ActionName>
+                  <Parameters>
+                    <Parameter xsi:type="FloatType" FloatValue="1.5" />
+                  </Parameters>
+                </BTNode>
+                <BTNode xsi:type="MyObjectBuilder_BehaviorTreeActionNode">
+                  <ActionName>Attack</ActionName>
+                </BTNode>
+                </BTNodes>
+                <Name>Strike</Name>
+              </BTNode>
+              <BTNode xsi:type="MyObjectBuilder_BehaviorTreeSequenceNode">
+                <BTNodes>
+                <BTNode xsi:type="MyObjectBuilder_BehaviorTreeActionNode">
+                  <ActionName>AimWithMovement</ActionName>
+                </BTNode>
+                <BTNode xsi:type="MyObjectBuilder_BehaviorTreeActionNode">
+                  <ActionName>GotoTarget</ActionName>
+                </BTNode>
+                </BTNodes>
+                <Name>Close</Name>
+              </BTNode>
+              </BTNodes>
+              <Name>CloseOrStrike</Name>
+            </BTNode>
+            </BTNodes>
+            <Name>Engage</Name>
+          </BTNode>
+          <BTNode xsi:type="MyObjectBuilder_BehaviorTreeSequenceNode">
+            <BTNodes>
+            <BTNode xsi:type="MyObjectBuilder_BehaviorTreeActionNode">
+              <ActionName>StopAiming</ActionName>
+            </BTNode>
+            <BTNode xsi:type="MyObjectBuilder_BehaviorTreeActionNode">
+              <ActionName>SwitchToWalk</ActionName>
+            </BTNode>
+            <BTNode xsi:type="MyObjectBuilder_BehaviorTreeSelectorNode">
+              <BTNodes>
+              <BTNode xsi:type="MyObjectBuilder_BehaviorTreeActionNode">
+                <ActionName>Wander</ActionName>
+                <Parameters>
+                  <Parameter xsi:type="FloatType" FloatValue="42" />
+                </Parameters>
+              </BTNode>
+              <BTNode xsi:type="MyObjectBuilder_BehaviorTreeActionNode">
+                <ActionName>Idle</ActionName>
+              </BTNode>
+              </BTNodes>
+              <Name>PatrolOrRest</Name>
+            </BTNode>
+            </BTNodes>
+            <Name>Patrol</Name>
+          </BTNode>
+        </BTNodes>
+        <Name>GuardSelector</Name>
+      </FirstNode>
+    </AIBehavior>
+
+    <!--
+      PILOT - stays with the ship.
+
+      Keeps close rather than roaming, so a crewed ship reads as crewed.
+
+      The previous version of this tree walked a pilot to a cockpit and
+      sat it down, using the astronaut actions FindCockpitWithinDistance
+      and SitInSeat. Those are gone with the humanoid route and there is
+      no animal equivalent. A pilot now stands by its ship instead, which
+      is a real loss and is not disguised as anything else.
+    -->
+    <AIBehavior xsi:type="MyObjectBuilder_BehaviorTreeDefinition">
+      <Id Type="MyObjectBuilder_BehaviorTreeDefinition" Subtype="HopelessPilotBehavior" />
+      <ResetMemoryOnNodeExit>true</ResetMemoryOnNodeExit>
+      <FirstNode xsi:type="MyObjectBuilder_BehaviorTreeSequenceNode">
+        <BTNodes>
+          <BTNode xsi:type="MyObjectBuilder_BehaviorTreeActionNode">
+            <ActionName>SwitchToWalk</ActionName>
+          </BTNode>
+          <BTNode xsi:type="MyObjectBuilder_BehaviorTreeSelectorNode">
+            <BTNodes>
+            <BTNode xsi:type="MyObjectBuilder_BehaviorTreeActionNode">
+              <ActionName>Wander</ActionName>
+              <Parameters>
+                <Parameter xsi:type="FloatType" FloatValue="12" />
+              </Parameters>
+            </BTNode>
+            <BTNode xsi:type="MyObjectBuilder_BehaviorTreeActionNode">
+              <ActionName>Idle</ActionName>
+            </BTNode>
+            </BTNodes>
+            <Name>LoiterOrRest</Name>
+          </BTNode>
+        </BTNodes>
+        <Name>PilotSequence</Name>
+      </FirstNode>
+    </AIBehavior>
+
+  </AIBehaviors>
+</Definitions>

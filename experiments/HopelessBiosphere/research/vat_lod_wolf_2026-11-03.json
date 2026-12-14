@@ -1,0 +1,50 @@
+{
+ "verts": 7406,
+ "tris": 11496,
+ "frames": 30,
+ "lods": [
+  {
+   "target": 0.5,
+   "tris": 5746,
+   "verts_used": 3966,
+   "worst_m": 0.0318,
+   "p99_m": 0.0031,
+   "one_pixel_beyond_m": 24.6
+  },
+  {
+   "target": 0.25,
+   "tris": 2872,
+   "verts_used": 2304,
+   "worst_m": 0.04,
+   "p99_m": 0.0092,
+   "one_pixel_beyond_m": 30.8
+  },
+  {
+   "target": 0.12,
+   "tris": 1378,
+   "verts_used": 1400,
+   "worst_m": 0.0655,
+   "p99_m": 0.0318,
+   "one_pixel_beyond_m": 50.5
+  },
+  {
+   "target": 0.06,
+   "welded_sloppy": true,
+   "tris": 650,
+   "verts_used": 305,
+   "worst_m": 0.0703,
+   "p99_m": 0.0488,
+   "one_pixel_beyond_m": 54.2
+  },
+  {
+   "target": 0.03,
+   "welded_sloppy": true,
+   "tris": 283,
+   "verts_used": 123,
+   "worst_m": 0.2758,
+   "p99_m": 0.2675,
+   "one_pixel_beyond_m": 212.7
+  }
+ ],
+ "note": "0.5-0.12: meshopt_simplify; 0.06, 0.03: welded seams + meshopt_simplifySloppy. Errors measured against the full mesh over the walk clip."
+}

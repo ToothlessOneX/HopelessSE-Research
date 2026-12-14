@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<!--
+    HOPELESS ENCOUNTERS - the contract type its job board posts under.
+
+    WHY THIS FILE EXISTS.
+
+    Sandbox.ModAPI.Contracts.MyContractCustom takes a contract TYPE
+    definition id, and the game copies it onto the contract it builds
+    (MyContractGenerator.CreateCustomCustomContract). The contract screen
+    then draws that definition's name and icon. Point it at nothing and
+    the posting still appears, with nothing to look at.
+
+    Keen ships no "custom" type to borrow - every one of the thirty-one in
+    ContractTypes_Economy.sbc is a generated kind with its own strategy -
+    so this mod brings its own.
+
+    STRATEGY IS NONE, AND MUST BE. A strategy is what the game's own
+    generator uses to invent contracts of a type and to decide when they
+    are finished. This mod's jobs are invented by Crime and finished by
+    carrying goods to a station, so there is nothing here for Keen's
+    generator to do. FIVE of Keen's own delivery types use None for the
+    same reason - Deliver_EncryptedDataStorage, _InterceptedTransmissions,
+    _ResearchMaterials, _SmuggledGoods and _TechnicalBlueprints - counted
+    2026-10-20 out of ContractTypes_Economy.sbc, which holds 31 types in
+    all. MyContractStrategyType.None is 0, so this is the default and not
+    a special case.
+
+    THE REPUTATION GATES ARE WIDE OPEN on purpose. Who may take work from
+    a faction is this mod's question, answered against the same standing
+    everything else here reads - see EncounterDirector.WillTrade. A second
+    gate in a definition file would be a rule nobody could see, disagreeing
+    with the one in the manual.
+-->
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <ContractTypes>
+        <ContractType xsi:type="MyObjectBuilder_ContractTypeDefinition">
+            <Id>
+                <TypeId>ContractTypeDefinition</TypeId>
+                <SubtypeId>HopelessJob</SubtypeId>
+            </Id>
+            <DisplayName>Station Work</DisplayName>
+            <Description>Work posted by a station, paid in its own currency.</Description>
+            <StrategyType>None</StrategyType>
+            <EnableForPlayerBlock>false</EnableForPlayerBlock>
+            <Icon>Textures\GUI\Icons\Contracts\CourierContract.dds</Icon>
+            <Icon>Textures\GUI\Icons\Contracts\CourierContractHeader.dds</Icon>
+            <MinimumReputation>-1500</MinimumReputation>
+            <MinReputationRequirement>-1500</MinReputationRequirement>
+            <FailReputationPrice>0</FailReputationPrice>
+            <MinimumMoney>0</MinimumMoney>
+            <MinStartingDeposit>0</MinStartingDeposit>
+            <MaxStartingDeposit>0</MaxStartingDeposit>
+            <DurationMultiplier>1</DurationMultiplier>
+            <Public>true</Public>
+            <Enabled>true</Enabled>
+            <AvailableInSurvival>true</AvailableInSurvival>
+        </ContractType>
+    </ContractTypes>
+</Definitions>

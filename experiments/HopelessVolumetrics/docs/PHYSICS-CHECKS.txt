@@ -1,0 +1,59 @@
+=== saturation vapour pressure (Bolton 1980) ===
+  PASS  es at 0 C is the triple-point value                        got     6.1120 want     6.1120 +/- 0.01 hPa
+  PASS  es at 20 C                                                 got    23.3695 want    23.4000 +/- 0.3 hPa
+  PASS  es at 30 C                                                 got    42.4558 want    42.4000 +/- 0.5 hPa
+  PASS  es at -10 C                                                got     2.8677 want     2.8600 +/- 0.1 hPa
+=== dew point ===
+  PASS  round trip: dew point of saturated air is the air temperature got    17.3000 want    17.3000 +/- 0.01 C
+  PASS  50% RH at 20 C gives the textbook 9.3 C dew point          got     9.2701 want     9.3000 +/- 0.3 C
+=== lapse rates ===
+  PASS  dry adiabatic lapse rate g/cp                              got     9.7579 want     9.7600 +/- 0.02 K/km
+  PASS  moist lapse at 20 C, 1000 hPa (warm, lots of latent heat)  got     4.2192 want 4..4.9 K/km
+  PASS  moist lapse at -10 C, 700 hPa (cold, approaches the dry rate) got     7.0642 want 6..7.6 K/km
+  PASS  colder air condenses less, so its moist lapse is steeper
+=== cloud base (Espy) ===
+  PASS  LCL for a 10 K spread                                      got  1250.0000 want  1250.0000 +/- 1 m
+  PASS  LCL for saturated air is the ground                        got     0.0000 want     0.0000 +/- 1E-09 m
+  PASS  125 m per K is the slope                                   got   125.0000 want   125.0000 +/- 1 m
+=== condensed water in a lifted parcel ===
+  PASS  cloud base matches the LCL                                 got  1250.0000 want  1250.0000 +/- 1 m
+  PASS  LWC 500 m above base, g/m3                                 got     0.8479 want 0.4..1.6 g/m3
+  PASS  LWC 1000 m above base, g/m3                                got     1.3786 want 0.7..2.6 g/m3
+  PASS  water keeps condensing with height, so LWC grows above the base
+  PASS  peak LWC is in the observed cumulus range                  got     2.4301 want 0.25..3 g/m3
+=== entrainment ===
+  PASS  mixing dry air in lowers LWC (2.43 < 5.14 g/m3)
+  PASS  entrained cloud holds a realistic fraction of adiabatic    got     0.4732 want 0.2..0.85
+=== optics, derived from the water (no tuning) ===
+  PASS  extinction for 0.3 g/m3 at 10 um effective radius          got     0.0450 want     0.0450 +/- 0.002 /m
+  PASS  optical depth of a 500 m cumulus                           got    22.5000 want 10..40
+  PASS  optical depth of a 3 km cumulonimbus at 2 g/m3             got   750.0000 want 300..1200
+  PASS  same water in smaller droplets is more opaque (more surface area)
+=== the environment has a ceiling ===
+  PASS  environment stops cooling at the tropopause                got   -56.5000 want   -56.5000 +/- 0.01 C
+  PASS  and still lapses normally below it                         got     8.5000 want     8.5000 +/- 0.01 C
+  PASS  it cannot cool without limit (removing this doubled CAPE)
+=== buoyancy and CAPE ===
+  PASS  standard atmosphere is near-neutral, so CAPE is tiny       got     0.0000 want 0..60 J/kg
+  PASS  a steep lapse with humid surface air gives real CAPE       got  6731.7774 want 500..8000 J/kg
+  PASS  a moderate summer sounding lands in the thunderstorm band  got  2228.8137 want 300..3500 J/kg
+  PASS  CAPE tracks instability (6732 vs 0 J/kg)
+        (that CAPE reads as: extreme)
+  PASS  cloud top 6000 m is above the base 1250 m
+=== stratiform vs cumuliform falls out of buoyancy ===
+  PASS  near-neutral air makes a flat sheet, not a tower           got     0.0000 want 0..0.25
+  PASS  unstable air builds vertically                             got     1.0000 want 0.5..1
+  PASS  cloud FORM is a consequence of buoyancy (1.00 vs 0.00)
+        stable air  -> base 1250 m, top 6000 m, form 0.00
+        unstable    -> base 1000 m, top 12000 m, form 1.00
+  PASS  drier air puts the cloud base much higher                  got  2875.0000 want 2500..3000 m
+
+ALL 36 PHYSICS CHECKS PASSED
+
+=== break tests (each check proven change-sensitive) ===
+  Mie 3/2 factor dropped               -> 35 passed, 1 FAILED
+  tropopause removed                   -> 34 passed, 2 FAILED
+  Bolton coefficient nudged            -> 32 passed, 4 FAILED
+  water loading removed                -> 34 passed, 2 FAILED
+  LCL constant 125 -> 200              -> 28 passed, 5 FAILED
+  entrainment switched off             -> 30 passed, 3 FAILED

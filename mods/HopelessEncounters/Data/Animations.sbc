@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Animations>
+    <Animation>
+      <Id>
+        <TypeId>AnimationDefinition</TypeId>
+        <SubtypeId>AimRifle</SubtypeId>
+      </Id>
+      <DisplayName>Aim Rifle</DisplayName>
+      <Description>Rifle shouldered and aimed forward. Weapon layer: the arms and spine are ours, the grip and the weapon pin stay vanilla's, so the gun keeps being held.</Description>
+      <Icon>Textures\GUI\Icons\Fake.dds</Icon>
+      <AnimationModel>Models\Characters\Animations\AimRifle.mwm</AnimationModel>
+      <ClipIndex>0</ClipIndex>
+      <InfluenceArea>LeftHand RightHand Spine</InfluenceArea>
+      <Loop>true</Loop>
+      <AllowInCockpit>true</AllowInCockpit>
+      <AllowWithWeapon>true</AllowWithWeapon>
+      <Public>false</Public>
+    </Animation>
+    <Animation>
+      <Id>
+        <TypeId>AnimationDefinition</TypeId>
+        <SubtypeId>CleanWeapon</SubtypeId>
+      </Id>
+      <DisplayName>Clean Weapon</DisplayName>
+      <Description>Checking a weapon over: the rifle comes up across the body, turns once so the receiver can be looked at, and settles back down. Weapon layer, so the gun stays held and the legs stay free.</Description>
+      <Icon>Textures\GUI\Icons\Fake.dds</Icon>
+      <AnimationModel>Models\Characters\Animations\CleanWeapon.mwm</AnimationModel>
+      <ClipIndex>0</ClipIndex>
+      <InfluenceArea>LeftHand RightHand Spine</InfluenceArea>
+      <Loop>true</Loop>
+      <AllowInCockpit>true</AllowInCockpit>
+      <AllowWithWeapon>true</AllowWithWeapon>
+      <Public>false</Public>
+    </Animation>
+    <Animation>
+      <Id>
+        <TypeId>AnimationDefinition</TypeId>
+        <SubtypeId>CounterSales</SubtypeId>
+      </Id>
+      <DisplayName>Counter Sales</DisplayName>
+      <Description>Working a sales counter: left hand rests on the goods, right hand reaches over to the register and presses, head switching between the customer and the keys.</Description>
+      <Icon>Textures\GUI\Icons\Fake.dds</Icon>
+      <AnimationModel>Models\Characters\Animations\CounterSales.mwm</AnimationModel>
+      <ClipIndex>0</ClipIndex>
+      <InfluenceArea>LeftHand RightHand Spine</InfluenceArea>
+      <Loop>true</Loop>
+      <AllowInCockpit>true</AllowInCockpit>
+      <AllowWithWeapon>true</AllowWithWeapon>
+      <Public>false</Public>
+    </Animation>
+    <Animation>
+      <Id>
+        <TypeId>AnimationDefinition</TypeId>
+        <SubtypeId>DeskNotes</SubtypeId>
+      </Id>
+      <DisplayName>Desk Notes</DisplayName>
+      <Description>Seated at a desk taking notes. The right hand writes in short strokes, the left steadies the paper, the head is down on the page.</Description>
+      <Icon>Textures\GUI\Icons\Fake.dds</Icon>
+      <AnimationModel>Models\Characters\Animations\DeskNotes.mwm</AnimationModel>
+      <ClipIndex>0</ClipIndex>
+      <InfluenceArea>Body</InfluenceArea>
+      <Loop>true</Loop>
+      <AllowInCockpit>true</AllowInCockpit>
+      <AllowWithWeapon>true</AllowWithWeapon>
+      <Public>false</Public>
+    </Animation>
+    <Animation>
+      <Id>
+        <TypeId>AnimationDefinition</TypeId>
+        <SubtypeId>FireRifle</SubtypeId>
+      </Id>
+      <DisplayName>Fire Rifle</DisplayName>
+      <Description>One shot. Recoil back into the shoulder over two frames, muzzle rise, then settle back to the aim pose by frame 12. Plays once; the controller re-enters it per round.</Description>
+      <Icon>Textures\GUI\Icons\Fake.dds</Icon>
+      <AnimationModel>Models\Characters\Animations\FireRifle.mwm</AnimationModel>
+      <ClipIndex>0</ClipIndex>
+      <InfluenceArea>LeftHand RightHand Spine</InfluenceArea>
+      <Loop>false</Loop>
+      <AllowInCockpit>true</AllowInCockpit>
+      <AllowWithWeapon>true</AllowWithWeapon>
+      <Public>false</Public>
+    </Animation>
+    <Animation>
+      <Id>
+        <TypeId>AnimationDefinition</TypeId>
+        <SubtypeId>GetLost</SubtypeId>
+      </Id>
+      <DisplayName>Get Lost</DisplayName>
+      <Description>Telling somebody exactly what they are thought of: the right hand comes up sharp in front of the chest, back of the hand out and one finger raised, jabbed twice, held, then dropped. Upper layer, so the legs are free to leave straight afterwards.</Description>
+      <Icon>Textures\GUI\Icons\Fake.dds</Icon>
+      <AnimationModel>Models\Characters\Animations\GetLost.mwm</AnimationModel>
+      <ClipIndex>0</ClipIndex>
+      <InfluenceArea>LeftHand RightHand Spine Head</InfluenceArea>
+      <Loop>false</Loop>
+      <AllowInCockpit>true</AllowInCockpit>
+      <AllowWithWeapon>true</AllowWithWeapon>
+      <Public>false</Public>
+    </Animation>
+    <Animation>
+      <Id>
+        <TypeId>AnimationDefinition</TypeId>
+        <SubtypeId>HaulDrag</SubtypeId>
+      </Id>
+      <DisplayName>Haul Drag</DisplayName>
+      <Description>Dragging something heavy: weight thrown forward against the load, both arms back and low, short braced steps that never quite straighten.</Description>
+      <Icon>Textures\GUI\Icons\Fake.dds</Icon>
+      <AnimationModel>Models\Characters\Animations\HaulDrag.mwm</AnimationModel>
+      <ClipIndex>0</ClipIndex>
+      <InfluenceArea>Body</InfluenceArea>
+      <Loop>true</Loop>
+      <AllowInCockpit>true</AllowInCockpit>
+      <AllowWithWeapon>true</AllowWithWeapon>
+      <Public>false</Public>
+    </Animation>
+    <Animation>
+      <Id>
+        <TypeId>AnimationDefinition</TypeId>
+        <SubtypeId>IdleBrisk</SubtypeId>
+      </Id>
+      <DisplayName>Idle Brisk</DisplayName>
+      <Description>Restless standing manner: weight shifts through the shoulders, hands adjust, the head keeps checking the room. Plays over whatever the legs are doing.</Description>
+      <Icon>Textures\GUI\Icons\Fake.dds</Icon>
+      <AnimationModel>Models\Characters\Animations\IdleBrisk.mwm</AnimationModel>
+      <ClipIndex>0</ClipIndex>
+      <InfluenceArea>LeftHand RightHand Spine Head</InfluenceArea>
+      <Loop>true</Loop>
+      <AllowInCockpit>true</AllowInCockpit>
+      <AllowWithWeapon>true</AllowWithWeapon>
+      <Public>false</Public>
+    </Animation>
+    <Animation>
+      <Id>
+        <TypeId>AnimationDefinition</TypeId>
+        <SubtypeId>IdleSlouch</SubtypeId>
+      </Id>
+      <DisplayName>Idle Slouch</DisplayName>
+      <Description>Arms folded, weight back, head low and slow. The manner of somebody who has been on this post a while. Plays over whatever the legs are doing.</Description>
+      <Icon>Textures\GUI\Icons\Fake.dds</Icon>
+      <AnimationModel>Models\Characters\Animations\IdleSlouch.mwm</AnimationModel>
+      <ClipIndex>0</ClipIndex>
+      <InfluenceArea>LeftHand RightHand Spine Head</InfluenceArea>
+      <Loop>true</Loop>
+      <AllowInCockpit>true</AllowInCockpit>
+      <AllowWithWeapon>true</AllowWithWeapon>
+      <Public>false</Public>
+    </Animation>
+    <Animation>
+      <Id>
+        <TypeId>AnimationDefinition</TypeId>
+        <SubtypeId>LeanRail</SubtypeId>
+      </Id>
+      <DisplayName>Lean Rail</DisplayName>
+      <Description>Leaning back against a rail with one heel up on it, hands resting either side, weight settled. The posture of somebody waiting rather than working.</Description>
+      <Icon>Textures\GUI\Icons\Fake.dds</Icon>
+      <AnimationModel>Models\Characters\Animations\LeanRail.mwm</AnimationModel>
+      <ClipIndex>0</ClipIndex>
+      <InfluenceArea>Body</InfluenceArea>
+      <Loop>true</Loop>
+      <AllowInCockpit>true</AllowInCockpit>
+      <AllowWithWeapon>true</AllowWithWeapon>
+      <Public>false</Public>
+    </Animation>
+    <Animation>
+      <Id>
+        <TypeId>AnimationDefinition</TypeId>
+        <SubtypeId>LowReady</SubtypeId>
+      </Id>
+      <DisplayName>Low Ready</DisplayName>
+      <Description>Rifle carried low across the body, muzzle down, weight settled. What a guard does for the other 99% of a shift. Weapon layer, so the legs stay free to walk.</Description>
+      <Icon>Textures\GUI\Icons\Fake.dds</Icon>
+      <AnimationModel>Models\Characters\Animations\LowReady.mwm</AnimationModel>
+      <ClipIndex>0</ClipIndex>
+      <InfluenceArea>LeftHand RightHand Spine</InfluenceArea>
+      <Loop>true</Loop>
+      <AllowInCockpit>true</AllowInCockpit>
+      <AllowWithWeapon>true</AllowWithWeapon>
+      <Public>false</Public>
+    </Animation>
+    <Animation>
+      <Id>
+        <TypeId>AnimationDefinition</TypeId>
+        <SubtypeId>MineFace</SubtypeId>
+      </Id>
+      <DisplayName>Mine Face</DisplayName>
+      <Description>Working an ore face with a hand drill: leading hand on the barrel, trigger hand tucked in at the hip, the whole upper body pushing in and easing off as the bit bites.</Description>
+      <Icon>Textures\GUI\Icons\Fake.dds</Icon>
+      <AnimationModel>Models\Characters\Animations\MineFace.mwm</AnimationModel>
+      <ClipIndex>0</ClipIndex>
+      <InfluenceArea>LeftHand RightHand Spine</InfluenceArea>
+      <Loop>true</Loop>
+      <AllowInCockpit>true</AllowInCockpit>
+      <AllowWithWeapon>true</AllowWithWeapon>
+      <Public>false</Public>
+    </Animation>
+    <Animation>
+      <Id>
+        <TypeId>AnimationDefinition</TypeId>
+        <SubtypeId>PilotShip</SubtypeId>
+      </Id>
+      <DisplayName>Pilot Ship</DisplayName>
+      <Description>Seated in a cockpit, both hands on the control grips, feet on the pedals. Slow idle drift on the sticks so the pose is not dead still.</Description>
+      <Icon>Textures\GUI\Icons\Fake.dds</Icon>
+      <AnimationModel>Models\Characters\Animations\PilotShip.mwm</AnimationModel>
+      <ClipIndex>0</ClipIndex>
+      <InfluenceArea>Body</InfluenceArea>
+      <Loop>true</Loop>
+      <AllowInCockpit>true</AllowInCockpit>
+      <AllowWithWeapon>true</AllowWithWeapon>
+      <Public>false</Public>
+    </Animation>
+    <Animation>
+      <Id>
+        <TypeId>AnimationDefinition</TypeId>
+        <SubtypeId>ShiftCrates</SubtypeId>
+      </Id>
+      <DisplayName>Shift Crates</DisplayName>
+      <Description>Shifting crates: both hands take a case low at the front, the body straightens as it comes up to chest height, sets it on the stack, and reaches back down for the next one.</Description>
+      <Icon>Textures\GUI\Icons\Fake.dds</Icon>
+      <AnimationModel>Models\Characters\Animations\ShiftCrates.mwm</AnimationModel>
+      <ClipIndex>0</ClipIndex>
+      <InfluenceArea>LeftHand RightHand Spine</InfluenceArea>
+      <Loop>true</Loop>
+      <AllowInCockpit>true</AllowInCockpit>
+      <AllowWithWeapon>true</AllowWithWeapon>
+      <Public>false</Public>
+    </Animation>
+    <Animation>
+      <Id>
+        <TypeId>AnimationDefinition</TypeId>
+        <SubtypeId>SitChair</SubtypeId>
+      </Id>
+      <DisplayName>Sit Chair</DisplayName>
+      <Description>Seated upright on a generic chair with hands on the armrests. Loops on a slow breath.</Description>
+      <Icon>Textures\GUI\Icons\Fake.dds</Icon>
+      <AnimationModel>Models\Characters\Animations\SitChair.mwm</AnimationModel>
+      <ClipIndex>0</ClipIndex>
+      <InfluenceArea>Body</InfluenceArea>
+      <Loop>true</Loop>
+      <AllowInCockpit>true</AllowInCockpit>
+      <AllowWithWeapon>true</AllowWithWeapon>
+      <Public>false</Public>
+    </Animation>
+    <Animation>
+      <Id>
+        <TypeId>AnimationDefinition</TypeId>
+        <SubtypeId>StripWreck</SubtypeId>
+      </Id>
+      <DisplayName>Strip Wreck</DisplayName>
+      <Description>Stripping a wreck: a grinder worked in long sweeps across a hull panel, shoulders following the pass, head down on the cut.</Description>
+      <Icon>Textures\GUI\Icons\Fake.dds</Icon>
+      <AnimationModel>Models\Characters\Animations\StripWreck.mwm</AnimationModel>
+      <ClipIndex>0</ClipIndex>
+      <InfluenceArea>LeftHand RightHand Spine</InfluenceArea>
+      <Loop>true</Loop>
+      <AllowInCockpit>true</AllowInCockpit>
+      <AllowWithWeapon>true</AllowWithWeapon>
+      <Public>false</Public>
+    </Animation>
+    <Animation>
+      <Id>
+        <TypeId>AnimationDefinition</TypeId>
+        <SubtypeId>TreatPatient</SubtypeId>
+      </Id>
+      <DisplayName>Treat Patient</DisplayName>
+      <Description>Down on one knee over somebody: the left hand steadies, the right works in short careful movements, the head stays on what the hands are doing.</Description>
+      <Icon>Textures\GUI\Icons\Fake.dds</Icon>
+      <AnimationModel>Models\Characters\Animations\TreatPatient.mwm</AnimationModel>
+      <ClipIndex>0</ClipIndex>
+      <InfluenceArea>Body</InfluenceArea>
+      <Loop>true</Loop>
+      <AllowInCockpit>true</AllowInCockpit>
+      <AllowWithWeapon>true</AllowWithWeapon>
+      <Public>false</Public>
+    </Animation>
+    <Animation>
+      <Id>
+        <TypeId>AnimationDefinition</TypeId>
+        <SubtypeId>TypeConsole</SubtypeId>
+      </Id>
+      <DisplayName>Type Console</DisplayName>
+      <Description>Standing at a control panel, typing. Hands alternate over the two key zones and the head is aimed at the screen.</Description>
+      <Icon>Textures\GUI\Icons\Fake.dds</Icon>
+      <AnimationModel>Models\Characters\Animations\TypeConsole.mwm</AnimationModel>
+      <ClipIndex>0</ClipIndex>
+      <InfluenceArea>LeftHand RightHand Spine</InfluenceArea>
+      <Loop>true</Loop>
+      <AllowInCockpit>true</AllowInCockpit>
+      <AllowWithWeapon>true</AllowWithWeapon>
+      <Public>false</Public>
+    </Animation>
+    <Animation>
+      <Id>
+        <TypeId>AnimationDefinition</TypeId>
+        <SubtypeId>WalkCustom</SubtypeId>
+      </Id>
+      <DisplayName>Walk Cycle</DisplayName>
+      <Description>An in-place walk cycle. Space Engineers moves the character itself, so the feet slide back under a stationary body rather than the body travelling forward.</Description>
+      <Icon>Textures\GUI\Icons\Fake.dds</Icon>
+      <AnimationModel>Models\Characters\Animations\WalkCustom.mwm</AnimationModel>
+      <ClipIndex>0</ClipIndex>
+      <InfluenceArea>Body</InfluenceArea>
+      <Loop>true</Loop>
+      <AllowInCockpit>true</AllowInCockpit>
+      <AllowWithWeapon>true</AllowWithWeapon>
+      <Public>false</Public>
+    </Animation>
+  </Animations>
+</Definitions>

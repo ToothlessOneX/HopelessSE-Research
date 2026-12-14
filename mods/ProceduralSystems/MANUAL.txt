@@ -1,0 +1,2902 @@
+================================================================================
+ PROCEDURAL SYSTEMS - COMPLETE MANUAL
+================================================================================
+
+ Discord: https://discord.gg/e6dnBMQmpR
+
+ 1.  What this mod does
+ 2.  Requirements and install
+ 3.  What happens on first load
+ 4.  Commands
+ 5.  The config file
+ 6.  Config reference - generation
+ 7.  Config reference - belts and rings
+ 8.  Config reference - GPS
+ 9.  Config reference - generator pools
+ 10. Config reference - Real Stars
+ 11. Config reference - Singularity systems
+ 12. Planet types
+ 13. System archetypes
+ 14. Ores
+ 15. Water Mod
+ 16. Planets from other mods
+ 17. Multiplayer and dedicated servers
+ 18. Existing worlds, updates and layout versions
+ 19. Troubleshooting
+ 20. Performance and world size
+ 21. Marker clutter, variety and pacing
+ 22. The LCD system map
+ 23. Building the system you want
+ 24. Every setting, alphabetically
+ 25. The settings terminal (Rich HUD Master)
+ 26. PlanetLab - make your own worlds
+
+
+================================================================================
+ 1. WHAT THIS MOD DOES
+================================================================================
+
+On the first load of a world it generates a complete solar system from the
+world's seed and spawns it: 13-16 planets with moons, asteroid belts, planetary
+rings, and a GPS marker for every body. It then gets out of the way. The system
+is persisted, and reloading never moves anything.
+
+Everything is derived from one integer. The same seed produces the same system
+on any machine, every time, which is what makes a world reproducible and a bug
+report actionable.
+
+Any LCD, cockpit screen or console can draw the system as a live map. Pick
+Procedural Systems Map from the block's Content list; there is no programmable
+block and no script slot involved. See section 22.
+
+Three other mods are supported if you have them, and ignored if you do not:
+Real Stars adds an actual star and day/night cycles, any mod supplying a black
+hole planet generator unlocks a rare system archetype built around one, and
+TouchScreenAPI makes the LCD map draggable and tappable. None is a dependency.
+None is force-subscribed.
+
+
+================================================================================
+ 2. REQUIREMENTS AND INSTALL
+================================================================================
+
+  * Space Engineers with EXPERIMENTAL MODE enabled. Every script mod needs it.
+  * Nothing else.
+
+Optional, detected automatically:
+
+  * Real Stars                 workshop 3152436752
+      itself requires  Visual Overrides API    3222232482
+                       Solar Blocks Override   3240629702
+  * Terminus - Black Hole      workshop 3481843850
+      or any other mod that supplies a black hole planet generator.
+
+SUBSCRIBING IS NOT ENABLING. Space Engineers does not add a mod to a world
+just because you own it. Real Stars and both of its dependencies have to be
+ticked in the world's mod list, or Real Stars never loads.
+
+Local install, if you are working from the folder rather than the workshop:
+
+    %APPDATA%\SpaceEngineers\Mods\ProceduralSystems\
+        modinfo.sbmi
+        metadata.mod
+        Data\ProcSys_PlanetGenerators.sbc
+        Data\PlanetDataFiles\...            (the heightmaps)
+        Data\Scripts\ProceduralSystems\*.cs
+
+If you are subscribed to the published copy AND have a local one, make sure the
+world's mod list has the one you mean. Testing the wrong copy is a long evening.
+
+
+================================================================================
+ 3. WHAT HAPPENS ON FIRST LOAD
+================================================================================
+
+  1. The config file is written into the save with defaults, then read. If it
+     already exists but is missing settings a mod update added, it is rewritten
+     with them at their defaults and everything you set kept -- see section 5.
+  2. The world's planet generator definitions are scanned, to see which planet
+     types are actually available.
+  3. Planets from other planet mods are discovered and added to the generator
+     pools automatically -- see section 16.
+  4. A system is generated from the seed and the config.
+  5. The bodies are spawned. Expect 35-45 seconds for a full system, ONCE.
+  6. GPS markers appear a couple of seconds after you are in the world.
+  7. Three lines appear in chat: what was generated, a pointer at /procsys
+     help, and which body is the recommended start and why. Once, per player,
+     per world. The third line is RecommendStart and can be turned off.
+  8. First-spawn steering is disabled. The mod recommends a starting planet
+     and explains why, but the game chooses where a player appears. The old
+     SteerFirstSpawn config value is retained for compatibility and forced off
+     by this version, even if an existing config has it set to true.
+  9. Belts and rings fill in over the following minute, a few rocks at a time,
+     so they do not stall the frame.
+
+Every subsequent load does almost nothing: the layout is read back, the bodies
+are confirmed to still exist, and the mod goes quiet.
+
+Everything it does is logged to %APPDATA%\SpaceEngineers\SpaceEngineers.log
+with a [ProcSys] prefix:
+
+    findstr /C:"[ProcSys]" "%APPDATA%\SpaceEngineers\SpaceEngineers.log"
+
+
+================================================================================
+ 4. COMMANDS
+================================================================================
+
+All commands are typed in chat and answered privately. They run on the server
+and reply to you alone; nothing is ever changed on a client.
+
+EVERY COMMAND, IN ONE PLACE. Each is described in full below; this is the list
+to skim when you know what you want and not what it is called. The same list is
+page 7 of the in-game manual.
+
+  map                        ores [name]
+  status                     find <ore or trait>
+  info [name]                travel <name> [speed]
+  nearest                    water [coverage%]           ADMIN
+  config                     goto <name>                 ADMIN
+  doctor        (= diag)     reseed [seed]               ADMIN
+  seed [value]               reseed confirm              ADMIN
+  help [command]  (= ?)      star
+  manual [page or word]      star radiation <value>      ADMIN
+  manual back | on | off     star clean                  ADMIN
+  start                      gps
+  theme <name>               gps <what> on | off
+  theme mono <#RRGGBB>       cave [m] [r]                ADMIN, always
+
+    theme names:  temperature, biome, mono
+    gps what:     planets, moons, belts, rings, star, all
+
+Which of these are admin-gated is yours to set: see AdminOnlyCommands in
+section 5. The markings above are the defaults.
+
+--------------------------------------------------------------------------------
+/procsys map
+--------------------------------------------------------------------------------
+The whole system listed outward from the centre, with orbit distance, planet
+type, size, moon count, and how far each is from you. Belts and the star appear
+in the same ordering. Starts with the seed and the archetype.
+
+The one command to run first in a new world.
+
+--------------------------------------------------------------------------------
+/procsys status
+--------------------------------------------------------------------------------
+Every body and whether it actually exists: seed, layout format version, body
+counts, and a line per body with its spawn state. Use it when something looks
+missing -- MISSING here means the mod knows about a body that failed to spawn.
+
+--------------------------------------------------------------------------------
+/procsys info [name]
+--------------------------------------------------------------------------------
+Everything known about one body. With no name, whatever is nearest.
+
+    Type, generator, diameter, spawn state
+    Survey line - gravity, atmosphere, ice
+    Distance from the system centre, and from you
+    Parent planet, or the list of moons
+    Day length and whether it is near-locked   (Real Stars only)
+    Sunlight percentage and a plain verdict    (Real Stars only)
+    Sun distance                               (Real Stars only)
+    Exact coordinates
+
+Names are forgiving: an exact match first, then a unique prefix. "Thess" finds
+Thessa. If a prefix is ambiguous you get the candidates rather than a guess.
+
+--------------------------------------------------------------------------------
+/procsys nearest
+--------------------------------------------------------------------------------
+/procsys start
+--------------------------------------------------------------------------------
+The best body in this system to start on, and two runners-up, each with its
+reasons: breathable air, ice, which of iron, nickel, silicon, cobalt and
+magnesium it carries, surface gravity, and anything to mind (lava, radiation,
+a tidally locked day, being a moon). The ranking is the same for every player
+on the seed and never depends on where you are standing.
+
+New players are told the best one when they join (RecommendStart). Nothing
+moves them: spawn steering is withdrawn. The reply ends by saying whether the
+announcement is in effect on this world.
+
+--------------------------------------------------------------------------------
+/procsys start site [body]                                          everyone
+--------------------------------------------------------------------------------
+Knowing the best planet does not tell you where to put the pod down, and a
+Continental is 90 km across. This finds a specific patch of ground on it and
+marks it on your HUD.
+
+The ground it picks is level across 25 m in four directions and not under
+liquid, as near the day side as it can manage so you arrive in daylight. With
+no argument it surveys the best body; name any other from the list instead.
+
+    Its reply says how far off the sub-stellar point it had to go. Zero means
+    noon itself was good ground.
+
+    If no flat dry ground is found within 15 degrees of noon it says so
+    outright, and the marker is the sub-stellar point as-is. Look before you
+    commit: that ground may be a cliff or a lake.
+
+    The body has to be loaded on the server for its ground to be read. If it
+    is not, the command says so rather than guessing at terrain.
+
+    Running it again replaces your marker rather than adding a second.
+
+STILL ADVICE ONLY. It adds one GPS marker, for you, which you can delete. It
+does not move you, your pod or anything else, and it does not touch where
+anybody spawns. Spawn steering remains withdrawn.
+
+--------------------------------------------------------------------------------
+The same readout for the closest body to you.
+
+--------------------------------------------------------------------------------
+/procsys survey [depth m]                                           everyone
+--------------------------------------------------------------------------------
+What is ACTUALLY in the ground where you are standing. Not what the archetype
+declares -- the real voxels, read in a 192 m box around you and down 96 m.
+
+    Surveyed 192 m across and 96 m down, at 4 m resolution: 57,624 samples.
+      Iron: about 41,000 m3, from 12 m to 38 m down
+
+This is the half of ore randomisation that was missing. OreRandomization takes
+away the ability to read a planet's ore off its archetype -- that was the
+point, so that there is a reason to explore and survey rather than to
+recognise. But taking the old answer away without providing a new way to find
+one only removes something. This is the new way: go there, and look.
+
+    It reports the PATCH YOU ARE IN and says so. No single survey hands a
+    planet over, and "no ore here" is a fact about here.
+
+    One number sets how deep to look, 16 to 400 m. Deeper surveys are read at
+    a coarser resolution so the cost stays bounded: the whole survey is one
+    batched voxel read with a fixed sample budget, not a query per point.
+
+    4 m resolution by default. Ore veins are far larger than that, so nothing
+    that matters is missed, and it is a hundred times cheaper than reading
+    every cubic metre.
+
+It reads the ground. It never changes a voxel and never generates terrain.
+
+--------------------------------------------------------------------------------
+/procsys find <ore or trait>
+--------------------------------------------------------------------------------
+The nearest body carrying something.
+
+    Ores   iron, nickel, silicon, cobalt, magnesium, silver, gold,
+           platinum, uranium, ice
+    Traits breathable, airless, ice, lakes
+
+Loose spellings work: "fe", "au", "plat", "water".
+
+Worth knowing why this is useful rather than decorative: in vanilla, uranium
+appears on NO planet at all, and platinum only on Moon, Europa and Titan.
+
+--------------------------------------------------------------------------------
+/procsys ores [name]
+--------------------------------------------------------------------------------
+What a body carries and the shallowest depth each ore starts at, in metres.
+With no name, the nearest body.
+
+--------------------------------------------------------------------------------
+/procsys travel <name> [speed]
+--------------------------------------------------------------------------------
+Distance to the surface and burn time, ignoring acceleration. Speed defaults to
+100 m/s; give your own for a real estimate.
+
+    /procsys travel Thessa 300
+
+--------------------------------------------------------------------------------
+/procsys goto <name>                                            ADMIN by default
+--------------------------------------------------------------------------------
+Teleports you 2 km above a body. If you are in a cockpit the whole grid moves.
+
+Targeting a black hole makes you type it twice: the first attempt warns and
+refuses, the second goes.
+
+--------------------------------------------------------------------------------
+/procsys theme <name> [#RRGGBB]
+--------------------------------------------------------------------------------
+GPS marker colours, per player, applied immediately.
+
+    temperature   warm inner worlds to cold outer ones  (default)
+    biome         coloured by planet type
+    mono          one colour; give a hex code to pick it
+
+    /procsys theme mono #FF8040
+
+Hazard markers stay their own colour under every theme, on purpose.
+
+--------------------------------------------------------------------------------
+/procsys gps [what] [on|off]
+--------------------------------------------------------------------------------
+Forces a marker resync for you. Removes duplicates and stale markers, adds
+anything missing. Safe to run at any time; it only touches markers this mod owns.
+
+--------------------------------------------------------------------------------
+/procsys seed [value]
+--------------------------------------------------------------------------------
+With no argument, prints the current system seed. With one, stores a seed to be
+used on the next reseed or fresh world. 0 clears it.
+
+--------------------------------------------------------------------------------
+/procsys holo                                                       everyone
+--------------------------------------------------------------------------------
+Puts the system map in the air above the block you are looking at, so you can
+walk round it. Look at any block within about twelve metres and run it; run it
+again on the same block to switch it off. A projector looks the part, but a slab
+of armour works just as well.
+
+It is drawn on your own machine only. Nothing is saved, nothing is sent to the
+server, no block is changed, and a player without this mod sees an empty table.
+Relog and it is dark again.
+
+    /procsys holo size 4        metres across, 0.5 to 12
+    /procsys holo height 1.5    metres above the block, 0 to 6
+    /procsys holo moons off     hide moons; a busy system reads better
+    /procsys holo orbits off    hide the orbit rings
+    /procsys holo off           clear every table you have lit
+
+The map is NOT to scale, on purpose: real radii across a system span three
+orders of magnitude, and drawn honestly the moons vanish and the star swallows
+the table. It is a chart.
+
+The Console Block does the same thing without a command, and remembers it.
+See "The Console Block" below.
+
+--------------------------------------------------------------------------------
+The Console Block                                                   everyone
+--------------------------------------------------------------------------------
+Build a Console Block, open its terminal, and tick "Show the system map". The
+map appears above it and stays there. The tick is stored on the block, so it
+survives a relog, a save and a reload, and it is the same for everyone on the
+server: one person ticks it, everyone with the mod sees it.
+
+That is the difference from /procsys holo. The command lights a table for you
+alone, for this session, and changes nothing. The checkbox changes the block.
+
+    The Console Block is a Decorative Blocks Pack block, which is paid DLC.
+    Without that DLC you cannot place one; you can still use one somebody else
+    built, and /procsys holo works on any block at all and needs no DLC. The
+    mod itself has no DLC requirement and never will.
+
+    A player without this mod sees an empty console. Nothing about the block
+    changes for them, and their game does not care that the tick is there.
+
+    On a dedicated server the server draws nothing, which is correct. It still
+    carries the tick to every client that joins.
+
+    The checkbox appears only on the Console Block. No other projector gets it,
+    and no other mod's buttons are touched. If the terminal API is unavailable
+    the checkbox is simply absent and the chat command still works.
+
+Size, height, moons and orbits come from the same settings the chat command
+uses, so /procsys holo size 4 changes what the consoles show too. The map is
+lifted a little higher above a console than above a plain block, so it sits
+over the screen rather than inside it.
+
+
+--------------------------------------------------------------------------------
+/procsys water [coverage%]                                      ADMIN by default
+--------------------------------------------------------------------------------
+Works out a sea level for the planet you are nearest and prints the Water Mod
+commands to paste. Works on every planet, not just the ones with an authored
+sea. Optional argument sets how much of the surface goes under water, 5 to 90.
+See section 15.
+
+--------------------------------------------------------------------------------
+/procsys manual [page or word]
+/procsys manual back
+/procsys manual on | off
+--------------------------------------------------------------------------------
+Opens this manual's short form in a window in the game, one page at a time. It
+opens by itself once per world, per player, and never again after that.
+
+With a number it jumps to that page; with a word it looks for a page about it,
+so "manual ore" and "manual water" both work. The contents is page 0.
+
+The window Space Engineers gives a mod has exactly one button, and it has to be
+the one that moves forward, so back is a command rather than a button:
+/procsys manual back returns to the page before the one you are on, and the
+window's own header line says so on every page after the first.
+
+on and off control whether it opens by itself in a NEW world. That is a
+per-player preference stored on your own machine, not a world setting, so
+turning it off does not affect anyone else on a server.
+
+--------------------------------------------------------------------------------
+/procsys help [command]
+--------------------------------------------------------------------------------
+With no argument, the command list. With one, detail on that command -- what
+arguments it takes, what the answer means, and the trap it has if it has one.
+A mistyped command prints the list too, after saying it did not recognise it.
+
+--------------------------------------------------------------------------------
+/procsys config
+--------------------------------------------------------------------------------
+Where the config file is on disk, and the settings most people actually change,
+with their current values. Also reports any settings a mod update added to your
+file on this load.
+
+The path is the point. The file lives in the world's Storage folder under a
+doubled directory name, which is not somewhere anyone finds by looking.
+
+--------------------------------------------------------------------------------
+/procsys doctor
+--------------------------------------------------------------------------------
+One answer to "is this actually working?". Reports:
+
+  * bodies spawned versus expected, and whether any are MISSING
+  * how many planet generator definitions the world has
+  * TERRAIN: whether the ground on our worlds is the ground this mod ships
+  * planets discovered from other mods -- added, skipped, and why
+  * planets that are in your pools but NOT in this system, because the world
+    was generated before you installed them
+  * Real Stars: connected, still trying, or absent
+  * whether a black hole generator was found
+  * whether the config file gained settings this load
+
+Every failure mode this mod has is a quiet one. A planet mod that never reached
+a pool, a Real Stars handshake that never completed and a body that failed to
+spawn all look exactly like "working fine" from the cockpit. This is the command
+that tells them apart.
+
+THE TERRAIN LINE
+
+Two reports arrive worded identically and share no cause. This line separates
+them, because the fix for one is no use for the other.
+
+    ANOTHER MOD HAS REDEFINED THIS GENERATOR
+    Some other planet mod declares a world with one of our subtype ids and
+    loads after us. Your world is then that mod's terrain wearing our name.
+    Nothing errors and nothing looks wrong until you land. The line prints the
+    hills we ship and the hills the game loaded, so the difference is visible.
+    We cannot fix this from our side: find the other planet mod and drop one of
+    the two.
+
+    NO RELIEF
+    The generator IS ours and IS correct, and the ground is flat. That means
+    the heightmaps never loaded -- an interrupted download, a half-extracted
+    folder, a mod list that dropped our data. Resubscribe, or check the mod
+    folder still contains Data/PlanetDataFiles.
+
+It only judges worlds this mod ships and only ones currently loaded, so it says
+nothing about stock planets or other mods' planets, and it asks you to fly to
+one of ours if none is loaded. It reads the ground; it never writes to it.
+
+The Vanilla Edition ships no generators of its own, so this line always reports
+that there is nothing of ours to check. That is correct, not a fault.
+
+--------------------------------------------------------------------------------
+/procsys star
+--------------------------------------------------------------------------------
+Real Stars status: whether the mod is present, whether the API connected and how
+many methods bound, the star's class, radius, position and live gravity, how
+many day cycles were applied, and whether a black hole generator was found.
+
+This exists because the integration's failure mode is SILENCE -- no star, no
+error, a world that plays exactly as if the mod were absent. This is the one
+place that tells you which.
+
+--------------------------------------------------------------------------------
+/procsys star radiation <value>                                 ADMIN by default
+--------------------------------------------------------------------------------
+Changes solar radiation strength on the live star, immediately. 0 turns it off,
+1 is Real Stars' default. See section 10 for why you would want this.
+
+Put the same number in StarRadiationStrength to make it stick for new worlds.
+
+--------------------------------------------------------------------------------
+/procsys star clean                                             ADMIN by default
+--------------------------------------------------------------------------------
+Removes stars that belong to no system.
+
+A star is the one body this mod places that can be orphaned without leaving a
+trace: it carries no name of ours, and the layout that pointed at it is thrown
+away by a reseed. On builds before this one a reseed could only remove a star
+by entity id, so a star whose id had gone stale survived while the new system
+lit a second one. Stars sit on an inner orbit a few thousand kilometres out, so
+the spares pile up near each other -- and with coronas several hundred
+kilometres across, two stars a few hundred kilometres apart are two stars
+inside each other.
+
+/procsys star reports how many are orphaned. This removes them. Only bodies
+carrying Real Stars' own generator are touched, and only ones no system in the
+current layout claims, so a star you placed yourself through Real Stars' tools
+is removed too -- if you have one you want to keep, do not run this.
+
+Save the world afterwards.
+
+--------------------------------------------------------------------------------
+/procsys cave [length] [radius]                                     ADMIN, always
+--------------------------------------------------------------------------------
+A measuring instrument, not a feature. Carves one straight test tunnel into the
+planet you are standing on, from the surface point nearest you, sloping down at
+25 degrees in the direction you face; 60 m long and 3 m wide unless you say
+otherwise, capped at 400 by 12. It reports how long the carve took and names
+the planet's .vx2 file in the save folder, so you can compare its size before
+and after saving: that difference is what one tunnel costs the save.
+
+There is no revert. Two were tried: the engine's RevertShape ran and changed
+nothing visible, and the storage call that would work is prohibited to mods by
+the game's compiler. Filling the tunnel back in would put some rock there, not
+the original ground, so it is not offered as one. To undo a probe, reload the
+world without saving. /procsys cave revert says exactly this.
+
+Admin only, always, and not through AdminOnlyCommands: it carves terrain on a
+shared world and no config edit opens it. It is here so the cave question can
+be answered with numbers; whether caves become a feature depends on them.
+
+--------------------------------------------------------------------------------
+/procsys reseed [seed]                                          ADMIN by default
+/procsys reseed confirm
+--------------------------------------------------------------------------------
+DESTROYS every planet this mod created and generates a new system.
+
+The first command stages it and warns you. The second executes. Anything built
+on a planet is left floating in space. Reload the world afterwards to finish.
+
+With no seed, one is drawn and logged so you can reproduce it.
+
+IF REAL SOLAR SYSTEMS HAS ADOPTED THESE WORLDS, the staging warning says so and
+names the count. Reseeding leaves RSS holding planets that no longer exist, and
+its system editor crashes the game on the next frame it draws one of them. This
+is not recoverable from inside the session: save and reload before you open the
+RSS editor, then run /addstrayplanets again to adopt the new worlds. Do not use
+RSS's /deleteall to clear the stale entries -- it closes the planets with them,
+which after adoption is every planet you have.
+
+--------------------------------------------------------------------------------
+Admin gating
+--------------------------------------------------------------------------------
+reseed, goto and water require admin by default. Change that in the config:
+
+    <AdminOnlyCommands>
+      <Command>reseed</Command>
+      <Command>goto</Command>
+      <Command>water</Command>
+    </AdminOnlyCommands>
+
+Any command name can go in the list: status, info, nearest, gps, theme, seed,
+map, ores, find, travel, star. An empty list makes everything public.
+
+
+================================================================================
+ 5. THE CONFIG FILE
+================================================================================
+
+    %APPDATA%\SpaceEngineers\Saves\<world>\Storage\
+        ProceduralSystems_ProceduralSystems\ProcSys_config.xml
+
+It is written on first load with every value at its default and comments at the
+top. Edit it with the game closed. It is read ONCE at load and not again until
+the next start.
+
+TWO THINGS THAT CATCH PEOPLE OUT:
+
+  * The file only exists after the world's first load. There is nothing to
+    pre-edit on a brand new world -- create it, exit, edit, load again.
+
+  * A mod update that adds settings NOW ADDS THEM TO YOUR FILE. On load the
+    file is compared against what the current version writes, and if anything
+    is missing it is rewritten: every value you set is preserved exactly, the
+    new ones appear at their defaults, and the previous file is kept as
+    ProcSys_config.backup.xml. /procsys config names what was added.
+
+    This used to be the other way round -- the file was only written when
+    absent, so a new setting was invisible until you deleted the file and lost
+    all your edits.
+
+    A file that fails to PARSE is never rewritten. A typo costs you nothing.
+
+  * Changing generation settings does not change a system that already exists.
+    The layout is persisted. Use /procsys reseed.
+
+If the XML fails to parse, the mod logs the error and runs on defaults WITHOUT
+overwriting your file, so a typo never costs you your edits. Out-of-range values
+are clamped, and every correction is logged as a CONFIG WARNING.
+
+All distances in the file are KILOMETRES unless the name says otherwise.
+
+
+================================================================================
+ 6. CONFIG REFERENCE - GENERATION
+================================================================================
+
+Seed                    0
+    0 means "use the world's procedural seed", falling back to 1337. Set a
+    number to lock a specific system regardless of world settings.
+
+MinPlanets              13
+MaxPlanets              16
+    PRIMARIES, not total bodies. Moons are added on top, averaging about 0.67
+    per primary, so 13-16 primaries gives roughly 24 bodies. Each is a full
+    voxel planet: raising this costs load time and save size in proportion.
+    Hard ceiling 32.
+
+InnerOrbitKm            1000
+MinOrbitGapKm           800
+MaxOrbitGapKm           3500
+    The walk outward. The first planet sits at InnerOrbit plus one gap, and
+    each subsequent orbit adds another gap. Orbits are strictly increasing, so
+    two planets can never generate overlapping.
+
+    Turning InnerOrbitKm below MaxPlanetSizeKm is warned about: bodies may
+    generate overlapping each other, and the star has nowhere to sit.
+
+MaxInclination          0.12
+    Radians. How far off a common plane orbits may tilt. 0 gives a flat system.
+    The Inclined archetype multiplies this by 3.2.
+
+MinPlanetSizeKm         60
+MaxPlanetSizeKm         120
+    Diameters. Size correlates loosely with orbit index, so inner worlds trend
+    smaller, with a random component on top.
+
+FrostLineIndex          6
+    Planets at or beyond this orbit index draw from OuterGenerators instead of
+    InnerGenerators. Scale it with MaxPlanets: at 3 with 16 primaries, only the
+    innermost three would be temperate and the other thirteen all frozen.
+
+MoonParentMinSizeKm     75      planets smaller than this get no moons
+MaxMoonsPerPlanet       2
+MoonMinSizeRatio        0.28    moon size as a fraction of its parent
+MoonMaxSizeRatio        0.45
+MinMoonSizeKm           19
+MoonMinOrbitFactor      2.5     moon orbit as a multiple of parent RADIUS
+MoonMaxOrbitFactor      6.0
+MinSurfaceGapKm         30      clear space between any two surfaces
+
+    Bigger parents are likelier to hold more moons, rolled per slot so the
+    distribution tapers instead of being uniform. Each parent's moons share an
+    orbital plane tilted slightly off the ecliptic; about one parent in eight
+    holds a captured body on a steeply tilted plane instead.
+
+AsteroidBodies          true
+AsteroidMoonChance      0.30    chance a planet keeps rocks, per planet
+AsteroidMoonMaxCount    3       most rocks one planet may hold
+AsteroidSwarmChance     0.55    chance of each rock beyond the first
+AsteroidMoonMinRadiusM  1200    METRES, not kilometres
+AsteroidMoonMaxRadiusM  9500
+AsteroidSizeExponent    2.2     skews sizes small; 1.0 is a flat draw
+AsteroidMoonOrbitPad    1.6     multiple of the outermost moon orbit
+AsteroidMoonShellWidth  2.4     how far the shell reaches past that
+AsteroidInclinationDeg  62      degrees off the system plane
+BinaryAsteroidChance    0.45    chance a system also gets a binary pair
+BinaryCompanionRatio    0.22    companion radius as a fraction of its primary
+
+    A captured asteroid is a real procedural voxel asteroid, not a planet. It
+    has no gravity, no atmosphere and no ore survey, and you land on one with
+    thrusters. AsteroidMoonMaxRadiusM 9500 is a rock 19 km across, which is
+    about the size of Phobos.
+
+    They sit OUTSIDE the moon band, at AsteroidMoonOrbitPad times the outermost
+    moon orbit, so adding one cannot push a moon anywhere. The shell reaches
+    AsteroidMoonShellWidth times that again, and a planet that has rocks at all
+    usually has two or three, each in its own slice of the shell.
+
+    They are steeply tilted, by up to AsteroidInclinationDeg off the system
+    plane and never by much less. That tilt is the point: a captured body is
+    not supposed to sit in the tidy plane its host's real moons share. Nothing
+    in this mod orbits, so the other half of the textbook signature, a
+    retrograde orbit, is not something a static body can show.
+
+    Sizes are skewed small by AsteroidSizeExponent, so most rocks are a few
+    kilometres across and a 19 km one is a find. What a rock is MADE of is not
+    adjustable: ore inside a procedural asteroid is chosen by the game's own
+    generator, and unlike a planet there is no ore mapping to override.
+
+    A binary is a rock on its own orbit around the star with a smaller one
+    going round it, dropped into a gap between two existing orbits.
+
+    They cost almost nothing until they are mined. The octree is built lazily
+    over the shape generator, so a 19 km rock is a seed and two leaves in the
+    save until somebody digs into it.
+
+    AsteroidBodies false removes them, and moves no planet and no moon: they
+    are drawn from their own random stream, added after every other decision.
+
+
+
+================================================================================
+ 7. CONFIG REFERENCE - BELTS AND RINGS
+================================================================================
+
+BeltsEnabled            true
+MaxBelts                2
+MinBeltRocks            40
+MaxBeltRocks            90
+
+RingsEnabled            true
+MaxRings                2
+RingChance              0.25    per eligible planet
+RingParentMinSizeKm     95
+MinRingRocks            30
+MaxRingRocks            70
+
+MinAsteroidRadiusM      90      METRES, not kilometres
+MaxAsteroidRadiusM      420
+
+A belt is only offered where the gap between two consecutive orbits is wide
+enough that the annulus cannot reach either neighbour, so a belt can never
+generate on top of a planet.
+
+Rocks are placed on a golden-ratio angular sequence with a small jitter, not at
+random angles. Random angles CLUMP -- measured over 83 rocks, the largest gap
+fell from 17 degrees to 8.3 by making this change. Radius uses a square-root
+mapping so the rocks are spread evenly by area rather than crowding the inner
+edge.
+
+Belts are spawned ONCE and PERSIST. They are deliberately not streamed by
+distance: streaming would unload anything you had mined and lose the work. The
+cost is a permanent entity count, which is what the caps are for. Around 200
+rocks is comfortable; 1000 on a heavily modded server is not. The mod warns if
+your settings could exceed 600.
+
+
+================================================================================
+ 8. CONFIG REFERENCE - GPS
+================================================================================
+
+DefaultGpsTheme         Temperature
+    Temperature, Monochrome or Biome. Players override it per-session with
+    /procsys theme.
+
+MonochromeR             220
+MonochromeG             220
+MonochromeB             220
+    The colour used by the Monochrome theme, 0-255.
+
+Markers are prefixed [SYS] so the mod can find and clean up exactly its own and
+never touch one you made by hand. They are never temporary, never duplicated,
+and are removed when the body they describe stops existing.
+
+
+================================================================================
+ 9. CONFIG REFERENCE - GENERATOR POOLS
+================================================================================
+
+    <InnerGenerators>   planets before the frost line
+    <OuterGenerators>   planets at or beyond it
+    <MoonGenerators>    moons
+
+Each is a list of planet generator SubtypeIds. Selection is uniform over the
+entries, so LISTING A SUBTYPE TWICE DOUBLES ITS ODDS. That is the weighting
+mechanism, and it is why the lists are not deduplicated.
+
+EarthLike appears twice in InnerGenerators on purpose. Only the orbits before
+the frost line draw from that pool, so with N entries, k of them EarthLike, and
+F orbits before the frost line, the chance of a system with NO EarthLike at all
+is ((N-k)/N)^F. One copy leaves that far too high; two roughly halves it.
+
+Any planet subtype present in the world can go in a pool, including ones from
+other mods. See section 16.
+
+    <IncludeStockPlanets>   false in the standard edition
+                            true in the Vanilla Edition
+
+THE ONE BEHAVIOURAL DIFFERENCE BETWEEN THE TWO EDITIONS.
+
+False means the eight base-game planets -- EarthLike, Mars, Alien, Moon,
+Europa, Titan, Triton, Pertam -- are removed from all three pools after they
+are validated, so a fresh system is built from the twenty-one shipped archetypes
+and whatever planet mods you have. The entries stay in the config file; they
+are simply not drawn from. Set it true and they rejoin the pools.
+
+The Vanilla Edition ships it TRUE, because stock worlds are all it has.
+
+Two things worth knowing:
+
+    It is applied BEFORE the baseline snapshot the reseed path restores from,
+    so a reseed cannot quietly put the stock planets back.
+
+    It will never empty a pool. If removing the stock entries would leave a
+    pool with nothing in it, the pool is left exactly as it was and a line is
+    written to the log saying so. A pool of nothing is a system of nothing.
+
+If you ship the mod without the Data\PlanetDataFiles folders, remove the
+ProcSys_* entries: a subtype the world does not contain makes SpawnPlanet
+return null, and the mod logs that as an error per body.
+
+
+================================================================================
+ 10. CONFIG REFERENCE - REAL STARS
+================================================================================
+
+Inert unless Real Stars is enabled in the world.
+
+RealStarsEnabled        true
+    Master switch. False disables the integration entirely.
+
+RealStarsApiChannel     0
+    LEAVE THIS AT 0. It means "use the built-in channel id", which is the real
+    one. It is an override for the day Real Stars changes its channel, not a
+    blank to fill in. If the star is not appearing, run /procsys star first --
+    the usual cause is Real Stars not being enabled in the world at all.
+
+StarMinRadiusKm         250
+StarMaxRadiusKm         900
+    Radii, not diameters. The class rolled decides where in this range the star
+    lands: M dwarfs at the bottom, A stars at the top.
+
+StarEffectBrightness    1.0     visual intensity
+StarLightBrightness     1.0     the light it casts
+
+StarDamageRadiusFactor  1.6
+    Incineration radius as a multiple of the star radius, measured from its
+    centre. Real Stars only applies damage when this works out larger than the
+    radius, so 1 or below means no star damage.
+
+    This also decides how far the star sits from the world origin. Raising it
+    pushes the star outward or shrinks it, whichever the system has room for.
+
+StarGravityG            15
+StarGravityFalloff      5.0
+    Set the strength to 0 for a purely decorative star. Real Stars limits the
+    gravity field to the star's own radius, so it is a hazard you fly into
+    rather than a well that reaches across the system.
+
+StarRadiationStrength   1.0
+    THE ONE MOST WORTH KNOWING ABOUT.
+
+    Real Stars has a second damage system besides the incineration sphere, and
+    it reaches the whole system. It protects you in proportion to AIR DENSITY,
+    so on a body with no atmosphere the protection is exactly ZERO -- standing
+    in daylight on an airless world is lethal however far from the star you are.
+
+    This generator makes a lot of airless worlds: Cratered, Basin, Rift, Moon,
+    Europa, Titan. So the mechanic is far more present here than in a stock
+    system, and it is the likeliest thing to kill somebody who has not gone
+    anywhere near the star.
+
+    1.0 is Real Stars' default. 0 turns solar radiation off WITHOUT touching
+    SunDamagePlayers, so the incineration sphere near the star still works.
+    Lower it rather than disabling it if you want airless worlds hostile but
+    survivable in a suit.
+
+    Applied when the star is created. To change it on a world that already has
+    one: /procsys star radiation 0.4
+
+DayCyclesEnabled        true
+MinDayMinutes           16
+MaxDayMinutes           90
+TidalLockInnerCount     2
+MoonTidalLockChance     0.55
+LockedDayHours          24
+
+    Every world gets a rotation period. The innermost TidalLockInnerCount
+    planets are candidates for being NEAR-LOCKED -- a day so long the
+    terminator barely moves -- and about a third of the candidates take it.
+    Most moons are near-locked to their parent, as most real moons are. Moons
+    that do turn get a long day, because a moon spinning faster than its
+    planet looks broken.
+
+    Not TRUE tidal locking, and it cannot be: Real Stars' SetPlanetInfo
+    hardcodes the cycle to enabled and clamps the period to a minimum of one
+    second. Asking for "locked, zero seconds" produces a planet spinning ONCE
+    PER SECOND. A very long day is the honest approximation available.
+
+WHERE THE STAR GOES
+
+The star is never placed on the world origin, because the world origin is where
+Space Engineers spawns the player. In an ordinary system it takes an inner
+orbit at half the innermost planet's distance, far enough out that the origin
+is clear of both its incineration sphere and its gravity well. If the system is
+too tight for that, the STAR shrinks -- the planets are never moved.
+
+
+================================================================================
+ 11. CONFIG REFERENCE - SINGULARITY SYSTEMS
+================================================================================
+
+Requires a mod supplying a black hole planet generator. Terminus (workshop
+3481843850) is the one these defaults are tuned for. If none is loaded, the
+archetype never rolls and every setting here is inert.
+
+SingularityEnabled      true
+SingularityChance       0.08    per seed, when a generator is available
+SingularityWorkshopId   3481843850
+SingularityName         Terminus
+SingularitySizeKm       120
+SingularityHillMax      0.01    from Terminus's own sbc
+SingularityGravityG     100000  ditto
+SingularityGravityFalloff  3.6  ditto
+SingularitySafeGravityG 0.05
+
+    <SingularitySubtypes>
+      <Subtype>Terminus (Black Hole)</Subtype>
+      <Subtype>Terminus</Subtype>
+      <Subtype>BlackHole</Subtype>
+    </SingularitySubtypes>
+
+SingularitySubtypes is an ALIAS LIST, not a random pool: the first entry that is
+actually loaded wins. The first one is Terminus's REAL SubtypeId, with a space
+and parentheses. List every spelling you might meet -- a reuploaded copy of a
+planet mod carries a different SubtypeId.
+
+Do NOT also put the black hole subtype in a generator pool. The mod refuses to
+enable the archetype if you do, and says so in the log, because a black hole
+drawn as an ordinary planet would land on a normal orbit with no clearance.
+
+THE CLEARANCE RADIUS IS DERIVED, NOT TYPED IN
+
+Space Engineers models planet gravity as
+
+    g(r) = g_surface * (R_surface / r) ^ falloff        for r > R
+
+so the radius at which the field falls to a chosen threshold is
+
+    r = R_surface * (g_surface / g_threshold) ^ (1 / falloff)
+
+For Terminus at 100,000 g, falloff 3.6, 120 km across, and a 0.05 g threshold,
+that is about 3,376 km. No planet, moon or belt is generated inside it.
+
+It is computed rather than hardcoded so that changing SingularitySizeKm or
+SingularityGravityG moves the clearance with it. A hand-picked number would be
+silently wrong the moment anyone edited either.
+
+The whole system is also moved off the world origin in a Singularity system,
+far enough that the spawn point is outside the black hole's gravity well, the
+star's incineration sphere and every planet's surface.
+
+IN GAME
+
+  * Hazard-coloured GPS marker reading EVENT HORIZON, outside every theme.
+  * Excluded from moons, rings, ore lookups and trait searches.
+  * /procsys travel prints the distance and then says what is actually there.
+  * /procsys goto warns once and needs the command repeated.
+
+
+================================================================================
+ 12. PLANET TYPES
+================================================================================
+
+Twenty-one custom generators ship with the mod. They inherit a stock planet for
+materials and atmosphere and override only the heightmaps, so they behave like
+stock planets with unfamiliar geography.
+
+  SUBTYPE                SURVEY                              INHERITS
+  ProcSys_Continental    1.00g, breathable, lakes            EarthLike
+  ProcSys_Tundra         0.98g, breathable, lake district    EarthLike
+  ProcSys_Quagi          1.00g, breathable, mixed terrain    EarthLike
+  ProcSys_Highland       1.10g, breathable, no lakes         EarthLike
+  ProcSys_Archipelago    0.95g, breathable, islands          EarthLike
+  ProcSys_Volcanic       1.15g, toxic air, lakes             Alien
+  ProcSys_Canyon         0.90g, thin air                     Mars
+  ProcSys_Mesa           0.92g, thin air                     Mars
+  ProcSys_Dunes          1.00g, breathable, oases            Pertam
+  ProcSys_Shattered      1.05g, breathable, oases            Pertam
+  ProcSys_Cratered       0.25g, no air, ice                  Moon
+  ProcSys_Basin          0.22g, no air, ice                  Moon
+  ProcSys_Glacial        0.40g, thin air, ice                Europa
+  ProcSys_Methane        0.85g, thin air, methane seas       Titan
+  ProcSys_Rift           0.35g, no air, ice                  Triton
+  ProcSys_Terminator     1.05g, breathable, tidally locked   EarthLike
+  ProcSys_Spire          0.95g, toxic air, spire fields      Alien
+  ProcSys_Cinder         0.28g, no air, NO ICE, volcanic     Moon
+  ProcSys_Seam           0.24g, no air, ice, ridge           Moon
+  ProcSys_Fissure        0.30g, no air, deep ice             Europa
+  ProcSys_Floe           0.32g, no air, ice, cell plains     Triton
+
+
+THE FOUR MOONS ADDED IN THIS UPDATE
+
+Each is a body the solar system actually has and this mod did not. They are in
+the moon pool; Cinder and Floe are in the outer pool as well, the way Glacial
+and Rift already were, because the outer pool is the one that runs short.
+
+  CINDER   Io. Tidal heating resurfaces it faster than anything can hit it, so
+           it has NO CRATERS at all -- broad flat-floored volcanic collapse
+           pits and isolated mountains that have nothing to do with them.
+           IT IS THE ONE MOON WITH NO ICE. You cannot refuel there, which is
+           worth knowing before you commit to the orbit.
+
+  SEAM     Iapetus. An equatorial ridge running most of the way round the
+           world, and two hemispheres of different colour. The ridge is the
+           best landmark in the mod: you can navigate by it from orbit, and it
+           crosses the colour boundary without changing material.
+
+  FISSURE  Enceladus. One pole is fresh ice with four long parallel fractures
+           cut into it; the other is old and cratered, so you can see from the
+           ground which end of the world is younger. Ice at ten metres, and
+           the poorest metal yield in the mod -- that is the trade.
+
+  FLOE     Sputnik Planitia, on Pluto. A convecting nitrogen-ice plain that
+           tessellates into polygons, each one bounded by a trough, ringed by
+           chaotic water-ice mountains. Nothing else in the mod tessellates.
+
+ENVIRONMENT PER WORLD
+
+Each archetype states its own hazards, and states them explicitly, because the
+game does not pass these particular fields down from the parent planet:
+
+  RADIATION   Cinder, Glacial and Fissure carry planetary radiation at the
+              same strength as the stock Europa (0.6 per second on the
+              surface, fading out into space), and like Europa give no
+              protection from the star's own. A suit stat that only climbs
+              while you are outside; shelter stops it. /procsys start counts
+              it against a world.
+  WEATHER     Worlds with an atmosphere inherit their parent's weather and run
+              it every 15-25 minutes, as stock planets do. Methane's weather
+              is planet-wide, as Titan's is. Three worlds have a weather that
+              never ends: Terminator (high winds), Spire (haze) and Methane
+              (light fog over the seas).
+  METEORS     Off on the thick-atmosphere worlds (EarthLike and Alien
+              children), on everywhere else, as stock.
+  SOLAR       Protection from the star's radiation: 1.8 under a thick
+              atmosphere, 0.2 under a thin one (Canyon, Mesa), 0.75 on the
+              desert worlds, none at all on an airless body.
+  STATIONS    Every world allows the game's trade stations and contract
+              spawns. HopelessEncounters sites its own stations from its own
+              survey; the planets do not get in its way.
+
+The table these come from is tools/env_fields.py in the source; the shipped
+file is checked against it, so the two cannot disagree.
+
+TRADE STATIONS NEED THE WORLD'S ECONOMY. The game plans its trade stations
+whenever encounters are on, but it only BUILDS them when the world setting
+Economy is on. The vanilla Empty World preset leaves Economy off, so before
+2026.11.15 a ProcSys world on that preset had stations on the map and none in
+the world. ProcSys now turns Economy on as the world loads (setting
+EnableGameEconomy, section 21). The server log says what it did; look for the
+line that starts "Economy check:".
+
+Stock planets are NOT used by default in this edition. EarthLike, Mars, Alien,
+Moon, Europa, Titan, Triton and Pertam sit the pools out unless you set
+IncludeStockPlanets to true, at which point they rejoin alongside these.
+The Vanilla Edition ships that setting turned on, because stock worlds are all
+it has. See section 9, and recipe 7 in section 23.
+
+Three have terrain authored around a sea -- Continental, Archipelago and
+Methane. See section 15.
+
+THREE OF THEM ARE BUILT DIFFERENTLY FROM THE REST.
+
+[b]Terminator[/b] is tidally locked, and it is the only world in the mod whose
+surface is decided by LONGITUDE rather than by height or latitude. One face is
+bare scorched rock under a permanent noon, the far side carries a kilometres-
+thick ice sheet, and between them runs a band of grass and meltwater channels
+that is the only ground on the planet you would want to stand on. Space
+Engineers material rules can bound by height, latitude and slope but not by
+longitude, so the split is painted into the material map itself rather than
+expressed as a rule.
+
+A NOTE ON WHAT LOCKED MEANS HERE. The terrain records a world that IS locked.
+What the mod can actually give a body is a 24-hour day rather than a frozen
+one, because the API clamps rotation to a minimum (see section 10). So the
+burnt face does not stay pointed at the star. Treat the geography as the
+record of a very long era rather than as a live simulation of one.
+
+[b]Spire[/b] is a stone forest: thousands of flat-topped towers standing on an
+open pavement, in dense stands with clearings between them. Each one sits on an
+apron of its own fallen rock, so there is a way up to the foot of the wall and
+a way around it. The forest is about a kilometre apart, 360 m across the top
+and 280 m tall; the landmarks among them are 2.5 km apart, 800 m across and
+about 900 m tall. Both are sized against what you can do with them rather than
+against the map -- a top you can land on and a gap you can fly through -- which
+is not what the first version of this world did. It carried towers 147 m wide
+against seven and a half kilometres of relief, and there was nowhere on it to
+put anything down.
+
+
+[b]Seam[/b] is the third, and for the same reason as Terminator: half of what
+makes Iapetus recognisable is that one hemisphere is dark and the other is
+bright, and that is a fact about WHICH WAY A PIECE OF GROUND FACES. Height and
+latitude cannot say it. So Seam is banded by height inside each hemisphere's
+own set of materials, with the boundary painted into the map and deliberately
+made ragged -- a clean great circle reads as a mistake. The ridge overrides
+both sides above nine tenths of the height range, which is why it crosses the
+colour boundary without changing material.
+
+================================================================================
+ 13. SYSTEM ARCHETYPES
+================================================================================
+
+A seed rolls a character first, then bends planet count, orbit spacing,
+inclination spread, moon likelihood and belt frequency to match. This is what
+makes two seeds feel like two places rather than two shuffles.
+
+  Standard    an unremarkable system
+  Compact     crowded, short hops between worlds
+  Sparse      wide and empty, long crossings
+  MoonHeavy   few primaries, each with a retinue
+  Belted      debris-rich, several belts
+  Inclined    no common plane, orbits at odd angles
+  Twinned     co-orbital pairs sharing an orbit
+  Singularity a black hole holds the centre     (needs a black hole mod)
+
+The archetype is shown by /procsys map and stored in the layout. It is rolled
+on its own random stream, so enabling or disabling Singularity systems does not
+disturb what any other seed produces.
+
+SECTION 23 PRINTS THE ACTUAL MULTIPLIERS -- how much each archetype bends your
+planet count, orbit spacing, inclination, moons and belt frequency, and how
+often each one comes up. Worth reading before you tune anything, because your
+settings set the centre of the distribution and the archetype decides where in
+it a given seed lands.
+
+
+================================================================================
+ 14. ORES
+================================================================================
+
+Ore data is read from the stock planet definitions rather than estimated. For
+each ore family the figure reported is the SHALLOWEST depth at which it appears
+on that planet, which is what actually matters when you are deciding where to
+land.
+
+Custom planets inherit their parent's ore table -- Continental has EarthLike's
+ores, Rift has Triton's, and so on.
+
+Two facts about vanilla that make /procsys find worth having:
+
+  * URANIUM APPEARS ON NO PLANET AT ALL. It is asteroid-only.
+  * PLATINUM appears only on Moon, Europa and Titan.
+--------------------------------------------------------------------------------
+CHANGING THE ORE YOURSELF
+--------------------------------------------------------------------------------
+
+Nothing in the in-game config touches ore. The Ores= field on a custom planet
+entry is metadata for /procsys find and changes nothing about what spawns.
+
+What you can change, without regenerating any terrain, is the ore TABLE: which
+ore each deposit is, and how deep it starts. That lives in the <OreMappings>
+block of Data/ProcSys_PlanetGenerators.sbc, and PlanetLab ships a script for
+editing it safely:
+
+    python3 -m terrain.apply_ore --export    write today's ore out as a file
+    python3 -m terrain.apply_ore             put your version back
+    python3 -m terrain.apply_ore --check     say what would change, write nothing
+
+WHY A SCRIPT AND NOT JUST A TEXT EDITOR. Because the file lands in
+Storage\ProceduralSystems, OUTSIDE the mod, and a Workshop update replaces the
+mod folder. Edit the .sbc by hand and the next update silently takes your work;
+keep it in the ore file and one command puts it back. It is idempotent, it
+keeps the original as .before-ore, and it refuses an ore value that planet's
+maps do not carry.
+
+THAT REFUSAL IS THE POINT. The ore channel of a material map stores a BYTE, and
+the game looks that byte up in that planet's OreMappings. Change what an
+existing value MEANS and every deposit already painted becomes that ore, with
+no map work at all -- which is why this is cheap. Invent a new value and the
+lookup misses: the ore is painted, never spawns, and nothing is logged.
+
+HOW MANY DEPOSITS AND HOW BIG is the other half, and it lives in the maps
+rather than the table. terrain/repaint_ore.py rewrites only the ore channel of
+maps that already shipped, asserting the other channels come out byte for byte
+the same, so you can thin out or fatten up an existing planet without touching
+the ground anybody has already built on.
+
+NOT AN OVERRIDE MOD. The obvious idea is a small mod loaded after this one that
+redeclares the planet. Definitions do override that way -- last declaration
+wins. Maps do not: a planet's maps are found through the mod that DECLARED it,
+falling back only to the base game, and nothing searches other mods. An
+override mod that changes three ore lines takes ownership of where the
+heightmaps live, finds none, and gives you a planet with no maps.
+
+
+
+================================================================================
+ 15. WATER MOD
+================================================================================
+
+Stand on any planet and run:
+
+    /procsys water
+    /procsys water <coverage%>
+
+It works out a sea level for that world and prints the exact commands to paste.
+It works on every planet -- the ones this mod ships, the stock ones, and planets
+from other mods.
+
+TWO commands, not one. /wcreate takes no argument -- it makes water at the
+nearest planet using the Water Mod's default level, which on most worlds drowns
+the ground you wanted. /wradius then moves the surface.
+
+/WRADIUS IS NOT METRES. It is a RATIO against the planet's minimum voxel
+radius, accepted range 0.1 to 2.0, where 1.0 means "sea level exactly at the
+lowest point of the terrain". That is why every published value sits a little
+above 1.0. Handing it a metre count puts it four orders of magnitude outside
+its own range.
+
+The mod cannot create the water for you: the Water Mod's API is read-only, and
+its only write path is those chat commands.
+
+
+--------------------------------------------------------------------------------
+DESIGNED versus MEASURED -- the reply always says which
+--------------------------------------------------------------------------------
+
+DESIGNED. Continental, Archipelago and Methane have terrain built around a sea.
+Their terrain functions flatten everything below an explicit threshold, and the
+mod knows what radius that threshold corresponds to. That is the right answer
+for those three worlds and there is nothing to tune. Continental and
+Archipelago come out around 53% ocean, Methane around 16%.
+
+MEASURED. Everything else -- EarthLike, Alien, Mars, Pertam, Triton, this mod's
+other archetypes, and any planet from another mod. Nobody drew a coastline on
+those, so there is no correct level to look up and none is invented. Instead the
+planet's actual terrain is sampled in 512 evenly spread directions, the
+resulting surface radii are sorted, and the level is picked that puts the
+requested share of the surface under water. The reply shows you the planet's
+full relief -- lowest ground to highest -- so you can see what you are choosing
+between, and states plainly that this is a suggestion.
+
+Directions come from a Fibonacci sphere, which spreads points evenly BY AREA.
+That is what makes the percentage honest: "45% of samples sit below this radius"
+genuinely means "45% of the surface is under water". A latitude/longitude grid
+would crowd the poles and report nonsense.
+
+
+--------------------------------------------------------------------------------
+Choosing a different amount of water
+--------------------------------------------------------------------------------
+
+    /procsys water 30      more land, scattered seas
+    /procsys water 45      the default, recognisably Earth-like
+    /procsys water 60      more sea, continents become islands
+
+Accepted range is 5 to 90 percent. Both "30" and "0.30" are understood. Outside
+that range the level lands on a single peak or a single trench and stops meaning
+anything, so it is refused rather than clamped silently.
+
+Giving a number on a DESIGNED world (Continental, Archipelago, Methane)
+deliberately switches it to the measured path. That is the only way to ask those
+worlds for something other than their authored sea.
+
+To change the default for good, edit ProcSys_config.xml:
+
+    <WaterCoveragePercent>45</WaterCoveragePercent>
+    <WaterSampleCount>512</WaterSampleCount>
+
+WaterCoveragePercent   Target share of the surface under water, 5 to 90, for
+                       MEASURED worlds only. Designed worlds ignore it.
+
+WaterSampleCount       Surface probes, 64 to 4096. More is steadier between
+                       runs; below about 256 the number visibly wobbles. Each
+                       probe is one heightmap lookup and the command runs once,
+                       by hand, so the cost is not worth economising on.
+
+
+--------------------------------------------------------------------------------
+Why it is not read from where the ice is
+--------------------------------------------------------------------------------
+
+The obvious idea -- and a good one -- is to flood to wherever the planet
+definition puts surface ice, since on a stock EarthLike the lake beds are ice.
+
+It cannot be done that way, and this is worth writing down so nobody spends an
+evening on it. Checked against the stock PlanetGeneratorDefinitions: all five of
+EarthLike's ice rules, and all six of Alien's, specify
+
+    <Height Min="0.0" Max="1.0"/>
+    <Latitude Min="0" Max="90"/>
+    <Slope Min="0" Max="5"/>
+
+Ice is placed by SLOPE and LATITUDE -- flat ground, 0 to 5 degrees -- not by
+elevation, and the rules span the entire height range. Ice does mark lake beds,
+but it equally marks plains and polar caps. There is no altitude in the
+definition to flood to.
+
+Measuring the terrain reaches the same intent -- fill the low ground -- from the
+terrain that actually generated rather than from a rule that does not contain
+the answer. It also works on modded planets, which reading stock definitions
+never would.
+
+
+--------------------------------------------------------------------------------
+Limits
+--------------------------------------------------------------------------------
+
+  * The planet must be LOADED for the measured path. Its heightmap is what gets
+    sampled. If you are far out the command says so and asks you to fly closer,
+    rather than printing a number it cannot stand behind.
+  * A black hole is refused outright. It has no surface to flood, and the Water
+    Mod acts on whatever body you are nearest.
+  * If the computed ratio falls outside Water Mod's own 0.1 to 2.0 range,
+    nothing paste-able is printed. That means something is wrong with the body's
+    geometry, and a number would only hide it.
+
+
+================================================================================
+ 16. PLANETS FROM OTHER MODS
+================================================================================
+
+--------------------------------------------------------------------------------
+It is automatic. You do not have to do anything.
+--------------------------------------------------------------------------------
+
+Tick a planet mod in your world's mod list and its planets are in your system.
+No config editing, no looking up SubtypeIds.
+
+On a new world or a reseed, every planet generator the world has loaded that
+this mod does not already know about is added to the generator pools, and at
+least one of each is PLACED -- not merely made eligible. Subscribing to a planet
+mod is already the act of asking for that planet; being told to also type its
+SubtypeId into a file you have to go and find is how people end up with a system
+containing none of the worlds they installed and no explanation for it.
+
+They are not second-class citizens either. Hill params, gravity, atmosphere and
+ore mappings are read straight out of the planet's own definition, so placement,
+GPS survey lines, /procsys info and /procsys ores all work for them exactly as
+they do for the built-in worlds.
+
+Run /procsys doctor to see what was found.
+
+WHAT IS DELIBERATELY NOT ADDED
+
+  * Black holes, and anything else above 5g surface gravity. A body that would
+    tear the system apart is not a planet that belongs in a rotation. Exactly
+    one black hole has a place in this mod and it is the Singularity archetype,
+    which calculates clearance around it -- see section 11.
+
+  * STARS. Real Stars' body is a planet generator with 1g and no atmosphere --
+    nothing in the definition says "star", and every plausible is-this-a-planet
+    test passes it. It is excluded by name. If it ever appears in a pool,
+    including because somebody typed it there, it is removed and the removal is
+    logged: a star on a planetary orbit is not a thing anyone wants twice.
+
+  * KEEN'S TUTORIAL AND EXAMPLE WORLDS. The base game ships five planet
+    generators that are teaching material, and loads them in EVERY world
+    whether or not you asked: EarthLikeTutorial, MarsTutorial, MoonTutorial,
+    EarthLikeModExample and SystemTestMap. All five are excluded.
+
+  * ANYTHING WITH tutorial, example, debug, testmap, placeholder OR template
+    IN ITS NAME. Modders copy Keen's example files to start from, so those
+    words keep turning up on planets nobody wants in a system. The list is
+    ModdedPlanetExcludeWords and you can change or empty it.
+
+  * Stock planets, and this mod's own. They are already in the pools; adding
+    them again would just double their odds.
+  * Anything you already listed in a pool yourself. Your entry stands, at your
+    weight.
+  * Anything in ModdedPlanetBlacklist.
+
+THE SETTINGS
+
+AutoAddModdedPlanets        true
+    Turn off to have the pools be exactly what the config says and nothing else.
+
+ModdedPlanetWeight          2
+    Pool entries per discovered planet. The pools are weighted by repetition,
+    so 2 makes a modded world twice as likely per orbit as any single stock one.
+    This governs HOW MANY appear, not WHETHER they appear.
+
+GuaranteeModdedPlanets      true
+    Place at least one of every discovered planet regardless of the dice.
+    Weighting alone leaves a real chance of a system with none of a given world
+    in it, and rerolling a world until your planet turns up is a miserable
+    first hour.
+
+MaxGuaranteedModdedPlanets  4
+    Ceiling on that promise. Twenty planet mods cannot all be guaranteed a slot
+    in a fourteen-orbit system without the result being entirely other people's
+    planets. The rest still compete on weight. The generator additionally
+    refuses to overwrite more than half the primaries, whatever this says.
+
+ModdedPlanetBlacklist       empty
+    SubtypeIds to leave out. For a planet mod you keep installed for something
+    else.
+
+OreRandomization            Off
+    Give each planet its own ore table, so "it is a Rift, it will have uranium"
+    stops being true and surveying a world means something.
+
+        Off       the shipped ore tables. The default.
+        Shuffle   each planet keeps its ENTIRE ore roster; what changes is
+                  where and how deep each ore sits.
+        Reassign  the roster itself changes. Some ores are missing from a
+                  world, some appear twice.
+
+    WHAT THIS DOES NOT MOVE is where the ore bodies are. The deposits are
+    painted into the shipped maps and keep their exact shapes, sizes and
+    positions. Only their contents change, so you still learn that Rift puts
+    its deposits along the ridges -- you stop knowing what is in them.
+
+    DECIDE IT BEFORE YOU GENERATE. The choice is baked into the system when it
+    is first created and is not re-read afterwards, so changing it later
+    affects new systems and reseeds and never a world already running. That is
+    deliberate: re-deciding on every load would move ore under your base every
+    time you edited this file.
+
+    Turning it back Off is always safe.
+
+    Shuffle cannot strand a system. A permutation cannot take an ore away, so
+    every planet keeps everything it had. Reassign can, so under Reassign the
+    mod checks the finished system and puts a planet back to its ordinary self
+    if an ore would otherwise be missing from the whole system. The starting
+    world is left on Shuffle whatever this says -- a start with no iron is not
+    a hard start, it is a dead one.
+
+    /procsys find and the in-game manual read the real tables, so what they
+    tell you about a world is what is actually in it.
+
+    Standard edition only. It varies this mod's own worlds and leaves the base
+    game's planets alone, because other mods refer to those by name and expect
+    what the base game says they hold.
+
+ModdedPlanetExcludeWords    tutorial, example, debug, testmap, placeholder,
+                            template
+    Refuse any discovered subtype whose name CONTAINS one of these, ignoring
+    case. A blunt substring match on purpose -- "tutorial" has to catch
+    EarthLikeTutorial, TutorialMars and My_Tutorial_Planet alike.
+
+    The cost of that bluntness is that a genuine world with one of these words
+    in its SubtypeId is refused. /procsys doctor names every skip and the word
+    that caused it, so it is visible rather than mysterious, and you can remove
+    the word or empty the list.
+
+HOW THE GUARANTEE WORKS, AND WHY IT IS SAFE
+
+It substitutes rather than inserts. A body that already exists has its planet
+TYPE rewritten; nothing is added to the system. Position, size, name, voxel
+seed, moons and orbits are all decided before the type is ever read, so a
+guaranteed planet lands exactly where an ordinary one would have.
+
+Inserting a body instead would renumber every index after it, and moons record
+their parent by index -- which would silently reparent moons on any world that
+regenerated. The offline tests check across thousands of seeds that geometry is
+untouched, that the black hole is never overwritten, and that the promise is
+actually kept.
+
+INSTALLED A PLANET MOD AFTER MAKING THE WORLD?
+
+It cannot appear in a system that has already generated -- the layout is saved
+and is never rebuilt behind your back. /procsys doctor says so explicitly,
+naming the planets that are in your pools but not in your sky. A new world will
+include them; so will /procsys reseed, which destroys everything you have built.
+
+--------------------------------------------------------------------------------
+Doing it by hand
+--------------------------------------------------------------------------------
+
+Still supported, and it wins over discovery: anything you write in CustomPlanets
+is used instead of what would be read from the definition, because somebody who
+went to the trouble is more likely to be right about intent than a heuristic is.
+
+Reasons to bother: overriding a value the definition gets wrong, controlling
+which pool a planet lands in, or setting a weight other than
+ModdedPlanetWeight.
+
+Do not write the metadata by hand. The bundled script reads the planet mod's
+own .sbc:
+
+    python scan_planets.py --workshop
+    python scan_planets.py --mods
+    python scan_planets.py "C:\path\to\some planet mod"
+
+It prints two blocks to paste into the config: the pool entries, and a
+<CustomPlanets> block with HillMax, gravity, atmosphere and ore mappings. If it
+finds a body with very high gravity it recognises it as a black hole, prints a
+Singularity block instead, and deliberately keeps that subtype OUT of the pool
+list.
+
+A CustomPlanets entry looks like this:
+
+    <Planet SubtypeId="SomeWorld" HillMax="0.120" Gravity="1.00"
+            Breathable="true" HasIce="true"
+            Ores="Iron 3, Nickel 3, Silicon 3, Gold 40" />
+
+HillMax is the one that matters most: it is HillParams Max from the planet's
+own definition, and the mod uses it to predict the octree storage size so the
+body lands on the orbit it was given.
+
+
+--------------------------------------------------------------------------------
+Real Solar Systems
+--------------------------------------------------------------------------------
+RSS keeps its own bodies very far apart and draws a scaled stand-in -- a proxy
+-- where each one appears to be. A planet it does not know about gets none of
+that: no zone, no proxy, no gravity handling. It is simply absent from the
+system RSS presents, with no error and no way to tell from the cockpit.
+
+It learns about a planet in exactly one way. The host types, once, after the
+system has generated:
+
+    /addstrayplanets
+
+Every planet RSS does not already own is adopted, ours included, and the result
+is saved into its own config, so it holds. /procsys doctor reports whether it
+worked and how many were taken.
+
+THIS MOD CANNOT DO IT FOR YOU. RSS publishes twenty-two API endpoints and every
+one of them is a query -- zone ranges, coordinate conversion, proxy scale,
+gravity, solar power. There is no add, register or capture. The chat command is
+the only door in.
+
+WHAT ADOPTION ACTUALLY GIVES A WORLD, AND WHAT IT DOES NOT
+
+Adoption builds a body around the planet using RSS's defaults, and those
+defaults are minimal:
+
+  * PlanetProxyScale 1, so the proxy is the same size as the planet and sits
+    exactly where the planet is
+  * no orbit information, so the body is a root that never moves
+  * an orbit zone radius of five times the planet's radius
+
+That is why an adopted world's proxy does not move the way RSS's own bodies do.
+It is not a fault in either mod: /addstrayplanets is doing the least it can do,
+and per-body proxy scale and orbits are set in RSS's own system editor.
+
+THREE COMMANDS TO NEVER TYPE ON A WORLD RSS HAS ADOPTED
+
+  * /removestrayplanets closes every planet RSS does not own. Before adoption
+    that is all of ours. After it, that is whatever you have added since.
+
+  * /deleteall closes every planet RSS DOES own. After adoption that is your
+    entire system. Its name suggests it clears RSS's records; it does not,
+    because CelestialBody.Close() calls planet.Close().
+
+  * /procsys reseed, without reading the warning it prints. See section 4.
+
+
+================================================================================
+ 17. MULTIPLAYER AND DEDICATED SERVERS
+================================================================================
+
+The server generates the system and sends it to clients verbatim. Clients never
+generate anything, which is what makes a desync structurally impossible rather
+than merely unlikely.
+
+The config is server-side only. Clients never read or write it.
+
+Commands are executed on the server and replied to privately, so they work
+identically in single player, on a listen server and on a dedicated server.
+
+Players joining later get their GPS markers within a couple of seconds. There
+is no whitelisted player-join event in the API, so the mod polls for new
+players once a second and syncs them when they appear.
+
+BOTS ARE NOT PLAYERS. GetPlayers returns NPC and animal identities too, and
+mods like AiEnabled, Modular Encounters, Bot Spawner and Planet Creature
+Spawner create a great many of them. They are filtered out of both the GPS sync
+and the faction map: without that filter every animal in the world collects a
+full set of system markers, written into the save, for nobody.
+
+THE SERVER PUSHES A NEW LAYOUT ON RESEED. A client asks for the layout once, at
+world load, and nothing used to volunteer another -- survivable while a client's
+copy was only consulted occasionally, and not survivable once the LCD map began
+drawing it six times a second. After a reseed the new system is sent to every
+connected client immediately, and again when staged spawning finishes so the
+Spawned flags and entity ids the first message could not carry are corrected.
+
+FACTION POSITIONS, when a map block asks for them, are sent once per sync
+interval: an identity, a name and three doubles per member. Each player is sent
+ONLY their own faction, filtered on the server before the message is built.
+Nothing is broadcast and then hidden client-side, because a client can be
+modified and anything it receives is public.
+
+
+================================================================================
+ 18. EXISTING WORLDS, UPDATES AND LAYOUT VERSIONS
+================================================================================
+
+The generated system is stored in the save with a format version. When the mod
+updates, an older layout is migrated forward on one rule:
+
+    NEVER MOVE AN EXISTING BODY.
+
+You have bases on these planets. Adding new bodies to a live save is not
+acceptable either, because you may have flown and built through the space they
+would occupy. So migrations bump the version and add nothing. New features
+appear on a FRESH WORLD, or after a deliberate /procsys reseed.
+
+    v1 -> v2   moons introduced; none retrofitted
+    v2 -> v3   version bump only
+    v3 -> v4   archetypes and belts; no belts retrofitted
+    v4 -> v5   star and day cycles; neither retrofitted
+    v5 -> v6   system centre recorded
+
+The one exception, and it is deliberate: a world generated by a v5 build may
+have a star sitting on the world origin, which is the player spawn point. That
+star is dropped from the layout on migration and an error is logged, because
+leaving it would burn anyone who respawned. The entity itself survives -- delete
+it with the admin tools or reseed.
+
+If a layout is NEWER than the mod understands, the mod refuses to run rather
+than regenerating over your system, and says so in the log.
+
+
+================================================================================
+ 19. TROUBLESHOOTING
+================================================================================
+
+If something here does not match what you are seeing, or /procsys doctor
+reports something this section does not explain, the Discord is the place
+to say so: https://discord.gg/e6dnBMQmpR
+
+NOTHING HAPPENED AT ALL
+    Experimental mode off, or the scripts did not compile. A compile failure
+    shows a MOD_CRITICAL_ERROR popup and names the file and line. Check the log
+    for "[ProcSys] LoadData complete" -- if that line is absent, nothing ran.
+
+A PLANET IS MISSING
+    /procsys status shows MISSING for it. The usual cause is a subtype in a
+    generator pool that this world does not contain; the log names it. Either
+    add the mod that supplies it or remove it from the pool.
+
+PLANETS LANDED OFF THEIR ORBITS
+    The log says "PLACEMENT: <name> landed Nkm off target". The mod predicts
+    where the engine will put a body from its octree storage size, which needs
+    the planet's HillParams Max. Add a CustomPlanets entry with the right
+    HillMax -- see section 16. Not fatal: the measured position is used for
+    everything afterwards.
+
+DUPLICATE OR MISSING GPS MARKERS
+    /procsys gps forces a resync and purges duplicates. If markers never appear
+    at all, the log will show whether the mod is failing to see your identity.
+
+THE STAR NEVER APPEARS
+    /procsys star. In order of likelihood: Real Stars is not ticked in the
+    world's mod list; one of its two dependencies is not ticked; the world was
+    migrated from an older save and so has no star by design (reseed); the API
+    changed shape and a method did not bind, which the log names.
+
+DYING OF RADIOACTIVITY ON AN AIRLESS WORLD
+    That is Real Stars' solar radiation, and airless bodies give zero
+    protection from it. /procsys star radiation 0 turns it off immediately, or
+    lower it to taste. See section 10.
+
+NO SINGULARITY EVER ROLLS
+    /procsys star reports whether a black hole generator was found and what it
+    tried. Most likely the SubtypeId in SingularitySubtypes does not match --
+    run scan_planets.py against the mod. Also check the log for the refusal
+    that fires when the subtype is also listed in a generator pool.
+
+CONFIG CHANGES DID NOTHING
+    Generation settings only apply to a system that has not been generated yet.
+    Use /procsys reseed. And confirm the setting is actually in your file --
+    see the regenerate rule in section 5.
+
+EVERYTHING BROKE AFTER ADDING ANOTHER MOD
+    Check the log for [ProcSys] ERROR lines. The mod is written so that a
+    failure disables itself and logs, rather than taking the session with it,
+    so an error here is diagnosable rather than fatal.
+
+
+================================================================================
+ 20. PERFORMANCE AND WORLD SIZE
+================================================================================
+
+  * First generation: roughly 35-45 seconds for about 24 bodies. Once, ever.
+  * Subsequent loads: negligible. The mod confirms the bodies exist and stops.
+  * At rest it costs one comparison per tick. The GPS sync backs off once every
+    player is synced; the belt spawner backs off once belts are complete; the
+    Real Stars integration backs off once the star exists and every cycle has
+    been applied.
+  * Save size grows with body count. Each planet carries its own voxel storage.
+  * Belt asteroids are permanent entities. Roughly 200 is comfortable.
+
+If you want a lighter world, lower MaxPlanets first, then MaxBeltRocks. Halving
+the planet count roughly halves both the first-load time and the save growth.
+
+
+================================================================================
+ Log prefix: [ProcSys]   -   %APPDATA%\SpaceEngineers\SpaceEngineers.log
+================================================================================
+
+
+================================================================================
+ 21. MARKER CLUTTER, VARIETY AND PACING
+================================================================================
+
+--------------------------------------------------------------------------------
+Hiding markers you do not want
+--------------------------------------------------------------------------------
+
+A full system is roughly two dozen GPS markers, permanently on the HUD. On a
+server where you also keep your own list, that is a lot of sky to give up.
+
+    /procsys gps moons off        the usual one -- roughly halves the count
+    /procsys gps belts off
+    /procsys gps star off
+    /procsys gps planets off
+    /procsys gps all off          keep the mod, drop its markers
+    /procsys gps all on
+
+Leave off the on/off and it toggles. With no arguments at all, /procsys gps
+resyncs and tells you what you are currently showing.
+
+The choice is PER PLAYER and is REMEMBERED across reloads, as is your
+/procsys theme. Both used to live only in memory and reset on every load.
+
+A BLACK HOLE KEEPS ITS MARKER whatever else is switched off. It is a hazard
+warning, not decoration, and somebody tidying their HUD has not asked to stop
+being told where the thing that kills them is.
+
+Server defaults, for players who never touch the command:
+
+    GpsShowPlanets   true
+    GpsShowMoons     true
+    GpsShowBelts     true
+    GpsShowStar      true
+
+--------------------------------------------------------------------------------
+More varied systems  (off by default)
+--------------------------------------------------------------------------------
+
+PreferPlanetVariety     false
+VarietyRerolls          3
+
+Planet types are drawn WITH REPLACEMENT from the pools, so 13-16 planets out of
+a 13-entry pool repeat constantly -- three of the same world in one system is
+ordinary. Measured over 2,000 seeds, 74% of primaries are a distinct type and
+the worst case has six of one kind.
+
+Turn PreferPlanetVariety on and a draw that lands on a type already in the
+system is re-rolled up to VarietyRerolls times before being accepted anyway.
+That lifts distinct types to 94% and caps the worst repeat at four, while still
+respecting the weights: a subtype listed twice is still twice as likely to win
+each roll, and a pool smaller than the planet count still works because the
+re-rolls run out rather than looping.
+
+OFF BY DEFAULT SO SEEDS DO NOT MOVE. With it off, no extra number is drawn at
+all and every seed produces exactly the system it always did.
+
+Turning it on changes only WHICH TYPE lands on each slot. The re-rolls come off
+their own random stream, so orbits, sizes, names, moons and belts are identical
+with it on or off -- you can switch it on for an existing seed and get the same
+system with more varied worlds. Verified over 1,000 seeds.
+
+--------------------------------------------------------------------------------
+Spawn pacing and progress
+--------------------------------------------------------------------------------
+
+BeltRocksPerBatch       6
+SyncIntervalTicks       60
+    Asteroids per batch, and how often a batch runs, in ticks. Lower the count
+    or raise the interval on a weak machine.
+
+ShowSpawnProgress       true
+    On-screen progress while the system is built, and a "system ready" line
+    when it finishes. Before this the first load was 35-45 seconds of frozen
+    loading screen with no way to tell working from hung.
+
+SpreadPlanetSpawn       false
+PlanetsPerBatch         2
+    Build planets a few per tick instead of all at once during load. The world
+    becomes playable immediately and the planets arrive over the following
+    minute, with a live counter.
+
+    OFF by default. The single burst is unpleasant but predictable: when the
+    world appears, everything is already in it. Spreading is better for a
+    dedicated server, but another mod that looks for planets during its own
+    start-up may find fewer than it expects.
+
+    Either way the SYSTEM IS IDENTICAL. This changes when bodies appear, never
+    which bodies or where.
+
+EnableGameEconomy       true
+    Turn the world's Economy setting on as the world loads, so the game builds
+    its trade stations on, around and between the planets. The vanilla Empty
+    World preset leaves Economy off; with it off the game plans stations but
+    never builds them.
+
+    Set false to leave the world's Economy setting exactly as you chose it.
+    Then the game builds NO trade stations unless you turn Economy on yourself
+    (Load, Edit Settings, Economy). Turning it on in an existing world needs no
+    new world: the stations already planned are built when a player comes near.
+
+
+================================================================================
+ 22. THE LCD SYSTEM MAP
+================================================================================
+
+Open any LCD, cockpit screen or console and pick "Procedural Systems Map" from
+its Content dropdown, in the same list as Energy and Artificial Horizon. It is
+a custom text surface script: no programmable block, no script slot, nothing to
+wire up. The Vanilla Edition's entry is called "Procedural Systems Map
+(Vanilla)" and carries its own script id, so both editions can sit in one world
+without one shadowing the other.
+
+
+ WHAT IT DRAWS
+--------------------------------------------------------------------------------
+
+    The star, where it actually sits -- which in most systems is an inner orbit
+    of its own rather than the middle of the map.
+
+    Every planet's orbit as a hairline at its true distance from the system
+    centre, seen from above. Moons get no orbit of their own; they ride with
+    their parent.
+
+    Belts and rings as the annulus they really are, inner edge to outer edge,
+    rather than as a line.
+
+    Planets and moons coloured to match their GPS markers, so the map and your
+    HUD agree. NEVER TO SCALE: at a zoom that fits a whole system on a 512
+    pixel screen, one pixel is roughly 170 km and every planet is smaller than
+    that. Bodies are drawn at a legible minimum instead, and the info panel
+    carries the true diameter.
+
+    An upright cross wherever the screen itself is, updated every frame. On a
+    station it marks the station; in a ship it moves with the ship.
+
+    A diagonal cross for you, and optionally for your faction. See below.
+
+    Hazard bodies -- a black hole -- drawn with an edge so they read as an
+    object, and marked in the panel as somewhere not to go.
+
+Selecting a body fills the info panel: type and generator, diameter, orbit
+radius, tilt off the ecliptic, live range from you, its parent if it is a moon,
+and the ore its generator yields with the depth of each.
+
+A reseed re-frames the map. The zoom and pan worked out for the old system are
+not wrong so much as about something else, so they are discarded.
+
+
+ THE CONTROLS ON THE BLOCK
+--------------------------------------------------------------------------------
+
+Once a surface is running the map, the block's terminal grows a System Map
+section under its usual settings. Everything the map can be told to do is
+there, and none of it needs the manual:
+
+    Body                  a dropdown of every body in the system, plus
+                          "Auto (step through all)" at the top
+    Step through bodies   move the panel on every few seconds
+    Show my faction       draw faction-mates as well as yourself
+    Zoom                  Fit to system, or a fixed scale in km per pixel
+    Background density    1 to 4, for transparent panels
+    Reset map settings    back to defaults, greyed out when there is
+                          nothing to reset
+
+The controls appear ONLY on blocks with a surface running this script. On every
+other block in the game they are not there at all.
+
+THEY EDIT THE SAME TEXT AS THE SECTION BELOW. Each control reads the block's
+Custom Data when the terminal draws and rewrites one line of it when you change
+something. There is no second copy of these settings anywhere, which is why:
+
+    * A screen you configured by hand before these existed keeps working, and
+      the controls come up showing what you typed.
+    * Custom Data is already synchronised by the game, so this needs no network
+      message, and it behaves the same in multiplayer as in single player.
+    * Nothing new is written into your save. A world saved with this build
+      still loads on the build before it.
+    * The checkbox and the text can never disagree, because they are the same
+      thing.
+
+The controls belong to the BLOCK, not to one screen. A cockpit with four
+screens all running the map shares one set of settings across them -- which is
+exactly what Custom Data already did, not a new limit.
+
+Other mods' settings in the same box are not touched, including a key with the
+same name as one of ours in a different [Section]. Your own notes in there are
+not touched either.
+
+
+ CUSTOM DATA
+--------------------------------------------------------------------------------
+
+Everything above can also be typed, which is what a blueprint, a server
+admin's script or a player who prefers text will do. Paste into the block's
+Custom Data:
+
+    ProcSysMap
+    Body=Kepler II
+    Zoom=fit
+    Cycle=on
+    Relief=off
+    ShowFaction=off
+    Density=1
+
+The first line is a marker. A block already carrying another mod's settings is
+left alone, and a following [Section] header ends ours. Unknown keys are
+ignored. The file is re-read about twice a second, so edits take effect while
+you watch.
+
+Body=          Pins one world in the info panel. Exact name first, then a
+               case-insensitive prefix, so "kepler" finds Kepler before
+               Kepler II. Empty means no pin.
+
+Zoom=          Metres per pixel, or "fit" for the whole system. Nonsense and
+               non-positive values fall back to fit.
+
+Cycle=         on/off. With no pin and no touch mod, cycling is the only thing
+               that ever puts a body in the panel, so it defaults ON. Touching
+               the screen pauses it for ten seconds.
+
+Relief=        on/off, OFF by default. Draws the ground around this block as a
+               contour chart instead of the system. See "The relief chart"
+               below. "Terrain=" is accepted as the same key.
+
+ShowFaction=   on/off, default OFF. Draws your faction-mates as dimmer named
+               crosses. Off by default because a screen showing where your
+               faction is shows it to whoever walks past it as well. Your own
+               marker is not gated by this -- knowing where you are tells a
+               bystander nothing.
+
+Density=       1 to 4, default 1. FOR TRANSPARENT PANELS ONLY. A transparent
+               LCD composites everything drawn on it over the block behind, so
+               mounted on a battery the charge segments glow through the middle
+               of the system. A script cannot make the panel opaque; what it
+               can do is paint its background more than once, and each pass
+               pushes the block further back. 1 is what an opaque panel has
+               always drawn and costs nothing.
+
+
+ WHO APPEARS ON IT
+--------------------------------------------------------------------------------
+
+You, always. Your faction, when ShowFaction is on. Nobody else, ever.
+
+The filtering happens on the SERVER, per recipient, before the message is
+built. A player in no faction receives only themselves. This is a deliberate
+limit: an LCD showing every player on a server is a tracking device, and it is
+one an enemy can build as easily as you can.
+
+Positions come from the server rather than being read locally, and that matters
+more than it looks. A client has no character entity for a player who is not
+streamed to it, so asking locally returns the world origin -- and a map built
+that way would draw your whole faction in a neat pile at 0,0,0 while printing
+confident distances to it.
+
+
+ TOUCH, IF YOU HAVE IT
+--------------------------------------------------------------------------------
+
+With Adriano Lima's TouchScreenAPI installed (workshop 2668820525) the map
+becomes touchable: drag to pan, tap a world to select it, on-screen buttons to
+zoom.
+
+WITHOUT IT NOTHING IS MISSING AND NOTHING IS ASKED OF YOU. The map draws, steps
+through the bodies on its own, and answers Custom Data exactly as above. No
+dependency is declared and none ever will be. A player who installs it later
+gets touch on their next world load without doing anything.
+
+One client file from that mod is bundled, unchanged, under the permission in
+its own header: "Copy this file to your mod." Nothing else of theirs is used.
+
+
+ THE RELIEF CHART
+--------------------------------------------------------------------------------
+
+Set Relief=on and the panel stops drawing the system and draws the GROUND
+instead: a contour chart of the terrain around the block, 1.5 km across, with
+the block itself marked at the centre.
+
+Contours rather than a shaded picture, for the reason in COST below: a shaded
+chart is one sprite per cell and a 48x48 chart is 2,304 of them, forty times
+the whole system map. A contour line only exists where the ground crosses a
+height band, so a few hundred segments draw the same information and flat
+ground costs nothing at all. It is also simply the better chart -- a hillside
+reads as spacing, a cliff as lines crowding together, a basin as closed rings.
+
+The legend underneath says how wide the chart is, how many metres each contour
+is worth, and the total relief in view. On genuinely flat ground it says so
+rather than drawing bands across a range of nothing.
+
+    It charts the ground under the block, not the block. A panel 200 m up
+    still shows the terrain beneath it.
+
+    The chart is built once and kept until the block has moved about 250 m,
+    or until it is over a different planet. Terrain does not move, so an old
+    chart is as correct as a new one, and rebuilding costs a few thousand
+    surface lookups.
+
+    Off a planet, or too far above one, it falls back to the system map. It
+    never leaves the panel blank.
+
+Nothing here generates terrain. Every height is one lookup into the map the
+planet was already built from.
+
+ COST
+--------------------------------------------------------------------------------
+
+Six frames a second. A seventeen-body system with four belts comes to roughly
+sixty sprites: one for the background, two per orbit or belt, one or two per
+body, and a handful of chrome. Bands smaller than three pixels across are
+skipped entirely, and anything under the info panel or above the header strip
+is dropped before it is added.
+
+
+ IF THE SCREEN IS BLANK
+--------------------------------------------------------------------------------
+
+"Waiting for the system..." means the layout has not arrived yet. On a client
+that has just joined this is normal and clears in a second or two.
+
+If bodies and orbits are missing but the labels are there, the surface reported
+no circular sprite and the log will say so outright, naming what it fell back
+to. That is worth reporting.
+
+
+ THE SAME MAP IN THE AIR
+--------------------------------------------------------------------------------
+
+The flat map is one of two. /procsys holo puts the system in the air above a
+block for you alone, and a Console Block has a "Show the system map" tick in its
+terminal that does the same thing permanently and for everybody. Both are in
+section 4, under /procsys holo and The Console Block.
+
+The two share their size, height, moons and orbits settings but nothing else.
+The flat map is a block's screen Content and is drawn by the block; the map in
+the air is drawn in front of the camera by each player's own client and is not a
+screen at all.
+
+================================================================================
+ 23. BUILDING THE SYSTEM YOU WANT
+================================================================================
+
+Everything below is a complete, working config fragment. Copy the lines you
+want into ProcSys_config.xml, keep the rest at their defaults, and reseed or
+start a new world.
+
+Sections 6 to 11 say what each setting IS. This section says what to do with
+them, because knowing that MaxOrbitGapKm exists is not the same as knowing that
+halving it turns a two-hour crossing into a forty-minute one.
+
+Nothing here is a preset the mod knows about. They are just settings, and you
+can take half of one and half of another.
+
+
+--------------------------------------------------------------------------------
+ FIRST, THE ARITHMETIC YOU ARE ACTUALLY TUNING
+--------------------------------------------------------------------------------
+
+Four numbers decide almost everything about how a system feels. If you
+understand these, you do not need the recipes.
+
+ 1. HOW BIG IS THE SYSTEM?
+
+        radius = InnerOrbitKm + (planets x average gap)
+
+    with average gap = (MinOrbitGapKm + MaxOrbitGapKm) / 2.
+
+    Shipped: 1000 + (16 x 2150) = about 35,400 km to the outermost orbit.
+
+    That is the number that decides your journeys. A large ship at 100 m/s
+    crosses 35,400 km in about six hours of real time. At 300 m/s, two hours.
+    Nothing else in the config moves travel time as much as the gap pair does.
+
+ 2. HOW MANY BODIES?
+
+        bodies = primaries + moons
+
+    Moons average about 0.67 per primary at the shipped settings, so 13-16
+    primaries is roughly 22-27 voxel planets. Each one is a full planet: it
+    costs load time and save size in proportion. This is the single biggest
+    lever on how long your first load takes.
+
+ 3. HOW MANY PERSISTENT ASTEROIDS?
+
+        worst case = (MaxBelts x MaxBeltRocks) + (MaxRings x MaxRingRocks)
+
+    Shipped: (2 x 90) + (2 x 70) = 320. The mod logs a CONFIG WARNING above
+    600. These are permanent entities -- they are deliberately not streamed by
+    distance, because streaming would unload anything you had mined.
+
+ 4. WHERE IS THE COLD HALF?
+
+    EnableGameEconomy             true          21    Turn the world's Economy
+                                                    on so trade stations are
+                                                    built.
+  FrostLineIndex is an ORBIT INDEX, not a distance. Orbits before it draw
+    from InnerGenerators, orbits at or beyond it draw from OuterGenerators.
+
+    It must be scaled WITH MaxPlanets. At the shipped 6 out of 16, roughly the
+    inner third is temperate. Leave it at 6 and cut MaxPlanets to 8 and you
+    have a system that is three quarters temperate. Raise MaxPlanets to 24 and
+    leave it at 6 and you have a system that is three quarters frozen.
+
+    A reasonable rule: FrostLineIndex is about 40% of MaxPlanets.
+
+
+--------------------------------------------------------------------------------
+ THE ARCHETYPE ROLL, IN FULL
+--------------------------------------------------------------------------------
+
+Before any of your settings are applied, the seed rolls a character, and that
+character multiplies four of them. These are the real numbers:
+
+  ARCHETYPE     ODDS   PLANETS   ORBIT GAP   INCLINATION   MOONS   BELT CHANCE
+  Standard       32%     1.00       1.00         1.00       1.00       0.55
+  Compact        18%     1.15       0.55         0.70       0.85       0.35
+  Sparse         16%     0.75       1.70         1.10       0.90       0.70
+  MoonHeavy      14%     0.85       1.10         1.00       2.10       0.50
+  Belted         10%     0.90       1.20         0.90       0.80       1.00
+  Inclined        6%     1.00       1.00         3.20       1.00       0.55
+  Twinned         4%     1.05       1.00         0.80       1.00       0.45
+  Singularity      *     0.85       1.25         1.60       1.15       0.85
+
+  * Singularity is not in the weighted roll. It is a separate SingularityChance
+    check, 8% by default, and it only happens if a black hole generator is
+    installed.
+
+READ THAT TABLE AS PART OF YOUR CONFIG. A Compact system multiplies your orbit
+gaps by 0.55, so the 35,400 km above becomes about 19,500. A Sparse one
+multiplies by 1.70 and it becomes 60,000. Your settings set the CENTRE of the
+distribution; the archetype decides where in it this particular seed lands.
+
+If you want one specific character every time, there is no setting for it --
+but Seed locks the whole roll, so finding a seed you like and pinning it is the
+supported way to get the same character twice.
+
+Twinned is the only archetype that changes the RULES rather than the numbers:
+a co-orbital pair shares one orbit radius, 120 degrees apart, on a 35% roll per
+planet after the first.
+
+
+--------------------------------------------------------------------------------
+ RECIPE 1 -- A SHORT-HAUL SYSTEM
+--------------------------------------------------------------------------------
+For players who want to actually visit the planets rather than admire them on
+the map. Everything is within reach of an ordinary ship.
+
+    <MinPlanets>8</MinPlanets>
+    <MaxPlanets>10</MaxPlanets>
+    <InnerOrbitKm>600</InnerOrbitKm>
+    <MinOrbitGapKm>400</MinOrbitGapKm>
+    <MaxOrbitGapKm>1200</MaxOrbitGapKm>
+    <FrostLineIndex>4</FrostLineIndex>
+    <MaxMoonsPerPlanet>1</MaxMoonsPerPlanet>
+
+System radius drops to about 8,600 km, and a Compact roll takes it under 5,000.
+At 100 m/s that is a twenty-four minute crossing rather than six hours.
+
+WHAT IT COSTS: less to find. Ten primaries out of a thirteen-entry pool means
+several types will not appear at all. Turn PreferPlanetVariety on to make the
+ten you get as different from each other as possible.
+
+WATCH: InnerOrbitKm at 600 is only five times your largest planet radius. That
+is fine at the shipped sizes but the mod will warn you if you also raise
+MaxPlanetSizeKm past it.
+
+
+--------------------------------------------------------------------------------
+ RECIPE 2 -- A LONG-HAUL SYSTEM
+--------------------------------------------------------------------------------
+For jump drives, fleets, and journeys that mean something. This is the one to
+pair with the LCD map, because at this scale you genuinely need it.
+
+    <MinPlanets>18</MinPlanets>
+    <MaxPlanets>22</MaxPlanets>
+    <InnerOrbitKm>2000</InnerOrbitKm>
+    <MinOrbitGapKm>2500</MinOrbitGapKm>
+    <MaxOrbitGapKm>9000</MaxOrbitGapKm>
+    <FrostLineIndex>9</FrostLineIndex>
+    <MaxBelts>3</MaxBelts>
+
+About 128,000 km to the outer edge, and a Sparse roll pushes that past 200,000.
+
+WHAT IT COSTS: first load. Twenty-two primaries plus moons is around 35 voxel
+planets, which is roughly 70-90 seconds of generation instead of 35-45, and a
+save file to match. Turn SpreadPlanetSpawn on so the world is playable while
+they arrive.
+
+    <SpreadPlanetSpawn>true</SpreadPlanetSpawn>
+    <PlanetsPerBatch>2</PlanetsPerBatch>
+
+WATCH: at these distances /procsys travel is not a nicety. A 90,000 km leg at
+100 m/s is fifteen hours.
+
+
+--------------------------------------------------------------------------------
+ RECIPE 3 -- THE CLASSIC FLAT SOLAR SYSTEM
+--------------------------------------------------------------------------------
+Everything on one plane, no debris, no rings. The system a diagram in a
+textbook would show.
+
+    <MaxInclination>0.0</MaxInclination>
+    <BeltsEnabled>false</BeltsEnabled>
+    <RingsEnabled>false</RingsEnabled>
+    <MaxMoonsPerPlanet>1</MaxMoonsPerPlanet>
+
+MaxInclination at 0 makes every orbit coplanar, so the LCD map becomes a true
+top-down diagram with no bodies hidden above or below the plane, and the "off
+plane" line in the info panel reads zero for everything.
+
+An Inclined roll multiplies inclination by 3.2 -- but 3.2 times zero is still
+zero, so this genuinely holds for every seed.
+
+WHAT IT COSTS: nothing except variety. Disabling belts and rings also removes
+roughly 320 persistent entities, so this is the cheapest configuration the mod
+has, and worth knowing about if a server is struggling.
+
+
+--------------------------------------------------------------------------------
+ RECIPE 4 -- A GAS GIANT AND ITS MOONS
+--------------------------------------------------------------------------------
+Few primaries, each one a small system of its own. Play happens in orbit around
+one world rather than across the whole system.
+
+    <MinPlanets>6</MinPlanets>
+    <MaxPlanets>8</MaxPlanets>
+    <MinPlanetSizeKm>100</MinPlanetSizeKm>
+    <MaxPlanetSizeKm>170</MaxPlanetSizeKm>
+    <MaxMoonsPerPlanet>4</MaxMoonsPerPlanet>
+    <MoonParentMinSizeKm>90</MoonParentMinSizeKm>
+    <MoonMinSizeRatio>0.18</MoonMinSizeRatio>
+    <MoonMaxSizeRatio>0.32</MoonMaxSizeRatio>
+    <MoonMinOrbitFactor>2.2</MoonMinOrbitFactor>
+    <MoonMaxOrbitFactor>9.0</MoonMaxOrbitFactor>
+    <RingChance>0.75</RingChance>
+    <RingParentMinSizeKm>110</RingParentMinSizeKm>
+
+Eight primaries with up to four moons each is still around 24 bodies -- the same
+total as the default -- but arranged completely differently. Bigger parents are
+likelier to hold more moons, so the 170 km worlds will be the busy ones.
+
+A MoonHeavy roll multiplies moon likelihood by 2.10 on top of this, which is
+where it gets ridiculous, in a good way.
+
+WHAT IT COSTS: MinSurfaceGapKm still applies, so a crowded moon system will
+quietly drop moons it cannot fit rather than overlapping them. If you are
+getting fewer than you asked for, that is why -- lower MoonMaxSizeRatio or
+raise MoonMaxOrbitFactor to make room.
+
+
+--------------------------------------------------------------------------------
+ RECIPE 5 -- A MINING ECONOMY
+--------------------------------------------------------------------------------
+Belts as the point of the system rather than as scenery.
+
+    <MaxBelts>4</MaxBelts>
+    <MinBeltRocks>70</MinBeltRocks>
+    <MaxBeltRocks>120</MaxBeltRocks>
+    <MinAsteroidRadiusM>140</MinAsteroidRadiusM>
+    <MaxAsteroidRadiusM>700</MaxAsteroidRadiusM>
+    <MinOrbitGapKm>2000</MinOrbitGapKm>
+    <MaxOrbitGapKm>6000</MaxOrbitGapKm>
+
+The orbit gaps matter here and are not decoration: a belt is only offered where
+the gap between two consecutive orbits is wide enough that the annulus cannot
+reach either neighbour. Tight orbits mean no room for belts, whatever MaxBelts
+says. If you raise belt counts and get none, widen the gaps.
+
+WHAT IT COSTS: worst case is now (4 x 120) + (2 x 70) = 620 persistent
+asteroids, just over the warning threshold. That is fine on a decent machine
+and not fine on a busy dedicated server with other mods. Drop MaxRings to 0 if
+you want the belts without the entity budget.
+
+A Belted roll has belt chance 1.00, so on those seeds you will get every belt
+the geometry allows.
+
+
+--------------------------------------------------------------------------------
+ RECIPE 6 -- MY PLANET MODS, AND NOTHING ELSE
+--------------------------------------------------------------------------------
+You have a shelf of planet mods and you want a system built from those.
+
+    <IncludeStockPlanets>false</IncludeStockPlanets>
+    <AutoAddModdedPlanets>true</AutoAddModdedPlanets>
+    <ModdedPlanetWeight>4</ModdedPlanetWeight>
+    <GuaranteeModdedPlanets>true</GuaranteeModdedPlanets>
+    <MaxGuaranteedModdedPlanets>8</MaxGuaranteedModdedPlanets>
+
+Then empty the built-in entries out of the pools, leaving only what you want:
+
+    <InnerGenerators>
+      <Generator>SomeModPlanet</Generator>
+      <Generator>SomeOtherModPlanet</Generator>
+    </InnerGenerators>
+
+ModdedPlanetWeight is how many times a discovered planet is added to the pool,
+and the pools are NOT deduplicated, so weight 4 makes a modded world four times
+as likely per roll as a single-entry one. That is the whole weighting mechanism
+and it works the same way for the built-in entries: list a subtype twice and it
+is twice as likely.
+
+WHAT IT COSTS: a pool can never be emptied. If your edits would leave nothing
+to generate from, the mod puts the pool back rather than failing, and says so
+in the log. So a typo produces a stock system, not a broken one.
+
+Run /procsys doctor after the first load. It names every planet it found, every
+one it skipped, and why -- which is the only way to tell "my mod is not in the
+pool" apart from "my mod is in the pool and the dice went elsewhere".
+
+If a planet mod ships something you never want -- a tutorial world, a joke
+planet -- blacklist it by subtype:
+
+    <ModdedPlanetBlacklist>
+      <Subtype>ThatOneWorld</Subtype>
+    </ModdedPlanetBlacklist>
+
+
+--------------------------------------------------------------------------------
+ RECIPE 7 -- THE STOCK EXPERIENCE, ARRANGED PROPERLY
+--------------------------------------------------------------------------------
+In the STANDARD edition the twenty-one custom worlds are the pool and the stock
+ones sit it out. One setting undoes that:
+
+    <IncludeStockPlanets>true</IncludeStockPlanets>
+
+That puts EarthLike, Mars, Alien, Moon, Europa, Titan, Triton and Pertam back
+into the pools ALONGSIDE the archetypes, which is usually what people want.
+
+For stock and nothing else, set it true and clear the ProcSys_ entries out of
+InnerGenerators, OuterGenerators and MoonGenerators by hand.
+
+The VANILLA edition already ships IncludeStockPlanets set to true, because
+stock worlds are all it has. Setting it false there leaves it generating from
+modded planets alone, which works if you have some and falls back to the stock
+pool if you do not.
+
+
+--------------------------------------------------------------------------------
+ RECIPE 8 -- A DEDICATED SERVER
+--------------------------------------------------------------------------------
+Tuned for a machine that is doing this for a dozen people at once.
+
+    <SpreadPlanetSpawn>true</SpreadPlanetSpawn>
+    <PlanetsPerBatch>1</PlanetsPerBatch>
+    <BeltRocksPerBatch>3</BeltRocksPerBatch>
+    <SyncIntervalTicks>120</SyncIntervalTicks>
+    <MaxBelts>1</MaxBelts>
+    <MaxRings>1</MaxRings>
+    <MaxBeltRocks>60</MaxBeltRocks>
+    <ShowSpawnProgress>true</ShowSpawnProgress>
+
+SpreadPlanetSpawn is the important one: the world becomes joinable immediately
+and the planets arrive over the following minute instead of holding the load
+for 35-45 seconds. The system is IDENTICAL either way -- this changes when
+bodies appear, never which bodies or where.
+
+SyncIntervalTicks at 120 halves the position traffic behind the LCD map's
+faction markers. At 60 it is once a second; the ceiling is 600.
+
+THE ONE CAVEAT ON SPREAD SPAWN: another mod that looks for planets during its
+own start-up may find fewer than it expects. If you run something that scans
+planets at load, leave SpreadPlanetSpawn off.
+
+Consider also turning marker defaults down, since a dozen players each with two
+dozen markers is a lot of HUD nobody asked for:
+
+    <GpsShowMoons>false</GpsShowMoons>
+    <GpsShowBelts>false</GpsShowBelts>
+
+Players turn them back on per-player with /procsys gps moons on, and the choice
+is remembered across reloads.
+
+
+--------------------------------------------------------------------------------
+ RECIPE 9 -- LONG DAYS, OR NO DAYS
+--------------------------------------------------------------------------------
+Needs Real Stars installed. Without it these settings are read and ignored.
+
+Slow, cinematic day cycles:
+
+    <MinDayMinutes>120</MinDayMinutes>
+    <MaxDayMinutes>360</MaxDayMinutes>
+    <TidalLockInnerCount>0</TidalLockInnerCount>
+    <MoonTidalLockChance>0.0</MoonTidalLockChance>
+
+Two to six hour days, and nothing tidally locked. Solar power becomes a real
+planning problem rather than a brief inconvenience.
+
+Frantic:
+
+    <MinDayMinutes>4</MinDayMinutes>
+    <MaxDayMinutes>12</MaxDayMinutes>
+
+Off entirely, leaving every world with whatever rotation the game gives it:
+
+    <DayCyclesEnabled>false</DayCyclesEnabled>
+
+A note on "tidally locked": the underlying API clamps rotation to a minimum, so
+a locked body gets LockedDayHours -- 24 by default -- rather than a frozen sky.
+The spec records what will actually happen rather than an intent it cannot
+honour. Set LockedDayHours to 720 for the closest thing to a truly locked world.
+
+If the star's radiation is more than you want to deal with:
+
+    <StarRadiationStrength>0.0</StarRadiationStrength>
+
+or change it live on the current star with /procsys star radiation 0.
+
+
+--------------------------------------------------------------------------------
+ RECIPE 10 -- BLACK HOLE SYSTEMS, OFTEN OR NEVER
+--------------------------------------------------------------------------------
+Needs a mod that supplies a black hole planet generator. Terminus is the one
+this is built against, but any generator whose subtype you list will do.
+
+Every seed:
+
+    <SingularityChance>1.0</SingularityChance>
+
+Never:
+
+    <SingularityEnabled>false</SingularityEnabled>
+
+To use a different black hole mod, add its subtype to the list:
+
+    <SingularitySubtypes>
+      <Subtype>MyBlackHoleSubtype</Subtype>
+    </SingularitySubtypes>
+
+and describe its physics so the clearance can be worked out:
+
+    <SingularityGravityG>100000</SingularityGravityG>
+    <SingularityGravityFalloff>3.6</SingularityGravityFalloff>
+    <SingularitySizeKm>120</SingularitySizeKm>
+    <SingularitySafeGravityG>0.05</SingularitySafeGravityG>
+
+The clearance radius is DERIVED, not typed in: the mod inverts
+g(r) = g_surface x (R/r)^falloff to find the distance at which the pull drops to
+SingularitySafeGravityG, and generates nothing inside it. At the shipped figures
+that is about 3,376 km. Getting the falloff wrong is the way to put a planet
+somewhere it should not be, so take the numbers from the mod's own definition
+rather than guessing.
+
+The archetype roll is on its own random stream, so turning singularity systems
+on or off does not disturb what any other seed produces.
+
+
+--------------------------------------------------------------------------------
+ RECIPE 11 -- SEAS
+--------------------------------------------------------------------------------
+Needs the Water Mod. The default target is 45% coverage:
+
+    <WaterCoveragePercent>60</WaterCoveragePercent>
+    <WaterSampleCount>512</WaterSampleCount>
+
+More land at 30, more sea at 60. This is the DEFAULT the /procsys water command
+uses when you do not give it a number; the command always wins for a single
+planet.
+
+WaterSampleCount is how many directions the terrain is sampled in when the
+level has to be measured. They come off a Fibonacci sphere, spread evenly by
+area, so the percentage really is surface area and not just a sample count.
+512 is plenty. Raising it costs a moment of computation and changes the answer
+by well under a percent; lowering it below about 200 starts to be visible on
+worlds with a lot of small islands.
+
+Continental, Archipelago and Methane have terrain authored around a shoreline,
+so their level is READ from the archetype rather than measured, and coverage
+percentage does not apply to them. /procsys water always says which of the two
+it did.
+
+
+--------------------------------------------------------------------------------
+ RECIPE 12 -- MAXIMUM VARIETY
+--------------------------------------------------------------------------------
+The default draws planet types WITH REPLACEMENT, so three of the same world in
+one system is ordinary. Measured over 2,000 seeds, 74% of primaries are a
+distinct type and the worst case is six of a kind.
+
+    <PreferPlanetVariety>true</PreferPlanetVariety>
+    <VarietyRerolls>3</VarietyRerolls>
+
+That lifts distinct types to 94% and caps the worst repeat at four.
+
+IT DOES NOT MOVE YOUR SEEDS. The re-rolls come off their own random stream, so
+orbits, sizes, names, moons and belts are identical with it on or off. You can
+switch it on for a system you already like and get the same system with more
+varied worlds. Verified over 1,000 seeds.
+
+Weights are still respected: a subtype listed twice is still twice as likely to
+win each roll, and a pool smaller than the planet count still works because the
+re-rolls run out rather than looping forever.
+
+It is off by default for one reason only: so that seeds shared between players
+who have and have not changed it still match.
+
+
+--------------------------------------------------------------------------------
+ THINGS THAT WILL NOT DO WHAT YOU EXPECT
+--------------------------------------------------------------------------------
+
+CHANGING GENERATION SETTINGS ON AN EXISTING WORLD DOES NOTHING. The layout is
+persisted on first load and never recomputed. Use /procsys reseed, and read
+what it warns you about first -- it destroys everything built in the current
+system.
+
+THE CONFIG IS READ ONCE, AT LOAD. Edit it with the game closed. The one
+exception is reseed, which re-reads the file from disk first specifically so
+that a setting you changed while the world was running is honoured.
+
+MinPlanets AND MaxPlanets ARE PRIMARIES. Moons are added on top. If you want
+"about twenty bodies", ask for twelve primaries.
+
+SIZES ARE DIAMETERS. MaxPlanetSizeKm 120 is a 120 km ball, 60 km of radius.
+Orbit factors for moons, though, are multiples of the parent's RADIUS.
+
+DISTANCES ARE KILOMETRES, ASTEROIDS ARE METRES. MinAsteroidRadiusM,
+MaxAsteroidRadiusM, AsteroidMoonMinRadiusM and AsteroidMoonMaxRadiusM are the
+only four that are not km, and their names say so.
+
+OUT OF RANGE VALUES ARE CLAMPED, NOT REJECTED. Every correction is logged as a
+CONFIG WARNING. If a setting does not seem to be doing anything, that log line
+is usually the reason.
+
+A FILE THAT FAILS TO PARSE IS NEVER REWRITTEN. The mod logs the error, runs on
+defaults, and leaves your file alone, so a typo costs you nothing but the load
+it happened on.
+
+
+================================================================================
+ 24. EVERY SETTING, ALPHABETICALLY
+================================================================================
+
+Defaults shown are the standard edition's. The Vanilla Edition differs in
+exactly one: IncludeStockPlanets ships true there.
+
+  SETTING                       DEFAULT       SEC   WHAT IT DOES
+  --------------------------------------------------------------------------
+  AdminOnlyCommands             reseed,goto,   4    Commands requiring admin.
+                                water               Empty list = all public.
+  AsteroidBodies                true           6    Captured asteroids at all.
+  AsteroidInclinationDeg        62             6    DEGREES off the system
+                                                    plane. Steep tilt is what
+                                                    makes a rock read as
+                                                    captured, not as a moon.
+  AsteroidMoonChance            0.30           6    Chance a planet keeps rocks
+                                                    as well as its moons.
+  AsteroidMoonMaxCount          3              6    Most captured rocks one
+                                                    planet may hold.
+  AsteroidMoonMaxRadiusM        9500           6    METRES. Largest captured
+                                                    rock: 9500 is 19 km across.
+  AsteroidMoonMinRadiusM        1200           6    METRES. Smallest captured
+                                                    rock.
+  AsteroidMoonOrbitPad          1.6            6    Multiple of the outermost
+                                                    moon orbit. Keeps rocks
+                                                    clear of the moon band.
+  AsteroidMoonShellWidth        2.4            6    How far the captured shell
+                                                    reaches past its inner
+                                                    edge. Spreads a swarm out.
+  AsteroidSizeExponent          2.2            6    Skews rock sizes small.
+                                                    1.0 is a flat draw; higher
+                                                    makes big rocks rarer.
+  AsteroidSwarmChance           0.55           6    Chance of each rock beyond
+                                                    the first, once a planet is
+                                                    known to hold any.
+  AutoAddModdedPlanets          true          16    Discover planet mods and
+                                                    add them to the pools.
+  BeltRocksPerBatch             6             21    Asteroids spawned per
+                                                    batch while filling belts.
+  BeltsEnabled                  true           7    Asteroid belts at all.
+  BinaryAsteroidChance          0.45           6    Chance a system also gets a
+                                                    binary pair on its own
+                                                    orbit.
+  BinaryCompanionRatio          0.22           6    Companion radius as a
+                                                    fraction of its primary.
+  CustomPlanets                 (empty)       16    Hand-written pool entries
+                                                    with your own metadata.
+  DayCyclesEnabled              true          10    Apply day lengths via
+                                                    Real Stars.
+  DefaultGpsTheme               Temperature    8    Temperature, Monochrome
+                                                    or Biome.
+  FrostLineIndex                6              6    Orbit index at which the
+                                                    Outer pool takes over.
+  GpsShowBelts                  true          21    Server default for belt
+                                                    markers.
+  GpsShowMoons                  true          21    Server default for moon
+                                                    markers.
+  GpsShowPlanets                true          21    Server default for planet
+                                                    markers.
+  GpsShowStar                   true          21    Server default for the
+                                                    star marker.
+  GuaranteeModdedPlanets        true          16    Reserve slots for modded
+                                                    worlds rather than hoping.
+  IncludeStockPlanets           false          9    Put EarthLike, Mars and
+                                                    the rest back in the pool.
+  InnerGenerators               13 entries     9    Pool for orbits before the
+                                                    frost line.
+  InnerOrbitKm                  1000           6    Where the first orbit
+                                                    starts, from the centre.
+  LavaDamage                    true          15    Lava burns characters and
+                                                    blocks that touch it.
+  LavaDamageMultiplier          1.0           15    Scales that damage. 0 is the
+                                                    same as off.
+  LockedDayHours                24            10    Day length given to a
+                                                    tidally locked body.
+  MaxAsteroidRadiusM            420            7    METRES. Largest rock.
+  MaxBeltRocks                  90             7    Rocks in a belt, upper.
+  MaxBelts                      2              7    Belts per system, if the
+                                                    orbit gaps allow them.
+  MaxDayMinutes                 90            10    Longest day.
+  MaxGuaranteedModdedPlanets    4             16    How many modded worlds get
+                                                    a reserved slot.
+  MaxInclination                0.12           6    RADIANS off the common
+                                                    plane. 0 = flat system.
+  MaxMoonsPerPlanet             2              6    Ceiling per primary.
+  MaxOrbitGapKm                 3500           6    Largest step outward
+                                                    between two orbits.
+  MaxPlanets                    16             6    PRIMARIES, not bodies.
+                                                    Hard ceiling 32.
+  MaxPlanetSizeKm               120            6    DIAMETER, upper bound.
+  MaxRingRocks                  70             7    Rocks in a ring, upper.
+  MaxRings                      2              7    Rings per system.
+  MinAsteroidRadiusM            90             7    METRES. Smallest rock.
+  MinBeltRocks                  40             7    Rocks in a belt, lower.
+  MinDayMinutes                 16            10    Shortest day given to a
+                                                    rotating world.
+  MinMoonSizeKm                 19             6    Floor on moon diameter,
+                                                    whatever the ratio says.
+  MinOrbitGapKm                 800            6    Smallest step outward.
+  MinPlanets                    13             6    PRIMARIES, lower bound.
+  MinPlanetSizeKm               60             6    DIAMETER, lower bound.
+  MinRingRocks                  30             7    Rocks in a ring, lower.
+  MinSurfaceGapKm               30             6    Clear space demanded
+                                                    between any two surfaces.
+  ModdedPlanetBlacklist         (empty)       16    Subtypes never to use.
+  ModdedPlanetExcludeWords      tutorial,     16    Name fragments that mark a
+                                example,            generator as not a real
+                                debug, ...          world.
+  ModdedPlanetWeight            2             16    Times a discovered planet
+                                                    is added to the pool. This
+                                                    is its odds multiplier.
+  MonochromeB                   220            8    Monochrome theme blue.
+  MonochromeG                   220            8    Monochrome theme green.
+  MonochromeR                   220            8    Monochrome theme red.
+  MoonGenerators                8 entries      9    Pool moons are drawn from.
+  MoonMaxOrbitFactor            6.0            6    Moon orbit as a multiple
+                                                    of the parent's RADIUS.
+  MoonMaxSizeRatio              0.45           6    Moon size as a fraction of
+                                                    its parent.
+  MoonMinOrbitFactor            2.5            6    Closest a moon may orbit.
+  MoonMinSizeRatio              0.28           6    Smallest moon, as a
+                                                    fraction of its parent.
+  MoonParentMinSizeKm           75             6    Planets smaller than this
+                                                    get no moons at all.
+  MoonTidalLockChance           0.55          10    Odds a given moon locks to
+                                                    its parent.
+  OreRandomization              Off           16    Give each planet its own
+                                                    ore table. Off, Shuffle
+                                                    or Reassign.
+  OuterGenerators               9 entries      9    Pool for orbits at or past
+                                                    the frost line.
+  PlanetsPerBatch               2             21    Planets per tick when
+                                                    SpreadPlanetSpawn is on.
+  PreferPlanetVariety           false         21    Re-roll a type already in
+                                                    the system. Seed-safe.
+  RealStarsApiChannel           0             10    0 means the built-in
+                                                    channel. Do not change.
+  RealStarsEnabled              true          10    Register the star with
+                                                    Real Stars if present.
+  RecommendStart                true           3    Tell joining players the
+                                                    best body to start on.
+  RingChance                    0.25           7    Per eligible planet.
+  RingParentMinSizeKm           95             7    Planets smaller than this
+                                                    never get a ring.
+  RingsEnabled                  true           7    Planetary rings at all.
+  ScaleGuaranteeWithSystemSize  true          16    Grow the modded-planet
+                                                    guarantee with the size of
+                                                    the sky.
+  Seed                          0              6    0 = the world's own seed.
+                                                    Set a number to lock one.
+  ShowSpawnProgress             true          21    On-screen progress while
+                                                    the system is built.
+  SingularityChance             0.08          11    Odds a seed becomes a
+                                                    black hole system.
+  SingularityEnabled            true          11    Allow them at all.
+  SingularityGravityFalloff     3.6           11    Exponent in the gravity
+                                                    curve. Sets clearance.
+  SingularityGravityG           100000        11    Surface gravity of the
+                                                    black hole generator.
+  SingularityHillMax            0.01          11    Terrain relief. Near zero
+                                                    for a smooth horizon.
+  SingularityName               Terminus      11    Name used on the marker.
+  SingularitySafeGravityG       0.05          11    Pull at which it is
+                                                    considered safe to be.
+  SingularitySizeKm             120           11    DIAMETER of the body.
+  SingularitySubtypes           Terminus,     11    Generator subtypes to
+                                BlackHole           recognise as black holes.
+  SingularityWorkshopId         3481843850    11    Workshop id checked for,
+                                                    for the doctor readout.
+  SpreadPlanetSpawn             false         21    Build planets over the
+                                                    first minute of play.
+  StarDamageRadiusFactor        1.6           10    Multiplier on the star's
+                                                    lethal radius.
+  StarEffectBrightness          1.0           10    Visual brightness of the
+                                                    star effect.
+  StarGravityFalloff            5.0           10    Exponent in the star's
+                                                    gravity curve.
+  StarGravityG                  15            10    Surface gravity at the
+                                                    star.
+  StarLightBrightness           1.0           10    Brightness of the light it
+                                                    casts on the system.
+  StarMaxRadiusKm               900           10    Largest star the roll may
+                                                    produce.
+  StarMinRadiusKm               250           10    Smallest star.
+  StarRadiationStrength         1.0           10    0 turns solar radiation
+                                                    off. 1 is the default.
+  SteerFirstSpawn               false          3    WITHDRAWN. Read and written
+                                                    so configs do not break;
+                                                    setting it true does
+                                                    nothing.
+  SyncIntervalTicks             60            21    Ticks between position
+                                                    syncs. 60 = once a second.
+  SystemCount                   1              6    Separate star systems built
+                                                    in one world. Up to 5.
+  SystemSpacingKm               20000          6    Least distance between two
+                                                    system centres.
+  TidalLockInnerCount           2             10    How many innermost orbits
+                                                    roll for tidal locking.
+  VarietyRerolls                3             21    Re-rolls allowed when
+                                                    PreferPlanetVariety is on.
+  WaterCoveragePercent          45            15    Default sea coverage
+                                                    target for /procsys water.
+  WaterSampleCount              512           15    Directions sampled when a
+                                                    sea level is measured.
+
+  85 settings. Every one of them is in the file the mod writes into your save,
+  with a comment above it, and /procsys config will tell you where that file is.
+
+
+================================================================================
+ 25. THE SETTINGS TERMINAL (RICH HUD MASTER)
+================================================================================
+
+Install Rich HUD Master and every setting in section 24 becomes editable in
+game, in a menu, without opening the config file. It is optional: with the mod
+absent nothing is missing and nothing is asked of you, exactly as with the touch
+mod and the LCD map.
+
+Open Rich HUD's terminal, find PROCEDURAL SYSTEMS, and the settings are grouped
+into the same sections the config uses: System Layout, Moons, Belts, Stars,
+Black Hole, GPS, Water and General.
+
+
+ WHAT YOU GET FOR EACH KIND OF SETTING
+--------------------------------------------------------------------------------
+
+  A TRUE/FALSE SETTING            a checkbox
+
+  A NUMBER WITH A RANGE           a slider AND a field beside it
+
+      The field is the point. A slider's travel is the whole allowed range, so
+      on MaxBeltRocks -- 0 to 400 in a control a few hundred pixels wide -- one
+      pixel is about two rocks and there are values you simply cannot land on.
+      Type 137 in the field and you get 137. The two stay in step: drag the
+      slider and the field follows, type in the field and the slider moves.
+
+      Typing out of range does not fail silently. The value is clamped to the
+      same bounds the slider offers, the field shows what it was clamped to,
+      and the log says so.
+
+  A NUMBER WITH NO RANGE          a field
+      Seed, RealStarsApiChannel and SingularityWorkshopId have no sensible
+      slider travel. They used to be left out of the menu entirely for that
+      reason; now they get a field, which has no such problem.
+
+  A LIST                          a field, comma separated
+      The generator pools, the blacklists, the excluded words, the admin
+      command set. See below -- this is the biggest thing the menu gained.
+
+  A SETTING WITH FIXED CHOICES    a dropdown
+      DefaultGpsTheme offers Temperature, Monochrome and Biome rather than a
+      box you can misspell.
+
+  THE MONOCHROME COLOUR           a colour picker
+      MonochromeR, G and B were three separate sliders. They are one colour,
+      and a picker is both finer and easier than three numbers.
+
+
+ EDITING A GENERATOR POOL
+--------------------------------------------------------------------------------
+
+This is what the menu could not do before. InnerGenerators, OuterGenerators and
+MoonGenerators now appear as editable text:
+
+    EarthLike, EarthLike, Mars, Moon, Triton, ProcSys_Continental, ...
+
+Add a subtype, remove one, reorder them. Spaces around the commas do not
+matter and empty entries are dropped.
+
+LISTING A SUBTYPE TWICE IS HOW YOU WEIGHT IT, and the field preserves that.
+EarthLike appears twice in the shipped inner pool on purpose -- see section 9
+for the arithmetic. A control that quietly removed the duplicate would change
+the odds of every system you generate afterwards and tell you nothing, so it
+does not.
+
+TWO THINGS THE FIELD REFUSES, VISIBLY:
+
+  * The three generator pools cannot be emptied. A pool with nothing in it is
+    a system with nothing in it. The field bounces back to what it held and
+    the log says why. Other lists -- blacklists, excluded words -- may be
+    empty, because empty is a meaningful value for them.
+
+  * The characters < > and & are refused rather than escaped. A subtype
+    containing a bracket is a typo, and escaping it would store the literal
+    text as a planet name that matches nothing and spawns nothing, silently.
+
+ONE LIST IS DELIBERATELY NOT HERE. CustomPlanets is a list of OBJECTS, each
+with its own fields, not a list of names. A comma-separated box cannot
+represent that, and offering one would let a single edit destroy every entry
+you had hand-written. It stays in the config file, where it is authored.
+
+
+ WHAT HAPPENS WHEN YOU CHANGE SOMETHING
+--------------------------------------------------------------------------------
+
+The change is written to the config file immediately, through the same
+validation the file itself goes through. If a value would produce a config that
+does not parse, nothing is changed and the log says so.
+
+CHANGING GENERATION SETTINGS DOES NOT CHANGE A SYSTEM THAT ALREADY EXISTS. The
+layout is persisted on first load. Use /procsys reseed, which re-reads the file
+from disk first, so what you set in the menu is what the new system is built
+from.
+
+
+================================================================================
+ 26. PLANETLAB - MAKE YOUR OWN WORLDS
+================================================================================
+
+The mod ships the program its own planets were made with.
+
+    %APPDATA%\SpaceEngineers\Mods\ProceduralSystems\PlanetLab\
+
+        PlanetLab.cmd       double-click this on Windows
+        planetlab.sh        the same, on macOS and Linux
+        INSTALL.txt         getting python and numpy, per platform
+        MANUAL.txt          every control, and what it is for
+
+It is a desktop program, not part of the mod at runtime: Space Engineers never
+looks at it and it never touches the mod. Deleting the folder costs you nothing
+but the program.
+
+
+ WHAT IT IS FOR
+--------------------------------------------------------------------------------
+
+Every world here is six 16-bit PNGs -- one per face of a cube -- plus six more
+saying what material is where. PlanetLab is what wrote them, with the
+hard-coded numbers turned into sliders. Pick one of the twenty terrain
+functions, give it a seed, bend it with nine controls, and it writes the
+twelve maps and a planet definition you can paste into a .sbc of your own.
+
+So it is not a sculpting tool. You do not paint a mountain. It is the same
+generator, opened up, and a world you make with it is made by the same code as
+the ones you fly to.
+
+
+ IT NEEDS PYTHON AND NUMPY, AND NOTHING ELSE
+--------------------------------------------------------------------------------
+
+    py -m pip install numpy
+
+is the whole dependency list on Windows. There is no installer and no build
+step. PlanetLab\INSTALL.txt has it written out for Windows, macOS and every
+common Linux distribution, including what to do when pip refuses.
+
+THIS IS NOT A REQUIREMENT OF THE MOD. The mod has no dependencies, forced or
+otherwise, and it never will. If you never open PlanetLab you will never need
+python.
+
+
+ THE SLOPE METER
+--------------------------------------------------------------------------------
+
+After every generation PlanetLab measures the ground it just made and compares
+it against an envelope taken from Keen's own eight planets: the steepest one
+percent, the steepest one in a thousand, and how much of the world is over 75
+degrees.
+
+That number exists because two worlds in this mod shipped with ground nobody
+could land on. Every check passed. The maps were seamless, the definitions
+loaded, the ore was right -- because a picture of a sphere cannot show a cliff
+and nothing in the project measured an angle. It took a subscriber flying to
+one to find out.
+
+If you make a world and the meter says it is outside the envelope, the cheapest
+fix is the hill span: halve it and read the numbers again. It costs nothing and
+needs no regeneration.
+
+
+ GETTING A WORLD YOU MADE INTO THE GAME
+--------------------------------------------------------------------------------
+
+Three steps, and none of them involve a file.
+
+    1. Generate it.
+    2. Start Space Engineers, new game or edit a world's settings.
+    3. Tick your world's name in the mod list.
+
+PlanetLab writes a finished mod into %APPDATA%\SpaceEngineers\Mods, complete
+with its definition and its maps, so there is nothing to copy and no XML to
+paste.
+
+AND YOU DO NOT ADD IT TO A POOL. With this mod also enabled, the planet
+discovery in section 16 finds it on load like any other planet mod and puts it
+in the rotation with its real hill params, its ore table and a survey line of
+its own. /procsys doctor lists what it found.
+
+The one thing that can go wrong is the name, so PlanetLab refuses the names
+that would fail: a stock planet's, anything containing tutorial, example,
+debug, testmap, placeholder or template, and anything starting with ProcSys.
+Each of those loads perfectly and is then never placed in a system, which is
+the kind of failure nobody can debug from the game.

@@ -1,0 +1,382 @@
+[
+ {
+  "template": "kelp",
+  "group": "Filter + suspension feeders",
+  "species": "Antipathes galapagensis",
+  "density_mean_m2": null,
+  "density_range": "0.45 +/- 0.18 (Gordon) to 1.98 +/- 0.59 (Roca Cousins) site averages; max 5.2 colonies/m2",
+  "density_scope": "site average (9 sites, central Galapagos); 5.2 is a max",
+  "density_source": "Agarwal, Lamb, Smith, Witman et al. 2024, Coral Reefs 43:733-745, https://link.springer.com/article/10.1007/s00338-024-02497-6",
+  "size_cm": "height 4-140; site means 35.9 +/- 2.7 (Gordon) to 64.1 +/- 2.6 (Guy Fawkes)",
+  "size_source": "Agarwal et al. 2024 (same)",
+  "where": "rock",
+  "depth_m": "2-20 surveyed; shallowest 3.4 m (Guy Fawkes); shallow limit 6-13.5 m at other sites; density and height increase with depth",
+  "shape_colour": "UNVERIFIED: bushy branched black-coral tree, live polyps greenish-brown/olive",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Antipathes_galapagensis"
+  ],
+  "notes": "Not Floreana-specific (central Galapagos). Discussion also cites 4.0 colonies/m2 at 20 m Roca Cousins (inconsistent with Results). No mean across sites printed. Commons pages could not be opened from this session (proxy 403 / url_not_found); photo links are from search-result titles only. Live-photo status judged by title; open and check before use."
+ },
+ {
+  "template": "kelp",
+  "group": "Filter + suspension feeders",
+  "species": "Megabalanus peninsularis",
+  "density_mean_m2": null,
+  "density_range": "published 50.3-91.4 ind/m2; recomputed from the paper's own counts 8.1-20.9 ind/m2 (pooled 11.75)",
+  "density_scope": "site (4 sites, random 0.25 m2 plots)",
+  "density_source": "Velasquez-Jimenez et al. 2016, Rev. Biol. Mar. Oceanogr. 51(2):461-468, https://rbmo.uv.cl/images/numeros/51-2/512-461.pdf",
+  "size_cm": "basal diameter 0.5-5.1",
+  "size_source": "Velasquez-Jimenez et al. 2016; Witman et al. 2010 press summary: grow to ~3 cm diameter (https://ceiba.org/wp-content/uploads/Witman2010_Barnacles_pwellings.pdf)",
+  "where": "rock",
+  "depth_m": "mesolittoral to infralittoral fringe (intertidal/very shallow, Malpelo, Colombia)",
+  "shape_colour": "UNVERIFIED: tall conical barnacle, pinkish-purple plates",
+  "photos": [],
+  "notes": "CORRECTION to inventory 1/2: paper counts 171/288/169/209 individuals in 84/93/68/40 plots of 0.25 m2 give 8.14/12.39/9.94/20.90 ind/m2, 3-7x below the printed 50.3-91.4. Sites were chosen as densest on the island. Not Galapagos; intertidal. Galapagos barnacle data exist only as % cover (BCO-DMO 732651, Witman; raw, no summary). No live Commons photo found."
+ },
+ {
+  "template": "kelp",
+  "group": "Stony corals",
+  "species": "Pocillopora sp. (P. damicornis group)",
+  "density_mean_m2": 3.6,
+  "density_range": "1614 colonies over 448 m2 (three aggregations 53, 104, 291 m2)",
+  "density_scope": "patch (densest known Pocillopora aggregation in Galapagos; Concha y Perla lagoon, Isabela)",
+  "density_source": "Baums et al. 2014, Front. Mar. Sci. 1:59, https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2014.00059/pdf",
+  "size_cm": "mean planar area 269.5 cm2 (= 18.5 cm equivalent circle diameter, computed here); colonies up to 75 cm (2012) in same lagoon (Riegl et al. 2019)",
+  "size_source": "Baums et al. 2014; Riegl et al. 2019 Sci Rep 9:10322 https://www.nature.com/articles/s41598-019-46607-9",
+  "where": "rock",
+  "depth_m": "2-3",
+  "shape_colour": "UNVERIFIED: branching cauliflower-like clump, brown/cream",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Pocillopora_meandrina",
+   "https://commons.wikimedia.org/wiki/File:Pocillopora_meandrina.jpg"
+  ],
+  "notes": "Upper bound only - do NOT use as site average. On Darwin reef Pocillopora was <0.4% of cover, colonies isolated (Glynn et al. 2009, Galapagos Research 66, https://core.ac.uk/download/51093566.pdf). Photos are Hawaiian congener P. meandrina. Commons pages could not be opened from this session (proxy 403 / url_not_found); photo links are from search-result titles only. Live-photo status judged by title; open and check before use."
+ },
+ {
+  "template": "kelp",
+  "group": "Stony corals",
+  "species": "Pavona clavus",
+  "density_mean_m2": null,
+  "density_range": "no colonies/m2 found; Darwin 2007 cover 0% in nearly all transects, one transect 4.73%",
+  "density_scope": "survey (Darwin Island reef, 8-18 m)",
+  "density_source": "Glynn, Riegl, Correa & Baums 2009, Galapagos Research 66, https://core.ac.uk/download/51093566.pdf",
+  "size_cm": "Floreana Caldera: colonies up to 100 diameter in a dense band at ~4-5 m; Champion: many 50-75 diameter",
+  "size_source": "Bruckner 2012, KSLOF Galapagos field report pp.20, https://www.livingoceansfoundation.org/wp-content/uploads/2013/08/KSLOF_Galapagos_FieldReport.pdf",
+  "where": "rock",
+  "depth_m": "4-5 (Floreana band); corals 0-35, largest 9-17 (Riegl et al. 2019)",
+  "shape_colour": "UNVERIFIED: massive mound/column (dome), brown to grey-green; Bruckner 2012: many severely bioeroded by urchins at Floreana",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Pavona_clavus"
+  ],
+  "notes": "Floreana has only incipient frameworks (Tres Cuevitas Pavona <1 m; Corona del Diablo Porites ~10 m extent; Riegl et al. 2019 Table 1). Treat as rare scattered colonies plus local bands. Commons pages could not be opened from this session (proxy 403 / url_not_found); photo links are from search-result titles only. Live-photo status judged by title; open and check before use."
+ },
+ {
+  "template": "kelp",
+  "group": "Anemones",
+  "species": "Aiptasia sp.",
+  "density_mean_m2": null,
+  "density_range": null,
+  "density_scope": null,
+  "density_source": "No better source found than Okey 2003/2004 (carpets 1.5-10 m, cover not counts) already in inventory 2.",
+  "size_cm": null,
+  "size_source": null,
+  "where": "rock",
+  "depth_m": "1.5-10",
+  "shape_colour": null,
+  "photos": [],
+  "notes": "NOT FOUND (no count density). Kept as a placeholder only."
+ },
+ {
+  "template": "seagrass",
+  "group": "Gorgonians",
+  "species": "Paramuricea clavata",
+  "density_mean_m2": 38,
+  "density_range": "38 +/- 11 SD; plots 25-59 (La Gabiniere), 33-38 (Montremian)",
+  "density_scope": "site average of 6 permanent plots of 3.2 m2 (Port-Cros NP)",
+  "density_source": "Linares, Coma, Diaz, Zabala, Hereu & Dantart 2005, MEPS 305:127-137, https://www.vliz.be/imisdocs/publications/345114.pdf",
+  "size_cm": "height classes 0-10 to >50; fans 'up to 1 m high' (Gili & Coma 1998 cited by Cupido 2009); dominant class 16-25 cm pre-mortality (La Spezia)",
+  "size_source": "Linares et al. 2005; Cupido et al. 2009 MEPS 394:195-200 https://www.vliz.be/imisdocs/publications/345093.pdf",
+  "where": "rock",
+  "depth_m": "~25 plots; Port-Cros range ~15-65",
+  "shape_colour": "UNVERIFIED: planar fan, red/purple with yellow tips",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/File:Paramuricea_clavata_(Risso,_1826)_et_Alcyonium_coralloides_(Pallas,_1766).jpg",
+   "https://commons.wikimedia.org/wiki/File:Apolemia_uvaria_su_Paramuricea_clavata.jpg"
+  ],
+  "notes": "Pre-mortality (1999) density; better than inventory-1 Harmelin patch value. After mass mortality, La Spezia fell 33.7 -> 5.1-11.3 colonies/m2 (Cupido 2009). Only on rock, not in Posidonia. Commons pages could not be opened from this session (proxy 403 / url_not_found); photo links are from search-result titles only. Live-photo status judged by title; open and check before use."
+ },
+ {
+  "template": "seagrass",
+  "group": "Gorgonians",
+  "species": "Eunicella cavolini",
+  "density_mean_m2": 14.9,
+  "density_range": "4.46-62 (site means); Marseille locality 24.1 +/- 27 (Jarre 62.0, Castelvieille 12.83, Pharillons 10.32)",
+  "density_scope": "survey average across Mediterranean sites (50x50 cm quadrats); Marseille is the nearest locality to Port-Cros",
+  "density_source": "Sini et al. 2015, PLoS ONE (The Yellow Gorgonian Eunicella cavolini: demography and disturbance levels across the Mediterranean Sea), https://pmc.ncbi.nlm.nih.gov/articles/PMC4420262",
+  "size_cm": "mean height 15.6 +/- 8.9, max 62",
+  "size_source": "Sini et al. 2015 (same)",
+  "where": "rock",
+  "depth_m": "<40 (upper distribution range surveyed)",
+  "shape_colour": "Yellow ('yellow gorgonian', Sini et al. 2015); UNVERIFIED: branched fan in one plane",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Eunicella"
+  ],
+  "notes": "No Port-Cros value found. Photo is genus category only. Commons pages could not be opened from this session (proxy 403 / url_not_found); photo links are from search-result titles only. Live-photo status judged by title; open and check before use."
+ },
+ {
+  "template": "seagrass",
+  "group": "Gorgonians",
+  "species": "Eunicella singularis",
+  "density_mean_m2": 11.91,
+  "density_range": "+/- 7.42 SD",
+  "density_scope": "survey average (5 Tunisian sites)",
+  "density_source": "Ghanem, Ben Souissi, Ledoux, Linares & Garrabou 2021, Mediterranean Marine Science, https://ejournals.epublishing.ekt.gr/index.php/hcmr-med-mar-sc/article/view/24984",
+  "size_cm": "mean height 16.49 +/- 5.59, max 51",
+  "size_source": "Ghanem et al. 2021 (same)",
+  "where": "rock",
+  "depth_m": "7-40",
+  "shape_colour": "UNVERIFIED: white/cream candelabra, sparse upright branches",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/File:Eunicella_singularis.JPG"
+  ],
+  "notes": "Not Port-Cros (Tunisia). Linares et al. 2008 J Appl Ecol 45:688 has NW-Med densities but full text not reached (hdl.handle.net/10261/58876 blocked by provenance rule). Rejected photo: 'Eunicella singularis H9748 Merimuseo' (museum specimen by title). Commons pages could not be opened from this session (proxy 403 / url_not_found); photo links are from search-result titles only. Live-photo status judged by title; open and check before use."
+ },
+ {
+  "template": "seagrass",
+  "group": "Suspensivores",
+  "species": "Halocynthia papillosa",
+  "density_mean_m2": null,
+  "density_range": null,
+  "density_scope": null,
+  "density_source": "NOT FOUND. Luna-Perez et al. 2010 Ecol. Indic. 10:1017 report only 'bigger and more abundant' at undived sites (abstract, https://www.zootier-lexikon.org/bibliographie/l-1699975706/luna-perez-b-valle-c-vega-fernandez-t-sanchez-lizaso-j-l-ramos-espla-a-a-2010). Antoniadou et al. 2004 CIESM: evenly dispersed (no values printed).",
+  "size_cm": null,
+  "size_source": null,
+  "where": "rock",
+  "depth_m": "15-40 (Antoniadou et al. 2004 sampling range, N Aegean)",
+  "shape_colour": "UNVERIFIED: red-orange barrel with two siphons",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/File:Ascidia_roja_(Halocynthia_papillosa),_Cabo_de_Palos,_Espa%C3%B1a,_2022-07-17,_DD_15.jpg",
+   "https://commons.wikimedia.org/wiki/File:Halocynthia_papillosa.jpg"
+  ],
+  "notes": "Commons pages could not be opened from this session (proxy 403 / url_not_found); photo links are from search-result titles only. Live-photo status judged by title; open and check before use."
+ },
+ {
+  "template": "seagrass",
+  "group": "Suspensivores",
+  "species": "Chondrosia reniformis",
+  "density_mean_m2": 4,
+  "density_range": "4 ind/m2 (big specimens only, before 2009 disease); cover 43.2 +/- 6.8%",
+  "density_scope": "site (Scoglio del Trave, Conero, N Adriatic; 40 m2 photo transects)",
+  "density_source": "Di Camillo & Cerrano 2015, PLoS ONE 10(5):e0126689, https://pmc.ncbi.nlm.nih.gov/articles/PMC4431775",
+  "size_cm": "UNVERIFIED (paper text says 'larger than 1m2', likely a units typo)",
+  "size_source": "Di Camillo & Cerrano 2015",
+  "where": "rock",
+  "depth_m": "5-7",
+  "shape_colour": "UNVERIFIED: smooth leathery kidney-shaped lobe, grey-white to dark brown",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Chondrosia"
+  ],
+  "notes": "Not Port-Cros; table also lists 25 ind/m2 after 2011 but text says affected specimens disappeared - suspect. Commons pages could not be opened from this session (proxy 403 / url_not_found); photo links are from search-result titles only. Live-photo status judged by title; open and check before use."
+ },
+ {
+  "template": "seagrass",
+  "group": "Suspensivores",
+  "species": "Agelas oroides / Axinella polypoides / Crambe crambe",
+  "density_mean_m2": null,
+  "density_range": null,
+  "density_scope": null,
+  "density_source": "NOT FOUND as counts. Sini et al. 2019 MMS supp. (https://ejournals.epublishing.ekt.gr/index.php/hcmr-med-mar-sc/article/download/18590/17816/51426) give % cover only; Azzola et al. 2021 (Axinella polypoides, Liguria) say density highest at shallowest depths, no values (https://www.mesophotic.org/publications/1309).",
+  "size_cm": null,
+  "size_source": null,
+  "where": "rock",
+  "depth_m": "A. polypoides peaks ~38, ~52, ~79 m (Azzola et al. 2021)",
+  "shape_colour": "Axinella polypoides 'large and erect', bushy or cane-shaped (Azzola et al. 2021); others UNVERIFIED: Agelas orange lobed mass, Crambe red-orange encrusting sheet",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/File:Esponja_amarilla_(Agelas_oroides),_Regga,_Gozo,_Malta,_2021-08-23,_DD_08.jpg",
+   "https://commons.wikimedia.org/wiki/File:Agelas_oroides_Capo_Gallo_025.JPG",
+   "https://commons.wikimedia.org/wiki/File:Axinella_polypoides_Schmidt,_1862.jpg",
+   "https://commons.wikimedia.org/wiki/Category:Crambe_crambe"
+  ],
+  "notes": "Encrusting sponges are reported as % cover, not counts; place as cover patches. Commons pages could not be opened from this session (proxy 403 / url_not_found); photo links are from search-result titles only. Live-photo status judged by title; open and check before use."
+ },
+ {
+  "template": "polar",
+  "group": "Epifaunal filter feeders",
+  "species": "Geodia barretti (+ G. atlantica, other ostur sponges)",
+  "density_mean_m2": 0.02,
+  "density_range": "0.02 survey mean; hotspot threshold 0.13; max 2.1 (Tromsoflaket); Geodia grounds 0.4-5 ind/m2",
+  "density_scope": "survey average over MAREANO Barents video (2 n/100 m2); 0.4-5 is a ground (patch) value",
+  "density_source": "Gonzalez-Mirelis, Ross, Albretsen & Buhl-Mortensen 2021, Front. Mar. Sci. 7:496688, https://www.frontiersin.org/articles/10.3389/fmars.2020.496688 ; de Kluijver et al. 2021, Front. Mar. Sci. 7:596251, https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.596251/full",
+  "size_cm": "most 20-30 diameter; undisturbed up to ~100",
+  "size_source": "de Kluijver et al. 2021; MarLIN biotope 1199 (Kutti et al. 2013: 1.4 kg WW/m2 over 300 km2; G. atlantica 128 cm wide; max G. barretti 36.7 kg WW, Leys et al. 2018) https://www.marlin.ac.uk/habitats/detail/1199",
+  "where": "soft",
+  "depth_m": "grounds typically 200-300 (de Kluijver 2021); Norway ostur 100-300; OSPAR upper limit 250",
+  "shape_colour": "UNVERIFIED: massive rounded/irregular boulder-like sponge, white-grey to pale yellow",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Geodia"
+  ],
+  "notes": "Biomass check (computed here, not published): 1.4 kg/m2 / 0.4-5 ind/m2 = 0.28-3.5 kg per sponge. Genus-level photo category only. Commons pages could not be opened from this session (proxy 403 / url_not_found); photo links are from search-result titles only. Live-photo status judged by title; open and check before use."
+ },
+ {
+  "template": "polar",
+  "group": "Epifaunal filter feeders",
+  "species": "Umbellula encrinus",
+  "density_mean_m2": null,
+  "density_range": null,
+  "density_scope": null,
+  "density_source": "NOT FOUND. MAREANO/NovasArc VME page says high-density U. encrinus below 800 m (no numbers; https://novasarc.hafogvatn.is/vme5/); Ross et al. 2021 Front. Mar. Sci. 8:652540: Umbellula peak 800/1500 m, max 1700 m, slope north to Svalbard.",
+  "size_cm": ">200 height",
+  "size_source": "de Moura Neves et al. 2018 Arctic Science (via https://en.wikipedia.org/wiki/Umbellula_encrinus and https://doaj.org/article/bc1313d303a34f2ca3fdf1f16870fb26)",
+  "where": "soft",
+  "depth_m": ">700-800 (slope); not on Barents shelf",
+  "shape_colour": "Muscular peduncle in sediment, long thin stalk, distal crown of polyps (de Moura Neves 2018 via Wikipedia)",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Umbellula"
+  ],
+  "notes": "Deep slope species; inside a shelf 'polar' scene it would be out of depth. Commons pages could not be opened from this session (proxy 403 / url_not_found); photo links are from search-result titles only. Live-photo status judged by title; open and check before use."
+ },
+ {
+  "template": "polar",
+  "group": "Epifaunal filter feeders",
+  "species": "Funiculina quadrangularis",
+  "density_mean_m2": null,
+  "density_range": "box means 0.00-3.80 n/m2 (2017, 29 boxes); typical box values 0.056-0.51",
+  "density_scope": "survey box average (Small Isles MPA, W Scotland)",
+  "density_source": "Marine Scotland 2023, Priority marine feature surveys within the Small Isles MPA (Greathead et al. 2023 tables), https://gov.scot/publications/priority-marine-feature-surveys-within-small-isles-mpa-surrounding-waters/pages/5",
+  "size_cm": "can exceed 200 length, up to 1/4 buried",
+  "size_source": "Wright et al. 2015 Marine Ecology 36:659 https://discovery.ucl.ac.uk/1463796/1/Wright_et_al-2015-Marine_Ecology.pdf",
+  "where": "soft",
+  "depth_m": "Norway peak 300, max 900 (Ross et al. 2021); Scottish lochs 18-35",
+  "shape_colour": "UNVERIFIED: tall whip-like square-stemmed sea pen, cream-white with pinkish polyps",
+  "photos": [],
+  "notes": "Not Barents (Scotland); Ross et al. 2021 range 'shelf north to Finnmark'. No live Commons photo found."
+ },
+ {
+  "template": "polar",
+  "group": "Epifaunal filter feeders",
+  "species": "Gersemia rubiformis",
+  "density_mean_m2": null,
+  "density_range": null,
+  "density_scope": null,
+  "density_source": "NOT FOUND (searched Barents/Svalbard; Voronkov et al. 2013 Kongsfjorden gives sponges only, e.g. Scypha utriculus 28 colonies/m2, 0-30 m, https://informahealthcare.com/doi/full/10.3402/polar.v32i0.11208).",
+  "size_cm": null,
+  "size_source": null,
+  "where": "rock",
+  "depth_m": null,
+  "shape_colour": "UNVERIFIED: small lobed soft coral, pink to red ('sea strawberry')",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/File:Sea_strawberry,_Gersemia_rubiformis,_a_soft_coral_in_Newfoundland,_Canada_(21364959826).jpg"
+  ],
+  "notes": "Commons pages could not be opened from this session (proxy 403 / url_not_found); photo links are from search-result titles only. Live-photo status judged by title; open and check before use."
+ },
+ {
+  "template": "open_cold",
+  "group": "Sessile epifauna",
+  "species": "Flustra foliacea",
+  "density_mean_m2": null,
+  "density_range": "<10 to >200 colonies/m2",
+  "density_scope": "survey (North Sea trawls)",
+  "density_source": "Dyer et al. 1982, cited by MarLIN species 1609, https://marlin.ac.uk/species/detail/1609",
+  "size_cm": "clumps 6-10 high, occasionally 20",
+  "size_source": "MarLIN species 1609",
+  "where": "rock",
+  "depth_m": "1-200; Helgoland mostly 1-20 (Menon 1975)",
+  "shape_colour": "Light grey to brown fronds (MarLIN); UNVERIFIED: flat leafy branching fronds like seaweed",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/File:Flustra_foliacea.jpg"
+  ],
+  "notes": "Coarse sediment and rock in strong tidal flow. Photo may be a specimen shot (Hillewaert) - check. Commons pages could not be opened from this session (proxy 403 / url_not_found); photo links are from search-result titles only. Live-photo status judged by title; open and check before use."
+ },
+ {
+  "template": "open_cold",
+  "group": "Sessile epifauna",
+  "species": "Alcyonium digitatum",
+  "density_mean_m2": null,
+  "density_range": null,
+  "density_scope": null,
+  "density_source": "NOT FOUND as numbers. MarLIN species 1187 (Budd 2008) lists typical abundance 'Low density'; biotope 1053 says aggregations can dominate circalittoral rock.",
+  "size_cm": "up to 20 height and breadth; 10-15 cm colonies are 5-10 yr old",
+  "size_source": "MarLIN species 1187 https://marlin.ac.uk/assets/pdf/species/marlin_species_1187_2019-03-21.pdf ; Migne & Davoult 1993 size-weight data (Dover Strait) https://vliz.be/imisdocs/publications/ocrd/286985.pdf",
+  "where": "rock",
+  "depth_m": "low water to ~50",
+  "shape_colour": "White or orange colonies; look reddish/brownish when inactive (MarLIN); UNVERIFIED: thick finger-like lobes",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/File:Dead_Man_S_Fingers_Alcyonium_Digitatum_(229546557).jpeg",
+   "https://commons.wikimedia.org/wiki/File:Various_cnidarians_on_S.S._Loughgarry,_Rathlin_Island,_Northern_Ireland.jpg"
+  ],
+  "notes": "Rejected: 'Tote Meerhand ... Ozeaneum Stralsund' (aquarium). Commons pages could not be opened from this session (proxy 403 / url_not_found); photo links are from search-result titles only. Live-photo status judged by title; open and check before use."
+ },
+ {
+  "template": "open_cold",
+  "group": "Sessile epifauna",
+  "species": "Metridium senile (dianthus)",
+  "density_mean_m2": null,
+  "density_range": null,
+  "density_scope": null,
+  "density_source": "NOT FOUND as numbers. MarLIN species 1185: 'High density' (no figure). Dominant on offshore platforms and coastal wrecks (Zintzen et al. 2008 ECSS 76:327; Schutter et al. 2019 J Sea Res 153 - Braun-Blanquet scores only).",
+  "size_cm": "up to 30 high, base up to 15 across",
+  "size_source": "MarLIN species 1185 https://www.marlin.ac.uk/species/detail/1185",
+  "where": "rock",
+  "depth_m": "lower shore to >=100",
+  "shape_colour": "White, orange or dark green; also brown, grey, rarely red/yellow (MarLIN); tall column with plumed crown",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/File:Anemones_plumeuses_(Metridium_senile).jpg",
+   "https://commons.wikimedia.org/wiki/File:Thick_coralline_crust_(mainly_Lithothamnion_glaciale)_with_anemones_(Metridium_senile),_Newfoundland_(7273707910).jpg",
+   "https://commons.wikimedia.org/wiki/File:Metridium_dianthus.jpg"
+  ],
+  "notes": "Hard substrate only (rock, wrecks). Commons pages could not be opened from this session (proxy 403 / url_not_found); photo links are from search-result titles only. Live-photo status judged by title; open and check before use."
+ },
+ {
+  "template": "open_cold",
+  "group": "Sessile epifauna",
+  "species": "Sertularia cupressina / Tubularia indivisa (hydroids)",
+  "density_mean_m2": null,
+  "density_range": "Tubularia indivisa biomass 5-14 (Oct) to 912 (Jul) g AFDW/m2 on Kilmore wreck",
+  "density_scope": "site (3 x 0.0625 m2 frames per date, 30 m)",
+  "density_source": "Zintzen, Norro, Massin & Mallefet 2008, Mar Biol 153:405-420, https://www.vliz.be/imisdocs/publications/334150.pdf",
+  "size_cm": "Tubularia indivisa 10-15 high",
+  "size_source": "Edwards 2008 via MarLIN biotope 1053 https://marlin.ac.uk/habitats/detail/1053",
+  "where": "rock",
+  "depth_m": "30",
+  "shape_colour": "UNVERIFIED: Tubularia - clumps of straw-like stalks with pink polyp heads; Sertularia - feathery tufts",
+  "photos": [],
+  "notes": "No count density found for Sertularia. Strong seasonal cycle (summer peak). No live Commons photo found."
+ },
+ {
+  "template": "reef",
+  "group": "Benthic invertebrates",
+  "species": "Echinothrix sp. (E. diadema / E. calamaris)",
+  "density_mean_m2": 0.229,
+  "density_range": "0.051-0.343 at 4 Kaloko-Honokohau sites (0.9-6.0 per 17.5 m2); 0.457 PUHO walls",
+  "density_scope": "site averages of 17.5 m2 belt transects (summer 2007), mean of 4 KAHO sites computed here",
+  "density_source": "Marrack, Beavers, Weijerman & Most 2014, PCSU Tech. Rep. 190, https://core.ac.uk/download/32299175.pdf",
+  "size_cm": null,
+  "size_source": null,
+  "where": "rock",
+  "depth_m": "4-12",
+  "shape_colour": "UNVERIFIED: long-spined urchin, banded or dark spines",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Diadematidae"
+  ],
+  "notes": "Mobile, not sessile, but asked for. E. mathaei in same survey 50-91 per 17.5 m2 (2.9-5.2 /m2) summer 2007; fall 2006 higher (e.g. 144-159 per 17.5 m2). Holothuria atra / Actinopyga: NOT counted ('usually hidden'). Commons pages could not be opened from this session (proxy 403 / url_not_found); photo links are from search-result titles only. Live-photo status judged by title; open and check before use."
+ },
+ {
+  "template": "reef",
+  "group": "Stony corals (cover)",
+  "species": "Porites lobata, Pocillopora meandrina, Porites lutea, Porites compressa",
+  "density_mean_m2": null,
+  "density_range": "coral cover 32.5-70.1% (Kaloko 10 m 66.4 +/- 12.4; Kaloko Shallow 70.1 +/- 6.6); P. lobata 57-64% of coral cover, P. meandrina 28% at Kohanaiki",
+  "density_scope": "site (photoquadrats 0.5 x 0.43 m, 21 per 10 m transect)",
+  "density_source": "Marrack et al. 2014, PCSU Tech. Rep. 190, https://core.ac.uk/download/32299175.pdf ; Weijerman et al. 2014 Tech. Rep. 189 (31-58% cover) https://core.ac.uk/download/32298277.pdf",
+  "size_cm": null,
+  "size_source": null,
+  "where": "rock",
+  "depth_m": "4-12",
+  "shape_colour": "UNVERIFIED: P. lobata lumpy mounds/encrusting, yellow-brown; P. meandrina small cauliflower heads; P. compressa finger thickets",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/File:Auliflower_coral_(Pocillopora_meandrina),_lobe_coral_(Porites_lobata),_and_finger_coral_(Porites_compressa)_(5762963067).jpg",
+   "https://commons.wikimedia.org/wiki/File:Pocillopora_meandrina.jpg"
+  ],
+  "notes": "Octocoral Sarcothelia edmondsoni 0.3-7.1% cover; all other sessile invertebrates <0.7% cover; sponges/zoanthids/anemones 'very low numbers', hidden. Commons pages could not be opened from this session (proxy 403 / url_not_found); photo links are from search-result titles only. Live-photo status judged by title; open and check before use."
+ }
+]

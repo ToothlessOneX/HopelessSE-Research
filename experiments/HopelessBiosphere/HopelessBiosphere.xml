@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PluginData xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="GitHubPlugin">
+  <FriendlyName>Hopeless Biosphere</FriendlyName>
+  <Hidden>false</Hidden>
+  <Tooltip>The living surface of each planet: ground materials, plants and animals by biome (formerly Hopeless Seabed).</Tooltip>
+  <Author>David Mulkey (Hopeless)</Author>
+  <Description>Hopeless Biosphere (formerly Hopeless Seabed) by David Mulkey, Hopeless Engineering. Gives each planet's surface its own ground materials, plants and animals, placed from published research: sea floor under Hopeless Water (seagrass, kelp forests, coral reefs, deep-sea mud with its animals, lake beds, beaches, salt marsh, ice shores) and a fish food web. It does not edit terrain shape. Needs Hopeless Water. Settings: %AppData%\SpaceEngineers\HopelessBiosphere\HopelessBiosphere.cfg (the old HopelessSeabed folder is moved there on the first start).</Description>
+  <Runtimes>CLR;Mono</Runtimes>
+  <Platforms>Windows;Linux;Proton</Platforms>
+</PluginData>

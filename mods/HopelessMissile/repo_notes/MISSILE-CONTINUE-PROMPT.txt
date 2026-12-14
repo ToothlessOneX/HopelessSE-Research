@@ -1,0 +1,193 @@
+CONTINUE: HOPELESS MISSILE CONTROLLER (Space Engineers script mod)
+
+I am David Mulkey (Hopeless Engineering). We are building a Space Engineers script mod in a previous session. It stopped
+because that session's auto-mode safety check began refusing commands. Nothing of the mod itself exists yet. Read this
+whole prompt, then carry on. Do not re-ask questions I have already answered below.
+
+=== WHAT I ASKED FOR (the requirements) ===
+A custom "Missile Controller" block that replaces the vanilla AI Flight / AI Offensive blocks for missiles. It handles:
+arming and launch sequencing, target acquisition and lock, autonomous guidance, configurable delays and launch safety,
+optional cluster warheads, terminal UI configuration, and settings that persist across saves.
+
+Delays (seconds, each with a default and a min/max). Guidance and arming are independent of each other:
+- Arming Delay
+- Tracking Delay
+- Launch Clearance Delay
+
+Host Target mode:
+- Capture the host grid's target AT LAUNCH, not continuously.
+- Keep that target even if the host locks something else afterwards. No live host link is needed.
+- Define what happens when the target is invalid or lost.
+- Find out whether the vanilla target locks can be read. If they cannot, propose a custom host-to-missile handoff.
+
+GPS Neighbourhood mode:
+- Inputs: GPS coordinates and a search radius.
+- Acquire a target inside that area, using priority rules.
+- Fallback when nothing is found: continue to the GPS point, or fly a search pattern.
+- The GPS point is NOT a target lock. Use real mod detection methods.
+
+Cluster mode:
+- Settings: enable, deployment distance, spin initiation distance or trigger, spin rate and direction, submunition count,
+  release interval and pattern, safety delay.
+- Sequence: guidance -> deploy conditions -> spin -> release -> post-deploy action.
+- It must not destabilise flight. Account for velocity, target motion, and target distance versus GPS distance.
+- Do not assume vanilla warheads can be detached arbitrarily.
+
+States: Idle, Launch detected, Clearance delay, Arming, Tracking delay, Target acquisition, Cruise guidance,
+Terminal guidance, Cluster deployment, Target lost, Complete/failed. Use one shared guidance interface, with a separate
+acquisition strategy for each mode.
+
+Terminal UI: mode select, the delays, host toggle, GPS and radius, cluster settings, live guidance state and target
+status, and an indication of invalid settings.
+
+Technical requirements:
+- Server-authoritative, multiplayer-synced, cheap on performance, and works on dedicated servers.
+- Do not invent API methods, and do not assume vanilla AI functionality is directly accessible. Verify every API
+  against the real DLLs and the whitelist.
+
+Deliverables:
+- the architecture;
+- an explanation of each feature;
+- the list of files and definitions;
+- the complete code;
+- install and test instructions;
+- a configuration guide;
+- limitations and workarounds.
+
+Implement incrementally, in this order:
+1. A working controller block with basic guidance.
+2. Host target handoff.
+3. GPS neighbourhood.
+4. Cluster deployment.
+
+My answers so far:
+- Model: a custom model now, not a placeholder.
+- Grid sizes: small and large.
+- Launch trigger: both. Automatic separation detection AND a "Launch" terminal/toolbar action.
+
+The concept image of the block: a 1x1x1 "Missile Control System (Player Built Block)".
+- Body: a dark grey armoured cube with yellow trim and hazard stripes.
+- Front: a screen showing a blue rocket icon, a keypad, and a green light.
+- Rear: vent louvres with a triangle mark.
+- One side: a "MISSILE CTRL" panel with a down-pointing triangle.
+- Top: a yellow vent panel and a small yellow light.
+If you need the image again, ask me to re-attach it.
+
+=== VERIFIED SO FAR (read from the game's own DLLs, game version 1.210.014) ===
+Tools saved at D:\Claude\HopelessMissile\tools\:
+- WlCompile.cs compiles mod scripts with THE GAME'S OWN compiler and mod whitelist, offline under mono. It calls:
+  1. MyVRageScripting.Create().Initialize(...);
+  2. the private static methods AllowDefaultNamespaces, AllowSandboxNamespaces and AllowSpaceEngineersNamespaces of
+     SpaceEngineers.Game.MySpaceGameDefaultIlChecker, on OpenWhitelistBatch();
+  3. MyScriptCompiler.Static.Compile(MyApiTarget.Mod, ...).
+  Control cases reproduce: MyPlanet is allowed; MySession and MyCharacter are reported as "prohibited".
+  It needs these from Bin64: Microsoft.CodeAnalysis.dll, Microsoft.CodeAnalysis.CSharp.dll, System.Reflection.Metadata,
+  System.Memory, System.Buffers, System.Runtime.CompilerServices.Unsafe, System.Numerics.Vectors,
+  System.Text.Encoding.CodePages, System.Threading.Tasks.Extensions, plus the game DLLs.
+  Usage: mono WlCompile.exe <bin64 dir> <scripts dir>
+  This replaces the lost whitelist.py and modlegal.py. Also save it to the vault.
+- Dump.cs is a reflection dumper for the members of any type in the game DLLs.
+
+Target-lock access:
+- IMyLargeTurretBase.Target and IMyTurretControlBlock.Target (IMyEntity); GetTargetedEntity() returns
+  MyDetectedEntityInfo.
+- IMyOffensiveCombatBlock.SearchEnemyComponent.FoundEnemy (IMyEntity), and the OnTargetChanged event.
+- The player's cockpit lock: MyTargetLockingBlockComponent (on blocks) and MyTargetLockingComponent (on characters) both
+  implement Sandbox.ModAPI.IMyDistanceToLockedTarget. Its .Entity is the locked target. Reach it by enumerating
+  block.Components and casting. NOT YET whitelist-checked or tested in game.
+
+Gyro override (from the IL):
+- set_Yaw(v) stores override.Y = -v; Pitch stores X = -v; Roll stores Z = -v. Units are rad/s, clamped to
+  MaxAngularRadiansPerSecond.
+- The override is the desired angular velocity in the gyro block's local axes, with the same sign as physics.
+- Recipe: local = TransformNormal(worldOmega, Transpose(gyro.WorldMatrix)); Pitch = -local.X; Yaw = -local.Y;
+  Roll = -local.Z.
+- The override is a BothWays Sync field, so throttle updates (for example 30 Hz, and only when the change is
+  meaningful).
+
+Other mod API that exists:
+- IMyCubeGrid.Split(List<IMySlimBlock>, bool); GetGridGroup; the OnGridSplit, OnTargetLocked and OnBlockAdded/Removed
+  events.
+- IMyGridGroups.GetGroup(grid, GridLinkTypeEnum, collection).
+- IMyShipMergeBlock (Other, IsConnected); IMyMechanicalConnectionBlock (Attach, Detach, Top, TopGrid).
+- IMyWarhead: IsArmed {get;set;}, Detonate(), StartCountdown().
+- IMyThrust: ThrustOverridePercentage, MaxEffectiveThrust. ThrustForwardVector = Orientation.Forward.
+  STILL TO CONFIRM: the force sign. The flame is believed to point along Forward, so the push would be along Backward.
+- IMyMultiplayer.RegisterSecureMessageHandler / SendMessageToServer / SendMessageToOthers.
+- MyModStorageComponentBase GetValue/SetValue by Guid (needs a GUID registered in EntityComponents.sbc).
+- IMyEntities.GetTopMostEntitiesInSphere and IsRaycastBlocked.
+
+=== PLAN ALREADY WORKED OUT (change it if the measurements say otherwise) ===
+- Block: TypeId UpgradeModule, subtypes HopelessMissileController_Large and HopelessMissileController_Small.
+  A MyGameLogicComponent drives it. Terminal controls via MyAPIGateway.TerminalControls, filtered by subtype.
+- Settings: in mod Storage. Client edits go to the server as a message; the server applies them and relays them to the
+  other clients. The server sends state and target status to clients, throttled.
+- Everything that flies or decides runs only where IsServer is true.
+- Launch is detected when the grid group loses a grid while the controller is Ready (watch OnGridSplit). The host is the
+  largest part that left.
+  - Safety: the missile part must have thrusters and gyros, and must not be the larger part, unless "Launch" was pressed.
+  - The Launch action captures the host target first, then releases the link: merge block off, connector disconnect, or
+    rotor/hinge detach.
+  - Release blocks are those tagged "[Launch]". With no tags, fall back to a block flood-fill from the controller that
+    cuts at merge pairs.
+- Timers all run from the launch moment:
+  - clearance: thrust straight, no steering;
+  - guidance starts at max(clearance, tracking);
+  - arming is independent: warheads are kept unarmed until then, plus a safe distance from the host.
+- Guidance: augmented proportional navigation (N about 4), with gravity compensation.
+  - Thrust is allocated across all 6 directions, with the main thrust along the line of sight.
+  - Ship controller dampeners on the missile are turned off at launch.
+  - Attitude: a P-controller on the angle between the thrust axis and the desired direction, plus roll for spin.
+  - Proximity fuse via Detonate(); terminal phase inside the terminal range.
+- Host mode also checks the host for a flying Hopeless controller with a target. That gives the custom handoff and lets
+  cluster submunitions with their own controller inherit the parent's target.
+  - Also expose terminal properties a Programmable Block can set: handoff entity id and handoff position.
+- GPS mode:
+  - Parse the "GPS:name:x:y:z:" format.
+  - Scan the sphere at the point at 2 Hz, filtered by owner relation (block.GetUserRelationToOwner on the grid's
+    BigOwners).
+  - Priority options: closest to point, closest to missile, largest, fastest.
+  - Fallback: strike the point, or search pattern then strike / self-destruct / disarm.
+- Cluster:
+  - Release blocks tagged "[Cluster]": merge, connector, rotor/hinge.
+  - Spin up with gyro roll; release simultaneously or in sequence at the set interval.
+  - Deploy trigger uses time-to-go, measured from the target or the GPS point (selectable).
+  - Submunitions without a controller get their warheads armed after the safety delay and a proximity fuse.
+  - Post-deploy action: continue to target / self-destruct / disarm.
+- Model:
+  - Build it in Blender (bpy 5.2.2 is in the container) from the concept.
+  - Write the .mwm directly, and verify it by loading it with the game's own MyModelImporter under mono.
+  - Textures: _cm, _ng and _add DDS files; the paint mask is in add.A.
+  - Check in the IL: the MyGridShape collision box fallback, the MyModel BVH when there is no ModelBvh tag, and how mod
+    texture paths are resolved.
+  - MwmBuilder is in the ModSDK at
+    D:\SteamLibrary\steamapps\common\SpaceEngineersModSDK\Tools\VRageEditor\Plugins\ModelBuilder\ but needs Windows.
+
+=== STANDING RULES (always) ===
+- Water and Hydro ship together. Install only with the game closed.
+- Back up before deploying. Hash-verify from a fresh read.
+- Never modify HopelessVolumetrics, Caverns or GaianProphesy (another session works on Volumetrics).
+- Never use pkill -f; stop processes by PID. Run heavy jobs one at a time.
+- Use the vault (Obsidian ledger) and back up source as you work, to D:\Claude\HopelessMissile.
+- Watermark every product (hopeless-watermark skill):
+  - XOR 0x5A, in a load-bearing table; id = the first 4 hex of sha256(name).
+  - Register in D:\Claude\Ledger\Private\WATERMARK-PRIVATE-2026-09-23.md: back it up and verify before editing.
+    Never ship that file.
+- Never probe or echo GITHUB_TOKEN / GH_TOKEN.
+- I hate switches I have to flip myself: defaults on, and you do the enabling for me.
+- Packages contain the full working trees. Don't run downloaded outside code. Don't bypass the network allowlist.
+- device_commit_files is limited to about 20 MB per file.
+- Before claiming anything works, probe it in the running system (probe-everything-we-create, se-autotest skills).
+- The game DLLs are at D:\SteamLibrary\steamapps\common\SpaceEngineers\Bin64. Stage them into the container. Make IL
+  dumps with ikdasm.
+
+=== START HERE ===
+1. Create a task list.
+2. Restore the tools from D:\Claude\HopelessMissile\tools and stage the Bin64 DLLs.
+3. Rebuild WlCompile and check that the control cases still reproduce.
+4. Finish the open IL checks: the thrust sign, MyGridShape, the MyModel BVH, mod texture paths, UpgradeModule power,
+   and the ModStorage definition.
+5. Write stage 1 (the block, the state machine, the delays, launch detection, basic guidance). Compile it with
+   WlCompile until there are 0 errors.
+6. Then do the model, then stages 2-4.
+7. Deploy to %AppData%\SpaceEngineers\Mods\HopelessMissile and test in game with se-autotest.

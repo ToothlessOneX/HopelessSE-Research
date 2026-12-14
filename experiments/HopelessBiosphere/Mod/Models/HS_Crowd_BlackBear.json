@@ -1,0 +1,112 @@
+{
+ "species": "BlackBear",
+ "sources": [
+  "Wikimedia Commons: Jasper-Bear-Hunt-38.jpg (Dwayne Reilander, CC BY-SA 4.0)",
+  "Nowak 1991 via Encyclopedia of Puget Sound",
+  "Heglund & Taylor 1988",
+  "Alexander & Jayes 1983"
+ ],
+ "ik_miss_mm": {
+  "walk": 0.0,
+  "run": 66.8,
+  "idle": 0.0
+ },
+ "lods": [
+  {
+   "clip": "BlackBear",
+   "code": 34,
+   "seconds": 0.82663779021576,
+   "lod_chain": "Models\\HS_Crowd_BlackBear_LOD1:31,Models\\HS_Crowd_BlackBear_LOD2:67",
+   "models": [
+    {
+     "model": "HS_Crowd_BlackBear_LOD1",
+     "verts": 961,
+     "tris": 1200,
+     "readback_worst": 0.000333
+    },
+    {
+     "model": "HS_Crowd_BlackBear_LOD2",
+     "verts": 371,
+     "tris": 350,
+     "readback_worst": 0.000333
+    },
+    {
+     "model": "HS_Crowd_BlackBear",
+     "verts": 2752,
+     "tris": 4000,
+     "readback_worst": 0.000338
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0393,
+    "2": 0.0865
+   }
+  },
+  {
+   "clip": "BlackBearRun",
+   "code": 35,
+   "seconds": 0.47530163065825337,
+   "lod_chain": "Models\\HS_Crowd_BlackBearRun_LOD1:37,Models\\HS_Crowd_BlackBearRun_LOD2:77",
+   "models": [
+    {
+     "model": "HS_Crowd_BlackBearRun_LOD1",
+     "verts": 961,
+     "tris": 1200,
+     "readback_worst": 0.000333
+    },
+    {
+     "model": "HS_Crowd_BlackBearRun_LOD2",
+     "verts": 371,
+     "tris": 350,
+     "readback_worst": 0.000333
+    },
+    {
+     "model": "HS_Crowd_BlackBearRun",
+     "verts": 2752,
+     "tris": 4000,
+     "readback_worst": 0.000338
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0472,
+    "2": 0.0995
+   }
+  },
+  {
+   "clip": "BlackBearIdle",
+   "code": 36,
+   "seconds": 6.0,
+   "lod_chain": "Models\\HS_Crowd_BlackBearIdle_LOD1:30,Models\\HS_Crowd_BlackBearIdle_LOD2:58",
+   "models": [
+    {
+     "model": "HS_Crowd_BlackBearIdle_LOD1",
+     "verts": 961,
+     "tris": 1200,
+     "readback_worst": 0.000333
+    },
+    {
+     "model": "HS_Crowd_BlackBearIdle_LOD2",
+     "verts": 371,
+     "tris": 350,
+     "readback_worst": 0.000333
+    },
+    {
+     "model": "HS_Crowd_BlackBearIdle",
+     "verts": 2752,
+     "tris": 4000,
+     "readback_worst": 0.000338
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0339,
+    "2": 0.0749
+   }
+  }
+ ],
+ "vat": {
+  "vat_width": 7406,
+  "vat_rows": 1920,
+  "vat_mb": 113.8,
+  "blocks": 122
+ }
+}

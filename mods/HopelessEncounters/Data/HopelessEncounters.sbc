@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Intentionally empty.
+
+  This file exists only to give MyDefinitionManager a valid definition
+  file to walk for this mod context. A mod whose Data folder contains
+  nothing but Scripts/ can trip an NRE in LoadDefinitions on some builds.
+  Costs nothing to keep, so keep it.
+-->
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+</Definitions>

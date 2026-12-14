@@ -1,0 +1,24 @@
+# FEIS BpS 1125 Inter-Mountain Basins Big Sagebrush Steppe: genera
+Achnatherum
+Arenaria
+Artemisia
+Astragalus
+Atriplex
+Chrysothamnus
+Crepis
+Elymus
+Ericameria
+Erigeron
+Eriogonum
+Festuca
+Koeleria
+Lomatium
+Phlox
+Poa
+Pseudoroegneria
+Purshia
+Tetradymia
+GRASS
+SEDGE
+MOSS
+LICHEN

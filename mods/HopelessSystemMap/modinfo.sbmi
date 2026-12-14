@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MyObjectBuilder_ModInfo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <SteamIDOwner>0</SteamIDOwner>
+  <WorkshopId>0</WorkshopId>
+  <Description>Hopeless System Map - every planet and moon in your world on any LCD or cockpit screen, read live from the save: base game, modded or spawned. Pick "Hopeless System Map" in a screen's script list. By David Mulkey (Hopeless Engineering). Copyright (c) 2026 David Mulkey, Hopeless Engineering. All rights reserved.</Description>
+</MyObjectBuilder_ModInfo>

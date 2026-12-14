@@ -1,0 +1,115 @@
+<?xml version="1.0"?>
+<!--
+    HOPELESS FATHOM - the sea's own material.
+
+    THERE IS NO WATER IN SPACE ENGINEERS, so there is no water material to copy. The game ships a
+    transparent material called "FakeWater", and the name is a trap: its textures are
+    SafeZoneShield_FakeWater_alphamask.DDS and _ng.DDS - it is the SAFE ZONE SHIELD's look,
+    authored for a shield sphere's UVs. It is not water, it was never water, and citing it as
+    precedent for water would be borrowing authority that does not exist. This material, like the
+    wave model behind it, is ours.
+
+    So the values here are justified on their own terms:
+      * the field set and the UV block are Square's, the material the sea has actually been drawn
+        with until now, so nothing about the existing look changes except where it is meant to;
+      * Reflectivity 0.3 is the value the plugin ran with. It sits inside the range Keen uses for
+        reflective transparents generally - Glass 0.01 at one end, GlassOutside 0.7 at the other -
+        which is a sanity bound on the number, not a claim that anyone shipped water at 0.3;
+      * TriangleFaceCulling false is here for OUR reason: the player SWIMS UNDER this surface.
+        Culled back faces would make the sea vanish from below.
+
+    Fresnel, Gloss, SpecularColorFactor and ReflectionShadow are deliberately absent. They are
+    measured to be IGNORED on billboards - they belong to the transparent-mesh path - and setting
+    them would be decoration that reads as configuration.
+
+    This file replaces a RUNTIME MATERIAL CLONE that could never have worked in a mod:
+    MyTransparentMaterial / MyTransparentMaterials are not on the ModApi whitelist (VRageRender is
+    not an allowed namespace, and only MyBillboard, MyBillboard/BlendTypeEnum and MyTriangleBillboard
+    are allowed by name). See Sun.cs for the decode and PlanetWaterMaterial.cs for the rewrite.
+
+    Hopeless Fathom v1.0 - David Mulkey, Hopeless Engineering. Copyright (c) 2026.
+-->
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <TransparentMaterials>
+        <TransparentMaterial>
+            <Id>
+                <TypeId>TransparentMaterialDefinition</TypeId>
+                <SubtypeId>HopelessFathom_Water</SubtypeId>
+            </Id>
+            <AlphaMistingEnable>false</AlphaMistingEnable>
+            <!--
+                DEAD FOR A BILLBOARD, kept at 1 so it changes nothing either way. The renderer
+                does copy MyTransparentMaterial.AlphaSaturation into MyBillboardData, but
+                Billboards.hlsl's CalculateColor has the call that would use it COMMENTED OUT:
+                    //resultColor = SaturateAlpha(resultColor, 0);//...AlphaSaturation);
+                Recorded because a value that looks like configuration and reaches nothing is
+                exactly what Reflectivity 0.3 was.
+            -->
+            <AlphaSaturation>1</AlphaSaturation>
+            <CanBeAffectedByOtherLights>false</CanBeAffectedByOtherLights>
+            <IgnoreDepth>false</IgnoreDepth>
+            <!--
+                1, NOT 0.1, AND THE 0.1 WAS SILENTLY DIVIDING THE SHORELINE FADE BY TEN.
+                Measured in VRage.Render11's MyBillboardRenderer::GatherInternal:
+
+                    MyBillboardData.SoftParticleDistanceScale
+                        = MyBillboard.SoftParticleDistanceScale
+                        * MyTransparentMaterial.SoftParticleDistanceScale
+
+                It is MULTIPLIED, unlike Reflectivity on the line below, which the same method
+                copies straight through with no material term. PlanetWater computes a per-quad
+                value from 0.4 in deep water up to 6.0 at the shoreline - the whole mechanism
+                that stops the sea meeting the land in a razor-straight line - and this 0.1 was
+                turning that into 0.04..0.6 before the shader ever saw it. The fade has been
+                running at a tenth of its designed width.
+
+                At 1 the per-billboard number means what it says. If the waterline now dissolves
+                too far inland, PlanetWater.SoftScaleMax is the knob, and the effective range is
+                printed in the log so it can never be invisible again.
+            -->
+            <SoftParticleDistanceScale>1</SoftParticleDistanceScale>
+            <Texture>Textures\Fathom\HopelessFathom_Water.dds</Texture>
+            <UseAtlas>false</UseAtlas>
+            <UVOffset>
+                <X>0</X>
+                <Y>0</Y>
+            </UVOffset>
+            <UVSize>
+                <X>1</X>
+                <Y>1</Y>
+            </UVSize>
+            <TriangleFaceCulling>false</TriangleFaceCulling>
+            <Reflectivity>0.3</Reflectivity>
+        </TransparentMaterial>
+        <TransparentMaterial>
+            <Id>
+                <TypeId>TransparentMaterialDefinition</TypeId>
+                <SubtypeId>HopelessFathom_Spray</SubtypeId>
+            </Id>
+            <!--
+                8192x8192. Not a choice: Space Engineers builds ONE shared Texture2DArray for every
+                GPU particle in the session and rejects any texture whose Format, MipLevels, Width
+                or Height differ from the rest. The game always loads its own four 8192x8192
+                BC7_UNORM_SRGB atlases into that array, so a custom particle texture must match
+                them or it is replaced by a generated magenta pattern. This file's header is
+                byte-identical to the vanilla atlas, field for field, including its total size.
+                The 16x16 grid holds 256 DISTINCT foam clusters, so the sea never repeats a sprite.
+            -->
+            <AlphaMistingEnable>false</AlphaMistingEnable>
+            <AlphaSaturation>0</AlphaSaturation>
+            <CanBeAffectedByOtherLights>false</CanBeAffectedByOtherLights>
+            <IgnoreDepth>false</IgnoreDepth>
+            <SoftParticleDistanceScale>1</SoftParticleDistanceScale>
+            <Texture>Textures\Fathom\HopelessFathom_FoamAtlas.dds</Texture>
+            <UseAtlas>false</UseAtlas>
+            <UVOffset>
+                <X>0</X>
+                <Y>0</Y>
+            </UVOffset>
+            <UVSize>
+                <X>1</X>
+                <Y>1</Y>
+            </UVSize>
+        </TransparentMaterial>
+    </TransparentMaterials>
+</Definitions>

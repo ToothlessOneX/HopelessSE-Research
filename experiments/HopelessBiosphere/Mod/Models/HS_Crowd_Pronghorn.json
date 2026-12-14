@@ -1,0 +1,113 @@
+{
+ "species": "Pronghorn",
+ "sources": [
+  "iDigBio / Arctos specimen measurements (Antilocapra americana)",
+  "Wikimedia Commons: Pronghorn (8694970815).jpg (USFWS, public domain)",
+  "tools/animals/impala.py (shape, gait)",
+  "Heglund & Taylor 1988",
+  "Alexander & Jayes 1983"
+ ],
+ "ik_miss_mm": {
+  "walk": 1.3,
+  "run": 0.0,
+  "idle": 0.0
+ },
+ "lods": [
+  {
+   "clip": "Pronghorn",
+   "code": 67,
+   "seconds": 0.9551332174865583,
+   "lod_chain": "Models\\HS_Crowd_Pronghorn_LOD1:25,Models\\HS_Crowd_Pronghorn_LOD2:33",
+   "models": [
+    {
+     "model": "HS_Crowd_Pronghorn_LOD1",
+     "verts": 1080,
+     "tris": 1200,
+     "readback_worst": 0.000495
+    },
+    {
+     "model": "HS_Crowd_Pronghorn_LOD2",
+     "verts": 387,
+     "tris": 350,
+     "readback_worst": 0.000495
+    },
+    {
+     "model": "HS_Crowd_Pronghorn",
+     "verts": 2975,
+     "tris": 4000,
+     "readback_worst": 0.000495
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0165,
+    "2": 0.042
+   }
+  },
+  {
+   "clip": "PronghornRun",
+   "code": 68,
+   "seconds": 0.39560019667731455,
+   "lod_chain": "Models\\HS_Crowd_PronghornRun_LOD1:25,Models\\HS_Crowd_PronghornRun_LOD2:54",
+   "models": [
+    {
+     "model": "HS_Crowd_PronghornRun_LOD1",
+     "verts": 1080,
+     "tris": 1200,
+     "readback_worst": 0.000495
+    },
+    {
+     "model": "HS_Crowd_PronghornRun_LOD2",
+     "verts": 387,
+     "tris": 350,
+     "readback_worst": 0.000495
+    },
+    {
+     "model": "HS_Crowd_PronghornRun",
+     "verts": 2975,
+     "tris": 4000,
+     "readback_worst": 0.000495
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0233,
+    "2": 0.0689
+   }
+  },
+  {
+   "clip": "PronghornIdle",
+   "code": 69,
+   "seconds": 6.0,
+   "lod_chain": "Models\\HS_Crowd_PronghornIdle_LOD1:25,Models\\HS_Crowd_PronghornIdle_LOD2:28",
+   "models": [
+    {
+     "model": "HS_Crowd_PronghornIdle_LOD1",
+     "verts": 1080,
+     "tris": 1200,
+     "readback_worst": 0.000495
+    },
+    {
+     "model": "HS_Crowd_PronghornIdle_LOD2",
+     "verts": 387,
+     "tris": 350,
+     "readback_worst": 0.000495
+    },
+    {
+     "model": "HS_Crowd_PronghornIdle",
+     "verts": 2975,
+     "tris": 4000,
+     "readback_worst": 0.000495
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0206,
+    "2": 0.0352
+   }
+  }
+ ],
+ "vat": {
+  "vat_width": 7406,
+  "vat_rows": 2940,
+  "vat_mb": 174.2,
+  "blocks": 215
+ }
+}

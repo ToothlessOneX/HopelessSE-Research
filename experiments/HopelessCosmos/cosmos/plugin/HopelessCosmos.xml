@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PluginData xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="GitHubPlugin">
+  <FriendlyName>Hopeless Cosmos</FriendlyName>
+  <Hidden>false</Hidden>
+  <Tooltip>One Sun at a real place and size; a real day, tilt and year on every planet; the sun's real look (folded in from Hopeless Sun).</Tooltip>
+  <Author>David Mulkey (Hopeless)</Author>
+  <Description>Hopeless Cosmos turns the game's one rotating sun into a solar system. The Sun is one body at one place (1,000 km across, 20,000 km from the Earth-like planet). On every planet the sun moves as that planet's own day, axial tilt and year make it move (NASA's numbers, scaled: an Earth-like day is 2 hours, its year 36 days): seasons, polar day and polar night. In deep space the sun is where it really is; between, its direction slides smoothly. Its disc is the size it would be from where you are. 0.3.0: type /cosmos spawn in chat for a generated 120 km test planet (plates, climate, eroded land, rivers, lakes, planned caves, Hopeless Biosphere ground; water from Hopeless Waters), 600 km out on -X with a GPS; /cosmos go puts you 300 m over its dry land. Log: AppData\Roaming\SpaceEngineers\HopelessCosmos\HopelessCosmos.log.</Description>
+  <Runtimes>CLR;Mono</Runtimes>
+  <Platforms>Windows;Linux;Proton</Platforms>
+</PluginData>

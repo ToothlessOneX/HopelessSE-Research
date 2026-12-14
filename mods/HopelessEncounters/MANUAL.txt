@@ -1,0 +1,3202 @@
+HOPELESS ENCOUNTERS - MANUAL
+==============================================================================
+v0.51.1  -  PUBLIC BETA
+
+  README.txt gets you installed and running. This file explains what is
+  actually happening, and how to change it.
+
+  Everything here was checked against the shipped config and the source
+  before it was written. Where a thing has NOT been tested in a real
+  session, it says so.
+
+  Discord:  https://discord.gg/e6dnBMQmpR
+  Bug reports, questions, and what is being worked on next.
+
+
+CONTENTS
+------------------------------------------------------------------------------
+
+    1   HOW IT IS BUILT
+    2   ENCOUNTERS
+    3   PLANETARY TRAFFIC
+    4   GROUND VEHICLES AND PERSONNEL
+    5   THE ECONOMY
+    6   HOPECOIN
+    7   CRIME, HEAT AND STANDING
+    8   JOBS, LICENCES AND MEMBERSHIP
+    9   PLAYER SHOPS
+    10  MOVING PHYSICAL CARGO
+    11  OTHER MODS
+    12  CONTENT PACKS WRITTEN FOR MES
+    13  EVERY COMMAND
+    14  THE CONFIG FILE
+    15  WRITING YOUR OWN RULES
+    16  WHEN IT GOES WRONG
+
+
+
+1.  HOW IT IS BUILT
+==============================================================================
+
+Sixteen source files. Fifteen of them are plain C# that knows nothing about
+Space Engineers: the scheduler that decides what spawns, the economy that
+moves prices, the ledger that chains transactions, the crime model, the
+price catalogue. They compile and run outside the game, and 35 automated
+harnesses exercise them on every change.
+
+One file - GameBridge.cs - touches the game. Every call the mod makes to
+Keen's API goes through it, nothing in it throws, and every public method
+on it has a self-test probe.
+
+That split is the reason /hope selftest exists and the reason it is worth
+running. When Keen changes something, the probe that fails names the API
+and the exception, and the fix is a diff against one file.
+
+Where the code runs:
+
+    Server        everything. Scheduling, spawning, economy, crime, money.
+    Client        chat in, text out. Nothing else.
+
+Singleplayer, listen server and dedicated server all take the same path.
+
+ORDERS WRITTEN ON THE GRID, new in v0.28.0.
+
+Everything the mod knows about a spawned hull lives in one list, saved
+into world storage. That list has one failure mode, and it is not rare:
+the GRID OUTLIVES THE ROW. A rollback, an admin copy-pasting an
+encounter, a hull cut in half, storage cleared, the mod removed and
+re-added - and a mod-made ship is left in the world with nothing
+steering it and nothing that will ever clean it up.
+
+So each spawn now also writes its orders onto the grid itself, into the
+CustomData of the best block it can find:
+
+    a remote control       if the hull has one
+    a cockpit or seat      the usual case for anything that moves
+    any terminal block     a battery, a container - the fallback
+    nothing                debris and all-armour hulls carry no orders
+
+What gets written is the rule name, the role, the faction, the encounter
+number, the held altitude, speed and heading, and the version that wrote
+it. /hope whois reads it back off everything within 500 m and says which
+of them the mod still has a row for.
+
+TWO THINGS THIS IS NOT.
+
+It is not a second brain. The list stays authoritative for anything
+live; the grid's copy is only read when the list has no row. Two systems
+that both think they are in charge is a worse bug than the one this
+fixes.
+
+It is not how anything moves, and the name invites that misreading.
+Space Engineers cannot change a block's type while the game is running,
+so nothing here converts a seat into an AI block - and it would not help
+if it could, because the cruise and drive keepers write velocity and
+suspension overrides directly and have never needed a control block.
+This is a place to write on, not a thing that flies the ship.
+
+YOUR CUSTOMDATA IS SAFE. CustomData belongs to the player - script
+configs live there. The mod writes a delimited [HopelessEnc] section and
+merges it into whatever it finds, preserving everything above and below
+it byte for byte, and removing the section restores the text exactly.
+That is the one promise in this feature that can destroy something if it
+is wrong, so it is asserted by the test harness AND checked at runtime by
+the grids.anchor self-test probe.
+
+Nothing is ever written to a player-built grid. The stamp happens at
+spawn, on the hulls this mod created.
+
+WHAT IT DOES NOT YET DO. Orphans are REPORTED, not recovered. /hope whois
+marks them; nothing re-adopts them and nothing deletes them. Deleting a
+grid a player may have grown attached to is not a decision this mod
+should make quietly, and re-adoption needs the keeper to accept a grid it
+did not spawn - which is the next piece of work, not this one.
+
+
+
+2.  ENCOUNTERS
+==============================================================================
+
+75 rules. A rule is a named thing that can spawn: a prefab or list of them,
+a faction to own it, where it is allowed to appear, how often, how many at
+once, and how long it lives.
+
+Every 30 seconds the scheduler:
+
+  1.  looks at where the players are and what the world already contains
+  2.  drops any rule that cannot fire - on cooldown, budget full, content
+      missing, nowhere to put it, story flags not met
+  3.  picks from what is left, by weight
+  4.  hands the director a position to try
+
+THE FOUR BUDGETS. A single cap hides the thing you want to know, which is
+which KIND of encounter has run out of room. So there are four:
+
+    Traffic       8    moving things with a lifetime
+    Landmark     24    permanent: stations, ruins, wrecks
+    Fleet         3    anything with a large escort
+    Logistics     4    cargo runs between stations
+
+A rule lands in one automatically: a cargo run is logistics, something that
+never expires is a landmark, something with a big escort is a fleet, and
+everything else is traffic. /hope status prints all four.
+
+THE GLOBAL COOLDOWN, 120 seconds, is the rate limit on the whole world. It
+used to be 300, and that was the real constraint rather than the budgets:
+six spawns an hour, shared between every rule, and the permanent landmarks
+won all six. If your world feels empty, this is the first number to look at.
+
+STORY FLAGS turn independent spawns into chapters. A rule can set a flag
+when it spawns or when it is destroyed, and another rule can require it -
+optionally require that it was set some time ago. Thirty-six of the
+seventy-five rules touch a flag, and they link into six chains:
+
+    Distress        a beacon, then the ambush waiting for whoever answers,
+                    then what is left of them later                (3 rules)
+    Expedition      a lead ship, its stragglers, and its end       (3 rules)
+    Colony          a farmstead, its salvage yard, its holdout     (3 rules)
+    The war         the pirate hunter, the patrols, skirmishes,
+                    staging posts, supply columns and fleet action,
+                    and the four named bosses that come out of it (11 rules)
+    Trade network   outposts, works, and the convoys and haulers
+                    that only run once you know where they are     (8 rules)
+    Black market    the syndicate depot, in space and on a planet  (2 rules)
+
+Those are connected components, not themes: the war chain is one chain
+because the boss rules share flags with the war rules, not four separate
+ones that happen to sound related.
+
+/hope flags lists the world's flags; setflag and clearflag drive them by
+hand for testing.
+
+REACH SCALING. Jump drives change what "far" means. The mod reads the best
+jump range on your ships and scales spawn distances and cargo-run ranges
+with it, up to 3x. Without this, a network sited for a world with no jump
+drives is unusably tight in one where everybody has them. /hope reach shows
+the current scale and what set it.
+
+
+
+3.  PLANETARY TRAFFIC
+==============================================================================
+
+New in v0.26.0, and the reason this version exists.
+
+Before it, every planetary rule was placed on the ground with its drift
+speed forced to zero. That was deliberate - drift on a planet just grinds a
+hull along the terrain - but it meant planets were scenery. Of the rules a
+player standing in gravity could draw, exactly one moved, and it needed two
+registered trade stations before it would, which on a fresh save is hours.
+
+Twelve rules now fly:
+
+    PlanetaryTransport    260-750 m    30-55 m/s   Haulage, carrying cargo
+    SurveyFlight          140-380 m    18-36 m/s   Miners, low and slow
+    PlanetaryPatrol       350-900 m    28-52 m/s   Wardens, on their beat
+    SmugglerRun           110-260 m    45-70 m/s   Syndicate, nap of the earth
+    RaiderFlight          230-620 m    35-62 m/s   Pirates, armed
+    RaiderWingman         230-620 m    35-62 m/s   escort for the above
+    HighAltitudeConvoy   1500-2800 m   55-78 m/s   bulk freight, a contact
+    PlanetaryHauler       200-450 m    24-32 m/s   cargo run between stations
+
+The last four come only if you have earned them. They are EscortOnly -
+the world never produces one as traffic, so you will not see a strike
+group pass overhead on a clean record:
+
+    WardenPatrol          260-900 m    34-58 m/s   answering a warrant
+    WardenInterceptor     180-700 m    52-78 m/s   the fast one
+    WardenStrikeGroup    320-1200 m    30-48 m/s   the heaviest response
+    SyndicateEnforcer     200-800 m    40-66 m/s   collections, not police
+
+Until v0.46.0 none of those four could reach a planet at all. Each was
+declared as working anywhere, and each carried only ion hulls - which
+keep a fifth of their thrust at sea level. The spawner correctly refused
+to drop a ship that could not fly, so a warrant earned on the ground
+produced a notification saying you were being looked for, and then
+nothing. They now carry hydrogen hulls as well, and the spawner picks
+whichever suits where you are.
+
+WHERE THEY LAND. A planetary encounter is measured against the ground
+after it spawns and moved so it SITS on the terrain. Three faults were
+fixed, all of which showed up as things hanging in the sky:
+
+    The measurement used the world-axis bounding box, which for a rotated
+    grid has corners tens of metres below any real block. Lifting until
+    that phantom corner was clear left the hull that far up. It now uses
+    the grid's own oriented bounds.
+
+    The correction only ever lifted. Something that spawned too high stayed
+    too high. It now moves whichever way the measurement calls for.
+
+    And a fourth, found by reading Keen's own placement code after
+    buildings were STILL reported in the air. This one was not a
+    measurement error - the measurement was right and it was pointed at
+    the wrong thing.
+
+    MyPlanetSurfacePlacement.TryGetPlacementMatrix, which is how the game
+    places a planetary installation, does one thing: it sets the world
+    matrix translation to the surface point. The grid ORIGIN goes on the
+    ground. It never asks where the hull's lowest block is, and it never
+    lifts anything - a site too rough for that is REFUSED by CheckEdgeSlopes
+    and another one tried.
+
+    That works because the vanilla prefabs are authored around it. Every
+    planetary installation carries foundation below its origin, meant to be
+    buried, measured off the shipped .sbc files:
+
+        P9_RegionalHeadquarters      -10.0 m
+        P6_OreProcessingFacility      -7.5 m
+        P7_FieldResearchOutpost       -7.5 m
+        P28_LogisticsPost             -7.5 m
+        P2_StorageDepot               -5.0 m
+        P4_ProcessingPlant            -5.0 m
+        P5_ProspectingStation         -5.0 m
+        P8_ShippingPlatform           -5.0 m
+        P12_MilitaryWatchtower        -5.0 m
+        Economy_Outpost_10..14        -2.5 m
+
+    Resting the LOWEST BLOCK on the ground therefore lifts each of these by
+    its entire foundation depth. A regional headquarters stood ten and a
+    half metres in the air with its footings on show. Worse, the mistake
+    was made TWICE and the two agreed: the placement lifted the origin by
+    clearance plus drop, and the settle then measured the result and
+    confirmed it was exactly where it was meant to be.
+
+    Both now use one function, GroundPlacementLift. A hull with footings
+    goes origin-on-the-surface as the game places one; a hull without them
+    is lifted so its base clears, because its base is its lowest block.
+
+    Placement also refuses rough ground now, as the game does.
+    MaxPlacementSlope defaults to 0.245 - Keen's own number, about 14
+    degrees across the footprint. A rule that cannot find flat ground in
+    its attempts does not spawn that tick, which is the correct outcome: a
+    fifty-metre building laid across a gully has no good answer, and the
+    fix is to build somewhere else.
+
+    And the target itself was a HOVER height. PlanetSpawnAltitude shipped
+    at 3 m, which was generous margin chosen back when the measurement was
+    wrong. With the measurement fixed, 3 m is simply three metres of
+    daylight under everything - which is what a player reported, in those
+    words. It is now 0.5 m, a resting height. An old config is migrated
+    and told why.
+
+BURIAL, because a derelict is not a parked ship. A rule may set
+GroundClearance, in metres, and NEGATIVE MEANS BURIED:
+
+    -2.5   PlanetaryRuin, CrashedConvoy
+    -2     PlanetaryWreck, FrozenColony, AnomalousWreck
+    -1     ColonySalvageYard, BossSalvageKing
+     0.5   everything else, by way of PlanetSpawnAltitude
+
+A rule that sets nothing inherits the world default, so the seven above
+are the only ones that had to say anything. Something buried on purpose
+never triggers the buried-too-deep warning; only burial the rule did not
+ask for does.
+
+On a slope a grid comes down until its first corner touches, which is what
+resting on ground means. The log reports the clearance under the LOWEST
+BLOCK rather than the altitude of the grid origin - the origin of a large
+station can sit tens of metres from anything solid, which is how the old
+log line read as healthy while the outpost floated.
+
+WHICH HULLS FLY, which is a different question from whether the mod can
+move them, and got the eight rules above rewritten in v0.37.0.
+
+A player reported ion ships spawning in atmosphere. They were right, and it
+was true of seven of the eight rules. An ion thruster is nearly dead at sea
+level, so those hulls sagged, hung under the altitude hold, and read as a
+bug in this mod - which, in fairness, they were.
+
+The measurement is the game's own numbers. Every thruster definition has an
+EffectivenessAtMaxInfluence, where "max influence" means full atmosphere.
+Weight each hull's thrusters by force and you get one figure per prefab:
+
+    atmospheric fraction = sum(Force * EffectivenessAtMaxInfluence)
+                           / sum(Force)
+
+Run across every prefab in the game, the answer came out in two clumps with
+nothing at all between 21% and 63%:
+
+     20%   every C## cargo ship and most DS_ drones. Ion.
+    64 to  the mixed hulls - JClassCourier, TIon, LunarArk,
+     83%   AmbassadorExplorer - which carry both and do fly.
+    100%   hydrogen and atmospheric hulls. The Eco_Ship_* sale ships,
+           C55_Derelict_CommercialHopper, DS_PerimeterDrone,
+           DS_Miner_DrifterDrone.
+
+So MinAtmosphericThrustFraction defaults to 0.5, in the middle of that gap,
+and every hull on the eight rules above was replaced with one that clears
+it. At load, any prefab on a planetary flight rule that measures below the
+threshold is skipped, and the log says which and by how much. Set it to 0
+to turn the check off entirely and fly whatever you like.
+
+A config written before v0.37.0 has its flight rules repointed on load, but
+ONLY where the list is still the one that shipped. If you edited a list you
+keep it, and the log names anything on it that cannot fly.
+
+IT WAS REPORTED A SECOND TIME, against v0.42.0, and the report was right
+again. The v0.37.0 fix above is a LOAD-TIME check on rules that have a
+flight altitude. It never looked at the four rules that have neither.
+
+A rule declares Space, Planet or Any, and Any is the default. Placement
+asked:
+
+    if (Environment == Planet)       project onto the surface
+    else if (Environment == Space)   reject if inside gravity
+
+Any matched NEITHER branch, so nothing about it was checked at all. Every
+decision downstream reads the same way - the ground drop, the airborne
+flag, the ground-vehicle flag, zeroing drift planetside, and the
+settle-to-ground pass are all "== Planet". A rule declaring Any answered no
+to all of them and was handled as though it were in space, wherever it
+actually was.
+
+Four shipped rules are Any: WardenPatrol, WardenInterceptor,
+SyndicateEnforcer and BossSentry. Those are exactly the four the crime
+system sends after a player. So a warship spawned at somebody standing on
+a planet was placed with no surface projection, no ground contact and its
+drift velocity intact - dropped in mid-air - and its hull was ion at 20%
+against the 0.5 bar, because the load-time gate never considered it.
+
+Two independent holes on the same four rules, neither visible without
+committing a crime on a planet.
+
+THE FIX HAS TWO HALVES.
+
+    RESOLUTION. Environment.Any is resolved from the spawn's own position
+    at spawn time - inside natural gravity means Planet, otherwise Space -
+    and written back into the order before anything reads it. Every
+    "== Planet" test downstream then gets a real answer. The decision is
+    Flight.ResolveEnvironment, which is pure, so a harness holds it to a
+    truth table and proves it never returns Any.
+
+    THE HULL IS CHECKED AGAINST WHERE IT IS GOING, BOTH WAYS. The
+    load-time gate cannot do this; it runs once, per rule, with no
+    position. The spawn has a position. If the weighted pick cannot work
+    there, the rule's other hulls are tried and the best is used; if none
+    can, the spawn is refused with a log line rather than dropped.
+
+    Both ways matters. An atmospheric thruster makes exactly ZERO thrust in
+    vacuum - EffectivenessAtMinInfluence is 0 for every one of them - so
+    the moment a rule carries an atmospheric hull for its planet spawns,
+    that hull can be picked for a space spawn where it cannot manoeuvre at
+    all. PrefabVacuumFraction is the mirror measurement and the gate is
+    symmetric. Fixing one direction alone would have traded a loud bug for
+    a quiet one.
+
+    A station, a rover and a drifting wreck pass both gates as a plain YES
+    rather than by missing a branch, because missing a branch is what
+    caused this in the first place.
+
+WHAT THIS CHANGES IN PLAY. A hunter sent after you on a planet is now set
+on the ground near you instead of falling out of the sky. That is a fix,
+not the finished article - a warden interceptor that lands is still an odd
+thing to watch. That next step has since been taken for three of the four:
+WardenPatrol, WardenInterceptor and SyndicateEnforcer now have a flight
+altitude and are flown like any airborne rule, and only hulls that clear
+the atmospheric bar are sent on a planet. BossSentry still has none, so on
+a planet it is still set on the ground.
+
+The check reads definitions, not names, so a modded thruster is judged on
+its own numbers. Tools/atmo.py in the mod folder runs the same arithmetic
+offline against an installed copy of the game, if you want to measure a
+hull before you put it on a rule.
+
+CARGO RUNS HAVE A SECOND GATE, and it is the reason PlanetaryHauler lists
+only three hulls. A cargo run has to be given a course, which needs a
+remote control or an AI flight movement block - and not one Eco_Ship_* sale
+prefab has either, because those ship with cockpits for a player to sit in.
+Exactly four prefabs in the game clear both gates at once. Three of them
+are on that rule; the fourth is a warden gunship with no business hauling
+freight.
+
+HOW THEY STAY UP, because it matters. Not one vanilla cargo prefab carries
+a remote control, so there is no autopilot to hand a waypoint to. What
+there is instead is gravity, which pulls anything unattended out of the sky
+in about fifteen seconds.
+
+So the mod flies them. Every two seconds it re-applies each airborne grid's
+velocity, with a proportional altitude hold that measures the clearance
+under the hull's lowest corner and corrects. Under 60 m of clearance the
+correction is allowed to go four times harder, because a ridge can rise
+faster than a gentle climb can clear it.
+
+The consequence is worth stating plainly: STOP THE MOD AND THEY COME DOWN.
+That is not a leak to be papered over. A grid the mod has forgotten should
+fall, because the alternative is aircraft hanging in the sky of a save that
+nothing is managing any more. The same applies if you convert one to a
+station - the mod sees it is no longer its aircraft and stands it down.
+
+The altitude is rolled once at spawn and then held, so a rule with a wide
+band gives you a mix of low passes and high transits rather than one
+aircraft wandering up and down its own range.
+
+/hope traffic lists what is in the air, its measured height, its held
+altitude and its speed. If the sky is empty it tells you whether that is
+bad luck or a rule that cannot place anything.
+
+ONE PILOT PER HULL, new in v0.51.1, and it started as a subscriber report:
+Warden ships fighting another NPC "lose flight in upper atmosphere" and
+crash onto the planet still fighting, and more keep coming.
+
+Most of the warships this mod flies carry Keen's own AI, switched on as
+they ship. The Automatons drones, the military cargo ships, the Warden
+strike craft and the industrial corvette all have an AI Flight (Move)
+block, with AI Offensive and Defensive blocks that pick targets and fly
+through it; a few also have a remote control. That AI picks its own
+targets - NPC ships included, and the Wardens are at war with the
+syndicate and hostile to pirates - and thrusts after them between this
+mod's velocity writes. The altitude hold pulls back at most
+CruiseClimbRate (14 m/s) each time, and a small hydrogen warship
+out-thrusts that easily. Two pilots on one hull: it climbed after its
+target in jerks, tumbled, burned its fuel, and came down in pieces.
+
+So while this mod flies a hull, its AI Flight (Move) blocks are switched
+off and any remote-control autopilot is disengaged, and that is checked
+again every cruise tick, because a hull's own event controllers can switch
+them back on. The combat blocks are left alone - they pick targets but
+cannot move the ship without the Move block - and turrets keep shooting on
+their own. The hull stays at its altitude and fights from there. Fixed
+forward guns that the AI used to aim by turning the ship will fire less.
+
+If this mod stops flying a hull - MES taking over one it adopted - the
+Move blocks are switched back on, so it is flown by something rather than
+left to fall. SilenceOnboardAutopilots false leaves every hull's own AI
+alone. /hope traffic says which is in force and how many blocks it has
+switched off.
+
+WHY THEY KEEP COMING is not a bug. PlanetaryPatrol is the commonest thing
+in a planet's sky by design: weight 1.7, a 12-minute cooldown, two at a
+time, each on a 15-minute beat. Lower its Weight, raise its
+CooldownSeconds or MaxConcurrent in HopelessEncounters.xml, or set its
+Weight to 0 to stop ambient patrols altogether.
+
+
+
+ARRIVING ALIVE, new in v0.41.0, and it started as a bug report.
+
+A subscriber said the ships from a large faction pack "spawn dead in space".
+They were right, and the cause was not in that pack.
+
+Until v0.41.0 this mod spawned a prefab and then did NOTHING to it. No fuel
+in the reactors, no ammunition in the guns, no owner, nothing switched on.
+Modular Encounters Systems does that work under a tag called
+ReplenishSystems, which every one of ACI's 160 spawn groups sets, and this
+mod ignored it. What arrived was a hull.
+
+It hid for a long time because this mod's own content has excuses. Its
+wrecks are supposed to be dead. Its stations do not need to fly. Its
+aircraft are flown by the mod itself, with forces or with velocity, whether
+or not anything aboard has power. A combat faction pack has none of those.
+
+WHAT A GRID NOW ARRIVES CARRYING, at one of three levels:
+
+    None    nothing at all
+    Power   uranium in the reactors, batteries awake, blocks on, an owner
+    Armed   all of that, plus 4 magazines in every weapon
+
+Ammunition comes from each weapon's OWN definition rather than a table of
+weapon names, so a modded gun gets the magazine it was built for and a
+weapon framework this mod has never heard of still ends up loaded.
+
+WRECKS GET NOTHING, deliberately. A derelict that arrives full of uranium
+and ammunition is not salvage, it is a vending machine, and the whole point
+of finding one is that somebody else got there first. Rules whose names say
+wreck, derelict, ruin, crashed, stranded, frozen or salvage are scenery and
+are left as scenery.
+
+Which level a rule gets is worked out from its name unless you say
+otherwise; set Provision to None, Power or Armed on any rule to overrule it.
+ProvisionSpawns false restores the old behaviour, which is to say: it turns
+everything back into hulls.
+
+WHAT IS STILL NOT DONE. Gas tanks. IMyGasTank.FilledRatio is read-only
+through the mod API, so a hydrogen ship arrives with whatever its author
+saved into the prefab. Reactors and batteries are covered; hydrogen is not.
+
+
+A ROLE NEEDS THE RIGHT EQUIPMENT, also v0.41.0.
+
+The same subscriber log showed a WardenGroundPatrol fielding a "Rescue Rover
+1". Nothing was broken - it is a legitimate vanilla rover and it is on the
+rule's own prefab list - but a rescue rover has no weapons and no business
+being the law.
+
+So a role now states what a hull must actually HAVE to fill it. A patrol
+needs a gun. A freighter needs somewhere to put cargo. Anything that is not
+a building needs a way to move.
+
+    warden, patrol, raider, escort, fighter, garrison ...   weapons
+    hauler, convoy, freight, transport, trader, smuggler    cargo space
+    anything that is not a station                          a way to move
+
+Checked against the prefab's real block list, on every load. Which makes it
+RETROACTIVE and self-correcting: install a ship pack with armed rovers and
+the warden patrols quietly stop drawing the rescue rover, because something
+better now exists. Remove the pack and the fallback comes back rather than
+the rule going silent.
+
+AND IF NOTHING FITS, THE RULE GOES QUIET. Not "it uses the wrong hull
+anyway" - the rule is marked unavailable and the log names the equipment
+that was missing. A warden without weapons chasing you has no purpose, and a
+ship with no cargo space has nowhere to put the cargo it is supposedly
+carrying. An encounter that cannot mean anything is worse than an encounter
+that does not happen.
+
+RoleEquipmentCheck false turns it off.
+
+
+WHICH WAY IS FORWARD, also v0.41.0, and also a bug report: "a rescue rover
+driving backwards off a cliff".
+
+A suspension's PropulsionOverride is signed against the WHEEL, not against
+the grid, and a prefab's Forward is whatever its author happened to build
+towards. So for some vehicles positive propulsion drives them at the nose
+and for others it drives them at the tail. The steering, which aims the NOSE
+down the heading, then walks the thing backwards along the exact route it
+was given.
+
+This cannot be read off the blocks. So it is MEASURED: drive, watch which
+way the vehicle actually went, and after two ticks of meaningful backwards
+motion flip that grid's sign and remember it. Two ticks rather than one,
+because a rover briefly going backwards is a slope or a shove, and flipping
+on the first bad reading gives a vehicle that oscillates instead of one that
+drives. A stuck rover reading noise never flips at all.
+
+The answer is SAVED with the encounter, because it is a fact about the hull
+rather than about the session. A rover found to drive backwards should not
+have to prove it again after a reload by reversing off the same cliff.
+
+
+CONTENT PACKS GOT DEEPER, v0.41.0. Measured against ACI (2283775819), the
+largest pack to hand, at 160 spawn groups:
+
+                                    before      after
+    imported as rules                  109        152
+    thrown away                         51          8
+    gated on the pack's own progression   0        145
+
+The three changes that did it:
+
+  SANDBOX VARIABLES ARE FLAGS. MES packs gate content on named world state -
+  SandboxVariables to require, FalseSandboxVariables to forbid - and that is
+  exactly what this mod's flags are. 139 of ACI's 160 groups carry one, and
+  dropping them meant an imported pack arrived with every chapter unlocked
+  at once: the boss encounter available in the first five minutes and the
+  escalation its author wrote never happening in order. They are namespaced
+  "pack_" so a pack cannot open one of this mod's own story chapters.
+
+  GRAVITY AND AIR OVERRULE THE SPAWN TYPE. A pack routinely tags a group
+  AtmosphericCargoShip and then gates it to MaxGravity 0.1, which means the
+  thin edge of a well - space, for this mod's purposes. Taking the tag at
+  face value put those encounters on the ground. Note that MES writes -1 for
+  "no limit"; read as a ceiling that is what puts an air base in orbit.
+
+  RIVALAI-TYPED GROUPS IMPORT. 45 of the 160 were typed only by
+  RivalAiSpaceSpawn or RivalAiAtmosphericSpawn and were thrown away as "no
+  spawn type this mod recognises".
+
+Reputation gates come across too, onto this mod's own standing, and a pack's
+chance percentages scale the weight instead of being ignored. A rule that
+names a faction the world has not created now gets that faction created, so
+a pack's fleet is somebody's property and can be robbed from somebody.
+
+STILL NOT IMPORTED, and this has not changed: a pack's behaviour,
+manipulation and spawn-condition profiles. The grids come across. The AI
+does not. /hope mes prints the full account of what was ignored.
+
+
+AERODYNAMIC PHYSICS, new in v0.40.0. A SEPARATE FLIGHT MODEL.
+
+BOTH FLIGHT MODELS SHARE ONE ALTITUDE LAW, and did not always.
+
+A velocity write is not a thrust setting. The ordinary model writes a grid's
+velocity every CruiseIntervalSeconds and then leaves it to gravity until the
+next write, so what the grid actually experiences is the written rate minus
+g*dt/2. At the default two seconds that is 9.81 m/s of unaccounted sink, and
+with a 0.25 gain on altitude error it settles about forty metres BELOW the
+altitude it was told to hold - for the entire life of the mod, in every world,
+including worlds with no other mods at all. The write is now biased by exactly
+the velocity gravity will take back, so the average comes out as commanded.
+
+The sag was invisible because it is stable: the grid picks a wrong altitude and
+holds it. What is visible is the bob, g*dt*dt/8 - about 4m at two seconds,
+about 120m at ten. The config warns past 20m rather than letting you find it by
+watching freighters porpoise.
+
+The aerodynamic model had the opposite problem: no altitude term at all. It
+followed a velocity, so it held whatever height it drifted to and could never
+return to the one it was given. It now takes its vertical rate from the same
+Flight.VerticalRate the ordinary model uses, decided on the slow tick where the
+ground raycast already happens.
+
+And wind is horizontal. It was not, and that was the reported bug: a ship with
+no cruise speed still picked up the wind's vertical component, the force model
+faithfully flew it, and the ship rode a one-metre updraft forever instead of
+holding station. Weather pushes traffic about; it does not lift it.
+
+FlightTest simulates both models over minutes of flight under real gravity, at
+every tick interval the config accepts, and checks that they agree with each
+other. /hope selftest probes the same agreement in the live game.
+
+
+Aerodynamic Physics (workshop 571920453) adds drag, lift, wind and reentry
+heat. People run it, and it is the one other mod whose model directly
+contradicts how this one flies things.
+
+WHY THERE IS A CONFLICT AT ALL. This mod's aircraft mostly have no working
+thrusters, so the mod moves them itself by writing their velocity every
+couple of seconds. Writing velocity OVERWRITES whatever the physics engine
+has accumulated since the last write - and that is exactly where drag, lift
+and wind live. Nothing crashes. This mod's traffic just sails on rails
+through an atmosphere that is pushing your own ship around, which is the
+least satisfying kind of incompatibility because nobody can point at it.
+
+THE FIX IS TO FLY WITH FORCES. A force is ADDED to what the world is
+already doing instead of erasing it, so drag, lift and wind all survive and
+the mod's freighters have to push through the weather like everybody else.
+
+WHICH MEANS A SECOND LOOP, and this is the part that makes it a separate
+flight model rather than a setting. A force lasts exactly ONE physics
+frame, while the cruise keeper runs every two seconds. A force applied once
+every 120 frames is not flight, it is a twitch followed by a two-second
+fall. So:
+
+    CruiseTick    every ~2s     decides WHERE - heading, altitude, speed,
+                                whether to turn back
+    AeroFlight    every frame   flies THERE, one correction per physics step
+
+Navigation and autopilot. The slow loop is the one this mod always had.
+
+IT SWITCHES ITSELF ON AND OFF. Whether the aerodynamic model runs is
+decided once, at world load, from what is actually in the save - not from a
+setting you have to remember to change when you subscribe to something. On
+a world without Aerodynamic Physics the fast loop is one boolean test per
+frame and nothing else happens at all.
+
+Detection is belt and braces, because each way on its own is wrong in a
+case that really happens:
+
+    the world variable  Aerodynamic Physics writes its settings into the
+                        save. Needs no handshake and works for a REUPLOADED
+                        copy with a different workshop id.
+    the workshop id     exact, immediate, and wrong the moment somebody
+                        runs a reupload or a local build.
+    the handshake       proof, because it hands over working delegates -
+                        but it can be missed on an unlucky load order.
+
+WIND. When its API answers, traffic drifts with the weather. Not fully -
+two thirds - because a freighter that matched the wind exactly would be a
+balloon, and one that ignored it would be the rails problem in a different
+costume. A gale is capped at the ship's own speed, so weather pushes
+traffic about rather than throwing it. If the API never answers, everything
+else still works and traffic flies in still air.
+
+REENTRY HEAT is not a problem here, and that is measured rather than
+assumed. Aerodynamic Physics starts heating a hull at a speed derived from
+the world's own speed cap - 127 m/s at vanilla settings. The fastest rule
+this mod ships cruises at 78. Nothing burns. If you EDIT a rule above that
+line the config says so on load, with the number.
+
+WHAT IT DOES NOT DO. The mod still holds its aircraft up - they have no
+thrusters, and something has to. That was always a cheat and it still is;
+the difference is that it is now a force the air can push back against
+rather than a velocity that erased the air.
+
+AND IT MEASURES ITSELF, because this cannot be tested without a running
+world and a flight model that fails silently is a sky raining freighters.
+Every cruise tick asks whether each aircraft is actually being flown - near
+its speed, and not on its way into the ground. After 10 consecutive
+failures that encounter is stood down to the ordinary model, keeps flying,
+and /hope traffic says how many that has happened to.
+
+/hope traffic prints which model is running and, under the aerodynamic one,
+BOTH the asked-for and the achieved speed. The gap between them is the
+drag, and it is the only way to see the other mod working on this one's
+traffic.
+
+    AeroPhysicsSupport      true   use the model when that mod is present
+    AeroFollowWind          true   drift with its wind
+    AeroWindCarry           0.66   how much of the wind a course carries
+    AeroGain                1.6    controller stiffness; lower drifts more
+    AeroMaxAcceleration     25.0   ceiling, m/s^2, including holding up
+
+
+BEHAVIOUR, new in v0.37.0, and it applies to everything that moves.
+
+Before it, a rule handed a grid a heading and a speed once, at spawn, and
+nothing ever reconsidered. A freighter flew in a straight line until its
+lifetime ran out. A warden patrol flew in a straight line past the crime it
+was named after. That is not intelligence, it is a starting velocity, and it
+reads as one within about fifteen seconds.
+
+Ships, rovers and people now share ONE decision machine. That is deliberate:
+a freighter running from a gunship, a rover running from the same gunship,
+and a shopkeeper backing away from an armed stranger are the same decision at
+different scales. They differ in what carries it out - a velocity, a set of
+suspension overrides, a walk order - not in the reasoning.
+
+Nine states: idle, travel, patrol, work, investigate, engage, flee, return,
+lying low. The current one is written onto the grid in its [HopelessEnc]
+section, so it survives a restart and /hope whois can say what a hull is
+doing even when the scheduler has forgotten it.
+
+Twenty profiles, each a handful of numbers rather than a script:
+
+    hauler, trader          valuable, unarmed, and aware of it
+    miner, surveyor         busy, distractible, not brave
+    warden, enforcer        comes towards trouble, which is the point
+    escort                  stays near what it guards
+    raider                  hostile to almost everybody
+    smuggler                watching hard, never investigates anything
+    convoy, crawler, runner the same three on wheels
+    storekeeper, worker     stay near the post, back off if it turns nasty
+    guard, soldier, mercenary  armed, with different thresholds
+    civilian, dealer, pilot the rest of a settled world
+
+The questions are asked in order of URGENCY, every tick, in the same order:
+
+  1  am I dying          below its hull threshold, anything runs. Armed
+                         things too - the difference between a warden and a
+                         raider is what they do at FULL health, not whether
+                         either wants to die
+  2  am I being shot at  armed and healthy closes; everything else runs
+  3  is somebody here    armed and hostile closes or holds and watches;
+                         timid backs off; curious goes to look
+  4  nothing happening   back to the job, and a new leg when bored
+
+A state machine written as a switch on the current state answers those in a
+different order depending on what it happens to be doing, which is how you
+get a freighter that will not run because it is busy.
+
+WHAT MAKES SOMETHING HOSTILE, and it is three separate things kept separate
+so the log can say which: your standing with that faction, an outstanding
+warrant when the profile hunts criminals, or simply being a pirate. /hope
+whois prints the reason.
+
+Heat cuts both ways. A warden closes on somebody carrying it. A smuggler
+gets away from them, because heat draws wardens and the smuggler is standing
+next to it. A dealer is not put off at all - heat is the clientele.
+
+Running goes somewhere useful: towards its own faction's nearest station,
+unless that is through whatever it is running from.
+
+BehaviourEnabled false in the config restores the old straight-line
+behaviour exactly, which is the fastest way to tell whether an odd thing a
+grid did came from here.
+
+WHAT IT IS NOT. There is no pathfinding and no combat tactics. It picks a
+state and a heading; holding an altitude, climbing a ridge and driving a
+suspension are the keepers' problems and they already solve them. Keeping
+the decision that small is what makes it testable, and a decision nobody can
+test should not be given a gun - the harness runs 164 checks over it on
+every build, including that no timid profile will close on a player under
+any combination of standing, heat and range.
+
+4.  GROUND VEHICLES AND PERSONNEL
+==============================================================================
+
+New in v0.27.0. Wheels, and the people who watch you use them.
+
+THE FOUR ROVER RULES
+
+    GroundConvoy         9-17 m/s   Haulage      overland freight
+    WardenGroundPatrol  12-22 m/s   Wardens      the law, on a road
+    MiningCrawler        6-12 m/s   Miners       ore, slowly
+    SyndicateRunner     18-28 m/s   Syndicate    contraband, overland
+
+Each is owned, which was the whole point of adding them: a rover you can
+rob is a rover somebody minds you robbing. Nothing special had to be done
+to make that work - crime, contraband, standing and the job board all
+picked them up as soon as they had a faction on them.
+
+HOW THEY MOVE, which is the OPPOSITE of how the aircraft do.
+
+An aircraft has nothing holding it up, so the mod supplies its whole
+motion by re-applying a velocity. A rover is already held up by the
+ground. Overriding its velocity would fight its own suspension - it would
+skate across slopes and flip on the first rock.
+
+So the mod drives it the way a player would: it sets PropulsionOverride on
+the wheels for throttle and SteeringOverride for the turn, and lets
+physics do everything else. The loop is closed on SPEED rather than
+throttle, so a light scout and a loaded ore crawler both do what the rule
+asked instead of whatever their power-to-weight happens to give.
+
+The consequences are worth stating, because they are features:
+
+    - a rover climbs what it can climb and gets stuck on what would stick
+      a real one
+    - it slows in a hard turn, because full power into a 90-degree
+      correction is how a vehicle ends up on its roof
+    - it brakes rather than reverses when it overspeeds downhill
+    - when it has not moved between two updates it is treated as STUCK,
+      turned 50 to 130 degrees, and given another go. Terrain wins
+      sometimes, and a convoy that occasionally takes a new line reads as
+      a convoy rather than as a bug.
+
+And unlike the aircraft: stop the mod and a rover coasts to a halt and
+stays where it is. That is a far softer failure than a falling aeroplane,
+which is why the drive tick runs every 3 seconds where the cruise tick
+runs every 2.
+
+None of the nine vanilla rovers has a remote control - the same problem
+the cargo ships had - so there is no autopilot to borrow. All nine were
+checked for powered suspensions before they went into a rule.
+
+PERSONNEL
+
+10 rules put walking NPCs at their encounters: every station, plus the
+warden patrol and the ore crawler.
+
+Be clear about what the GAME gives us. Vanilla ships exactly two humanoid
+agents, Astronaut and Female_Astronaut, on one behaviour tree. Earlier
+versions of this manual said those agents could not be given a faction.
+That was WRONG, and finding out why changed this whole system - see
+"OUR OWN PEOPLE" below.
+
+What is still true of the VANILLA agents:
+
+    - they run vanilla's behaviour tree, which steers them itself
+    - they are INVULNERABLE, so they cannot be killed
+    - they do NOT survive a reload
+
+The mod re-staffs precisely because of that last one - without it, every
+station in a reloaded world would stand empty for the rest of the save.
+It also replaces anyone a player has shot.
+
+
+THE CROWD, fixed in v0.51.1, and it was a subscriber's screenshot.
+
+"A large number of enemy engineers spawning around him in the first hour."
+Dozens of them, drifting. The author's own log had said so for days: the
+same two sites reporting "staffed: 3 arrived" and "staffed: 2 arrived"
+every thirty seconds, for the whole session.
+
+The re-staffing above asks one question - is this person still on their
+feet? - and it asked it with the game's own IMyCharacter.IsPlayer. That
+property is !IdentityIsNpc(identity), and an identity is only in the NPC
+set if it was created with addToNpcs true. Read the game's IL and
+MySpaceRespawnComponent.CreateNewIdentity passes FALSE, which is the path
+every bot from SpawnBot takes. So a crew member this mod had just spawned
+read back as a PLAYER, and a player is not staff, so the post read as
+empty and the director hired another one. Every thirty seconds. Forever.
+
+Two changes, because one of them is only the fix:
+
+    THE READING. A character this mod spawned is known from the receipt
+    taken at the moment of spawning, not inferred from flags the engine
+    fills in for its own purposes. The same receipt already keeps the mod
+    from greeting its own staff as players.
+
+    THE LIMIT. Hiring is now bounded three ways, so the next wrong reading
+    costs a handful of spawns rather than a world: a site never hires past
+    the crew its rule asks for, never twice for the same post inside
+    PersonnelHireCooldownSeconds, and never more than
+    PersonnelHireBudgetPerCrew times its crew across the whole save. When
+    a site spends its budget, hiring there stops and the log says so in
+    plain words, because a site that has hired twelve people and kept none
+    is a bug report waiting to be written.
+
+A world that already filled up is cleared automatically: surplus crew at
+a site are this mod's own, they are on that site's books, and they are
+removed a few at a time as each site is serviced. /hope staff reports how
+many have been sent home. Bodies are left alone - a corpse is scenery.
+
+Everything BELOW this line is decided by this mod rather than by the game.
+
+
+ROLES, new in v0.29.0
+------------------------------------------------------------------------------
+
+Every member of staff now has a NAME, a ROLE, and a job of work. Fifteen
+roles ship:
+
+    Storekeeper    minds a counter, checks stock, cashes up
+    Quartermaster  counts the stores, argues over a manifest
+    Dockhand       shifts crates, waits on the pad
+    Engineer       under a panel, chasing a fault
+    Medic          in the med bay, doing the rounds
+    Civilian       walking somewhere, standing about
+    Foreman        runs the shift, inspects the face
+    Miner          at the face, hauling ore
+    Prospector     reads a scanner, walks the ridge
+    Pilot          at the helm, walks round the hull
+    Security       on the checkpoint, on patrol
+    Soldier        holds a position, sweeps the perimeter
+    Mercenary      leaning on something, watching the approach
+    Dealer         loitering, meeting somebody, moving on
+    Scavenger      stripping a wreck, sorting salvage
+
+WHO YOU GET is inferred from the faction that owns the encounter, not
+configured per rule - which means a station imported from somebody else's
+content pack gets a sensible crew its author never wrote. Haulage posts
+get storekeepers and dockhands, the mining guild gets a foreman and
+miners, wardens get security and soldiers, the syndicate gets a dealer
+and muscle. The list is ORDERED, so a site staffed by one person gets the
+one that matters.
+
+THEY ARE THE SAME PEOPLE EVERY TIME. Bots die on reload, so a station is
+restaffed on every world load. The crew is planned from a seed derived
+from the encounter's own id, so your local shop is run by the same named
+person across restarts rather than turning over its whole workforce.
+
+
+WHAT ROLES CHANGE
+------------------------------------------------------------------------------
+
+A role that only changed a label would be a costume. Two hooks have real
+teeth, and each is one config flag away from off.
+
+A WITNESS IS NOT A HEAD COUNT (PersonnelRoleWitnesses). Witnesses are now
+weighted by what they are:
+
+    Soldier, Security          2.0    paid to notice
+    Mercenary                  1.8
+    Storekeeper, Quartermaster,
+    Foreman                    1.5
+    Medic, Pilot               1.2
+    Civilian                   1.0    the baseline
+    Miner, Prospector          0.8    busy, and not looking
+    Scavenger                  0.2
+    Dealer                     0.0    did not see anything
+
+The weighted total is what the crime system charges you for, capped at
+Crime.MaxWitnesses as before. The underlying rule is unchanged: an
+offence committed within 120 m of one costs more standing than the same
+offence committed alone, 25% more per weighted witness, up to four. The
+rap sheet remembers the count, so /hope record still says why a theft cost 30
+rather than 15.
+
+So robbing a warden post in front of its guards costs roughly double what
+the same theft costs in front of the same number of civilians - and
+robbing a syndicate post in front of its dealer costs NOTHING, because a
+dealer's whole living depends on nobody asking questions.
+
+Set it to false for the old behaviour, which was a plain head count.
+
+A SHOP NEEDS SOMEBODY BEHIND THE COUNTER (PersonnelStaffedTrading). Kill
+a station's storekeeper and it stops trading until somebody replaces
+them. /hope buy and /hope sell say so by name rather than failing
+blankly.
+
+This is the sharpest thing in the mod and it is softened three ways, on
+purpose:
+
+    - a rule that asks for NO staff is always open, so nothing that
+      worked before this version can break
+    - there is a 120-second grace period after the last trader dies, so a
+      restaff landing a tick late does not shut a counter somebody is
+      standing at
+    - it is one flag away from off
+
+And note who serves the counter at a syndicate post: the DEALER. The
+person you have to keep alive to trade there is the same person who will
+never report you for anything. That pairing is deliberate.
+
+
+OUR OWN PEOPLE, and what v0.30.0 got wrong
+------------------------------------------------------------------------------
+
+v0.30.0 shipped eight bot agents and four behaviour trees of this mod's
+own, and said they made personnel work. THEY DID NOT WORK, and neither did
+any version before them. This section is the correction.
+
+WHAT THE LOG SHOWED. Nothing had ever spawned. Two faults, stacked:
+
+    This mod asked the game for bot definitions using the wrong type id -
+    the abstract base class, which matches nothing. It answered "that agent
+    does not exist" for every agent in the game, vanilla included.
+
+    Underneath that, a worse one. A mod may spawn a bot through exactly one
+    call, MyVisualScriptLogicProvider.SpawnBot, and that call HARDCODES
+    MyObjectBuilder_AnimalBot when it looks the definition up. It can
+    create wolves and spiders and nothing else. Not humanoid bots, and not
+    the vanilla Astronaut either, which is itself a humanoid and therefore
+    unspawnable by any mod. The humanoid-capable call lives in
+    Sandbox.Game.AI, which is not on the mod whitelist.
+
+So personnel could not have worked, and the manual claimed they did.
+
+THE FIX: personnel are now ANIMAL BOTS WITH HUMAN MODELS. That reads as
+wrong and it is forced - it is the only kind of bot a mod can create.
+
+    Data/HopelessBots.sbc         eight agents, MyObjectBuilder_AnimalBot
+    Data/HopelessBehaviors.sbc    four trees, wolf action vocabulary
+
+Still additions, never overrides: vanilla Astronaut, the wolves and the
+spiders are untouched, so every other mod that spawns them keeps working.
+
+WHAT THE TYPE CHANGE COSTS
+
+    No sitting in cockpits. A pilot stands by its ship instead of boarding
+    it. SitInSeat is an astronaut action with no animal equivalent.
+    No greeting a player, and no working at a console. Same reason.
+
+WHAT IT UNEXPECTEDLY BUYS
+
+    GUARDS CAN FIGHT AT ALL. Attack lives in the WOLF actions class, and
+    the humanoid one has no attack at all. Being forced off humanoids is
+    what gave the trees any attack verb in the first place. Be exact about
+    what it is, though: the wolf's Attack is a LUNGE. It closes and it
+    strikes. It does not fire anything, and no amount of editing the tree
+    makes it. Guns are v0.38.0 and they are driven from outside the tree
+    entirely - see NPCs THAT SHOOT BACK below.
+
+    THEY CAN BE KILLED. The vanilla astronaut has Invulnerable set true,
+    which silently defeated staffed trading: you cannot kill a shopkeeper
+    who cannot be killed. Ours have it false.
+
+    THEY WEAR THE COLOURS. JoinSpawnerFaction and UseFactionColor, so a
+    Warden post and a Syndicate post stop looking identical.
+
+THE FOUR TREES
+
+    Keeper   stands its post. Storekeepers, quartermasters, dealers,
+             medics - the people whose job is a place.
+    Worker   wanders the site on the game's own navmesh. Dockhands,
+             engineers, miners, civilians.
+    Guard    patrols, acquires, closes and strikes. The gun on top of
+             that is driven by the mod, not by the tree.
+    Pilot    stays close to its ship.
+
+HOW MUCH OF THIS IS PROVEN. The trees are checked against the action
+vocabulary compiled into YOUR copy of the game by Tools/btverify.py -
+every action name, parameter type and parameter count - and that tool
+passes clean over Keen's own AIBehavior.sbc, which is how it earned any
+trust. The spawn path was traced through the game's own disassembly.
+
+NOT PROVEN: whether a human model on an animal bot animates acceptably.
+That cannot be read out of a binary. It is the one thing here that has to
+be looked at.
+
+THE OLD WALKING KEEPER, which pushed movement input at characters from
+outside the game loop, is still present and still switchable with
+PersonnelWalk. With bots that run our own trees it should have nothing to
+do, and it is kept only as a fallback.
+
+SETTINGS, at the top level of the config:
+
+    PersonnelEnabled         true    staff sites at all. false = nobody is
+                                    hired anywhere; crew already standing
+                                    about are left alone
+    PersonnelWalk            true    try to walk them between posts
+    PersonnelTickSeconds        4    how often the staff keeper runs
+    PersonnelArriveMetres     2.5    close enough to count as arrived
+    PersonnelStallTicks         5    no-progress ticks before giving up
+    PersonnelRoleWitnesses   true    weight witnesses by role
+    PersonnelStaffedTrading  true    a shop needs somebody at the counter
+    PersonnelTradeGraceSeconds 120   before an unattended counter shuts
+    PersonnelSeatPilots      true    put pilots in cockpits
+    PersonnelPlanning        true    plan work instead of cycling tasks
+    PersonnelMemorySeconds    240    how long a finished job stays done
+    PersonnelRestockShare     1.0    how much a shift counts as restocking
+    PersonnelStaffRange     20000    metres past which a site is not restaffed
+    PersonnelHireCooldownSeconds 120 least seconds between two attempts to
+                                    fill the same post
+    PersonnelHireBudgetPerCrew   4   how many people one site may EVER hire,
+                                     as a multiple of its crew. 0 = no limit
+    PersonnelSiteRadius        500   metres within which crew count as being
+                                     at their site
+    RegionalPriceSpread      0.15    how far a region's prices may drift
+    RegionCellMetres       500000    size of a deep-space market
+    RegionPlanetReach         3.0    planet radii that count as its market
+    AeroPhysicsSupport       true    fly with forces under Aerodynamic Physics
+    ProvisionSpawns          true    spawned grids arrive fuelled and owned
+    RoleEquipmentCheck       true    a role's hulls must suit the role
+    NpcCombatEnabled         true    armed roles draw and use weapons
+    NpcTargetNeutrals       false    let spawned ships' turrets fire on
+                                    players at neutral standing. Pirates
+                                    ignore this and always will
+    NpcWeaponDamageMultiplier 0.6    scales the ammunition's own damage
+    SiteNames                true    stations get generated names
+
+    /hope traffic       lists what is driving, what is stuck, and how many
+                        people are out to see it
+    /hope staff         the crew of every staffed site in the world, what
+                        each one is doing, and who is currently shooting
+    /hope word          what the people near you are saying
+
+
+PLANNED WORK, new in v0.39.0.
+
+What was here before: TaskIndex = (TaskIndex + 1) % Tasks.Length. A round
+robin. It is convincing for about ten minutes, because it is the same ten
+minutes every time and nothing you do changes it. A storekeeper whose
+shelves you have just emptied goes on cashing up.
+
+Personnel now PLAN. Give an agent goals with weights and actions with
+preconditions and effects, and it searches for a route between them -
+goal-oriented action planning, the design Jeff Orkin used in F.E.A.R.
+
+The storekeeper is the whole argument, and these are the mod's real plans
+rather than an illustration:
+
+    shelf full    WalkToCounter -> MindCounter
+    shelf empty   LoadStock -> WalkToCounter -> StockShelf -> MindCounter
+
+Nobody wrote "if the shelf is low then go and fetch stock". Fetching is
+simply the only action whose effects reach the goal of serving. Empty a
+station's shelves and its keeper starts making supply runs, because that
+is now the cheapest way for them to get what they want.
+
+FIVE FAMILIES, not fifteen roles, grouped the way the bot agents already
+are: keeper, worker, guard, pilot, miner, medic. A quartermaster and a
+storekeeper want the same things in a different order, and fifteen
+near-identical action lists is fifteen places for them to drift apart.
+
+WHAT THE PLANNER READS. Deliberately small, and every key is something a
+PLAYER can change - a planner reacting only to state you cannot touch is
+an expensive way to shuffle labels:
+
+    stock         how full the station's shelves are
+    player_here   somebody is within 120 m
+    threat        that somebody is armed, or wanted
+    hurt          a member of staff is below three quarters health
+    at_post       whether this person is already where they were going
+
+AND WHAT THEY REMEMBER. Those five are OBSERVED. The other six that the
+actions themselves set - carrying, served, checked, tended, secure, safe -
+are things a person did, and until 2026-09-13 nothing recorded them.
+
+That was not a small gap, and every build before then had it. Six keys
+false on every replan meant no goal was ever satisfied, so the search
+returned the cheapest route to the cheapest goal, and then returned it
+again, and again, for as long as the world stayed open. It scores a plan
+at weight / (1 + cost), so a trivial goal beats a real one on cost alone:
+a storekeeper's "balance" at 1.0/(1+6) outscored "serve" at 3.0/(1+34).
+
+In play that meant a keeper at an empty counter cashed up forever and
+never restocked, and a miner checked the drill forever off post, ran the
+shift forever on it, and never cut ore in either. The search was working
+correctly the whole time. The world had amnesia.
+
+A finished action's effects are now facts for PersonnelMemorySeconds, four
+minutes by default, read back out of the action's own definition so there
+is no second copy to drift. Two things memory may never do: overwrite
+something the mod OBSERVED - a keeper who stocked the shelf and has since
+sold it empty is looking at an empty shelf - and last forever, because
+maintenance is periodic and a flag that never decayed would only move the
+livelock to whichever job had not yet been done once.
+
+Set it to 0 to switch remembering off and get the old behaviour back.
+
+AND THE WORK NOW COUNTS. Station stock has driven the planner since the
+planner existed - empty a shelf and its keeper produces a supply run, with
+nobody having written a rule that says so. What did not exist until
+2026-09-15 was the other direction: StockShelf set the planner's own stock
+key and wrote nothing anywhere, so a shelf refilled on its timer whether or
+not a single person had touched it, and a keeper could work a counter all
+day while the shop restocked exactly as fast as one standing empty.
+
+A finished shift now pays into the station it happened at, worth its own
+length at THAT SHOP'S restock rate - a slow line stays slow and a fast one
+stays fast, so the crew change when goods arrive and never what the author
+said a place sells. Which jobs pay is read off the action itself: anything
+whose effects raise the stock key, which today is the keeper stocking a
+shelf and the miner hauling ore, and tomorrow is whatever else is written
+that way. PersonnelRestockShare scales it and 0 turns it off.
+
+The ambient rate is untouched, and has to be. Crew only exist where the
+game has streamed them in, so a station nobody is near has nobody to do the
+work - if stocking were the only way goods ever arrived, every shop in the
+world would be empty except the one being looked at.
+
+WHY IT IS WORTH FLYING ANYWHERE
+
+Until 2026-09-15 it was not. A price was the line's own elasticity curve and
+how much of it was left, and nothing else, so two stations running the same
+profile with the same stock quoted the same number at opposite ends of the
+system. There was no arbitrage anywhere in this mod: nowhere to buy low,
+nowhere to sell high, and no reason to carry a cargo past the nearest shop.
+A trade network where every node prices identically is a row of vending
+machines.
+
+Every station now belongs to a MARKET, and every market has its own opinion
+of every item. A planet and everything in orbit around it is one market -
+that is what RegionPlanetReach measures, in planet radii, so a station over
+a gas giant and one over a moon are not forced together by a flat distance
+that suits neither. Deep space is cut into cubes RegionCellMetres across, so
+an asteroid cluster and its traffic share a market without joining the next
+system along.
+
+Prices drift up to RegionalPriceSpread either way, fifteen per cent by
+default. That sounds small and is not, because it stacks with the elasticity
+curve: a well-stocked cheap market against a stripped dear one is a wide
+gap. Per ITEM as well as per market, which is the half that matters - a
+place that is uniformly expensive is a place you avoid, and that removes a
+destination rather than adding one. A place cheap in ore and dear in
+components, near one that is the reverse, is a route.
+
+It is fixed for the life of the world, drawn from a seed stored in the save.
+Somewhere you found cheap ore has cheap ore tomorrow, a reload does not
+reshuffle the map, and a bug report comes back with a world where the
+numbers are what they were.
+
+/hope market says which way each line leans in plain words, because a price
+on its own is only a bargain next to a price somewhere else and nobody is
+holding two screens side by side.
+
+Set RegionalPriceSpread to 0 for flat prices everywhere, which is exactly
+how every build before this one behaved.
+
+THREAT IS LOAD-BEARING. An unarmed dockhand does not stack crates in the
+open while an armed stranger walks the pad - every ordinary job requires
+the threat flag DOWN, and the only thing they can do while it is up is get
+out of the way. A storekeeper stops counting the takings and stands at the
+counter watching you instead.
+
+That is worth spelling out because the first version of it was WRONG. Only
+the tea break was gated on threat, so an armed arrival changed nothing at
+all, and the test that caught it asked the one question worth asking about
+any state key: does setting it change the plan? It did not. A key nothing
+consumes is a lie in the config.
+
+WHERE A TASK HAPPENS rides on the action itself, as two ordinary state
+keys, so an action can never stand somewhere its author did not write down
+and there is no second table to drift.
+
+IT FALLS BACK. A planner that finds nothing drops through to the old task
+cycle. That is not padding - the failure mode of a search is "no plan",
+and the failure mode of a person with no plan must not be paralysis.
+PersonnelPlanning false restores the round robin exactly.
+
+ANIMATIONS come with the action rather than from a table beside it. An
+unknown trigger is ignored by the game, so a world whose animation set
+differs simply shows nothing; the person still goes to the right place and
+does the right job, they just do not mime it.
+
+
+WHAT THE WORLD IS CALLED, also new in v0.39.0.
+
+Stations had no names. They had RULE names - "TradeOutpost", "MiningStation"
+- which is a thing a config file calls something, not a thing a player calls
+somewhere.
+
+They are named now, from a Tracery-style grammar that lives in the CONFIG
+rather than in code, because that was the whole point of writing an expander
+instead of a string table: renaming the frontier should not need a compiler.
+
+    stationName    Cold Anchorage, Depot IX, Hale Crossing
+    minerName      Deeprock Cut, Slag Workings, Osei Seam
+    wardenName     Standing Watch, Iron Picket
+    syndicateName  the Ledger, Blind Corner, Thin Arrangement
+    rumour         one line of frontier gossip
+
+The faction picks the register. A warden picket and a syndicate back room
+should not sound like the same business.
+
+NAMES ARE STABLE. Every draw is seeded from the encounter's own id and the
+result is SAVED, not regenerated - a name is how you refer to a place to
+somebody else, so it has to be the same name tomorrow. Regenerating from
+the seed would work right up until you edited the grammar, at which point
+every station in your world would silently rename itself.
+
+Only stations are named. A freighter that will be gone in six minutes has
+nothing you would say its name about, and naming everything would make the
+names worthless by making them ordinary.
+
+/hope word is the rumours. Staff have had names, roles and a witness
+weight since v0.27.0 and have said nothing at all, which is fine right up
+until you notice that the most detailed part of the world is also the most
+silent part of it. Each person keeps one line while you are standing there
+rather than reshuffling every time you ask, and none of it is true - it is
+what people say. Edit the Grammar section and it is what YOUR people say.
+
+A broken grammar is caught on load and reported, not printed at a player.
+A typo leaves that site falling back to its rule name.
+
+
+
+NPCs THAT SHOOT BACK, new in v0.38.0.
+
+Space Engineers gives a modder a bot that walks and a bot that lunges. It
+does not give one that shoots, and this is not an oversight anybody can
+configure around: the handheld weapon code is driven by the LOCAL
+CONTROLLER, the player holding the mouse, and a spawned bot has no
+controller, so the ordinary firing path is wired to nothing at all. The
+only attack verb in the behaviour tree vocabulary is the wolf's claw.
+
+Every mod that has solved this has solved it the same way, and this build
+follows the one that has been in the field longest - AiEnabled, by jturp,
+workshop 2596208372, whose source was read before a line of this was
+written rather than reasoned about from the API surface.
+
+THE TWO HALVES
+
+  EQUIP a real weapon. IMyCharacter implements the game's own
+  IMyControllableEntity, which has CanSwitchToWeapon and SwitchToWeapon.
+  That is exactly what your weapon wheel calls. So the character genuinely
+  holds a rifle: real muzzle, real animations, real ammunition counted out
+  of their own inventory.
+
+  DO NOT ASK THE GUN TO FIRE. Drive the shot instead. The mod picks the
+  moment, the direction and the spread, traces the line, and applies the
+  damage the game's OWN ammunition definition specifies.
+
+That second half surprises people, so it is worth stating plainly: the
+bullets are ours. What you see, hear and take is vanilla.
+
+WHO CARRIES WHAT
+
+    guard       pistol, 2 mags     90 m   mediocre, and meant to be
+    soldier     rifle, 4 mags     260 m   the profile that should worry you
+    mercenary   rifle, 4 mags     200 m   sprays, equipped better
+    pilot       pistol, 1 mag      60 m   dragged out of the seat
+    dealer      pistol, 2 mags     70 m   draws late, shoots close
+
+Dockhands, engineers, medics, foremen, miners, prospectors, quartermasters,
+storekeepers, scavengers and civilians carry NOTHING. That is deliberate.
+Arming everyone turns every station into a firefight, which is the exact
+failure that makes an encounter mod unplayable.
+
+HOW IT FEELS, and each of these is a decision rather than a side effect:
+
+  The weapon is drawn LATE - on entering a fight, not at spawn - and put
+  away afterwards. A station full of people already holding rifles reads as
+  a war zone before anything has happened.
+
+  Accuracy degrades with range and with movement, and every profile has a
+  sweet spot inside which it does NOT keep tightening. An NPC that cannot
+  miss at five metres is a death sentence for walking round a corner.
+
+  Fire comes in bursts with real pauses. Continuous fire from a rifle reads
+  as a turret, and turrets are not frightening.
+
+  Ammunition runs out. Magazines come from their own inventory, so a
+  firefight ENDS, and a body can be looted for whatever is left.
+
+  Damage defaults to 0.6 of what the ammunition normally does. An NPC does
+  not have to peek, cannot be flanked by surprise and never runs out of
+  patience; matching your damage on top of that is not difficulty, it is
+  arithmetic. NpcWeaponDamageMultiplier raises it if you want a fight.
+
+  Nobody fires through a wall, and nobody forgets you the instant you step
+  behind one. Break line of sight and you are held for a few seconds - long
+  enough that cover is cover rather than a toggle.
+
+MULTIPLAYER. Damage is applied server-side; tracers and gunshots are drawn
+client-side. On a dedicated server nobody is at the keyboard, so each round
+is broadcast to clients within 900 m purely so it is SEEN. Without that a
+player under fire loses health with nothing visible or audible happening.
+The packet carries no authority - a dropped one is a bullet you did not
+see, never a bullet that did not land.
+
+WHAT THIS IS NOT. There are no combat tactics: nobody takes cover, flanks,
+suppresses or retreats to a better position. They aim, they shoot, and they
+run when their health is low, which is the same rule every other profile in
+the mod follows. And the bullets are hitscan rather than travelling
+projectiles - inside 260 m the flight time is under a tenth of a second, so
+the honest cost is that these rounds cannot be dodged in flight, because
+they have none.
+
+NpcCombatEnabled false leaves everybody unarmed exactly as they were before
+v0.38.0.
+
+
+WHO SHOOTS YOU, AND WHY - corrected in v0.51.1, from a report that read
+"NPCs are attacking players at 0 rep; they should only attack with
+negative rep". They were, and it was two separate faults.
+
+    THE PEOPLE. Each armed role has a standing at or below which it treats
+    you as an enemy: the wardens at -400, an enforcer at -200, a station
+    guard at -300, a soldier at -100, everybody else at -500. The
+    mercenary's was ZERO - and zero is the standing this mod starts every
+    player on with its own factions, so every mercenary on a syndicate
+    station opened fire on a customer who had done nothing. That threshold
+    is now -100, and, more to the point, standing of zero or better can no
+    longer make you a target at all, whatever a role's threshold says.
+
+    THE TURRETS. Several of the game's own prefabs carry TargetNeutrals
+    TRUE on their turrets - C30_Military_Escort has three. That is right
+    for Keen, which spawns those hulls as hostiles; it is wrong here,
+    where the same hull is a warden patrol belonging to a faction you can
+    trade with. Every ship this mod spawns now has its turrets set to fire
+    on ENEMIES ONLY as it arrives, and the log says how many were changed.
+    NpcTargetNeutrals true leaves the prefab's own setting alone. Ships
+    already flying in a world that loaded an older build are swept once
+    on the first tick, so the fix reaches them too rather than only
+    whatever spawns next.
+
+TWO THINGS STILL SHOOT YOU AT NEUTRAL STANDING, both on purpose:
+
+    PIRATES. SPRT is hostile to everything in the game's own faction data.
+    A pirate that waits for you to earn a bad name is not a pirate.
+
+    A WARRANT. Heat is something you DID. Cross the threshold and the
+    wardens come at any standing - that is the whole crime system, and
+    /hope record tells you when it applies to you.
+
+5.  THE ECONOMY
+==============================================================================
+
+89 goods with prices, 7 station rules, 5 station profiles.
+
+WHERE THE PRICES COME FROM. Not from a table somebody typed. The mod reads
+the world's own refinery yields and assembler recipes at load, and builds
+the price of a thing out of the price of what goes into it. Ore into
+ingots into components. That is why refining is worth doing rather than a
+step on the way to building something, and why a mod that changes a recipe
+changes the price without anyone editing anything.
+
+Prices are compressed on a 0.75 exponent so the range from iron ore to a
+finished elite tool is spendable rather than absurd. All recipe arithmetic
+happens in uncompressed space, because compression is not linear and doing
+the sums in compressed space once made iron ore worth more than platinum.
+
+THE FIVE PROFILES, each a list of what a kind of station buys and sells:
+
+    TradeOutpost     61 lines   general goods, both directions
+    MiningStation    67 lines   buys ore, sells what refines out of it
+    MilitaryDepot    56 lines   ammunition, armour, tools
+    Industrial       39 lines   buys ingots, sells components
+    BlackMarket     100 lines   buys anything, including what you stole
+
+STOCK IS VIRTUAL until the moment of sale. A station's shelf lives in a
+file, not in containers, and becomes real cargo in real containers only
+when you buy it. This is deliberate: containers full of goods nobody has
+bought are a physics and save-size cost for nothing, and a shelf that can
+be ground off the wall is not a shelf.
+
+Stations restock over time. A war on a faction's supply line raises what
+they charge and slows what they restock - the multipliers are 1.45 and 0.55
+by default, both in the config.
+
+TRADING. Stand inside a station, within 150 m of it, and:
+
+    /hope market                what is on offer, everywhere, with ranges
+    /hope shelf [station]       one station's whole board
+    /hope buy Ingot/Iron 200
+    /hope sell Ore/Cobalt 500
+
+Your standing with the owning faction moves the price you are quoted, in
+both directions - worse prices when they dislike you, and eventually no
+service at all.
+
+STATIONS THE MOD DID NOT BUILD. With StockAllStores on, any store block
+within StoreScanRadius of a player is registered and stocked, so a vanilla
+economy station or an abandoned outpost joins the same economy instead of
+sitting outside it.
+
+WHAT THIS WILL NEVER DO, as of v0.37.0, is touch a grid a player owns. That
+check did not exist, and the consequence was not cosmetic. A store block on
+your own base, inside the scan radius - which is where you tend to be - was
+adopted as an NPC station, and publishing its catalogue then deleted every
+offer you had configured, renamed the block, overwrote its CustomData and
+rewrote every LCD on the grid. Every economy tick.
+
+Three things changed, and each is a separate guard:
+
+  A grid with any player among its owners is skipped. An UNOWNED grid is
+  still adopted - a derelict outpost is exactly the thing this is for - and
+  when ownership cannot be read at all the grid is skipped rather than
+  taken, because the cost of guessing wrong runs one way only.
+
+  On a station the mod did not spawn, vanilla store offers are left alone
+  and the block keeps its name. Clearing offers is still right on our own
+  prefabs, where they would sell for credits beside a catalogue priced in
+  HOPE, but that was never a licence to do it to somebody else's block.
+
+  CustomData is MERGED, not assigned. The catalogue goes inside a delimited
+  [HopelessEnc] section using the same merge that writes grid orders, so a
+  sorter script's config above it survives byte for byte and removing the
+  section gives the text back exactly.
+
+  LCDs on a station the mod did not spawn are left alone unless the panel
+  volunteers by having [HOPE] in its name. On our own stations every panel
+  is ours and still gets the board.
+
+If you want your own shop inside this economy, /hope shop does that, and
+choosing it stays yours to do.
+
+
+
+6.  HOPECOIN
+==============================================================================
+
+    /hope hopecoin
+
+That command is the tutorial, written for a player who has just loaded in.
+This section is the reference.
+
+HOW YOU ARE MEANT TO FIND OUT THIS EXISTS. Honestly, for a long time you
+were not. The currency was documented here, in README.txt and on the
+workshop page, and mentioned nowhere a player actually looks - so a world
+could run for hours and read as nothing but the occasional passing ship.
+Three things now say it out loud:
+
+    a one-line greeting, ONCE per player, the first time they are in a
+    settled world. Never repeated: it is remembered across reloads, and
+    GreetNewPlayers turns it off for a server that briefs its own people.
+
+    /hope help leads with it, and groups the other commands by what they
+    are for instead of printing fifty-eight names in one line.
+
+    /hope hopecoin is the walkthrough, and start and howto both reach it.
+
+A currency you mine. Ticker HOPE. Capped at 105,000 coins, ever.
+
+ISSUANCE. Every 5 minutes the mod issues a reward and splits it between
+everyone running a rig, weighted by real power draw. The base reward is 25
+coins and it HALVES every 2,100 coins issued, so the fourth era pays about
+3 coins where the first paid 25.
+
+RIGS. /hope rig registers the grid you are standing on. It must draw at
+least 0.05 MW. No single rig may take more than 50% of an issuance, so one
+enormous reactor does not own the economy. A rig that goes dark has an hour
+of grace before it stops counting.
+
+    /hope rig           register this grid
+    /hope unrig         stop
+    /hope rigs [all]    yours, their power, their share
+    /hope supply        issuance, which halving era, chain health
+
+THE LEDGER. Every transaction - issuance, purchase, sale, transfer, fine,
+bribe - is appended to a hash-chained ledger. Each entry carries a hash of
+the one before it, so altering a past entry breaks every entry after it.
+
+    /hope ledger 20     the last 20, and whether the chain verifies
+    /hope audit         verify, and print the fingerprint
+
+This is not decoration. The self test tampers with a probe ledger on load
+and fails if the tampering is NOT detected.
+
+CAN THE LEDGER BE CHEATED? Asked directly, so answered directly, in three
+parts, because the honest answer is different for each.
+
+  FORGING IT FROM OUTSIDE THE GAME: no longer practical, as of v0.37.0.
+
+  The chain used to be hashed with FNV-1a, which is not cryptographic and
+  never claimed to be. It caught corruption and it caught a careless edit,
+  and it did not catch a deliberate one: the algorithm is public, so anyone
+  could change a balance, recompute every hash after it, and hand back a
+  ledger that reported itself perfectly sound.
+
+  It is now HMAC-SHA-256, keyed with a secret generated per world. SHA-256
+  is written out by hand in the mod, because the game's script whitelist has
+  no cryptography on it and there is nothing to call - and it is checked
+  against the published NIST vectors and RFC 4231 by the test harness on
+  every build, because a hash function nobody verified is worse than none at
+  all. It looks like security and is not.
+
+  CHEATING FROM A GAME CLIENT: no, and this part never depended on hashing.
+  The mod's network packets carry no sender field. Identity comes from the
+  transport layer, server-side, so a client cannot claim to be somebody
+  else, and every amount is recomputed by the server rather than accepted
+  from a client. Transfers are additionally bounded and rate limited, which
+  is about the ledger being a file that gets written, not about the
+  economics.
+
+  THE PERSON WHO OWNS THE SERVER: no, and no arrangement of cryptography
+  will change that. The save is on their disk. The key has to be on their
+  disk too, because the server has to read it. They can rewrite the entire
+  history, re-key it, and the ledger will verify. Anyone who tells you
+  otherwise about any mod is selling something.
+
+  What DOES constrain them is publication, and it is the only thing that
+  does. /hope audit prints a short fingerprint of the chain. Post it
+  somewhere with a date - Discord, a forum, a screenshot. Rewriting history
+  produces a different fingerprint, and anybody holding the old one can see
+  it. That is the mechanism real ledgers use, and it works exactly as well
+  as the number is public and no better.
+
+EXPLOITS THAT WERE OPEN, and are now closed. These mattered more than the
+cryptography, because they needed no tools at all:
+
+  FREE POWER. Rig earnings are a share of power on the network, and the
+  measurement summed every power producer's output. A battery is a power
+  producer. Two batteries wired to each other - one discharging, one
+  recharging - report a large, steady, entirely fictional output forever,
+  consume nothing, and cost a handful of components. That minted currency at
+  the full rate of the loop. Batteries are now counted NET: output minus
+  input. A recirculating pair nets to zero. A battery genuinely carrying a
+  base overnight still counts for what it carries.
+
+  MULTIPLYING THE CAP. MaxRigShare limited how much of one payout a rig
+  could take, and it was applied per RIG. So: grind one rig into six,
+  register all six, take six times the ceiling. Same blocks, same reactors,
+  same power, one afternoon with a grinder, and it scaled as far as you
+  cared to keep splitting. The cap is now per OWNER - an owner's rigs are
+  summed, the ceiling applied to the total, and the result shared back
+  across their rigs. Splitting a rig now changes nothing whatsoever, which
+  is the correct answer, because splitting a grid does not make more power.
+
+  ARITHMETIC. A transfer large enough to overflow a 64-bit balance wrapped
+  it negative. Amounts are bounded at both ends now, and a transfer that
+  would overflow the payee is refused rather than performed.
+
+SPENDING. /hope send <player> <amount> pays another player directly, within
+2,500 m. A 1% transaction fee applies. New players start with 25 coins.
+
+WHAT HAS AND HAS NOT BEEN PROVEN. The arithmetic, the halving schedule and
+the hash chain are covered by an automated harness that runs on every
+change, and the chain's tamper detection is re-checked in the game itself
+by the currency.ledger self-test probe.
+
+What has NOT happened is a long session with real players mining, trading
+and paying each other. The currency is the purest part of this mod - it is
+arithmetic and a hash chain, with less game surface to lie to us than
+anything else here - but harness-green and played are different claims,
+and this manual will not blur them.
+
+SETTINGS, under <Currency> in the config:
+
+    Ticker                  HOPE    what it is called
+    MaxSupplyCoins        105000    the cap, ever
+    BaseRewardCoins           25    per issuance, before halving
+    HalvingInterval         2100    coins issued per halving
+    StartingGrantCoins        25    what a new player is given
+
+and at the top level:
+
+    GreetNewPlayers         true    tell a player once that this exists
+    GreetDelaySeconds         45    how long to wait before doing so
+
+
+
+7.  CRIME, HEAT AND STANDING
+==============================================================================
+
+The part that follows you home.
+
+ATTACKING A FREIGHTER IS NOT A CRIME. Shooting at a ship is a fight, and
+the mod has no opinion about fights. What it has an opinion about is TAKING
+things, and there are four separate offences:
+
+    Vandalism      -8   grinding a block off a grid you do not own
+    Theft         -15   moving cargo out of somebody's hold into yours
+    Smuggling     -25   carrying stolen goods while they are still hot
+    Fencing       -20   selling them to the syndicate
+
+They STACK. Grinding your way into a hauler, emptying it and fencing the
+contents is three offences against the same faction, not one.
+
+WHO YOU WRONGED. Standing is per-faction. Robbing Consolidated Haulage does
+nothing to your relationship with the Mining Guild, except insofar as the
+world is small. Fencing is the interesting one: the seller loses standing
+with the victim, and GAINS it with the syndicate, who were the accomplice.
+
+CONTRABAND COOLS. Stolen goods are hot for an hour, tracked per lot. Sell
+them to an honest station while they are hot and they are refused. Carry
+them past a warden and you are smuggling. Wait it out and they become
+ordinary cargo. /hope record shows every lot you are holding and how long
+each has left.
+
+HEAT is the running total of what you have done recently, over a 40-minute
+window. Cross 40 and the Wardens are dispatched - up to three at a time,
+arriving from a random direction within a few kilometres of you.
+
+DEATH DOES NOT CLEAR ANY OF IT. Death in Space Engineers is a respawn, and
+respawning is not an escape. Heat decays with time, not with dying.
+
+    /hope record        rap sheet, hot lots, standing with each faction
+    /hope bribe         pay off whoever is currently chasing you
+
+THE SIDE OF THIS THAT IS NOT TESTED: the crime loop passes its harness, and
+the harness is thorough - it caught a bug where fencing docked the
+syndicate's own standing. But it has had far more automated testing than
+human testing. If you rob a freighter and no warden comes, that is exactly
+the report this beta needs.
+
+
+
+8.  JOBS, LICENCES AND MEMBERSHIP
+==============================================================================
+
+And the way back.
+
+    HTCU   Consolidated Haulage      owns the outposts, runs the convoys
+    HMGD   Deeprock Mining Guild     digs, refines, sells
+    HWDN   Warden Contracts          enforcement on retainer
+    HSYN   Frontier Syndicate        buys anything, pays less
+                                     at war with the other three
+
+JOBS. Legal work, posted by the factions and refreshed over time.
+
+    Haul      move cargo from one station to another
+    Raid      hit somebody they are at war with
+    Smuggle   the syndicate's version, paying 2.2x and costing standing
+
+    /hope jobs          what is on offer
+    /hope take <#>      claim one
+    /hope record        what you have outstanding
+
+Completing a legal job for a faction raises your standing with them. This
+is the intended route back from a rap sheet: work it off.
+
+BUYING IT BACK. If you would rather not:
+
+    /hope licence <faction>     900 coins, standing outright
+    /hope fine <faction> <n>    6 coins per point
+    /hope franchise <faction>  2500 coins, puts your shop on their network
+
+RANK. Standing has thresholds, and passing them changes what a faction will
+do for you: prices, whether they serve you at all, and eventually an
+invitation to join. /hope join <faction> accepts one.
+
+NOT TESTED IN A REAL SESSION: membership invites. The join path uses an API
+that has not been exercised much against factions a mod created rather than
+the game. If it fails it will fail loudly, in the log.
+
+
+
+9.  PLAYER SHOPS
+==============================================================================
+
+    /hope shop
+
+Turns the grid you are standing on into a trading post. Other players
+within 2,500 m can see it and trade with it, and what they buy comes out of
+your actual containers.
+
+    /hope shop                       open this grid
+    /hope closeshop                  close it
+    /hope list <item> <price>        offer something from your crates
+    /hope want <item> <price> <qty>  buy something into them
+    /hope unlist <item>              stop trading it
+    /hope shops                      other people's shops, and how far
+    /hope shopbuy / shopsell         trade with the one you are at
+
+A franchise (see section 7) puts your shop on a faction's network, which
+makes it visible further out.
+
+STOCK IT FROM THE STORE BLOCK, new in v0.37.0, and you can stop typing item
+names.
+
+The problem with /hope list is not the command, it is the argument.
+"/hope list Ingot/Cobalt 250" requires knowing that cobalt ingots are
+called Ingot/Cobalt - a string the game does not display anywhere a player
+would look. A store block already has an item picker and a price field
+built for exactly this.
+
+So put a store block on your shop grid and set your offers up in its own
+store screen. The mod reads them and turns them into listings, using the
+price you typed as the price in Hopecoin.
+
+  Nothing is converted. The number you type becomes the same number in
+  HOPE. There is no exchange rate between credits and Hopecoin, and
+  inventing one would be the first lie in a system built on not having any.
+
+  Your own typed listings win. A price set with /hope list is never
+  overwritten by an offer on the block, because somebody who typed it meant
+  it. Mirroring only adds things that are not already listed.
+
+  Your offers are left where they are. The mod reads them; it does not
+  delete or rewrite them.
+
+THE COUNTER IN THE TERMINAL, also v0.37.0, is the other half. Open any
+store block that belongs to a shop or a station and its terminal has a
+HOPECOIN section: what is on the counter with prices, a quantity slider,
+and Buy and Sell.
+
+It is worth knowing how little is happening there, because a UI that spends
+money usually deserves suspicion:
+
+  It reads what is already on the block. The catalogue lives in the block's
+  CustomData and the game replicates that to clients by itself, so a client
+  has the prices the moment it has the block. There is no request, no
+  response, and nothing to wait for when the panel opens.
+
+  A button types a command. It builds the exact string you could have typed
+  and submits it the same way chat does. The server re-checks it against
+  the real stock and the real wallet.
+
+  So it cannot lie profitably. A client that edited its own CustomData
+  would get a wrong-looking price list, press Buy, and be charged what the
+  station actually charges. The panel is a display, never an authority.
+
+The counter appears only on blocks that carry a catalogue, so an ordinary
+store block on an ordinary grid is unchanged.
+
+
+
+10. MOVING PHYSICAL CARGO
+==============================================================================
+
+The question this answers: if NPC stock is virtual, how does anything end
+up in my base?
+
+WHEN YOU BUY, the goods are spawned as real items. Where they go depends on
+what is in reach:
+
+    1.  a container on your grid tagged [HOPE], if one is within 150 m
+    2.  otherwise your ship's cargo
+    3.  otherwise your suit
+
+TAG A CONTAINER. Rename any cargo container to include [HOPE] in its name.
+That container becomes the mod's counter on your grid: purchases arrive
+there, sales are taken from there, and your own sorters can move things in
+and out of it like any other container. That is the whole mechanism - there
+is no special block and nothing to build.
+
+WHEN YOU SELL, the mod takes the goods from the same places in the same
+order, so a base with a tagged container and a sorter feeding it is a base
+that trades without you carrying anything by hand.
+
+/hope stock (admin) shows what a station physically holds and what its
+conveyor network can actually reach, which is the command for working out
+why a sale did not go through.
+
+NOT TESTED IN A REAL SESSION: base-container trading through sorters. The
+reach logic has a harness; the sorter workflow has not been played.
+
+
+
+11. OTHER MODS
+==============================================================================
+
+NOTHING IS REQUIRED. Every prefab this mod ships is vanilla, and all 149
+of them were checked against the game's own content before release.
+
+ITEMS FROM MODS ARE ADOPTED AUTOMATICALLY. On load the mod discovers every
+tradeable item in the world, skips anything the game marks as neither
+orderable nor offerable - which is how tools and decorations stay out - and
+prices what is left from its own recipe.
+
+This matters most for Better Stone, which most players run. Its ores are
+mixtures: Kamacite yields iron, nickel and cobalt; Electrum yields gold and
+silver. What a mixture is worth is not a matter of opinion, it is the value
+of what comes out of it, and the refinery definition states exactly that.
+So Better Stone ores come out correctly priced with no configuration.
+
+PREFABS FROM MODS ARE ADOPTED AUTOMATICALLY, as of v0.37.0. Put a ship pack
+in the load order and its ships turn up.
+
+This is a reversal. The machinery to adopt hulls the config had never heard
+of shipped in v0.24.0 and worked, and every shipped rule left its Discover
+list empty - so installing a ship pack changed nothing at all, and the only
+way to see its hulls was to type each one into the XML by hand. The
+reasoning was that pulling in somebody else's content unasked was
+presumptuous. The reasoning was wrong about what being asked means.
+Installing a ship pack IS the request. Nobody subscribes to one in order to
+then transcribe it.
+
+WHAT KEEPS IT FROM GOING WRONG, since "adopt whatever is lying around" is a
+genuinely bad idea and this is not that:
+
+  MOD CONTENT ONLY. The vanilla hulls on each rule were chosen one at a
+  time, against what that rule is for. Adopting the rest of vanilla as well
+  would bury those choices under everything Keen ships. A mod's prefabs
+  have had no such pass, so they are the ones discovery is for.
+
+  SHAPE, NOT NAME. A rule adopts by what a prefab IS - block count, radius,
+  static or mobile, has a hold, has guns, can be given a course, keeps its
+  thrust at sea level. Name patterns only work for packs whose naming
+  convention you happened to guess, and guessing is the thing this replaces.
+
+  EACH RULE ASKS FOR ITS OWN SHAPE. A station rule takes big static grids. A
+  cargo run takes hulls with a hold AND something that can fly them. A
+  patrol takes armed ones. A planetary flight rule takes only hulls that
+  work in atmosphere, so the ion fix in section 3 applies to adopted hulls
+  exactly as it does to shipped ones.
+
+  A BLOCKLIST BY NAME, for what no shape filter can catch. Mods ship more
+  than their ships: build snapshots, author test grids, projector targets,
+  the half-finished thing left in the folder. A test grid is often perfectly
+  well formed, so shape says nothing about it. DiscoveryBlocklist catches
+  them by name.
+
+  RULES THAT ARE ABOUT A SPECIFIC HULL ADOPT NOTHING. Wrecks, ruins,
+  derelicts, crashed convoys, the colony chain and the named story bosses
+  keep exactly what they were given, because the particular broken ship IS
+  the encounter. 23 of the 75 rules are in this group.
+
+  A CAP PER RULE, and a low weight. Adopted hulls supplement the shipped
+  list, they do not replace it.
+
+Anything adopted inherits the rule's faction, economy profile and budget, so
+a modded freighter is not merely a new model - it is a Consolidated Haulage
+freighter that can be robbed, fenced, contracted against and hunted for,
+with nothing else authored.
+
+/hope ships lists what was adopted and from which mod. Set
+AutoAdoptModPrefabs to false to switch the whole thing off, or edit any
+rule's <Discover> block to change what it will take - a block you write by
+hand is never overwritten by an upgrade.
+
+STAFF ANIMATIONS - BROKEN FOR EVERY BUILD BEFORE 2026-09-07. READ THIS FIRST.
+
+Nineteen custom clips ship inside this mod. In every build published before
+2026-09-07 none of them ever played, and everything below this heading
+described what the code was built to do rather than what anybody saw. The
+files have since been rewritten and now carry what the loader needs. This
+section is kept because a player who has read an older manual is owed the
+correction, and because the way it was missed is worth writing down.
+
+WHAT THE GAME DID WITH THEM. Every one of the nineteen .mwm files was
+rejected by the model loader, on every attempt, and the game said so:
+
+    Error: Cannot load MWM track ...\Animations\DeskNotes.mwm.
+
+One session on 2026-09-06 logged that 2489 times.
+
+WHY. MyModel.LoadAnimationData reads six tags out of the imported model -
+Animations, Bones, BoundingBox, BoundingSphere, Dummies, BoneMapping -
+with an unguarded dictionary lookup on each. The old files declared two:
+Animations and Bones. The loader threw on BoundingBox before it read a
+single frame, so the animation track was left with no clip attached, and
+nothing downstream could tell the difference between a clip that played
+and one that was never there.
+
+WHAT IT COST IN PLAY. Crew stood in the animation controller's default
+state whatever they were doing. The planning, the labels /hope staff
+prints and the layer rules were all working - but a storekeeper working a
+counter, a guard at low ready and a medic treating somebody all looked
+the same.
+
+WHAT WAS FIXED. The files, and only the files. Nothing in the C#, the
+controllers or Animations.sbc changed. Each clip was read back out with
+the same parser that wrote it and written again through a corrected
+writer that emits all six tags, with the four the animation path does not
+use written the way the game's own animations write them - an empty
+BoneMapping, an empty dummy list, an inverted-infinity BoundingBox and a
+zero BoundingSphere. Every clip was then read back and compared to its
+source: bone names, parents and rest matrices, clip names and durations,
+every track and every keyframe, to one part in a million. Nothing was
+re-posed and nothing was authored twice.
+
+HOW YOU CHECK IT YOURSELF. The offline suite has two tests on this.
+MwmCheck reads the tag index out of every .mwm this mod ships and fails
+while any of them is missing a tag the loader indexes. MwmTagTest runs
+the same reader over the nineteen files as they shipped broken and the
+nineteen as fixed, and requires the first set to be rejected on
+BoundingBox - the exact tag the game's log named - and the second set to
+pass.
+
+In game, the proof is an absence: load a world with this mod and search
+the session log for "Cannot load MWM track". A build with working clips
+produces none. If you find any, the clip it names is broken and the rest
+of this section is again describing something you cannot see - say so,
+because that is precisely the failure this heading exists to prevent.
+
+--------------------------------------------------------------------------
+
+THE NINETEEN CLIPS, and the job each is for:
+
+    CounterSales   working a sales counter, register and customer
+    TypeConsole    standing at a panel, typing
+    DeskNotes      seated, cashing up
+    ShiftCrates    lifting cases off the floor onto a stack
+    MineFace       a hand drill worked into an ore face
+    StripWreck     a grinder in long sweeps across a hull panel
+    PilotShip      seated at the controls, hands on the grips
+    SitChair       sitting, on a break
+    WalkCustom     an in-place walk cycle
+    HaulDrag       dragging a load, weight forward, legs braced
+    TreatPatient   down on one knee over somebody, working
+    LeanRail       back against a rail, one heel up, waiting
+    LowReady       rifle carried low - what a guard does most of a shift
+    AimRifle       shouldered and aimed
+    FireRifle      one shot, recoil and settle
+    CleanWeapon    the rifle up across the body, turned, looked over
+    IdleBrisk      restless standing manner
+    IdleSlouch     arms folded, been here a while
+    GetLost        one finger up, jabbed twice - see THE SEND-OFF below
+
+Before this, every one of the thirty planned actions passed the vanilla
+"go_idle" trigger, so a dockhand hauling crates, a medic on rounds and a
+quartermaster running a shift all looked like the same person standing still.
+The clips existed; nothing was pointed at them.
+
+The last seven were authored after the rest, and what they broke is the more
+useful half of that story. Adding them changed six clips that had shipped for
+months - not by touching them, but because the rig's bake loop put every
+control's POSITION back to rest between actions and left its custom
+properties alone. The foot roll and the individual finger curls are custom
+properties. Only one clip had ever set a foot roll and it happened to sort
+last in the library, so the fault had nothing to bleed into and never showed;
+the moment a second clip used one, six unrelated clips rebuilt differently.
+The rebuilt ones are the correct ones - characters had been carrying finger
+poses from whichever clip was baked before them, up to 3.6cm of fingertip -
+and serig grew a test that builds one action after another and requires the
+second to come out identical either way.
+
+THREE LAYERS, AND THE RULE THAT MATTERS.
+
+    body    the whole skeleton. Sitting, piloting, walking, writing.
+    upper   51 of 81 bones - spine, arms, AND the palms, fingers and
+            weapon pins.
+    weapon  17 bones - spine, collarbones, upper arms, forearms. It stops
+            at the wrists, deliberately.
+
+AN ARMED CHARACTER MUST NEVER PLAY AN UPPER CLIP. Vanilla pins a held gun
+with its own WeaponPin layer and closes the grip with SMLeftFingers /
+SMRightFingers, and both are declared BEFORE anything a mod appends - so a
+later layer claiming the same palms and fingers wins, and the rifle stops
+being held. That is why the weapon mask stops at the wrists, and why an
+armed person is given no upper clip at all: the weapon layer has their arms.
+They can still sit, walk or haul, because a body clip does not touch the
+hands.
+
+AND A FIGHT OUTRANKS A JOB. Two things put clips on the weapon layer - the
+planner (low ready on post, a rifle looked over on a quiet shift) and the
+gunnery brain (aim, fire) - and it is one state machine. They used to be two
+latches writing to it with no idea the other was there, so the planner's next
+task could quietly drop the muzzle of somebody who was mid-burst, and its
+latch would then disagree with what the character was actually doing.
+Animation.Plan decides both layers in one place: while the gunnery brain is
+engaged it owns that layer outright, and standing down hands it back by
+asking for the planned clip again - which blends aim to low ready inside the
+one machine rather than stopping and restarting it. Standing down also
+releases the layer, which it did not do before: stowing the rifle used to
+leave the aiming pose latched, so somebody went back to work still shouldered
+around a weapon that was no longer in their hands.
+
+LEAVING A CLIP IS NOT THE REVERSE OF STARTING ONE. A body clip finds its own
+way back to idle. A layered clip holds its pose until told to stop, so upper
+and weapon have their own stop triggers - stop_working and stop_aiming. They
+have to be separate: a trigger name is global to the controller, because the
+engine walks every state machine, so one shared "stop" would mean a
+shopkeeper closing a till lowers every guard's rifle on the station.
+
+The keeper therefore has four outcomes, not two: play, stop, clear, or do
+nothing. Clearing is for a body clip that has already ended; stopping is for
+a layered one that has not.
+
+FOUR things had to line up and only one of them did. The C# route was already
+right - IMyCharacter.TriggerCharacterAnimationEvent, not
+MyCharacter.PlayCharacterAnimation, which opens with "if (UseNewAnimationSystem)
+return;" and is a silent no-op on the astronaut. What was missing was the other
+three: the staff bots were still pointed at the vanilla NPC_Astronaut, whose
+controller has none of these states, every action asked for go_idle anyway,
+and - found last, on 2026-09-07 - the clip files themselves could not be
+loaded. All four are now right; see the top of this section for what the
+fourth was and how it was fixed.
+
+That fourth one survived every check written for the first three, and the
+reason is worth keeping: each of those compares a NAME against another NAME.
+DocCheck reads trigger names out of Animation.cs and out of both controllers;
+the load-time probe sweeps what the keeper can send against what it declares.
+All of them passed, all of them were correct, and not one of them opened a
+file. MwmCheck does.
+
+A trigger is a named transition with no conditions, which the engine will only
+take when asked for by name. Ask for one the controller does not have and
+nothing happens - silently, forever, looking exactly like the bug above. So
+DocCheck reads the trigger names out of Animation.cs AND out of both
+controllers and fails if any name is missing from either, and checks that the
+bots point at HopelessStaff/HopelessStaffF, that those characters are defined,
+and that every clip file named in Animations.sbc actually ships.
+
+The weapon clips are on a weapon layer, so the legs stay free for whatever the
+planner has the person doing, and they are only re-triggered on a CHANGE -
+re-entering a looping state restarts it, and a firing pose that never gets past
+its first frame is not a firing pose.
+
+PLAYER EMOTES ARE OFF, and the reason is worth reading. Shipping a chat command
+per clip was a bonus, and on 2026-08-29 that bonus crashed the game on world
+load. Every emote in vanilla's own Emotes.sbc carries an <Icon> and a <Public>;
+ours carried neither. The emote wheel is a MyGuiControlDPad which builds one
+icon per slot, so a definition with no Icon handed it a null texture and
+MyGuiScreenHudSpace died in its constructor - after the session had loaded,
+before the self-test ran, with nothing in the stack naming this mod.
+
+Data/Emotes.sbc now ships EMPTY. None of the NPC animation work depends on it:
+the director drives clips through Animations.sbc and the controllers, and it is
+unaffected.
+
+Data/Emotes_CORRECTED.sbc.txt ships beside it with the vanilla-shaped
+definitions - Icon, Public, and the leading slash vanilla puts on every
+ChatCommand. Rename it to Emotes.sbc to turn player emotes on. Load a THROWAWAY
+world first: it is a careful fix to an identified cause, not a tested one.
+
+DocCheck now asserts every emote definition in this mod carries an Icon and a
+Public, proved by deliberate breakage. Nothing was checking that file before:
+modcompile compiles the scripts and this is not a script, the harnesses test
+pure C# and this is a data file the GAME parses, and the documents agreed with
+it because they were describing the same wrong thing.
+
+FLEET COMMAND. Ships that take your orders, and three ways to get one.
+
+    /hope command              take command of the grid you are standing on
+    /hope hire <id> [minutes]  charter an encounter, or hire a listed ship
+    /hope order <id> <order> [waypoint]    hold, move, escort, patrol
+    /hope stance <id> <stance>             defensive, aggressive, holdfire
+    /hope release <id>         give it back
+    /hope offer <rate>         list the grid you are on, per minute
+    /hope unoffer <id>         take a listing off the board
+    /hope recall <id>          take your ship back, refunding the rest
+    /hope fleet                what you command, and what is for hire
+
+CHARTER. A contract on one encounter, for a stretch of minutes, from a faction
+whose standing with you is at or above Fleet.MinStanding. The fee is burned
+rather than paid to anybody, because the payee is a fiction and a wallet for a
+faction that does not exist would be a lie in the ledger; the chain records the
+burn with its reason. The rank discount is Crime.PriceFactor - the SAME
+multiplier that moves the price of ore at their stations, so there is no second
+discount table to drift out of step with the first.
+
+OWNED. A grid you built. No fee, no clock, no standing check. What is checked
+instead is that most of its owned blocks answer to you or your faction, and
+that nobody is sitting in it.
+
+MERCENARY. Another player lists a ship at a rate they set and somebody else
+hires it; the fee moves owner-ward through the same hash-chained ledger as
+every other coin. Nobody's ship is rentable without them listing it. An owner
+who recalls one early refunds the unused minutes exactly - exactly, because the
+arithmetic uses the fee that was PAID rather than a rate they may have raised
+since.
+
+ONE SHIP, ONE COMMANDER. While a grid is under contract its OWNER cannot order
+it either. Two commanders writing to one keeper is the same bug as two latches
+writing to one animation layer and it fails the same way: whoever spoke last
+wins, neither knows the other is there, and the ship does something neither
+asked for. The owner's remedy is to recall it, which ends the contract rather
+than competing with it. And anyone who climbs into the cockpit ends command
+outright - the keeper writes linear velocity every quarter second, and doing
+that underneath a pilot's hands is not a feature, it is a fight.
+
+WHY "MOVE HERE" NEEDED ITS OWN LAW. Everything this mod flies is steered by a
+HEADING and a speed, re-applied by the cruise keeper. Aiming a grid's velocity
+at a point instead - which is the obvious call, and what SetCourse does - is
+overwritten by the very next keeper pass, so it looks like it worked and does
+nothing. So a Move turns the heading toward the mark and scales the SPEED down
+as it closes. Without that slowing band a commanded ship crosses its waypoint
+at full cruise, turns round, and does it until the contract runs out. FleetTest
+flies the law for real and asserts zero overshoots.
+
+A patrol is held by aiming along the TANGENT of its circle, biased back toward
+the ring. Aiming at the centre would spiral in, which is the other thing a
+heading-steered grid does if you let it.
+
+WAYPOINTS COME OFF YOUR OWN GPS LIST. An RTS clicks the ground; Space Engineers
+has no world cursor. The one thing every player already has is a list of places
+they named themselves, replicated to their client. Naming one is as close to
+clicking a minimap as this game gets, and it costs no new UI and no new network
+path. Markers for what you command are drawn per identity, so nobody else sees
+your fleet on their HUD.
+
+THE CONSOLE. Rename any text panel to include [fleet] and it becomes a fleet
+console: the screen lists what you command and what it is doing, and the
+block's terminal carries the orders as buttons - pick a ship, pick a waypoint,
+press Move. A console shows the fleet of whoever OWNS the block, because the
+server draws one screen per panel and has to pick somebody; a second player who
+wants their own board builds one, which costs an LCD.
+
+Nothing on the panel is authority. A button produces the same chat command a
+player could have typed, re-validated server-side against the real contract,
+the real ownership and the real wallet - the same rule the store counter has
+followed since it shipped. A client editing the panel's text gets a wrong
+looking screen and nothing else.
+
+Switch the lot off with Fleet.Enabled, or the halves separately with
+Fleet.AllowOwned and Fleet.AllowMercenaries.
+
+
+BLOCK READOUTS - [hope market] AND THE REST
+------------------------------------------------------------------------------
+
+Name a text panel [hope market] and it shows what /hope market says. Name it
+[hope rigs] and it is a mining readout. Name it [hope record] and it is a
+wanted poster. Anything else in the block's name is ignored, so "Bridge LCD 3
+[hope market]" works.
+
+WHY ONE APP AND NOT SIX. HudModel settled this argument already, for the Rich
+HUD terminal: a page is a COMMAND plus a title, the terminal runs it and shows
+the result, and there is no second implementation to keep in step. That was
+right, so the block readouts do the same thing. One app, seventeen readouts,
+and no second set of formatting to disagree with the commands. A bespoke
+"market board" and a bespoke "rig monitor" would have been two more places for
+the same numbers to drift apart.
+
+It also closes a gap the mod was not allowed to have. Until now the only way
+to read any of this on a screen was Rich HUD Master, which is OPTIONAL by
+policy - this mod supports other mods and depends on none. That made the
+supported path the only good one. A vanilla world now gets the same readouts.
+
+WHOSE READOUT IS IT. The block owner's. A panel is not a person: it has no
+wallet, no standing and no rap sheet, so every question it asks has to be asked
+on somebody's behalf, and the only somebody a block has is whoever owns it. An
+unowned block says so rather than showing nothing.
+
+THE ALLOW-LIST, WHICH IS THE WHOLE DESIGN.
+
+    A panel runs a command ON A TIMER, with nobody watching, as the owner.
+    Each of those three is dangerous in a way a person typing is not:
+
+        on a timer   /hope spawn PirateWarship typed once is a test. The
+                     same string on a five second refresh is a world full
+                     of warships by morning.
+        unwatched    nobody sees the refusal, the confirmation or the
+                     mistake. The failure mode is silent.
+        as the owner the block acts with somebody's authority while they
+                     are asleep, or not in the world at all.
+
+    So panels run READ-ONLY commands and nothing else, decided by an
+    ALLOW-LIST rather than a deny-list. The direction is the point. A
+    deny-list means every command added in future is panel-runnable until
+    somebody remembers to forbid it, and the day somebody forgets is the day
+    a panel starts spending money. An allow-list fails CLOSED: a new command
+    does nothing on a panel until a person has looked at it and said it is
+    safe to repeat forever.
+
+    A panel asked for something else draws the refusal ON ITSELF, naming what
+    was asked and listing what it would accept. The person who mistyped the
+    block name is standing in front of the block, not reading the log.
+
+    DocCheck asserts every allow-listed verb is a real registered command, and
+    that none of them is admin-gated - an ordinary owner would be refused by
+    Commands.Execute anyway, but an ADMIN's panel would not be, and the gate
+    must not depend on who owns the block.
+
+STANCE, AND THE WEAPONS IT ACTUALLY REACHES
+---------------------------------------------------------------------------
+
+    /hope stance <id> defensive | aggressive | holdfire
+
+    defensive   weapons on, TargetEnemies set, TargetNeutrals clear.
+    aggressive  weapons on, both set.
+    holdfire    Enabled false on every weapon.
+
+    HOLD FIRE SWITCHES THE BLOCK OFF rather than clearing its target flags,
+    and that is not belt-and-braces. A turret with every flag clear still
+    engages a missile, and vanilla drives that trigger, not this mod. The
+    only reliable way to make a gun quiet is to power it down - and hold
+    fire is the one order a player relies on absolutely, because they are
+    using it to walk past something that would otherwise kill them.
+
+    THIS SHIPPED DOING NOTHING FOR FOUR RELEASES. StanceShip parsed the
+    word, stored it on the contract, saved the world and returned a
+    sentence. Nothing ever read the value again. A ship told to hold fire
+    kept shooting while the manual documented the command and the workshop
+    page advertised "a stance for what they may shoot at" - which is the
+    exact class of claim that got this mod unlisted once.
+
+    It survived because every testable part of it passed. The parser
+    worked, the name round-tripped, the value persisted through a reload.
+    What was missing had no test because it had no pure function: the
+    decision "what does this stance mean to a gun" lived nowhere at all.
+    It lives in Fleet.PolicyFor now, and StanceTest asserts the three
+    policies DIFFER - not that the words parse.
+
+    The reply reports how many weapons moved. An order that reached
+    nothing and an order that stopped eleven turrets must not read the
+    same, because reading the same is how this went unnoticed.
+
+    RE-APPLIED ONCE A MINUTE over the contracts the mod already keeps.
+    A stance is stored with the world and a turret's Enabled flag is
+    stored with the block, and they drift apart for ordinary reasons: the
+    world reloads, a turret is welded on after the order, somebody flips
+    it by hand, a subgrid is attached. A stance that held only until the
+    next reload would be worse than none, because a player who checked it
+    once would trust it.
+
+    SUBGRIDS ARE INCLUDED. A turret on a rotor is on a different grid to
+    the hull it is bolted to, and nobody who said "hold fire" meant
+    "except the ones on rotors".
+
+---------------------------------------------------------------------------
+WEAPON FRAMEWORKS, AND WHY THIS MOD STANDS ASIDE
+---------------------------------------------------------------------------
+
+    When WeaponCore or anything like it is driving the guns, this mod does
+    not touch a weapon block. Two mods writing the same turret every tick
+    is not a merge, it is a fight: the turret stutters between two minds
+    and hits nothing, and the result is worse than either mod alone.
+
+    THE QUESTION OF REPLACING A FRAMEWORK WAS ASKED AND ANSWERED NO. Those
+    weapons' behaviour is that framework's own code and definitions, under
+    a licence this mod will not build on, and reimplementing it would be
+    larger than this entire mod while breaking the one architectural rule
+    the codebase has. What this mod does instead is make VANILLA weapons
+    good, so a world without a framework is not a lesser world. That is
+    reachable alone, with no dependency in either direction.
+
+    HOW STAND-DOWN IS DECIDED, AND WHY IT IS NOT A LIST OF IDS.
+
+    Two checks, and the per-block one is primary:
+
+      1. A turret whose own AI is not running, or which somebody is
+         sitting in, is a turret this mod leaves alone. That covers a
+         framework, a player at the controls, and cases nobody has thought
+         of, and it needs no workshop id to be right.
+
+      2. WeaponFrameworkMods, a comma-separated id list in the config.
+         It SHIPS EMPTY on purpose. A number typed from memory that turned
+         out to name the wrong mod would stand this feature down in worlds
+         that wanted it, silently, and the only symptom would be that
+         nothing happened. EncounterConfig already says exactly this about
+         content gates: the blocks are more reliable than the id.
+
+    WeaponControl decides what to do about it: auto (stand aside when a
+    framework is found, the default), never (never touch a weapon at all),
+    always (drive them regardless - the owner's override, not a mode this
+    mod asks for). A typo falls back to AUTO rather than to never, because
+    one misspelled word must not switch a feature off for a whole server.
+
+---------------------------------------------------------------------------
+THREE PANELS HAVE BUTTONS, because reading is not enough for them.
+
+    [jobs]   the contract board. Draws /hope jobs, and its terminal carries
+             the offered work as a list with a Take button.
+    [rig]    the mining panel. Draws /hope rigs for the grid it is on, with
+             buttons to register or unregister that grid.
+    [hope settings]
+             the settings panel. Draws the world's current settings, with a
+             button for each thing worth changing: pause and resume armed
+             spawns, the three difficulties, the three notice levels, and
+             the diagnosis.
+
+    A READER CANNOT ACT, and that is the split. The timer draws; a PERSON
+    presses. Every button submits through the same route the fleet console and
+    the store counter use, which dispatches as whoever is at the keyboard - so
+    a button carries exactly the authority the presser already had, and never
+    the block owner's. The contract goes to whoever pressed Take.
+
+    THE SETTINGS PANEL EXISTS BECAUSE A COMMAND IS NOT AN ANSWER for
+    everybody. Every switch this mod has - the volume, the difficulty, the
+    panic button - was reachable only by typing, and a player who does not
+    read the manual has no way to discover that any of it is adjustable. So
+    the switches got a face.
+
+    It is OPT-IN by block name, like every other panel here, and that is what
+    keeps it from being a nuisance: the buttons are registered for the text
+    panel TYPE, so they would otherwise appear in the terminal of every LCD
+    in every base in the world. They are made visible only on a block whose
+    name carries the tag. Nobody who did not ask for this sees it.
+
+    Its face is READ-ONLY and draws before the owner check, which is the one
+    place this panel differs from the others. Every other panel answers a
+    question about a person - your standing, your contracts, your rigs - so
+    it needs an owner to answer for. World settings belong to the world, so
+    an unowned block bolted to a wall may show them. It is not a hole:
+    changing anything means pressing a button, and every button submits a
+    command through Commands.Execute, where the permission gate already is.
+
+    THE TAG IS CLASSIFIED BEFORE THE GENERAL MARKER, and has to be.
+    "[hope settings]" also matches "[hope ", so Panels.Parse returns a spec
+    for a verb named "settings" that no command answers to. Asked in the
+    wrong order, the one block built for people who do not want to type
+    commands would show them a refusal. The ordering lives in
+    Panels.ClassifyBlock rather than in the block scan, so the harness can
+    prove it rather than somebody having to build the block and look.
+
+    The board numbers its rows with the job's own ID, not its position in the
+    list, because /hope take takes an Id and /hope jobs prints an Id. A board
+    numbering rows 1, 2, 3 would send people to claim whatever contract
+    happened to hold that id - a wrong job, silently, and only sometimes.
+
+    It lists OFFERED work only. The terminal control is registered once for
+    the block type, so the list is shared by every board in the world and by
+    everyone looking at one. Unclaimed work is public; a contract somebody is
+    already carrying is theirs and belongs in their /hope jobs.
+
+COST. Every redraw is a command execution, so the settings are the knobs that
+decide what panels cost:
+
+    Panels/Enabled          master switch, default true
+    Panels/RefreshSeconds   5     seconds between redraws of a panel
+    Panels/RescanSeconds    30    how often the world is swept for panels
+    Panels/MaxPanels        64    most panels one world will drive
+
+The sweep walks every grid's terminal system, which is why it is far rarer
+than the redraw - blocks are renamed by hand, not by the second. Past MaxPanels
+the rest are left alone and the log says so ONCE, because a cap that silently
+stops drawing some blocks is a cap nobody can diagnose from inside the game.
+
+THE COMMAND SHIP. Orders have a RANGE, and the range is a block you built.
+
+    /hope bridge [off]    the detached command view, above your fleet
+    /hope squad <name> [id...]   name a squadron, or add ships to it
+    /hope disband <name>  break one up
+
+Without a range, "order a ship" is a menu that works everywhere and a fleet is
+a spreadsheet. With one, the range is an ANTENNA - built, powered, and on a
+hull that can be shot at - and commanding a fleet becomes something you
+engineer. There are three tiers:
+
+    voice     500m, from you, with no flagship at all
+    relay     the broadcast radius of the best working RADIO antenna on the
+              grid carrying a fleet console you own, capped at 50.0km
+    laser     unlimited, to ONE target, while a laser antenna stays connected
+
+WHAT THE THREE TIERS ACTUALLY REQUIRE. Written out because every one of these
+has a way of being built correctly and still doing nothing:
+
+    [fleet] panel     a text panel with [fleet] in its name. This one block
+                      is what makes a grid a flagship. The check is on the
+                      PANEL'S owner, not the hull's - a console you do not
+                      own is somebody else's bridge.
+
+    radio antenna     on that same grid, functional, working, and with
+                      broadcasting ENABLED. Receive-only is the trap: the
+                      block is green, the grid is powered, and the reach is
+                      zero. A laser antenna does not substitute - it serves
+                      the laser tier and no other.
+
+    laser antenna     optional, for the third tier. Must report Connected,
+                      and must be AIMED: the ship it commands is whichever
+                      grid lies within 500m of the point it is pointed at.
+                      Aimed at empty space it commands nothing.
+
+The 50.0km ceiling on the relay tier is MaxFlagshipMetres. It exists so that a
+mod adding a 200km antenna does not quietly delete the laser tier's reason to
+exist; raise it in the config if that is the world you want.
+
+The first tier exists so nothing is gated behind building a flagship: somebody
+who has just chartered their first escort can tell it where to go while
+standing next to it. A flagship EXTENDS your reach; it is not a licence to have
+any. The laser tier is the closest this game has to an ansible, and it is
+honest about the cost - one target, aimed, and it drops when the link does.
+
+YOUR FLAGSHIP IS DERIVED, NOT DECLARED. It is the grid carrying your fleet
+console, and if you own several it is the one with the best antenna. A player
+who builds a console on a ship has already said which ship is the bridge, and a
+second thing to register would be a second thing to forget.
+
+OUT OF REACH DOES NOT DROP THE ORDER. It refuses a NEW one. A ship told to hold
+a position ten kilometres away keeps holding it - it was told, and it has no
+reason to forget. Dropping command at the edge of the envelope would turn every
+long-range order into a countdown to the fleet wandering home, which is not a
+stake, it is a chore. The refusal says what to fix: no flagship, no working
+antenna, or simply too far.
+
+SQUADRONS. /hope squad alpha 100 200 300, then /hope order alpha move Relay.
+One order command takes either an entity id or a squadron name, because from
+your side those are the same act. A ship belongs to at most ONE squadron, and
+joining a second removes it from the first - two squadrons sharing a ship means
+an order to each sends it two places and the later one wins, which is the same
+bug as two commanders on one keeper in a smaller costume.
+
+THE TACTICAL PLOT. Rename a text panel to include [tactical] and it draws a
+plan view: contacts as dots at their real bearings, destination legs, range
+rings, and the command envelope as a ring of its own. Ships you can SEE but
+cannot TALK TO are drawn hollow, which is the single most useful thing the
+display says.
+
+It is drawn with sprites rather than text - IMyTextSurface.DrawFrame gives real
+2D primitives - so a contact is a dot at a bearing rather than a row in a table.
+
+TOP-DOWN RELATIVE TO WHAT is the question that decides whether a plan view is
+any good. In space there is no up; on a planet the only up anybody means is
+away from the ground. So the plot flattens onto the plane across LOCAL up -
+gravity where there is some, the world's up where there is not. A plot that
+used world axes would swing round as you flew over a planet and look right
+while being wrong. CommandTest asserts that the same relative bearing plots
+identically in any orientation, and that a ship five kilometres higher plots in
+the same place, which is what makes it a plan view at all.
+
+The scale snaps to 1, 2, 5 or 10 metres per pixel. A scale bar reading
+"1,847 m" is one nobody can use, and a zoom that drifts every tick never looks
+still.
+
+THE SEND-OFF. Land at a station whose faction has stopped tolerating you and
+an unarmed worker has a chance to stop what they are doing, tell you what they
+think of you, and go back inside without you.
+
+    beat one    they turn to you and play GetLost, held about three seconds
+    beat two    the clip is RELEASED and they run for the nearest door
+    beat three  the door shuts
+
+It fires when your standing with that site's faction is at or below
+PersonnelSendOffStanding, which defaults to reusing Crime.TradeRefusalReputation
+- the same number that already decides whether the station will sell to you.
+That is deliberate: a player told "we will not trade with you" is exactly the
+player who gets this, and there is no second threshold to drift out of step.
+
+THE ROLL HAPPENS ONCE PER VISIT, NOT PER TICK. A 35% chance evaluated four
+times a second is not a chance, it is a countdown - it would be a certainty
+inside two seconds and would re-fire the moment the clip ended. So each person
+decides once, when you come into range, and remembers the answer until you
+leave. Walk away and come back and they get to decide again. That is also what
+makes it read as a person rather than a slot machine: this dockhand either has
+something to say to you or he does not.
+
+ARMED STAFF NEVER DO IT. GetLost is an upper clip and would take the palms and
+fingers off vanilla's weapon pin, so a guard doing it would drop their rifle.
+It is also the better read - a guard with a weapon watches you, they do not
+make gestures. Nor does anybody in a fight, or anybody who has just been shot.
+
+A SITE WITH NO DOOR is a real outcome, not an error. Plenty of encounters are
+a pad and a cargo rack. They walk off instead and nothing is closed. A door
+they cannot reach is handled too: the episode gives up after twenty-five
+seconds rather than leaving somebody jogging at a locked hangar for the rest
+of the save.
+
+There is no walk CLIP in beat two, and that is on purpose. WalkCustom is an
+in-place cycle for somebody standing at a post; a character the game is
+actually moving is already animated by vanilla's own locomotion, and laying a
+body clip over it would fight it. Releasing the gesture is the whole animation
+job.
+
+Switch the lot off with PersonnelSendOff. PersonnelSendOffChance, ...Metres
+and ...Seconds tune it.
+
+The vanilla Astronaut agent is still the last entry in every role's agent list,
+so a world where our definitions somehow failed to load still gets staff - just
+duller ones.
+
+
+RICH HUD MASTER (workshop 1965654081) is supported and not required.
+
+If it is installed, this mod registers with it on load and says so in the
+log. If it is not, nothing happens, nothing is logged as an error, and every
+command behaves exactly as it always did. /hope hud says which of those you
+are looking at.
+
+What it adds is a set of pages in the Rich HUD terminal, under Hopeless
+Encounters, showing the same readouts the chat commands produce: traffic,
+encounters, stations, the market, your balance and rigs, the ledger, shops,
+your record and the jobs on offer, factions, crew, reach, story flags, what
+else is loaded, and the self test. Twenty-four pages on a default config.
+
+A page IS a command. It does not read the world a second time; it runs
+/hope traffic, or /hope ledger, and shows what came back. That is deliberate.
+A second implementation of every readout would be a second set of formatting
+and a second set of permission decisions, and the two would drift. This way
+an admin-only page refuses because Commands.Execute checked, not because the
+menu decided, and a command that gains a line gains it in the terminal on
+the same build.
+
+Nothing refreshes while the menu is shut - not one command runs. With it
+open, one page refreshes every RichHudRefreshSeconds (default 2, clamped to
+1..60), round-robin, one at a time. On a dedicated server the request goes
+over the wire exactly as if you had typed it, and the reply is caught before
+it reaches chat so a refreshing panel does not fill your chat window.
+
+That last part has an honest limit: replies carry no correlation id, so the
+interception is "the next reply, once, within six seconds of asking". Type a
+command at the exact moment a page refreshes and the panel can briefly show
+your answer instead of its own. It corrects itself on the next refresh, and
+adding an id would change a wire format older clients still speak.
+
+Set RichHudSupport false to leave the terminal alone entirely. /hope hud
+says which state you are in and how many pages are up; /hope hud open
+toggles the terminal without needing Rich HUD's own bind.
+
+It is spoken to over its own mod-message protocol rather than by importing
+Rich HUD's client module. That module is several hundred files of somebody
+else's C#, all of it touching the game API, and this mod has exactly one
+file that is allowed to do that. Two hundred lines of protocol keeps the
+wall standing, keeps the self-test probes meaningful, and means a Keen
+update breaks our code rather than a copy of somebody else's.
+
+Vanilla+ and WeaponCore worlds work. Neither is required, and neither is a
+dependency. Rules can be gated on a mod being present with <RequiresMods>,
+and individual prefabs can be gated the same way, so one rule can have a
+modded version and a vanilla fallback.
+
+/hope mods lists the workshop ids in the world and which rules, if any, are
+gated off because of them.
+
+OTHER ENCOUNTER MODS run alongside this one without conflict - it only
+tracks grids it spawned itself. Expect more traffic than either mod intends
+on its own.
+
+
+
+12. CONTENT PACKS WRITTEN FOR MES
+==============================================================================
+
+New in v0.27.0, and the most carefully hedged thing in this mod.
+
+WHEN MODULAR ENCOUNTERS SYSTEMS IS ACTUALLY INSTALLED - read this first.
+Everything after it is about the case where it is NOT.
+
+------------------------------------------------------------------------------
+LIVING ALONGSIDE MES (v0.45.0)
+------------------------------------------------------------------------------
+
+The import below exists so a pack works with NO MES installed. When MES
+IS installed, the same import is a problem: both frameworks read the same
+spawn groups and both spawn them. A live world showed exactly that, and
+the mod's answer was a warning telling the player to go and edit the
+config. That is a fix somebody has to perform, which means most people
+live with the bug.
+
+It decides for itself now, and it talks to MES properly.
+
+MES PUBLISHES A MOD API, and this uses it. From its own BeforeStart MES
+calls SendModMessage(1521905890, dict) with a Dictionary<string,Delegate>;
+anybody who registered a handler for that id in LoadData receives it.
+This mod registers in LoadData - Space Engineers runs every component's
+LoadData before any component's BeforeStart, so the handler is always in
+place before MES broadcasts. Registering in BeforeStart would be a coin
+toss on component order.
+
+The signatures were read out of MES's own LocalAPI.cs and MESApi.cs, not
+guessed. Each delegate is fetched SEPARATELY, in its own try, so a
+signature that changes in a future MES costs exactly the feature that
+used it and names itself in the log. MES's own sample casts all thirty in
+one block, where one change loses everything.
+
+FOUR THINGS CHANGE WHEN MES IS PRESENT.
+
+    THE IMPORT STANDS DOWN. Mes/ImportWhen defaults to WhenMesAbsent: the
+    stand-in stands down when the real thing arrives. MES spawns the
+    packs, this mod spawns its own 75 rules, and the world gets each
+    thing once. Set it to Always for the old behaviour and roughly double
+    the pack traffic; Never to run this mod's rules alone.
+
+    MES'S STATIONS ARE LEFT ALONE. This was a live bug, not a preference.
+    The economy adopts any store block within StoreScanRadius that this
+    mod did not place - deliberately, it is how vanilla economy stations
+    are folded into one market - and an MES station looked exactly like a
+    vanilla one to it. So a world running both had this mod quietly
+    restocking somebody else's shops with its own goods at its own
+    prices, under the name "(adopted)". MES now tells us which grids are
+    its own, through RegisterSuccessfulSpawnAction, and those are skipped.
+    Mes/LeaveMesStationsAlone, default true.
+
+    MES'S BLACKLIST IS HONOURED. A server owner who banned a spawn group
+    in MES meant they did not want it in their world, not that they did
+    not want MES to be the one spawning it. Imported rules whose group is
+    on GetSpawnGroupBlackList are dropped. Applied about twenty seconds
+    after load rather than at import time, because MES broadcasts from
+    BeforeStart and an empty blacklist reads exactly like a blacklist
+    with nothing on it. Mes/RespectMesBlacklist, default true.
+
+    PACK CONTENT IS SPAWNED BY MES. The import is spawn groups only, so a
+    pack encounter spawned by this mod is a lesser version of itself:
+    right hull, right faction, none of the AI its author wrote. If MES is
+    connected it is asked to do the job instead, through
+    CustomSpawnRequest, and it then owns that grid entirely - it tracks,
+    flies and despawns it. Registering it as ours as well would mean two
+    schedulers believing they are responsible for one grid. If MES
+    declines - its own safety checks, a blacklist, a group it does not
+    know - this mod spawns the downgraded copy, which is what would have
+    happened anyway. Mes/SpawnPacksThroughMes, default true.
+
+    THIS MOD'S OWN RULES ARE NEVER HANDED OVER. MES has never heard of
+    them, and they are the thing this mod is for.
+
+AND IT TELLS MES ABOUT THE FRONTIER. This mod's stations are registered
+as Known Player Locations, so MES's encounters know the place is
+inhabited. Without it, a frontier covered in outposts looks like empty
+space to the other spawner and the two mods produce two unrelated worlds
+overlaid on each other. Re-registered on a slow timer rather than once,
+because the entries expire - so a station destroyed between passes simply
+stops being renewed and fades from MES's map without this mod having to
+notice it died. Mes/ShareStationsWithMes and Mes/ShareMinutes.
+
+MES REMAINS OPTIONAL. Every accessor answers safely when it is absent,
+which is the normal case, and DocCheck fails the build if the handshake
+appears in any file but GameBridge.cs. The workshop page says "No
+dependencies. None." and that is meant literally.
+
+THE HANDSHAKE, TESTED AGAINST MES 2.73.07
+------------------------------------------------------------------------------
+
+The API is a Dictionary<string, Delegate> that MES broadcasts on mod
+message id 1521905890 from its BeforeStart. This mod registers a handler
+in LoadData, which the game runs on every session component before it
+runs any BeforeStart, so the handler is always in place first.
+
+A WRONG SIGNATURE IS SILENT. Casting a Delegate out of that dictionary to
+the wrong type does not throw - it returns null, the one feature that
+used it stops working, and every other part of the mod carries on. There
+is no log line and no crash. So the six delegates this mod asks for are
+recorded in build/mes_api.tsv, derived from MES's own GetApiDictionary()
+rather than typed out, and the MesApiTest suite proves the casts in
+GameBridge.cs still match. When MES updates, regenerate the snapshot with
+tools/mesapi.py; the test also re-derives it against the installed copy
+whenever it can see one, so a stale snapshot fails rather than lingers.
+
+    AddKnownPlayerLocation            tell MES the frontier is inhabited
+    IsPositionInKnownPlayerLocation   ask whether somewhere already is
+    GetSpawnGroupBlackList            honour a server owner's bans
+    CustomSpawnRequest                let MES spawn pack content properly
+    RegisterSuccessfulSpawnAction     learn which grids are MES's own
+    SetSpawnerIgnoreForDespawn        ask MES to spare this mod's grids
+
+MES MANAGES BY OWNERSHIP, NOT BY AUTHORSHIP, and that last one is why it
+matters. Its NewGrid task takes any NPC-owned grid into its ActiveNpcs
+list, including the ones this mod placed, and its cleanup pass walks that
+list. One setting saves us by default - OnlyCleanNpcsFromMes, which its
+ConfigBase sets true and which the profile our grids fall under does not
+override - and it is editable. A server owner who turns it off to make
+MES tidy up everything gets CleanupUseDistance applied to our stations at
+fifty kilometres, and they would vanish with nothing to say why. So every
+encounter this mod places is offered to MES for exemption, retried on a
+slow timer because MES registers a new grid a second after it appears.
+
+ON A CLIENT THE API NEVER ARRIVES. MES sends it server side only, so
+MesApiReady is false on a multiplayer client for the whole session and
+that is correct rather than broken. /hope mes says so in as many words.
+
+WHAT IT DOES. Modular Encounters Systems is a spawning framework with a
+large ecosystem of content packs. Those packs are, underneath, ORDINARY
+VANILLA SPAWN GROUPS - a MySpawnGroupDefinition with a block of
+[Key:Value] tags in its Description field. MES reads those tags. So does
+this, now.
+
+At load, every spawn group in the world is checked for that tag block.
+The ones this mod understands become its own rules, so a pack's hulls
+appear in a world with MES not installed at all.
+
+WHAT IT DOES NOT DO, and this is the important half.
+
+    It is not a reimplementation of MES and must never be called one.
+
+A pack is far more than its spawn groups. It also ships:
+
+    Behavior profiles          the combat and patrol AI (RivalAI)
+    Autopilot profiles         the speeds and altitudes that AI flies at
+    Manipulation profiles      block swaps, damage modifiers
+    Spawn Condition profiles   a whole condition language
+
+Of that list exactly ONE thing is read, and it is the smallest one.
+
+    READ      the AUTOPILOT profile's FLIGHT ENVELOPE. IdealMinSpeed,
+              IdealMaxSpeed, MinimumPlanetAltitude, IdealPlanetAltitude,
+              UseSurfaceHoverThrustMode. A hauler its author wrote to
+              plod along at 400 m now plods along at 400 m instead of at
+              this mod's guess.
+
+    NOT READ  the behaviour itself. Its combat logic, patrol pattern,
+              triggers, weapon handling, target selection, retreat and
+              self-destruct - none of it. Manipulation and spawn
+              condition profiles likewise.
+
+So what you get is the CONTENT, at the AUTHOR'S PACING, flown by THIS
+mod's cruise and drive keepers. A pack's gunship arrives at the altitude
+and speed its author chose, and then flies past you rather than fighting
+the way it was written to fight.
+
+That is a real improvement and a small one, and it is worth being exact
+about which. It stops ships arriving at absurd heights and speeds. It
+does not make them dangerous.
+
+Two honest limits on the envelope itself. A profile asking for more than
+80 m/s is capped at 80 - packs write 100 as shorthand for "as fast as it
+likes", and this mod has to pick a real number. And a profile using
+hover thrust below 50 m is treated as a GROUND vehicle rather than an
+aircraft hovering at knee height. Both are reported in /hope mes.
+
+Bots are downgraded the same way. A [BotProfiles:...] tag asks for
+scripted combat bots from AiEnabled. This mod has the vanilla walking
+astronaut, which does not fight. The count carries over, the behaviour
+does not, and the import says so.
+
+WHAT IS READ
+
+    SpaceCargoShip, SpaceRandomEncounter,
+    BossEncounterSpace                      -> a space rule
+    AtmosphericCargoShip, GravityCargoShip,
+    LunarCargoShip, PlanetaryInstallation,
+    BossEncounterAtmo                       -> a planetary rule
+    BossEncounterAny, DroneEncounter,
+    StaticEncounter                         -> either environment
+    CreatureSpawn                           -> personnel
+    FactionOwner / FactionOverride          -> ownership
+    IsPirate (vanilla field)                -> SPRT
+    Frequency (vanilla field)               -> weight
+    MinDroneDistance / MaxDroneDistance     -> spawn range
+    MinCreatureCount / MaxCreatureCount     -> how many people
+    UniqueEncounter                         -> one per world
+    AdminSpawnOnly                          -> skipped, by default
+
+  and, through the group's Behaviour field, from the pack's autopilot
+  profile:
+
+    IdealMinSpeed / IdealMaxSpeed           -> cruise speed, capped 80
+    MinimumPlanetAltitude                   -> cruise floor
+    IdealPlanetAltitude                     -> cruise ceiling
+    UseSurfaceHoverThrustMode               -> ground vehicle, if low
+
+Everything else a group declares is listed as ignored. That list is the
+point: it is the difference between "imported" and "imported, and here is
+the half that did not come with it".
+
+    /hope mes       what was found, what was imported, what was
+                    downgraded, and every tag that had no effect
+
+SETTINGS, under <Mes> in the config:
+
+    Enabled           true    read packs at all
+    MaxImported        400    cap on adopted GROUPS, not packs
+    WeightScale        0.6    imported weight vs this mod's own rules
+    NamePrefix        MES_    so imports are obvious in /hope status
+    IncludeAdminOnly false    overrule the pack author's own flag
+    ReadBehaviours    true    read the autopilot flight envelope
+    Exclude              -    subtype fragments to skip
+
+ReadBehaviours only ever affects HOW a hull moves, never whether it
+spawns. Set it false and every import falls back to this mod's own
+speeds and altitudes, which is the right choice if a pack's own numbers
+turn out to be worse than the defaults.
+
+MaxImported counts SPAWN GROUPS rather than packs, and one pack routinely
+ships a dozen or more - RCSP Ground Assault alone is about fifteen. 400
+clears any realistic modlist. A group refused by the cap is listed in
+/hope mes with the reason, so hitting it is visible rather than silent.
+
+RUNNING BOTH FRAMEWORKS. This importer does NOT stand down when MES is
+installed. That was a deliberate choice, and it has a consequence: with
+both present, a pack's groups can spawn twice, once through each. The
+log says so at load and /hope mes repeats it. Set Enabled to false to
+leave the packs to MES.
+
+Imported rules are transient. They are never written into the config
+file, because they belong to the pack rather than to this mod - uninstall
+the pack and its rules go with it.
+
+INSTALLING A PACK LATER. It works retroactively, with no action needed:
+the import reads whatever spawn groups are in the world AT LOAD, so a
+pack added to an existing save is picked up the next time that save
+loads. Space Engineers already requires a reload to change a world's mod
+list, so in practice the pack is live the first time you play after
+adding it. /hope mes then lists it.
+
+    /hope reload    re-runs the import as well as re-reading the config.
+                    It has to: imported rules live only in memory, so
+                    reloading the config would otherwise throw all of them
+                    away until the next world load.
+
+CAN THIS REVIVE A BROKEN PACK? Sometimes, and it depends entirely on WHY
+the pack is broken. Two different failures get called the same thing.
+
+    Broken because MES is the problem
+        The pack's spawn groups are ordinary vanilla definitions and load
+        fine; only the framework that reads them is unavailable or
+        outdated. THIS IS THE CASE THE IMPORT FIXES. The content comes
+        across and flies on this mod's autopilot instead. The pack's own
+        behaviour, manipulation and condition profiles were never going to
+        run anyway, so nothing extra is lost.
+
+    Broken because the HULLS no longer load
+        A prefab that references blocks the game has removed, or blocks
+        from a block-mod that is gone, either fails to load or loads with
+        the missing blocks silently dropped. NOTHING HERE FIXES THAT. The
+        spawn group imports perfectly and then points at a hull that is
+        absent or nearly empty. Our own AI is irrelevant - the problem is
+        upstream of anything this mod touches.
+
+/hope mes tells you which you have. It reports hull health per imported
+rule:
+
+    load properly        the pack is usable
+    load nearly empty    under 10 blocks; the hull was stripped by the
+                         game because it could not resolve its blocks
+    do not load at all   the prefab is not in this world
+
+A rule whose hulls are ALL missing is switched off automatically by the
+content scan, with a line in the log. A rule whose hulls are merely
+hollow will still spawn - it just spawns something chewed up, and that is
+the pack's age showing, not an import bug.
+
+A PACK THIS BUILD HAS NEVER SEEN degrades in one of two ways, both
+visible in /hope mes rather than silent:
+
+    an unrecognised SPAWN TYPE      the group is skipped, with the reason
+    unrecognised EXTRA TAGS         the group still imports; the tags are
+                                    listed as ignored
+
+So a pack written after this code was released keeps working for anything
+built out of the spawn types above, and loses only the tuning this mod
+cannot read.
+
+
+13. EVERY COMMAND
+==============================================================================
+
+86 commands. 59 open to every player, 27 admin. /hope help prints this list
+in game, with the admin ones hidden from players who cannot use them.
+
+    PLAYER
+    ----------------------------------------------------------------------
+    /hope help                         list commands
+    /hope version                      mod version and run context
+    /hope hopecoin                     how to start earning, step by step
+    /hope howto                        as hopecoin
+    /hope start                        as hopecoin
+    /hope balance                      what you are holding
+    /hope market                       stations, stock and prices, with ranges
+    /hope buy <item> <qty>             buy from the station you are at
+    /hope sell <item> <qty>            sell to the station you are at
+    /hope send <player> <amount>       pay another player
+    /hope rig                          register this grid as a mining rig
+    /hope unrig                        stop mining with it
+    /hope rigs [all]                   your rigs, their power and their share
+    /hope supply                       issuance, halving and chain health
+    /hope ledger [n]                   the last n transactions, verified
+    /hope shop                         open this grid as a shop
+    /hope closeshop                    close it again
+    /hope list <item> <price>          sell something from your crates
+    /hope want <item> <price> <qty>    buy something into them
+    /hope unlist <item>                stop trading it
+    /hope shops                        player shops, what they trade and how far
+    /hope shopbuy <item> <qty>         buy from the shop you are at
+    /hope shopsell <item> <qty>        sell to the shop you are at
+    /hope record                       your rap sheet, hot goods and standing
+    /hope jobs                         honest work on offer
+    /hope take <#>                     claim a posted job
+    /hope shelf [station] [filter]     one station's whole board
+    /hope licence <faction>            buy standing outright, at a price
+    /hope license <faction>            as licence
+    /hope franchise <faction>          put your shop on a faction's network
+    /hope fine <faction> <points>      pay off standing instead of working it off
+    /hope bribe                        call off whoever is chasing you
+    /hope join <faction>               accept an invitation
+    /hope whois                        what the mod-made grids around you are
+    /hope staff                        who works where, and what they are doing
+
+    ADMIN
+    ----------------------------------------------------------------------
+    /hope selftest                     probe every game API this mod uses
+    /hope status                       scheduler and encounter counts
+    /hope tick                         run a scheduler tick immediately
+    /hope spawn <rule>                 force-spawn a rule, ignoring all gating
+    /hope reload                       reload config from world storage
+    /hope clear                        remove every active encounter
+    /hope kill <rule>                  count a rule's encounters as destroyed
+    /hope groups [filter]              real spawn group names in this world
+    /hope config                       where the config file lives
+    /hope mods                         workshop ids, and which rules are gated off
+    /hope prefabs [filter]             REAL prefab names in this world
+    /hope stores <filter>              prefabs that contain a store block
+    /hope economy                      stations on the books, stock and prices
+    /hope stock                        what a station holds, and what it can reach
+    /hope ships <filter>               prefabs that can be given a cargo-run course
+    /hope factions                     faction tags, and who is at war
+    /hope planets [refresh]            the planet survey the mod is working from
+    /hope traffic                      what is in the air, and how high
+    /hope mes                          content packs imported, and what was not
+    /hope reach [reset]                how far the network is spreading, and why
+    /hope flags                        list world story flags
+    /hope setflag <name>               set a flag by hand (testing)
+    /hope clearflag <name>             clear a flag by hand (testing)
+
+NOTE ON PERMISSIONS. Nine of the player commands - record, jobs, take,
+shelf, licence, franchise, fine, bribe and join - were admin-only before
+v0.26.0. That was a mistake, not a policy: it meant that on a server the
+entire criminal-career loop could only be played by whoever owned the
+server. They are scoped to the caller and spend the caller's own money and
+standing, so there was never anything to protect.
+
+
+
+14. THE CONFIG FILE
+==============================================================================
+
+    Saves\<world>\Storage\HopelessEncounters_HopelessEnc\
+        HopelessEncounters.xml
+
+/hope config prints the path. Edit it, then /hope reload - no restart.
+
+THE PACING NUMBERS, which are the ones worth touching first:
+
+    StartupDelaySeconds        60    hold before anything spawns
+    SettleSurveys               2    agreeing planet surveys required
+    TickIntervalSeconds        30    how often the scheduler thinks
+    GlobalCooldownSeconds     120    rate limit on the entire world
+    MaxActiveEncounters         8    traffic budget
+    MaxPermanentEncounters     24    landmark budget
+    MaxFleetEncounters          3    fleet budget
+    MaxLogisticsEncounters      4    cargo-run budget
+
+    PlanetSpawnAltitude       0.5    resting gap. For a hull with authored
+                                     footings this is the height of its
+                                     ORIGIN, which is how the game places
+                                     one; for a hull without, its lowest
+                                     block
+    MaxPlacementSlope       0.245    steepest ground a stationary encounter
+                                     may be built on, as a sine. Keen's own
+                                     figure, about 14 degrees. 0 disables
+    MinAtmosphericThrustFraction 0.5 least thrust a hull may keep at sea
+                                     level and still fly a planetary rule.
+                                     0 turns the check off
+    CruiseIntervalSeconds       2    how often airborne grids are flown
+    CruiseClimbRate            14    cap on the altitude hold's correction
+    SilenceOnboardAutopilots true switch off a flown hull's own AI Flight
+                                     (Move) blocks and autopilot, so one
+                                     pilot flies it. false leaves them on
+    GroundDriveIntervalSeconds  3    how often rovers are steered
+    GroundStuckMetres           4    below this between updates = stuck
+
+THE CRIME NUMBERS:
+
+    VandalismReputation         8    standing cost, per offence
+    TheftReputation            15
+    SmugglingReputation        25
+    FencingReputation          20
+    SyndicateGain              12    what fencing earns you with them
+    ContrabandCoolSeconds    3600    how long stolen goods stay hot
+    FenceRate                 0.6    fraction of value the syndicate pays
+    HeatWindowSeconds        2400    how far back heat looks
+    HuntThreshold              40    heat at which wardens are sent
+    MaxHunters                  3
+    LicenceCoins              900
+    FranchiseCoins           2500
+    FinePerPointCoins           6
+    WarPriceMultiplier       1.45    what a war does to prices
+    WarRestockMultiplier     0.55    and to restocking
+    WitnessMultiplier        0.25    extra standing cost per witness
+    WitnessRadiusMetres       120    how close a witness has to be
+    MaxWitnesses                4    cap on how many one crime counts
+
+THE CURRENCY NUMBERS:
+
+    MaxSupplyCoins         105000
+    BaseRewardCoins            25
+    RewardIntervalSeconds     300
+    HalvingInterval          2100    coins issued between halvings
+    MinRigPowerMW            0.05
+    MaxRigShare               0.5    cap on one rig's cut
+    TransactionFee           0.01
+    StartingGrantCoins         25
+
+MIGRATION. A config from an older version is brought forward on load. Every
+change is announced in a warning that says what moved and why. Migrations
+only touch values still sitting on their old defaults - a number you chose
+yourself is a decision, and migrations do not overrule decisions.
+
+To start over: delete the file.
+
+
+
+15. WRITING YOUR OWN RULES
+==============================================================================
+
+A minimal rule:
+
+    <Rule>
+      <Name>MyPatrol</Name>
+      <Environment>Space</Environment>
+      <Weight>1.5</Weight>
+      <Faction>SPRT</Faction>
+      <Prefabs>
+        <Prefab>C30_Military_Escort</Prefab>
+        <Prefab Weight="0.5">C33_Military_Enforcer</Prefab>
+      </Prefabs>
+      <BeaconName>PATROL</BeaconName>
+      <MinPlayerDistance>2000</MinPlayerDistance>
+      <MaxPlayerDistance>8000</MaxPlayerDistance>
+      <CooldownSeconds>900</CooldownSeconds>
+      <MaxConcurrent>2</MaxConcurrent>
+      <LifetimeSeconds>3600</LifetimeSeconds>
+    </Rule>
+
+PREFAB NAMES must be real. PREFABS.txt lists all 705 vanilla ones;
+/hope prefabs <filter> lists what is actually loaded in your world,
+including mods, and is the authority.
+
+AN AIRBORNE RULE adds two fields:
+
+      <FlightAltitudeMin>350</FlightAltitudeMin>
+      <FlightAltitudeMax>900</FlightAltitudeMax>
+      <DriftSpeedMin>28</DriftSpeedMin>
+      <DriftSpeedMax>52</DriftSpeedMax>
+
+Altitude is measured to the hull's LOWEST point, over the terrain, not
+above sea level. Sanitize will refuse the contradictions: a static airborne
+rule has SpawnStatic taken off it, an airborne station is put back on the
+ground, an airborne rule with no speed is given one rather than left
+hovering, and one that never expires is given a lifetime. Every repair is
+announced in the log.
+
+ADOPTING MOD PREFABS:
+
+    <Discover>
+      <From>
+        <Pattern>MyMod_Freighter</Pattern>
+        <MinBlocks>50</MinBlocks>
+        <MaxAdopted>8</MaxAdopted>
+        <Weight>0.5</Weight>
+        <RequireStore>false</RequireStore>
+      </From>
+    </Discover>
+
+Matching prefabs are found at load and added to the rule's list. A pattern
+that matches nothing is silently fine; an EMPTY pattern is dropped with a
+warning, because it would adopt every prefab in the world.
+
+Every rule that should have one now ships with a <Discover> block already
+filled in - see section 11. The attributes above are for changing it. The
+full set:
+
+    Pattern         name match, * wildcards. "*" means shape decides
+    ModdedOnly      true by default. false also considers vanilla
+    MinBlocks       block-count floor, so a shed is not a station
+    MaxBlocks       ceiling
+    MaxRadius       metres, keeps a megastructure off a patrol rule
+    Static          "true", "false", or omitted for either
+    NeedsStore      only hulls with a store block
+    NeedsFlight     only hulls with a remote control or AI flight block
+    NeedsCargo      only hulls with a hold - something to rob
+    NeedsWeapons    only armed hulls
+    NeedsAtmosphere only hulls that fly at sea level
+    Exclude         names never taken, on top of DiscoveryBlocklist
+    Max             most this spec may adopt into this rule
+    Weight          weight given to each adopted entry
+
+GATING ON MODS:
+
+    <RequiresMods><Mod>2915780227</Mod></RequiresMods>
+
+Any one present satisfies it. Per-prefab gates use attributes instead, so a
+single rule can carry a modded variant and a vanilla fallback:
+
+    <Prefab RequiresMods="2915780227">VPlus_Freighter</Prefab>
+    <Prefab Fallback="true">C22_Trade_Merchant</Prefab>
+
+ESCORTS name another rule:
+
+    <Escorts>
+      <Escort Rule="BossGuard" Min="2" Max="3" MinRange="300" MaxRange="700"/>
+    </Escorts>
+
+An escort of an airborne rule must itself be airborne, or it spawns on the
+ground and watches its friend leave.
+
+AFTER EDITING, /hope reload. Warnings from Sanitize go to the log and say
+exactly what was wrong.
+
+
+
+16. WHEN IT GOES WRONG
+==============================================================================
+
+FIRST: /hope selftest. Paste the output into the report. It names the API
+and the exception, which is the difference between a report that can be
+fixed and one that cannot.
+
+    Nothing spawns at all
+        Experimental mode off, or inside the 60-second startup hold.
+        /hope status distinguishes them.
+
+    Nothing spawns on a planet
+        The planet survey has not settled. /hope planets; /hope planets
+        refresh forces a new one.
+
+    Nothing MOVES on a planet
+        /hope traffic. It reports every airborne rule and, for each one
+        that cannot fire, why: weight zero, no prefab available, or no
+        settled planet to fly over.
+
+    A station is buried, or floating
+        Report it with the log line. Placement measures where a hull
+        actually landed and lifts it clear, and says in the log when it
+        could not.
+
+    Aircraft fall when the mod is disabled
+        Correct and intended. Nothing but this mod is holding them up.
+
+    A price looks absurd
+        /hope market shows the price and /hope shelf shows the whole board.
+        If a mod item is wrong, its recipe is what the mod read - that is
+        worth reporting, with the item name.
+
+    My old world got rules I did not ask for
+        A migration added them, and named every one in a warning at load.
+        Delete them from the XML.
+
+    A permanent landmark has disappeared
+        The game's trash removal, in all likelihood. 20 rules spawn
+        UNOWNED grids deliberately - a derelict with an owner is not
+        derelict - and 14 of those never expire. "Remove grids with no
+        owner" deletes them without telling this mod, so nothing appears
+        in the log. README.txt, WORLD SETTINGS, has the detail.
+
+    A rule never fires
+        /hope status prints its cooldown and its budget. /hope spawn <rule>
+        forces it, ignoring all gating, which tells you whether the problem
+        is the rule or the gating.
+
+Report on Discord - the workshop comments are closed:
+
+    https://discord.gg/e6dnBMQmpR
+
+Bring /hope selftest, what you were doing, what you expected, and what
+the log said. If another mod might be involved, say which ones are
+loaded; the log names them.

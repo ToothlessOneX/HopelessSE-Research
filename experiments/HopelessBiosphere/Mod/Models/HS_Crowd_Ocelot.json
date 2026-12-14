@@ -1,0 +1,113 @@
+{
+ "species": "Ocelot",
+ "sources": [
+  "iDigBio / Arctos specimen measurements (Leopardus pardalis)",
+  "IUCN SSC Cat Specialist Group: ocelot",
+  "Wikimedia Commons: Leopardus pardalis-- Ocelot (27328421953).jpg (Dick Culbert, CC BY 2.0)",
+  "Heglund & Taylor 1988",
+  "Alexander & Jayes 1983"
+ ],
+ "ik_miss_mm": {
+  "walk": 0.0,
+  "run": 32.1,
+  "idle": 0.0
+ },
+ "lods": [
+  {
+   "clip": "Ocelot",
+   "code": 43,
+   "seconds": 0.6396037436038275,
+   "lod_chain": "Models\\HS_Crowd_Ocelot_LOD1:19,Models\\HS_Crowd_Ocelot_LOD2:23",
+   "models": [
+    {
+     "model": "HS_Crowd_Ocelot_LOD1",
+     "verts": 757,
+     "tris": 900,
+     "readback_worst": 0.000235
+    },
+    {
+     "model": "HS_Crowd_Ocelot_LOD2",
+     "verts": 344,
+     "tris": 280,
+     "readback_worst": 0.000162
+    },
+    {
+     "model": "HS_Crowd_Ocelot",
+     "verts": 2215,
+     "tris": 2999,
+     "readback_worst": 0.000248
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0235,
+    "2": 0.0293
+   }
+  },
+  {
+   "clip": "OcelotRun",
+   "code": 44,
+   "seconds": 0.32256484217872594,
+   "lod_chain": "Models\\HS_Crowd_OcelotRun_LOD1:20,Models\\HS_Crowd_OcelotRun_LOD2:31",
+   "models": [
+    {
+     "model": "HS_Crowd_OcelotRun_LOD1",
+     "verts": 757,
+     "tris": 900,
+     "readback_worst": 0.000235
+    },
+    {
+     "model": "HS_Crowd_OcelotRun_LOD2",
+     "verts": 344,
+     "tris": 280,
+     "readback_worst": 0.000162
+    },
+    {
+     "model": "HS_Crowd_OcelotRun",
+     "verts": 2215,
+     "tris": 2999,
+     "readback_worst": 0.000248
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0259,
+    "2": 0.0398
+   }
+  },
+  {
+   "clip": "OcelotIdle",
+   "code": 45,
+   "seconds": 6.0,
+   "lod_chain": "Models\\HS_Crowd_OcelotIdle_LOD1:18,Models\\HS_Crowd_OcelotIdle_LOD2:19",
+   "models": [
+    {
+     "model": "HS_Crowd_OcelotIdle_LOD1",
+     "verts": 757,
+     "tris": 900,
+     "readback_worst": 0.000235
+    },
+    {
+     "model": "HS_Crowd_OcelotIdle_LOD2",
+     "verts": 344,
+     "tris": 280,
+     "readback_worst": 0.000162
+    },
+    {
+     "model": "HS_Crowd_OcelotIdle",
+     "verts": 2215,
+     "tris": 2999,
+     "readback_worst": 0.000248
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0163,
+    "2": 0.0237
+   }
+  }
+ ],
+ "vat": {
+  "vat_width": 7406,
+  "vat_rows": 2160,
+  "vat_mb": 128.0,
+  "blocks": 152
+ }
+}

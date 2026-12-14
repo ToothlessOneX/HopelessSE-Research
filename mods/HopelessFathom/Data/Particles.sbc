@@ -1,0 +1,373 @@
+<?xml version="1.0"?>
+<!--
+    HOPELESS FATHOM - the sea's two particle effects.
+
+    AUTHORED HERE, not derived. The owner's rule is that water is entirely ours to make, and this
+    file is where that had to stop being a slogan. The plan on record was to ship Fathom_SeaSheet as
+    vanilla WM_SnowSlow with its emitter box resized, and SeaSpray carried a fallback to
+    Landing_Jet_Ground_Snow. Worse, the fallback was not hypothetical: the ProceduralSystems mod
+    folder has no Particles.sbc at all, so every grain of spray this sea has ever thrown was Keen's
+    snow, drawn from Atlas_D_01 cell 176 - the same cell the record says once shipped as sea foam.
+    Both fallbacks are gone and both effects are written from the water.
+
+    Using the particle system is using an API, no different from AddTriangleBillboard. The
+    MEASUREMENT that vanilla weather already runs a 200x200x50 m box at 750 particles/s stands as the
+    evidence that a sheet of particles is affordable. Copying a snow definition and editing its
+    numbers would have been something else.
+
+    STRUCTURE copied from the engine's schema, which is not art: ParticleId / Length / Loop /
+    DurationMin / DurationMax, GenerationType GPU, and the 55 named properties. Every property name
+    below is checked against the engine's own list.
+
+    FRAME. Both effects are created with MatrixD.CreateFromDir(up). Measured in VRage.Math:
+    Matrix.Forward is -Z (get_Forward negates M31..M33), and CreateFromDir sets Forward to the given
+    direction. So the local -Z axis is world UP, and Direction (0,0,-1) ejects upward. The emitter
+    box's Z is therefore the VERTICAL extent and X,Y are horizontal.
+
+    PARTICLE IDS 3100001 / 3100002. Searched the installed content: no ParticleId with five or more
+    digits exists anywhere, and the search was proved able to find four-digit ones, so the absence is
+    real rather than a bad pattern. 3000001/3000002 are deliberately avoided - those were v3's.
+
+    Hopeless Fathom v1.0 - David Mulkey, Hopeless Engineering. Copyright (c) 2026.
+-->
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <ParticleEffects>
+
+    <ParticleEffect xsi:type="ParticleEffect">
+      <!--
+        SEA SPRAY - droplets and torn foam thrown off a breaking crest.
+        SeaSpray.cs parks up to 24 of these on the hardest-breaking sites and drives
+        UserBirthMultiplier, UserScale and UserColorMultiplier from the sea state each frame, so the
+        numbers here are the SHAPE of one emitter at unit strength, not the final look.
+      -->
+      <Id Type="MyObjectBuilder_ParticleEffect" Subtype="Fathom_SeaSpray" />
+      <ParticleId>3100001</ParticleId>
+      <Length>1</Length>
+      <Preload>0</Preload>
+      <LowRes>false</LowRes>
+      <Loop>true</Loop>
+      <DurationMin>1</DurationMin>
+      <DurationMax>0</DurationMax>
+      <Version>0</Version>
+      <ParticleGenerations>
+        <ParticleGeneration Name="Spray" Version="0">
+          <GenerationType>GPU</GenerationType>
+          <Properties>
+
+            <Property Name="Enabled" AnimationType="Const" Type="Bool">
+              <ValueBool>true</ValueBool>
+            </Property>
+
+            <!-- Our own 2x2 sheet of foam clusters. Modulo 4 picks one of the four at random. -->
+            <Property Name="Material" AnimationType="Const" Type="MyTransparentMaterial">
+              <ValueString>HopelessFathom_Spray</ValueString>
+            </Property>
+            <Property Name="Array size" AnimationType="Const" Type="Vector3">
+              <ValueVector3><X>16</X><Y>16</Y><Z>0</Z></ValueVector3>
+            </Property>
+            <Property Name="Array offset" AnimationType="Const" Type="Int">
+              <ValueInt>0</ValueInt>
+            </Property>
+            <Property Name="Array modulo" AnimationType="Const" Type="Int">
+              <ValueInt>256</ValueInt>
+            </Property>
+
+            <!--
+              The emitter sits on a whitecap, and a whitecap is metres across, not tens of metres.
+              Z is the vertical extent (see FRAME above): half a metre of crest, not a column.
+            -->
+            <Property Name="Emitter size" AnimationType="Animated" Type="Vector3">
+              <Keys><Key><Time>0</Time><ValueVector3><X>2.5</X><Y>2.5</Y><Z>0.5</Z></ValueVector3><Value2D /></Key></Keys>
+            </Property>
+            <Property Name="Emitter inner size" AnimationType="Animated" Type="Float">
+              <Keys><Key><Time>0</Time><ValueFloat>0</ValueFloat><Value2D /></Key></Keys>
+            </Property>
+
+            <Property Name="Direction" AnimationType="Const" Type="Vector3">
+              <ValueVector3><X>0</X><Y>0</Y><Z>-1</Z></ValueVector3>
+            </Property>
+
+            <!--
+              Ejection speed. The jet of a plunging breaker runs at roughly sqrt(g H); for the 1-3 m
+              breakers SeaState hands us that is 3-5 m/s, and spume leaves the crest at a fraction of
+              it. 3.2 m/s with 1.6 of spread covers a crest that is not uniform along its length.
+            -->
+            <Property Name="Velocity" AnimationType="Animated" Type="Float">
+              <Keys><Key><Time>0</Time><ValueFloat>3.2</ValueFloat><Value2D /></Key></Keys>
+            </Property>
+            <Property Name="Velocity var" AnimationType="Animated" Type="Float">
+              <Keys><Key><Time>0</Time><ValueFloat>1.6</ValueFloat><Value2D /></Key></Keys>
+            </Property>
+            <Property Name="Direction inner cone" AnimationType="Animated" Type="Float">
+              <Keys><Key><Time>0</Time><ValueFloat>8</ValueFloat><Value2D /></Key></Keys>
+            </Property>
+            <Property Name="Direction cone" AnimationType="Animated" Type="Float">
+              <Keys><Key><Time>0</Time><ValueFloat>55</ValueFloat><Value2D /></Key></Keys>
+            </Property>
+
+            <!--
+              0.6, not 1.0, and the reason is drag rather than taste. What the eye reads as spray is
+              the FINE fraction - Deike's spray volume is carried by droplets of order 100 um - and a
+              droplet that small reaches terminal velocity almost immediately, so it hangs. A solid
+              1.0 makes spray that falls like gravel.
+            -->
+            <Property Name="Gravity" AnimationType="Const" Type="Float">
+              <ValueFloat>0.6</ValueFloat>
+            </Property>
+
+            <!--
+              Ballistic flight: t = 2 v / g_eff = 2 * 3.2 / (0.6 * 9.81) = 1.09 s. The variance is
+              the velocity variance carried through.
+            -->
+            <Property Name="Life" AnimationType="Const" Type="Float">
+              <ValueFloat>1.1</ValueFloat>
+            </Property>
+            <Property Name="Life var" AnimationType="Const" Type="Float">
+              <ValueFloat>0.45</ValueFloat>
+            </Property>
+
+            <!-- A torn scrap of foam spreads as it flies, then thins to nothing rather than popping. -->
+            <Property Name="Radius" AnimationType="Animated2D" Type="Float">
+              <Keys><Key><Time>0</Time><Value2D><Keys>
+                <Key><Time>0</Time><ValueFloat>0.18</ValueFloat><Value2D /></Key>
+                <Key><Time>0.35</Time><ValueFloat>0.55</ValueFloat><Value2D /></Key>
+                <Key><Time>1</Time><ValueFloat>0.72</ValueFloat><Value2D /></Key>
+              </Keys></Value2D></Key></Keys>
+            </Property>
+            <Property Name="Radius var" AnimationType="Const" Type="Float">
+              <ValueFloat>0.35</ValueFloat>
+            </Property>
+
+            <!--
+              White, and the alpha does the work. Foam is white because it is a dense scatterer;
+              SeaSpray multiplies this by the water's own colour at runtime, so a tint baked here
+              would be applied twice.
+            -->
+            <Property Name="Color" AnimationType="Animated2D" Type="Vector4">
+              <Keys><Key><Time>0</Time><Value2D><Keys>
+                <Key><Time>0</Time><ValueVector4><X>1</X><Y>1</Y><Z>1</Z><W>0</W></ValueVector4><Value2D /></Key>
+                <Key><Time>0.12</Time><ValueVector4><X>1</X><Y>1</Y><Z>1</Z><W>0.75</W></ValueVector4><Value2D /></Key>
+                <Key><Time>0.6</Time><ValueVector4><X>1</X><Y>1</Y><Z>1</Z><W>0.45</W></ValueVector4><Value2D /></Key>
+                <Key><Time>1</Time><ValueVector4><X>1</X><Y>1</Y><Z>1</Z><W>0</W></ValueVector4><Value2D /></Key>
+              </Keys></Value2D></Key></Keys>
+            </Property>
+
+            <Property Name="Particles per second" AnimationType="Animated" Type="Float">
+              <Keys><Key><Time>0</Time><ValueFloat>120</ValueFloat><Value2D /></Key></Keys>
+            </Property>
+
+            <!-- Scraps tumble. Slowly: a fast spin reads as sparks. -->
+            <Property Name="Rotation enabled" AnimationType="Const" Type="Bool">
+              <ValueBool>true</ValueBool>
+            </Property>
+            <Property Name="Rotation velocity" AnimationType="Const" Type="Float">
+              <ValueFloat>0.6</ValueFloat>
+            </Property>
+            <Property Name="Rotation velocity var" AnimationType="Const" Type="Float">
+              <ValueFloat>0.5</ValueFloat>
+            </Property>
+
+            <!-- Spray leaves a crest that is already moving, so it carries part of that motion. -->
+            <Property Name="Motion inheritance" AnimationType="Const" Type="Float">
+              <ValueFloat>0.3</ValueFloat>
+            </Property>
+
+            <!--
+              Collision off is a BUDGET decision, not a look: 24 emitters at 120/s is ~2,900 live
+              particles, and collision is per-particle work the sea does not get back.
+              Streaks off because a streak is a motion-blurred line, which is rain, not foam.
+            -->
+            <Property Name="Collide" AnimationType="Const" Type="Bool">
+              <ValueBool>false</ValueBool>
+            </Property>
+            <Property Name="Streaks" AnimationType="Const" Type="Bool">
+              <ValueBool>false</ValueBool>
+            </Property>
+            <Property Name="Light" AnimationType="Const" Type="Bool">
+              <ValueBool>false</ValueBool>
+            </Property>
+            <Property Name="VolumetricLight" AnimationType="Const" Type="Bool">
+              <ValueBool>false</ValueBool>
+            </Property>
+            <Property Name="SleepState" AnimationType="Const" Type="Bool">
+              <ValueBool>false</ValueBool>
+            </Property>
+
+            <!-- Fades where it meets the surface instead of cutting a hard line into it. -->
+            <Property Name="Soft particle distance scale" AnimationType="Const" Type="Float">
+              <ValueFloat>1</ValueFloat>
+            </Property>
+
+          </Properties>
+        </ParticleGeneration>
+      </ParticleGenerations>
+      <ParticleLights />
+      <DistanceMax>900</DistanceMax>
+    </ParticleEffect>
+
+    <ParticleEffect xsi:type="ParticleEffect">
+      <!--
+        SEA SHEET - a thin slab of foam lying ON the surface, giving the water texture the billboard
+        sheet cannot. SeaSheet.cs parks up to 12 tiles in grid space and moves each one onto
+        PlanetWater.Lift(), the exact displaced vertex the surface is drawn at, every frame.
+
+        THE HONEST LIMIT, carried over from SeaSheet.cs: a GPU generation is simulated by the engine.
+        The TILE rides the wave because the code moves it; the PARTICLES inside the slab do not. So
+        the slab is thin - thinner than the local wave height it sits on, or it hangs over the water
+        instead of lying on it.
+      -->
+      <Id Type="MyObjectBuilder_ParticleEffect" Subtype="Fathom_SeaSheet" />
+      <ParticleId>3100002</ParticleId>
+      <Length>1</Length>
+      <Preload>0</Preload>
+      <LowRes>false</LowRes>
+      <Loop>true</Loop>
+      <DurationMin>1</DurationMin>
+      <DurationMax>0</DurationMax>
+      <Version>0</Version>
+      <ParticleGenerations>
+        <ParticleGeneration Name="Sheet" Version="0">
+          <GenerationType>GPU</GenerationType>
+          <Properties>
+
+            <Property Name="Enabled" AnimationType="Const" Type="Bool">
+              <ValueBool>true</ValueBool>
+            </Property>
+            <Property Name="Material" AnimationType="Const" Type="MyTransparentMaterial">
+              <ValueString>HopelessFathom_Spray</ValueString>
+            </Property>
+            <Property Name="Array size" AnimationType="Const" Type="Vector3">
+              <ValueVector3><X>16</X><Y>16</Y><Z>0</Z></ValueVector3>
+            </Property>
+            <Property Name="Array offset" AnimationType="Const" Type="Int">
+              <ValueInt>0</ValueInt>
+            </Property>
+            <Property Name="Array modulo" AnimationType="Const" Type="Int">
+              <ValueInt>256</ValueInt>
+            </Property>
+
+            <!--
+              60 x 60 m to match SeaSheet.TileM, and 2 m thick. The thickness is the whole trick:
+              flatten a weather box and it stops being weather and becomes a slab on a surface.
+            -->
+            <Property Name="Emitter size" AnimationType="Animated" Type="Vector3">
+              <Keys><Key><Time>0</Time><ValueVector3><X>60</X><Y>60</Y><Z>2</Z></ValueVector3><Value2D /></Key></Keys>
+            </Property>
+            <Property Name="Emitter inner size" AnimationType="Animated" Type="Float">
+              <Keys><Key><Time>0</Time><ValueFloat>0</ValueFloat><Value2D /></Key></Keys>
+            </Property>
+
+            <Property Name="Direction" AnimationType="Const" Type="Vector3">
+              <ValueVector3><X>0</X><Y>0</Y><Z>-1</Z></ValueVector3>
+            </Property>
+
+            <!--
+              Barely moving, and spread wide. Foam on the surface drifts with the Stokes drift and
+              the wind, both of which are well under a metre per second in the conditions this sheet
+              is drawn for. Anything faster reads as a jet.
+            -->
+            <Property Name="Velocity" AnimationType="Animated" Type="Float">
+              <Keys><Key><Time>0</Time><ValueFloat>0.15</ValueFloat><Value2D /></Key></Keys>
+            </Property>
+            <Property Name="Velocity var" AnimationType="Animated" Type="Float">
+              <Keys><Key><Time>0</Time><ValueFloat>0.1</ValueFloat><Value2D /></Key></Keys>
+            </Property>
+            <Property Name="Direction inner cone" AnimationType="Animated" Type="Float">
+              <Keys><Key><Time>0</Time><ValueFloat>70</ValueFloat><Value2D /></Key></Keys>
+            </Property>
+            <Property Name="Direction cone" AnimationType="Animated" Type="Float">
+              <Keys><Key><Time>0</Time><ValueFloat>90</ValueFloat><Value2D /></Key></Keys>
+            </Property>
+
+            <!-- Zero. Foam lying on water does not fall; the slab must not drain downward. -->
+            <Property Name="Gravity" AnimationType="Const" Type="Float">
+              <ValueFloat>0</ValueFloat>
+            </Property>
+
+            <!--
+              5 s, which is a few wave periods at the 6-9 s SeaState gives for a developed sea - long
+              enough that the sheet does not visibly churn, short enough that a tile moved by the
+              code refreshes its contents rather than dragging a stale patch across the ocean.
+            -->
+            <Property Name="Life" AnimationType="Const" Type="Float">
+              <ValueFloat>5</ValueFloat>
+            </Property>
+            <Property Name="Life var" AnimationType="Const" Type="Float">
+              <ValueFloat>1.5</ValueFloat>
+            </Property>
+
+            <Property Name="Radius" AnimationType="Animated2D" Type="Float">
+              <Keys><Key><Time>0</Time><Value2D><Keys>
+                <Key><Time>0</Time><ValueFloat>1.2</ValueFloat><Value2D /></Key>
+                <Key><Time>0.5</Time><ValueFloat>1.9</ValueFloat><Value2D /></Key>
+                <Key><Time>1</Time><ValueFloat>2.2</ValueFloat><Value2D /></Key>
+              </Keys></Value2D></Key></Keys>
+            </Property>
+            <Property Name="Radius var" AnimationType="Const" Type="Float">
+              <ValueFloat>0.45</ValueFloat>
+            </Property>
+
+            <!--
+              A VEIL, not a layer. Peak alpha 0.22: the sheet is meant to add texture to water that
+              is already drawn and already coloured, and anything heavier turns the sea into fog.
+            -->
+            <Property Name="Color" AnimationType="Animated2D" Type="Vector4">
+              <Keys><Key><Time>0</Time><Value2D><Keys>
+                <Key><Time>0</Time><ValueVector4><X>1</X><Y>1</Y><Z>1</Z><W>0</W></ValueVector4><Value2D /></Key>
+                <Key><Time>0.25</Time><ValueVector4><X>1</X><Y>1</Y><Z>1</Z><W>0.22</W></ValueVector4><Value2D /></Key>
+                <Key><Time>0.75</Time><ValueVector4><X>1</X><Y>1</Y><Z>1</Z><W>0.22</W></ValueVector4><Value2D /></Key>
+                <Key><Time>1</Time><ValueVector4><X>1</X><Y>1</Y><Z>1</Z><W>0</W></ValueVector4><Value2D /></Key>
+              </Keys></Value2D></Key></Keys>
+            </Property>
+
+            <!--
+              45/s per tile, 12 tiles = 540/s. Inside the budget the measurement established:
+              vanilla WM_Rain runs 750/s from a single box on ordinary hardware.
+            -->
+            <Property Name="Particles per second" AnimationType="Animated" Type="Float">
+              <Keys><Key><Time>0</Time><ValueFloat>45</ValueFloat><Value2D /></Key></Keys>
+            </Property>
+
+            <Property Name="Rotation enabled" AnimationType="Const" Type="Bool">
+              <ValueBool>true</ValueBool>
+            </Property>
+            <Property Name="Rotation velocity" AnimationType="Const" Type="Float">
+              <ValueFloat>0.1</ValueFloat>
+            </Property>
+            <Property Name="Rotation velocity var" AnimationType="Const" Type="Float">
+              <ValueFloat>0.1</ValueFloat>
+            </Property>
+
+            <!-- Zero: the code already moves the tile onto the wave. Inheriting too would double it. -->
+            <Property Name="Motion inheritance" AnimationType="Const" Type="Float">
+              <ValueFloat>0</ValueFloat>
+            </Property>
+
+            <Property Name="Collide" AnimationType="Const" Type="Bool">
+              <ValueBool>false</ValueBool>
+            </Property>
+            <Property Name="Streaks" AnimationType="Const" Type="Bool">
+              <ValueBool>false</ValueBool>
+            </Property>
+            <Property Name="Light" AnimationType="Const" Type="Bool">
+              <ValueBool>false</ValueBool>
+            </Property>
+            <Property Name="VolumetricLight" AnimationType="Const" Type="Bool">
+              <ValueBool>false</ValueBool>
+            </Property>
+            <Property Name="SleepState" AnimationType="Const" Type="Bool">
+              <ValueBool>false</ValueBool>
+            </Property>
+            <Property Name="Soft particle distance scale" AnimationType="Const" Type="Float">
+              <ValueFloat>1</ValueFloat>
+            </Property>
+
+          </Properties>
+        </ParticleGeneration>
+      </ParticleGenerations>
+      <ParticleLights />
+      <DistanceMax>1200</DistanceMax>
+    </ParticleEffect>
+
+  </ParticleEffects>
+</Definitions>

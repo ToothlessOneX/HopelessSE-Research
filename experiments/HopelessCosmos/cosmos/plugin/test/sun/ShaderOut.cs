@@ -1,0 +1,1 @@
+static class ShaderOut { static void Main(string[] a) { System.IO.File.WriteAllText(a[0], HopelessCosmos.SunShader.Source); string b = HopelessCosmos.SunShader.Source.Replace("float3 col = 0;", "float3 col = 0 BROKEN;"); System.IO.File.WriteAllText(a[1], b); } }

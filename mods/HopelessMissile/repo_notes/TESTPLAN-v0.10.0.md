@@ -1,0 +1,86 @@
+# Hopeless Missile Controller v0.10.0 — in-game test plan
+
+Do the tests in order. Each test has a PASS line. If a test fails, send the log
+(`%AppData%\SpaceEngineers\SpaceEngineers_*.log`, lines with `HopelessMissile`) and a screenshot.
+Type `/hm perf` at the end of each session and send that line too.
+
+**Setup (creative world, space, one large ship):**
+- Missile A: small grid. Thrusters toward the nose, 1 gyro, 1 warhead, 1 battery, 1 camera on the nose, Missile Controller (screen toward the nose). Merge block to the ship named `[Launch]`.
+- Target: any grid with an enemy owner (or unowned), 2 km away.
+- Ship: 1 LCD panel set to the app "Missile Launcher", 1 LCD panel set to "Missile Stats".
+
+## 1. Block and screen
+1. Place the controller. The screen shows the app (READY / IDLE) and the checklist.
+   PASS: text fits inside the screen; FWD arrows point at the nose.
+2. Check RANGE EST on the checklist.
+   PASS: a value is shown (not "NO FWD THRUST").
+
+## 2. Touch screen
+1. Aim at the screen from 2 m, straight on. A white dot follows the aim.
+   PASS: the dot is under the crosshair.
+2. Aim from a steep angle (about 60°) and from 8 m.
+   PASS: the dot is still under the crosshair.
+3. Hold a hand drill or welder and click buttons on the screen.
+   PASS: the tool does not fire; it works again when you look away.
+4. Tap PAGE through all 6 pages. On page 2, hold `+` on ARM DELAY.
+   PASS: the value goes up 0.5 at a time and repeats after about 0.5 s.
+5. Tap TEST.
+   PASS: "SELF-TEST OK: n blocks" (green). Turn off one thruster and tap TEST again → it is named as BAD.
+
+## 3. Launch and flight (HOST mode)
+1. Lock the target (vanilla lock), tap LAUNCH, then CONFIRM LAUNCH.
+   PASS: the missile separates, flies straight for the clearance time, then turns to the target.
+2. Watch the state on the HUD marker (`> name STATE distance`).
+   PASS: the marker moves with the missile; ARMED appears after the arm delay.
+3. Hit.
+   PASS: detonation near the target; message "FLIGHT COMPLETE"; the Missile Stats LCD shows 1 shot, 1 hit.
+4. Log check: `FLIGHT REPORT` line and `flight log written: flight_….csv`.
+   PASS: the CSV is in the world's Storage folder; it opens in FlightReplay.html.
+5. Compare RANGE EST (before launch) with the FLIGHT REPORT.
+   Report the two numbers to Claude.
+
+## 4. TV guidance
+1. Build Missile B with a nose camera. Launch with LAUNCH+TV.
+   PASS: the view switches to the missile camera after separation.
+2. Hold right mouse and move the mouse. Then left-click on a grid. Then middle-click.
+   PASS: steer works (tell Claude if up/down is reversed); the lock takes the grid; middle-click returns to autonomous.
+
+## 5. GPS mode
+1. Missile C in GPS mode with a GPS 1 km from a target grid, radius 1500 m.
+   PASS: it flies to the area, finds the target, hits it.
+2. Same, but no grid in the area, fallback "Search, then disarm".
+   PASS: it circles for the search time, then disarms (log: `search time over -> Disarm`).
+
+## 6. Launcher app
+1. Tap FIRE on a READY row, then CONFIRM.
+   PASS: that missile launches (and only that one).
+2. Tap NEW TGT on a flying missile after you lock a new target.
+   PASS: log `RETARGET … -> <new target>`.
+3. Name two missiles `… [Bay A]` and one `… [Bay B]`. Tap SORT.
+   PASS: BAY chips show; SORT BAY groups them.
+
+## 7. Nesting
+1. Missile P (parent) carries Missile K (child) through a merge block named `[Cluster]` on P's side. K in GPS mode.
+   PASS: K shows RIDING (purple light); P's checklist says "1 nested".
+2. Launch P.
+   PASS: K stays attached until P releases it near the target; then K flies to its own GPS area. Log: `RIDING on`, `released by parent`.
+
+## 8. Rearm, cues, safety
+1. Projector with Missile A's blueprint and 2 welders, all named `[Rearm]`. Components in a cargo container.
+   PASS: after a launch, the welders turn on, rebuild the missile, then turn off; the launcher shows REARM % and PARTS OK / SHORT.
+   PASS: the new controller has the old settings (log: `rearm - settings taken from`).
+2. Sound block named `[Launch FX]`, light named `[Launch FX]`.
+   PASS: sound plays and the light blinks at launch.
+3. Put a friendly grid 200 m in front of the nose. Tap LAUNCH → CONFIRM.
+   PASS: refused, screen shows "GUARD: friendly …".
+
+## 9. Multiplayer (dedicated server or with a friend)
+1. Friend joins. Both see the same state on the screens and the launcher.
+2. Set WHO MAY FIRE = OWNER on your missile. Friend taps FIRE.
+   PASS: refused ("owner only"); log shows the friend's name.
+3. Friend views your missile through its camera (if allowed).
+   PASS: tell Claude how far away the camera view still updates.
+
+## 10. Performance
+Fly 4 missiles at once. Type `/hm perf`.
+PASS: send the line to Claude (target: well below 1 ms/s per probe).

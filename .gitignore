@@ -1,0 +1,44 @@
+# Binaries & game assemblies
+*.dll
+*.exe
+*.pdb
+*.jar
+*.dds
+*.mwm
+*.xnb
+
+# Archives & databases
+*.zip
+*.7z
+*.tar.gz
+*.tgz
+*.sqlite
+*.db
+*.bak
+
+# Secrets & environment
+*.env
+*.key
+*.pem
+*.pfx
+*.p12
+*.dpapi
+.env*
+
+# Build & IDE artifacts
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+packages/
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+out/
+build/
+dist/
+saves/
+logs/

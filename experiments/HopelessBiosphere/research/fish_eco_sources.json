@@ -1,0 +1,1410 @@
+{
+ "Abramis brama": {
+  "temp": "FishBase environment range"
+ },
+ "Abudefduf saxatilis": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Abudefduf vaigiensis": {
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Acanthocybium solandri": {},
+ "Acanthurus coeruleus": {
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Acanthurus triostegus": {
+  "t0": "GAME CHOICE -0.1 y",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role H"
+ },
+ "Achoerodus viridis": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role I",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Acipenser fulvescens": {
+  "temp": "FishBase environment range",
+  "diet": "GAME CHOICE from role I"
+ },
+ "Aetobatus narinari": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "K": "FishBase resilience class midpoint (Very)",
+  "t0": "GAME CHOICE -0.1 y",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Albula vulpes": {},
+ "Alloclinus holderi": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "K": "FishBase resilience class midpoint (None)",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "depth": "full range (no usual range)",
+  "temp": "FishBase environment range",
+  "diet": "GAME CHOICE from role I",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Alopias vulpinus": {
+  "spawn": "GAME CHOICE all year"
+ },
+ "Ameiurus nebulosus": {
+  "t0": "GAME CHOICE -0.1 y",
+  "temp": "FishBase environment range"
+ },
+ "Amia calva": {
+  "depth": "GAME CHOICE 0-50 m",
+  "temp": "FishBase environment range",
+  "diet": "GAME CHOICE from role F"
+ },
+ "Ammodytes hexapterus": {},
+ "Amphiprion clarkii": {
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Amphiprion ocellaris": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Amphiprion percula": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role P",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Anarhichas lupus": {
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Anchoa mitchilli": {},
+ "Anguilla anguilla": {},
+ "Anguilla rostrata": {},
+ "Anoplogaster cornuta": {
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role F"
+ },
+ "Anoplopoma fimbria": {},
+ "Archosargus probatocephalus": {
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role I"
+ },
+ "Arctogadus glacialis": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role P",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Argyropelecus aculeatus": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Arothron hispidus": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Atherinops affinis": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "diet": "GAME CHOICE from role P"
+ },
+ "Atherinopsis californiensis": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "diet": "GAME CHOICE from role P"
+ },
+ "Aulostomus maculatus": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "K": "FishBase resilience class midpoint (None)",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Bairdiella chrysoura": {
+  "t0": "GAME CHOICE -0.1 y",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "depth": "GAME CHOICE 0-50 m",
+  "temp": "FishBase environment range"
+ },
+ "Balistes vetula": {
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Bathypterois grallator": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role I",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Belone belone": {},
+ "Benthosema glaciale": {
+  "diet": "GAME CHOICE from role P"
+ },
+ "Beryx splendens": {},
+ "Bolbometopon muricatum": {
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role H",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Boreogadus saida": {
+  "Lm": "Froese & Binohlan 2000 from Linf"
+ },
+ "Brachyistius frenatus": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role P",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Brevoortia tyrannus": {
+  "t0": "GAME CHOICE -0.1 y"
+ },
+ "Caranx ignobilis": {
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Caranx ruber": {
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)"
+ },
+ "Carassius carassius": {
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "temp": "FishBase environment range",
+  "diet": "GAME CHOICE from role I"
+ },
+ "Carcharhinus falciformis": {},
+ "Carcharhinus longimanus": {},
+ "Carcharhinus melanopterus": {
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)"
+ },
+ "Carcharhinus perezi": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Carcharodon carcharias": {
+  "spawn": "GAME CHOICE all year"
+ },
+ "Catostomus commersonii": {
+  "tm": "age at Lm from von Bertalanffy",
+  "temp": "FishBase environment range"
+ },
+ "Centropristis striata": {
+  "tm": "age at Lm from von Bertalanffy"
+ },
+ "Centropyge loricula": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role H",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Cephalopholis miniata": {
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Cetorhinus maximus": {
+  "spawn": "GAME CHOICE all year"
+ },
+ "Chaetodon auriga": {
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Chaetodon lunula": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Chaetodon striatus": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Champsocephalus gunnari": {},
+ "Chauliodus sloani": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Cheilinus undulatus": {
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role F",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Cheilopogon heterurus": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Chimaera monstrosa": {
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Chlorurus sordidus": {
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Chromis cyanea": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Chromis punctipinnis": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "diet": "GAME CHOICE from role P",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Chromis viridis": {
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Clupea harengus": {},
+ "Clupea pallasii": {
+  "t0": "GAME CHOICE -0.1 y"
+ },
+ "Conger conger": {},
+ "Coregonus clupeaformis": {
+  "temp": "FishBase environment range"
+ },
+ "Coris gaimard": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Coryphaena hippurus": {},
+ "Coryphaenoides armatus": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role I",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Coryphaenoides rupestris": {},
+ "Cottus bairdii": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "depth": "full range (no usual range)",
+  "temp": "FishBase environment range",
+  "diet": "GAME CHOICE from role I",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Ctenolabrus rupestris": {
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Cyclopterus lumpus": {
+  "Lm": "Froese & Binohlan 2000 from Linf"
+ },
+ "Cyclothone braueri": {
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy",
+  "diet": "GAME CHOICE from role P"
+ },
+ "Cynoscion nebulosus": {
+  "tm": "age at Lm from von Bertalanffy"
+ },
+ "Cyprinus carpio": {
+  "temp": "FishBase environment range"
+ },
+ "Damalichthys vacca": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Dascyllus aruanus": {
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Dascyllus trimaculatus": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "diet": "GAME CHOICE from role P",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Dasyatis americana": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "K": "FishBase resilience class midpoint (Low)",
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Decapterus macarellus": {
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Diaphus theta": {
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Diodon holocanthus": {
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy"
+ },
+ "Dissostichus mawsoni": {},
+ "Dorosoma cepedianum": {
+  "t0": "GAME CHOICE -0.1 y",
+  "diet": "GAME CHOICE from role P"
+ },
+ "Elacatinus oceanops": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role I",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Elagatis bipinnulata": {
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy"
+ },
+ "Elops saurus": {
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Embiotoca jacksoni": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Embiotoca lateralis": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Engraulis encrasicolus": {},
+ "Engraulis mordax": {},
+ "Engraulis ringens": {
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Epinephelus itajara": {},
+ "Epinephelus striatus": {
+  "tm": "age at Lm from von Bertalanffy"
+ },
+ "Esox lucius": {
+  "temp": "FishBase environment range"
+ },
+ "Esox masquinongy": {
+  "depth": "GAME CHOICE 0-50 m",
+  "temp": "FishBase environment range"
+ },
+ "Etheostoma caeruleum": {
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "depth": "GAME CHOICE 0-50 m",
+  "temp": "FishBase environment range",
+  "diet": "GAME CHOICE from role I",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Etmopterus spinax": {
+  "spawn": "GAME CHOICE all year"
+ },
+ "Euthynnus alletteratus": {},
+ "Exocoetus volitans": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)"
+ },
+ "Fistularia commersonii": {
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Fundulus heteroclitus": {
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy",
+  "diet": "GAME CHOICE from role I"
+ },
+ "Fundulus majalis": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role I"
+ },
+ "Gadus chalcogrammus": {},
+ "Gadus macrocephalus": {},
+ "Gadus morhua": {},
+ "Gambusia affinis": {
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "depth": "GAME CHOICE 0-50 m",
+  "temp": "FishBase environment range"
+ },
+ "Gasterosteus aculeatus": {},
+ "Gibbonsia elegans": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role I"
+ },
+ "Ginglymostoma cirratum": {
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Girella nigricans": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Gobiodon okinawae": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role P",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Gobiosoma bosc": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role I"
+ },
+ "Gramma loreto": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "K": "FishBase resilience class midpoint (None)",
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role P",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Gymnothorax funebris": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role F"
+ },
+ "Gymnothorax javanicus": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "diet": "GAME CHOICE from role F"
+ },
+ "Haemulon flavolineatum": {
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Haemulon sciurus": {},
+ "Halichoeres garnoti": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Halichoeres semicinctus": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role I",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Helicolenus dactylopterus": {},
+ "Heniochus acuminatus": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role P",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Hermosilla azurea": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Heterodontus francisci": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Hexagrammos decagrammus": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "diet": "GAME CHOICE from role I"
+ },
+ "Hexanchus griseus": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Hippocampus erectus": {
+  "diet": "GAME CHOICE from role P"
+ },
+ "Hippocampus hippocampus": {
+  "t0": "GAME CHOICE -0.1 y",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)"
+ },
+ "Hippoglossus hippoglossus": {
+  "t0": "GAME CHOICE -0.1 y"
+ },
+ "Holacanthus ciliaris": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Holocentrus adscensionis": {
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Hoplostethus atlanticus": {},
+ "Hydrolagus colliei": {
+  "t0": "GAME CHOICE -0.1 y",
+  "diet": "GAME CHOICE from role I",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Hypanus sabinus": {
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role I",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Hypsypops rubicundus": {
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "diet": "GAME CHOICE from role I",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Ictalurus punctatus": {
+  "temp": "FishBase environment range"
+ },
+ "Istiophorus platypterus": {
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Isurus oxyrinchus": {
+  "spawn": "GAME CHOICE all year"
+ },
+ "Katsuwonus pelamis": {},
+ "Labroides dimidiatus": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Labrus bergylta": {
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Lactophrys triqueter": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "K": "FishBase resilience class midpoint (High)",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Lagodon rhomboides": {
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Lampris guttatus": {
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "diet": "GAME CHOICE from role F",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Latridopsis ciliaris": {
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Leiostomus xanthurus": {
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Lepisosteus osseus": {
+  "depth": "GAME CHOICE 0-50 m",
+  "temp": "FishBase environment range",
+  "diet": "GAME CHOICE from role A"
+ },
+ "Lepomis gibbosus": {
+  "temp": "FishBase environment range"
+ },
+ "Lepomis macrochirus": {
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "depth": "GAME CHOICE 0-50 m",
+  "temp": "FishBase environment range"
+ },
+ "Lophius piscatorius": {},
+ "Lota lota": {
+  "temp": "FishBase environment range"
+ },
+ "Lutjanus apodus": {
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Lutjanus bohar": {
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Lutjanus kasmira": {
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Makaira nigricans": {
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy"
+ },
+ "Malacoctenus triangulatus": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "K": "FishBase resilience class midpoint (None)",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role I",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Mallotus villosus": {},
+ "Manta birostris": {
+  "t0": "GAME CHOICE -0.1 y",
+  "diet": "GAME CHOICE from role P",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Medialuna californiensis": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "K": "FishBase resilience class midpoint (Medium)",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "diet": "GAME CHOICE from role H",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Megalops atlanticus": {},
+ "Melanocetus johnsonii": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "K": "FishBase resilience class midpoint (None)",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role F"
+ },
+ "Menidia menidia": {
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy"
+ },
+ "Merluccius merluccius": {},
+ "Merluccius productus": {
+  "t0": "GAME CHOICE -0.1 y"
+ },
+ "Micropogonias undulatus": {
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Micropterus dolomieu": {
+  "temp": "FishBase environment range"
+ },
+ "Micropterus salmoides": {
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "temp": "FishBase environment range"
+ },
+ "Mobula mobular": {
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy",
+  "diet": "GAME CHOICE from role P",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Mola mola": {
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Morone saxatilis": {
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy"
+ },
+ "Mugil cephalus": {},
+ "Mustelus canis": {
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Mycteroperca bonaci": {
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "temp": "FishBase environment range"
+ },
+ "Myctophum punctatum": {
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role P"
+ },
+ "Myliobatis californica": {
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Myoxocephalus scorpius": {
+  "t0": "GAME CHOICE -0.1 y"
+ },
+ "Myripristis jacobus": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Myxine glutinosa": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)"
+ },
+ "Naso lituratus": {
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role H",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Notemigonus crysoleucas": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "depth": "GAME CHOICE 0-50 m",
+  "temp": "FishBase environment range",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Notolabrus tetricus": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role I",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Notropis hudsonius": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "depth": "GAME CHOICE 0-50 m",
+  "temp": "FishBase environment range",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Ocyurus chrysurus": {},
+ "Odax pullus": {
+  "temp": "FishBase environment range"
+ },
+ "Oncorhynchus mykiss": {
+  "t0": "GAME CHOICE -0.1 y"
+ },
+ "Oncorhynchus nerka": {
+  "t0": "GAME CHOICE -0.1 y"
+ },
+ "Oncorhynchus tshawytscha": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y"
+ },
+ "Ophiodon elongatus": {
+  "t0": "GAME CHOICE -0.1 y"
+ },
+ "Opistognathus aurifrons": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "K": "FishBase resilience class midpoint (None)",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Opsanus tau": {
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Orthopristis chrysoptera": {
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Ostorhinchus aureus": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role P",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Ostracion meleagris": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "K": "FishBase resilience class midpoint (High)",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Oxyjulis californica": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role P",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Pagothenia borchgrevinki": {
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "diet": "GAME CHOICE from role P"
+ },
+ "Paracanthurus hepatus": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role P",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Paralabrax clathratus": {
+  "Lm": "Froese & Binohlan 2000 from Linf"
+ },
+ "Paralabrax nebulifer": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "diet": "GAME CHOICE from role F",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Paralichthys dentatus": {
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Paralichthys lethostigma": {
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Parma microlepis": {
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role H",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Pempheris schomburgkii": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Perca flavescens": {
+  "temp": "FishBase environment range"
+ },
+ "Perca fluviatilis": {
+  "temp": "FishBase environment range"
+ },
+ "Pimephales promelas": {
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "depth": "GAME CHOICE 0-50 m",
+  "temp": "FishBase environment range"
+ },
+ "Platichthys flesus": {},
+ "Plectropomus leopardus": {
+  "t0": "GAME CHOICE -0.1 y",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Pleuragramma antarcticum": {},
+ "Pleuronectes platessa": {},
+ "Pogonias cromis": {
+  "tm": "age at Lm from von Bertalanffy",
+  "diet": "GAME CHOICE from role I"
+ },
+ "Pollachius pollachius": {
+  "t0": "GAME CHOICE -0.1 y",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Pomacanthus imperator": {
+  "tm": "age at Lm from von Bertalanffy",
+  "diet": "GAME CHOICE from role I"
+ },
+ "Pomacanthus paru": {
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Pomacentrus moluccensis": {
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Pomatomus saltatrix": {},
+ "Pomoxis nigromaculatus": {
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "temp": "FishBase environment range"
+ },
+ "Prionace glauca": {},
+ "Pseudanthias squamipinnis": {
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role P"
+ },
+ "Pterois volitans": {
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Pylodictis olivaris": {
+  "depth": "GAME CHOICE 0-50 m",
+  "temp": "FishBase environment range"
+ },
+ "Rachycentron canadum": {
+  "tm": "age at Lm from von Bertalanffy"
+ },
+ "Reinhardtius hippoglossoides": {},
+ "Rhacochilus toxotes": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Rhincodon typus": {
+  "tm": "age at Lm from von Bertalanffy"
+ },
+ "Rhinecanthus aculeatus": {
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Rhinichthys atratulus": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "depth": "GAME CHOICE 0-50 m",
+  "temp": "FishBase environment range",
+  "diet": "GAME CHOICE from role I",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Rutilus rutilus": {
+  "temp": "FishBase environment range"
+ },
+ "Salmo salar": {},
+ "Salmo trutta": {},
+ "Salvelinus alpinus": {
+  "t0": "GAME CHOICE -0.1 y"
+ },
+ "Salvelinus fontinalis": {
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf"
+ },
+ "Salvelinus namaycush": {
+  "temp": "FishBase environment range"
+ },
+ "Sander lucioperca": {
+  "temp": "FishBase environment range"
+ },
+ "Sander vitreus": {
+  "temp": "FishBase environment range"
+ },
+ "Sarda chiliensis": {
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Sardina pilchardus": {},
+ "Sardinops sagax": {},
+ "Scardinius erythrophthalmus": {
+  "temp": "FishBase environment range"
+ },
+ "Scarus coeruleus": {
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role H",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Scarus vetula": {
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Sciaenops ocellatus": {},
+ "Scomber japonicus": {},
+ "Scomber scombrus": {},
+ "Scomberomorus maculatus": {},
+ "Scorpaena plumieri": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Scorpaenichthys marmoratus": {
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "diet": "GAME CHOICE from role F"
+ },
+ "Sebastes atrovirens": {
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role F"
+ },
+ "Sebastes carnatus": {
+  "diet": "GAME CHOICE from role F"
+ },
+ "Sebastes caurinus": {},
+ "Sebastes chrysomelas": {
+  "diet": "GAME CHOICE from role F"
+ },
+ "Sebastes mystinus": {
+  "Lm": "Froese & Binohlan 2000 from Linf"
+ },
+ "Sebastes nebulosus": {
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Sebastes serranoides": {},
+ "Sebastolobus alascanus": {
+  "t0": "GAME CHOICE -0.1 y"
+ },
+ "Selar crumenophthalmus": {
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy"
+ },
+ "Semicossyphus pulcher": {
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "diet": "GAME CHOICE from role I",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Semotilus atromaculatus": {
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "depth": "GAME CHOICE 0-50 m",
+  "temp": "FishBase environment range",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Seriola dumerili": {},
+ "Seriola lalandi": {
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Siganus doliatus": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role H",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Silurus glanis": {
+  "temp": "FishBase environment range"
+ },
+ "Solea solea": {},
+ "Somniosus microcephalus": {
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Sparisoma viride": {
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Sphyraena barracuda": {
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Sphyrna lewini": {},
+ "Sphyrna tiburo": {},
+ "Sprattus sprattus": {},
+ "Squalus acanthias": {
+  "spawn": "GAME CHOICE all year"
+ },
+ "Stegastes partitus": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role H",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Stenobrachius leucopsarus": {
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Stereolepis gigas": {
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "diet": "GAME CHOICE from role A"
+ },
+ "Stomias boa": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "diet": "GAME CHOICE from role F",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Symphodus melops": {},
+ "Syngnathus fuscus": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Synodus intermedius": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Taeniura lymma": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "K": "FishBase resilience class midpoint (Very)",
+  "t0": "GAME CHOICE -0.1 y",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "diet": "GAME CHOICE from role I",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Thalassoma bifasciatum": {
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Thalassoma lunare": {
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Thunnus alalunga": {},
+ "Thunnus albacares": {
+  "tm": "age at Lm from von Bertalanffy"
+ },
+ "Thunnus thynnus": {},
+ "Thymallus thymallus": {
+  "depth": "GAME CHOICE 0-50 m",
+  "temp": "FishBase environment range"
+ },
+ "Tinca tinca": {
+  "temp": "FishBase environment range"
+ },
+ "Trachurus symmetricus": {
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy"
+ },
+ "Trachurus trachurus": {},
+ "Trematomus bernacchii": {},
+ "Triaenodon obesus": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "t0": "GAME CHOICE -0.1 y"
+ },
+ "Triakis semifasciata": {},
+ "Tylosurus crocodilus": {
+  "tm": "age at Lm from von Bertalanffy",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set"
+ },
+ "Xiphias gladius": {},
+ "Zanclus cornutus": {
+  "Linf": "Froese & Binohlan 2000 from max length",
+  "K": "FishBase resilience class midpoint (None)",
+  "t0": "GAME CHOICE -0.1 y",
+  "Lm": "Froese & Binohlan 2000 from Linf",
+  "tm": "age at Lm from von Bertalanffy",
+  "tmax": "3/K (Taylor 1958 rule of thumb, t95 approx 3/K)",
+  "fecundity": "GAME CHOICE median of the same reproductive guild in this set",
+  "spawn": "GAME CHOICE all year"
+ },
+ "Zebrasoma flavescens": {
+  "tm": "age at Lm from von Bertalanffy"
+ }
+}

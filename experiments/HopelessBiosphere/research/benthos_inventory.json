@@ -1,0 +1,1668 @@
+[
+ {
+  "template": "reef",
+  "group": "Urchins",
+  "biomass_g_m2": 280,
+  "visible": true,
+  "species": "Echinometra mathaei (dominant; also Tripneustes gratilla, Heterocentrotus mammillatus, Echinothrix spp. in the group)",
+  "size": {
+   "test_diameter_mm": 46.6,
+   "range_mm": [
+    19.0,
+    77.2
+   ],
+   "note": "Pakistan population; no Hawaii size found"
+  },
+  "mass_g": 50.1,
+  "mass_source": "Siddique & Ayub 2016: measured mean wet weight 50.1 +/- 18.3 g",
+  "mass_method": "measured mean; cross-check W = 0.004736 D^2.401 at D = 46.6 mm gives 48.0 g",
+  "density_per_m2": 5.588822,
+  "field_density": 5.0,
+  "field_density_source": "Wabnitz et al. 2010: ca. 5 ind/m2 E. mathaei, <1 ind/m2 all other urchins (Kaloko)",
+  "flag": "OK (within 3x)",
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): oval (not round) test, short thick spines, colour green/purple/brown, pale ring at spine bases",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Echinometra_mathaei"
+  ],
+  "position": "UNVERIFIED (general knowledge, not checked against a source in this pass): bores into rock/reef flat, sits in its own pit or crevice; densest on shallow wave-exposed reef",
+  "sources": [
+   {
+    "ref": "Wabnitz et al. 2010, Ecosystem structure and processes at Kaloko Honokohau, MEPS 420:27-44",
+    "url": "https://georgehbalazs.com/wp-content/uploads/2019/09/Wabnitz-et-al_2010_Ecosystem-structure-and-processes-at-Kaloko.pdf"
+   },
+   {
+    "ref": "Siddique & Ayub 2016, Length-weight relationships of Echinometra mathaei, Buleji, Pakistan. Pak. J. Mar. Sci. 25:161-171",
+    "url": "https://core.ac.uk/download/210511206.pdf"
+   }
+  ],
+  "notes": null
+ },
+ {
+  "template": "reef",
+  "group": "Crown of thorns",
+  "biomass_g_m2": 0.117,
+  "visible": true,
+  "species": "Acanthaster planci (Pacific form)",
+  "size": {
+   "total_diameter_mm": 300,
+   "typical_range_mm": [
+    250,
+    350
+   ],
+   "arms": "8-21",
+   "spine_length_mm": [
+    40,
+    50
+   ]
+  },
+  "mass_g": 1132.8,
+  "mass_source": "Kettle 1990 thesis: W = 6.29e-5 * D^2.929 (W g wet, D mm, fit 200-410 mm); D from EOL typical 250-350 mm",
+  "mass_method": "derived: W = 6.29e-5 * 300^2.929 = 1133 g (250 mm -> 664 g, 350 mm -> 1779 g). D = 300 mm = midpoint of EOL range (GAME CHOICE of midpoint)",
+  "density_per_m2": 0.000103,
+  "field_density": null,
+  "field_density_source": "No Kaloko field density found. Timmers et al. 2011 use >1500 /km2 (0.0015 /m2) as the outbreak level for Oahu and Hawaii East; model density is ~15x below that, i.e. a normal non-outbreak population.",
+  "flag": "NO FIELD CHECK",
+  "shape_colour": "8-21 arms around a central disc; stiff sharp spines 4-5 cm on upper side and arm edges; colour red/orange/purple, or purple-blue, reddish grey, brown with red spine tips, green with yellow tips (EOL)",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/File:Crown_Of_Thorns_Starfish_Acanthaster_Planci_(223180421).jpeg",
+   "https://commons.wikimedia.org/wiki/File:Doornenkroon.JPG",
+   "https://commons.wikimedia.org/wiki/File:Crown_of_Thorns_Starfish_at_Malapascuas_Island_v._II.jpg"
+  ],
+  "position": "On and under live coral; cryptic in coral by day, nocturnal (SeaLifeBase); shallow protected backreef, mean ~10 m (EOL); 0-65 m",
+  "sources": [
+   {
+    "ref": "Wabnitz et al. 2010, Ecosystem structure and processes at Kaloko Honokohau, MEPS 420:27-44",
+    "url": "https://georgehbalazs.com/wp-content/uploads/2019/09/Wabnitz-et-al_2010_Ecosystem-structure-and-processes-at-Kaloko.pdf"
+   },
+   {
+    "ref": "Kettle 1990, PhD thesis JCU (Acanthaster planci), Table 2.1: W = 6.29e-5 D^2.929 (g, mm; 200-410 mm)",
+    "url": "https://researchonline.jcu.edu.au/27496/1/27496_Kettle_1990_thesis.pdf"
+   },
+   {
+    "ref": "Encyclopedia of Life, Acanthaster planci articles",
+    "url": "https://eol.org/pages/598484/articles"
+   },
+   {
+    "ref": "SeaLifeBase, Acanthaster planci summary",
+    "url": "https://sealifebase.ca/summary/speciessummary.php?id=48649"
+   },
+   {
+    "ref": "Timmers et al. 2011, Widespread dispersal of COTS across Hawaiian Archipelago, J. Mar. Biol. 934269",
+    "url": "https://webarchive.library.unt.edu/web/20130215150249/http://www.pifsc.noaa.gov/library/pubs/Timmers_etal_JMB_2011.pdf"
+   }
+  ],
+  "notes": null
+ },
+ {
+  "template": "reef",
+  "group": "Benthic invertebrates",
+  "biomass_g_m2": 42.5,
+  "visible": true,
+  "species": null,
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "NOT SOURCED (no mass)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Wabnitz et al. 2010, Ecosystem structure and processes at Kaloko Honokohau, MEPS 420:27-44",
+    "url": "https://georgehbalazs.com/wp-content/uploads/2019/09/Wabnitz-et-al_2010_Ecosystem-structure-and-processes-at-Kaloko.pdf"
+   }
+  ],
+  "notes": "NOT SOURCED: Wabnitz et al. 2010 say no macroinvertebrate data existed for Kaloko except urchins and that species composition of this group 'should be determined'. Group excludes urchins. Any split (sea cucumbers, crabs, cowries, sponges, etc.) would be GAME CHOICE."
+ },
+ {
+  "template": "kelp",
+  "group": "Hexaplex gastropod",
+  "biomass_g_m2": 3.6,
+  "visible": true,
+  "species": "Hexaplex princeps (prince murex)",
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "NOT SOURCED (no mass)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Okey et al. 2004, A trophic model of a Galapagos subtidal rocky reef (Floreana), Ecol. Model. 172",
+    "url": "https://www.vliz.be/imisdocs/publications/ocrd/55272.pdf"
+   }
+  ],
+  "notes": "Mass NOT SOURCED. Okey et al. 2004 measured mean wet mass in situ but do not print per-species values; SeaLifeBase gives no size."
+ },
+ {
+  "template": "kelp",
+  "group": "Spiny lobsters",
+  "biomass_g_m2": 3.0,
+  "visible": true,
+  "species": "Panulirus penicillatus / P. gracilis",
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": "Only catch rates: 0.12-0.39 lobsters per diver-hour (Sonnenholzner et al. 2009); no per-m2 density.",
+  "flag": "NOT SOURCED (no mass)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Okey et al. 2004, A trophic model of a Galapagos subtidal rocky reef (Floreana), Ecol. Model. 172",
+    "url": "https://www.vliz.be/imisdocs/publications/ocrd/55272.pdf"
+   },
+   {
+    "ref": "Sonnenholzner et al. 2009 (lobster catch per diver-hour)",
+    "url": "https://webarchive.library.unt.edu/eot2008/20090507160223/http://www.werc.usgs.gov/chis/pdfs/Sonneholzneretal09MEPS.pdf"
+   }
+  ],
+  "notes": "Mass NOT SOURCED (Pacific Science 2008 life-history paper for P. penicillatus was behind bot protection)."
+ },
+ {
+  "template": "kelp",
+  "group": "Slipper lobster",
+  "biomass_g_m2": 4.0,
+  "visible": true,
+  "species": "Scyllarides astori",
+  "size": {
+   "carapace_length_inf_cm": {
+    "male": 17.53,
+    "female": 16.38
+   }
+  },
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": "Only catch rates: 0.07-0.21 per diver-hour (Sonnenholzner et al. 2009)",
+  "flag": "NOT SOURCED (no mass)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Okey et al. 2004, A trophic model of a Galapagos subtidal rocky reef (Floreana), Ecol. Model. 172",
+    "url": "https://www.vliz.be/imisdocs/publications/ocrd/55272.pdf"
+   },
+   {
+    "ref": "Life history of the slipper lobster Scyllarides astori, Galapagos (2006) abstract: CLinf 17.53 cm M / 16.38 cm F",
+    "url": "https://redi.cedia.edu.ec/document/334274"
+   },
+   {
+    "ref": "Sonnenholzner et al. 2009 (lobster catch per diver-hour)",
+    "url": "https://webarchive.library.unt.edu/eot2008/20090507160223/http://www.werc.usgs.gov/chis/pdfs/Sonneholzneretal09MEPS.pdf"
+   }
+  ],
+  "notes": "Mass NOT SOURCED; only asymptotic carapace length found."
+ },
+ {
+  "template": "kelp",
+  "group": "Shrimps and small crabs",
+  "biomass_g_m2": 55,
+  "visible": false,
+  "species": null,
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "SKIPPED (not visible)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Okey et al. 2004, A trophic model of a Galapagos subtidal rocky reef (Floreana), Ecol. Model. 172",
+    "url": "https://www.vliz.be/imisdocs/publications/ocrd/55272.pdf"
+   }
+  ],
+  "notes": "SKIPPED: small/cryptic (Okey 2004 treats 0.5-20 mm macro-invertebrates as model-estimated)."
+ },
+ {
+  "template": "kelp",
+  "group": "Asteroids (sea stars)",
+  "biomass_g_m2": 10.5,
+  "visible": true,
+  "species": "Pentaceraster cumingi (Panamic cushion star); Nidorellia armata also present",
+  "size": {
+   "length_mm": 123.8,
+   "sd_mm": 15.2,
+   "modal_class_mm": [
+    110,
+    120
+   ]
+  },
+  "mass_g": 326.0,
+  "mass_source": "Galvan-Villa & Solis-Marin 2021 (Bahia Chamela, Mexico): mean weight 326.0 +/- 62.4 g, n = 849",
+  "mass_method": "measured mean (Mexican Pacific population, not Galapagos)",
+  "density_per_m2": 0.032209,
+  "field_density": [
+   0.66,
+   2.03
+  ],
+  "field_density_source": "Galvan-Villa & Solis-Marin 2021: 0.66-2.03 ind/m2 at Bahia Chamela (not Galapagos)",
+  "flag": "DISAGREE >3x (model below field by 20.5x)",
+  "shape_colour": "Thick cushion star, normally 5 arms (0.8% 4-armed, 1.1% 6-armed); juveniles have stubby arms (SeaLifeBase, Galvan-Villa 2021). Colour: UNVERIFIED (general knowledge, not checked against a source in this pass): orange/tan with darker knobs",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Pentaceraster_cumingi"
+  ],
+  "position": "Epibenthic, subtidal, seagrass/sand-rock areas to ~10 m (SeaLifeBase)",
+  "sources": [
+   {
+    "ref": "Okey et al. 2004, A trophic model of a Galapagos subtidal rocky reef (Floreana), Ecol. Model. 172",
+    "url": "https://www.vliz.be/imisdocs/publications/ocrd/55272.pdf"
+   },
+   {
+    "ref": "Galvan-Villa & Solis-Marin 2021, Population size structure of Pentaceraster cumingi, Bahia Chamela, Rev. Biol. Trop. 69:262-273",
+    "url": "https://archivo.revistas.ucr.ac.cr/index.php/rbt/article/view/43239"
+   },
+   {
+    "ref": "SeaLifeBase, Pentaceraster cumingi",
+    "url": "https://sealifebase.org/summary/50321"
+   }
+  ],
+  "notes": null
+ },
+ {
+  "template": "kelp",
+  "group": "Eucidaris urchin",
+  "biomass_g_m2": 104.4,
+  "visible": true,
+  "species": "Eucidaris galapagensis (pencil urchin)",
+  "size": {
+   "test_diameter_mm": 39,
+   "sd_mm": 3,
+   "range_mm": [
+    22.5,
+    50
+   ]
+  },
+  "mass_g": 25.1,
+  "mass_source": "GAME CHOICE proxy: no published Eucidaris weight found. Used Lytechinus variegatus diameter-weight law (Gomez-Gaspar 2003) at Eucidaris TD 39 mm (Witman et al. 2017).",
+  "mass_method": "W = 0.00246 * 39^2.52 = 25.1 g. Cidarids carry heavy spines, so true mass may be higher.",
+  "density_per_m2": 4.159363,
+  "field_density": [
+   2.2,
+   4.5
+  ],
+  "field_density_source": "Sonnenholzner et al. 2009: 2.2 (lightly fished) and 4.5 (heavily fished) ind/m2; regional range 2-50 ind/m2 (Glynn et al. cited there); BCO-DMO 0.68-30.8 ind/m2",
+  "flag": "OK (within 3x)",
+  "shape_colour": "Small test with few, very thick blunt 'pencil' spines; ~90% of spines encrusted with epifauna (Wikipedia). Colour: UNVERIFIED (general knowledge, not checked against a source in this pass): brown/red test, spines grey-brown with pink/purple growth",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Eucidaris_galapagensis",
+   "https://commons.wikimedia.org/wiki/File:Galapagos_sea_urchins.jpg"
+  ],
+  "position": "Rocky bottom with refuges; shelters by day, comes out to graze at dusk (diel counts 2-8 /m2 day, 9-15 /m2 at 19-21 h; Witman 2017); grazes coral and algae in open shallow reef",
+  "sources": [
+   {
+    "ref": "Okey et al. 2004, A trophic model of a Galapagos subtidal rocky reef (Floreana), Ecol. Model. 172",
+    "url": "https://www.vliz.be/imisdocs/publications/ocrd/55272.pdf"
+   },
+   {
+    "ref": "Witman, Smith & Novak 2017, Trophic cascade in the Galapagos rocky subtidal, PLOS ONE 12:e0175705",
+    "url": "https://novaklabosu.github.io/pubs/WitmanSmithNovak_2017.pdf"
+   },
+   {
+    "ref": "Gomez-Gaspar 2003, Relacion diametro-peso de Lytechinus variegatus, Rev. Biol. Trop. 51 Suppl 4:83-86: P = 0.00246 D^2.52 (g, mm)",
+    "url": "https://tropicalstudies.org/rbt/attachments/suppls/sup51-4 ALMC30/10-Gomez-Relac.PDF"
+   },
+   {
+    "ref": "Sonnenholzner, Ladah & Lafferty 2009, Cascading effects of fishing on Galapagos rocky reef communities, MEPS 375:209-218",
+    "url": "https://webarchive.library.unt.edu/eot2008/20090507160223/http://www.werc.usgs.gov/chis/pdfs/Sonneholzneretal09MEPS.pdf"
+   },
+   {
+    "ref": "BCO-DMO dataset 872905, Eucidaris quadrat counts Galapagos 2016-2017",
+    "url": "https://www.bco-dmo.org/dataset/872905"
+   },
+   {
+    "ref": "Wikipedia mirror, Eucidaris galapagensis",
+    "url": "https://kaweah.freedombox.rocks/kiwix/wikipedia_en_all_maxi_2023-10/Eucidaris_galapagensis"
+   }
+  ],
+  "notes": null
+ },
+ {
+  "template": "kelp",
+  "group": "Anemones",
+  "biomass_g_m2": 79.2,
+  "visible": true,
+  "species": null,
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "NOT SOURCED (no mass)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Okey et al. 2004, A trophic model of a Galapagos subtidal rocky reef (Floreana), Ecol. Model. 172",
+    "url": "https://www.vliz.be/imisdocs/publications/ocrd/55272.pdf"
+   }
+  ],
+  "notes": "NOT SOURCED: Okey 2004 does not name anemone species or weights."
+ },
+ {
+  "template": "kelp",
+  "group": "Worms and ophiuroids",
+  "biomass_g_m2": 84.7,
+  "visible": false,
+  "species": null,
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "SKIPPED (not visible)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Okey et al. 2004, A trophic model of a Galapagos subtidal rocky reef (Floreana), Ecol. Model. 172",
+    "url": "https://www.vliz.be/imisdocs/publications/ocrd/55272.pdf"
+   }
+  ],
+  "notes": "SKIPPED for counting: mostly cryptic (worms in rock/sediment, brittle stars under rocks). No species named."
+ },
+ {
+  "template": "kelp",
+  "group": "Stony corals",
+  "biomass_g_m2": 91.2,
+  "visible": true,
+  "species": "Pavona spp. (named by Okey 2004)",
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "NOT SOURCED (no mass)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Okey et al. 2004, A trophic model of a Galapagos subtidal rocky reef (Floreana), Ecol. Model. 172",
+    "url": "https://www.vliz.be/imisdocs/publications/ocrd/55272.pdf"
+   }
+  ],
+  "notes": "Colonial; 'one individual' is not a meaningful unit. Mass per colony NOT SOURCED. Treat as cover, not count."
+ },
+ {
+  "template": "kelp",
+  "group": "Chitons",
+  "biomass_g_m2": 2.85,
+  "visible": true,
+  "species": null,
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "NOT SOURCED (no mass)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Okey et al. 2004, A trophic model of a Galapagos subtidal rocky reef (Floreana), Ecol. Model. 172",
+    "url": "https://www.vliz.be/imisdocs/publications/ocrd/55272.pdf"
+   }
+  ],
+  "notes": "NOT SOURCED."
+ },
+ {
+  "template": "kelp",
+  "group": "Small gastropods",
+  "biomass_g_m2": 188,
+  "visible": true,
+  "species": null,
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "NOT SOURCED (no mass)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Okey et al. 2004, A trophic model of a Galapagos subtidal rocky reef (Floreana), Ecol. Model. 172",
+    "url": "https://www.vliz.be/imisdocs/publications/ocrd/55272.pdf"
+   }
+  ],
+  "notes": "NOT SOURCED (species and size unknown; probably mostly small)."
+ },
+ {
+  "template": "kelp",
+  "group": "Pepino sea cucumber",
+  "biomass_g_m2": 3.9,
+  "visible": true,
+  "species": "Isostichopus fuscus",
+  "size": {
+   "length_cm": 21.3,
+   "maturity_50pct_cm": 23.6
+  },
+  "mass_g": 333.0,
+  "mass_source": "Okey et al. 2004: average length 21.3 cm = fresh weight 333 g (from a 1999 length-weight relation)",
+  "mass_method": "value printed in the model paper",
+  "density_per_m2": 0.011712,
+  "field_density": 0.0205,
+  "field_density_source": "Wolff et al. 2012 Table 1: West Floreana 2009 = 2.05 ind/100 m2; whole Galapagos 2009 = 3.94 ind/100 m2",
+  "flag": "OK (within 3x)",
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): thick brown cylinder with rows of yellow-tipped warts (papillae), flat sole",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Isostichopus_fuscus",
+   "https://commons.wikimedia.org/wiki/File:Seegurke-Galapagos-Champion.jpg"
+  ],
+  "position": "Rocky bottom, shallow (<15 m) denser than deep (Wolff 2012 depth strata 4.5 vs 3.2 /100 m2)",
+  "sources": [
+   {
+    "ref": "Okey et al. 2004, A trophic model of a Galapagos subtidal rocky reef (Floreana), Ecol. Model. 172",
+    "url": "https://www.vliz.be/imisdocs/publications/ocrd/55272.pdf"
+   },
+   {
+    "ref": "Wolff, Schuhbauer & Castrejon 2012, Monitoring of the Galapagos sea cucumber Isostichopus fuscus, Rev. Biol. Trop. 60:539-551",
+    "url": "https://www.scielo.sa.cr/pdf/rbt/v60n2/a03v60n2.pdf"
+   }
+  ],
+  "notes": null
+ },
+ {
+  "template": "kelp",
+  "group": "Other urchins",
+  "biomass_g_m2": 4.65,
+  "visible": true,
+  "species": "Diadema mexicanum (likely; composition not given in model paper)",
+  "size": {
+   "test_diameter_mm": 43.8
+  },
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": 0.47,
+  "field_density_source": "Alvarado et al. 2016: 0.47 +/- 0.15 ind/m2, TD 4.38 cm across Eastern Tropical Pacific reefs",
+  "flag": "NOT SOURCED (no mass)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Okey et al. 2004, A trophic model of a Galapagos subtidal rocky reef (Floreana), Ecol. Model. 172",
+    "url": "https://www.vliz.be/imisdocs/publications/ocrd/55272.pdf"
+   },
+   {
+    "ref": "Alvarado et al. 2016, Density, size and biomass of Diadema mexicanum, Aquat. Biol. 24:151-161",
+    "url": "https://int-res.com/abstracts/ab/v24/n3/p151-161"
+   }
+  ],
+  "notes": "Mass NOT SOURCED (Alvarado biomass 0.26 g/m2 is not wet weight). Species split of the group is GAME CHOICE."
+ },
+ {
+  "template": "kelp",
+  "group": "Other sea cucumbers",
+  "biomass_g_m2": 3.55,
+  "visible": true,
+  "species": null,
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "NOT SOURCED (no mass)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Okey et al. 2004, A trophic model of a Galapagos subtidal rocky reef (Floreana), Ecol. Model. 172",
+    "url": "https://www.vliz.be/imisdocs/publications/ocrd/55272.pdf"
+   }
+  ],
+  "notes": "NOT SOURCED."
+ },
+ {
+  "template": "kelp",
+  "group": "Tripneustes urchin",
+  "biomass_g_m2": 48.7,
+  "visible": true,
+  "species": "Tripneustes depressus",
+  "size": {
+   "test_diameter_mm": 97.0,
+   "range_mm": [
+    50,
+    125
+   ]
+  },
+  "mass_g": 355.0,
+  "mass_source": "Derived: size from Vives et al. 2021 (T. depressus, La Paz, mean TD 9.70 cm); weight law from congener T. gratilla (Tanita et al. 2024: W proportional to L^2.84, Winf 344 g at Linf 95.9 mm)",
+  "mass_method": "W = 344 * (97.0/95.9)^2.84 = 355 g (congener proxy)",
+  "density_per_m2": 0.137183,
+  "field_density": null,
+  "field_density_source": "none found for Galapagos",
+  "flag": "NO FIELD CHECK",
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): large, slightly flattened test, dense short white/cream spines",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/File:Tripneustes_depressus_sea_of_Cortez.jpg"
+  ],
+  "position": "UNVERIFIED (general knowledge, not checked against a source in this pass): open rock and rubble, often covers itself with algae/shell bits",
+  "sources": [
+   {
+    "ref": "Okey et al. 2004, A trophic model of a Galapagos subtidal rocky reef (Floreana), Ecol. Model. 172",
+    "url": "https://www.vliz.be/imisdocs/publications/ocrd/55272.pdf"
+   },
+   {
+    "ref": "Vives et al. 2021, Reproduction of Tripneustes depressus, Bahia de La Paz, Rev. Biol. Trop. 69 S1",
+    "url": "https://archivo.revistas.ucr.ac.cr/index.php/rbt/article/view/46353"
+   },
+   {
+    "ref": "Tanita et al. 2024, Tripneustes gratilla with over-a-decade longevity (W = b L^2.84; Linf 95.9 mm, Winf 344 g)",
+    "url": "https://fra.repo.nii.ac.jp/record/2001516/files/Tanita%20et%20al%20Occurence%20of%20the%20collector%20sea%20urchin.pdf"
+   }
+  ],
+  "notes": null
+ },
+ {
+  "template": "kelp",
+  "group": "Lytechinus urchin",
+  "biomass_g_m2": 8.7,
+  "visible": true,
+  "species": "Lytechinus semituberculatus (green urchin)",
+  "size": {
+   "test_diameter_mm": 39,
+   "site_means_mm": [
+    35.0,
+    40.9
+   ]
+  },
+  "mass_g": 25.1,
+  "mass_source": "Derived: TD from Carr et al. 2018 (site means 3.5-4.09 cm); weight law of congener L. variegatus (Gomez-Gaspar 2003, P = 0.00246 D^2.52)",
+  "mass_method": "W = 0.00246 * 39^2.52 = 25.1 g",
+  "density_per_m2": 0.346614,
+  "field_density": [
+   22.4,
+   78.2
+  ],
+  "field_density_source": "Carr et al. 2018 Table 1: 11.2-39.1 per 0.5 m2 (=22-78 /m2) at San Cristobal, Santiago, Isabela, Fernandina (not Floreana)",
+  "flag": "DISAGREE >3x (model below field by 64.6x)",
+  "shape_colour": "Green colour (Wikipedia). Shape: UNVERIFIED (general knowledge, not checked against a source in this pass): round test with short dense spines",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/File:Galapagos_sea_urchins.jpg",
+   "https://commons.wikimedia.org/wiki/Category:Lytechinus"
+  ],
+  "position": "UNVERIFIED (general knowledge, not checked against a source in this pass): open rock and boulder tops, exposed by day",
+  "sources": [
+   {
+    "ref": "Okey et al. 2004, A trophic model of a Galapagos subtidal rocky reef (Floreana), Ecol. Model. 172",
+    "url": "https://www.vliz.be/imisdocs/publications/ocrd/55272.pdf"
+   },
+   {
+    "ref": "Carr, Gittman & Bruno 2018, Temperature influences herbivory and algal biomass in the Galapagos, Front. Mar. Sci. 5:279",
+    "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2018.00279/full"
+   },
+   {
+    "ref": "Gomez-Gaspar 2003, Relacion diametro-peso de Lytechinus variegatus, Rev. Biol. Trop. 51 Suppl 4:83-86: P = 0.00246 D^2.52 (g, mm)",
+    "url": "https://tropicalstudies.org/rbt/attachments/suppls/sup51-4 ALMC30/10-Gomez-Relac.PDF"
+   },
+   {
+    "ref": "Wikipedia, Lytechinus semituberculatus",
+    "url": "https://en.wikipedia.org/wiki/Lytechinus_semituberculatus"
+   }
+  ],
+  "notes": null
+ },
+ {
+  "template": "kelp",
+  "group": "Small crustaceans",
+  "biomass_g_m2": 91.4,
+  "visible": false,
+  "species": null,
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "SKIPPED (not visible)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Okey et al. 2004, A trophic model of a Galapagos subtidal rocky reef (Floreana), Ecol. Model. 172",
+    "url": "https://www.vliz.be/imisdocs/publications/ocrd/55272.pdf"
+   }
+  ],
+  "notes": "SKIPPED (small crustaceans)."
+ },
+ {
+  "template": "kelp",
+  "group": "Filter + suspension feeders",
+  "biomass_g_m2": 367,
+  "visible": true,
+  "species": "Components named by Okey 2004: barnacle Megabalanus peninsularis, sessile snail Hipponix sp., brittle stars, black corals Antipathes spp., stony coral Pavona spp. No shares published.",
+  "size": {
+   "Megabalanus_basal_diameter_cm": [
+    0.5,
+    5.1
+   ]
+  },
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": [
+   50.3,
+   91.4
+  ],
+  "field_density_source": "Megabalanus peninsularis 50-91 ind/m2 at Malpelo Island, Colombia (Velasquez-Jimenez et al. 2016) - barnacle only",
+  "flag": "NOT SOURCED (no mass)",
+  "shape_colour": null,
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Antipathes_galapagensis"
+  ],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Okey et al. 2004, A trophic model of a Galapagos subtidal rocky reef (Floreana), Ecol. Model. 172",
+    "url": "https://www.vliz.be/imisdocs/publications/ocrd/55272.pdf"
+   },
+   {
+    "ref": "Velasquez-Jimenez et al. 2016, Population structure of Megabalanus peninsularis, Malpelo, Rev. Biol. Mar. Oceanogr. 51:461-468",
+    "url": "https://rbmo.uv.cl/images/numeros/51-2/512-461.pdf"
+   }
+  ],
+  "notes": "Mass per individual NOT SOURCED; shares NOT SOURCED (sponges not mentioned by Okey). Any split is GAME CHOICE."
+ },
+ {
+  "template": "seagrass",
+  "group": "Sea urchins",
+  "biomass_g_m2": 38.2,
+  "visible": true,
+  "species": "Paracentrotus lividus",
+  "size": {
+   "test_diameter_mm": 47.6,
+   "sd_mm": 3.6,
+   "diameter_with_spines_mm": 72.5
+  },
+  "mass_g": 46.1,
+  "mass_source": "Pais et al. 2006 (Sardinia): W = 0.0032 D^2.479, D = 47.6 mm (commercial size); check: Kucukdermenci 2018 Antalya, TD 45.6 mm -> 33.7-57.8 g",
+  "mass_method": "W = 0.0032 * 47.6^2.479 = 46.1 g",
+  "density_per_m2": 0.828633,
+  "field_density": [
+   0.7,
+   6.0
+  ],
+  "field_density_source": "Pinna 2007: adults in P. oceanica up to 6 ind/m2 (Boudouresque & Verlaque 2001); 0.70-0.83 ind/m2 at meadow edges",
+  "flag": "OK (within 3x)",
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): round test, dense long sharp spines, purple to brown, olive or dark green",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/File:Paracentrotus_lividus_(01).jpg",
+   "https://commons.wikimedia.org/wiki/File:Paracentrotus_lividus_profil.JPG",
+   "https://commons.wikimedia.org/wiki/File:Paracentrotus_lividus,_aboral_view.JPG"
+  ],
+  "position": "Low density inside Posidonia, higher at meadow edge next to rock/sand (Pinna 2007); individuals in meadow mostly >35 mm",
+  "sources": [
+   {
+    "ref": "Valls 2009, memoire: Port-Cros Ecopath model (group composition, Tableau 3)",
+    "url": "https://halieutique.institut-agro.fr/files/fichiers/memoires/200910.pdf"
+   },
+   {
+    "ref": "Pais et al. 2006, Morphometric relationships of Paracentrotus lividus, NW Sardinia, Biol. Mar. Medit. 13:202-203: W = 0.0032 D^2.479",
+    "url": "https://iris.uniss.it/retrieve/e1dc1a2d-075b-1507-e053-3a05fe0ac7a3/Pais_A_Morphometric_relationships_and_annual.pdf"
+   },
+   {
+    "ref": "Kucukdermenci et al. 2018, Body component indices of Paracentrotus lividus, Antalya, Acta Biol. Turcica 32:46-48",
+    "url": "https://dergipark.org.tr/en/download/article-file/513674"
+   },
+   {
+    "ref": "Pinna 2007, PhD thesis Univ. Sassari, Role of Posidonia oceanica on Paracentrotus lividus (cites Boudouresque & Verlaque 2001)",
+    "url": "https://core.ac.uk/download/11686225.pdf"
+   }
+  ],
+  "notes": null
+ },
+ {
+  "template": "seagrass",
+  "group": "Sea cucumbers",
+  "biomass_g_m2": 76.3,
+  "visible": true,
+  "species": "Holothuria tubulosa (with H. polii)",
+  "size": {
+   "gutted_length_cm": 15.5,
+   "gutted_length_range_cm": [
+    5.6,
+    30.3
+   ]
+  },
+  "mass_g": 98.1,
+  "mass_source": "Dereli et al. 2016 (Dardanelles): TW = 1.0089 GL^1.67 (TW total wet g, GL gutted length cm); mean GL 15.5 cm. Gutted weight mean 49.9 g.",
+  "mass_method": "TW = 1.0089 * 15.5^1.67 = 98.1 g (total wet). If Ecopath biomass is gutted weight use 49.9 g -> 1.53 ind/m2",
+  "density_per_m2": 0.777778,
+  "field_density": [
+   0.21,
+   2.62
+  ],
+  "field_density_source": "Dereli 2016: 0.21 ind/m2 (Dardanelles); Aydin 2019: 1.31-2.62 ind/m2 (pooled Holothuria spp., N Aegean, 5-15 m); Kazanidis 2010: 0.099 ind/m2 (low, few seagrass meadows)",
+  "flag": "OK (within 3x)",
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): long dark-brown/purple-brown cylinder, upper side with conical papillae, often dusted with sediment",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/File:Holothuria_tubulosa.jpg",
+   "https://commons.wikimedia.org/wiki/Category:Holothuria"
+  ],
+  "position": "Sand and sediment patches between and inside Posidonia, shallow sublittoral (Kazanidis 2010 links low density to lack of seagrass)",
+  "sources": [
+   {
+    "ref": "Valls 2009, memoire: Port-Cros Ecopath model (group composition, Tableau 3)",
+    "url": "https://halieutique.institut-agro.fr/files/fichiers/memoires/200910.pdf"
+   },
+   {
+    "ref": "Dereli et al. 2016, Reproduction and population structure of Holothuria tubulosa, Dardanelles, Medit. Mar. Sci. 17:47-55",
+    "url": "https://ejournals.epublishing.ekt.gr/index.php/hcmr-med-mar-sc/article/download/13139/12526"
+   },
+   {
+    "ref": "Aydin 2019, Density and biomass of commercial sea cucumbers by depth, N Aegean, Thalassas 35:541-550",
+    "url": "https://link.springer.com/article/10.1007/s41208-019-00144-4"
+   },
+   {
+    "ref": "Kazanidis et al. 2010, Population dynamics of Holothuria tubulosa, Aegean (abstract)",
+    "url": "https://ir.lib.uth.gr/xmlui/handle/11615/29335"
+   }
+  ],
+  "notes": null
+ },
+ {
+  "template": "seagrass",
+  "group": "Gorgonians",
+  "biomass_g_m2": 40.6,
+  "visible": true,
+  "species": "Paramuricea clavata (red gorgonian) + other Gorgonacea",
+  "size": {
+   "colony_height_cm": 29.3,
+   "height_1992_cm": 39.7,
+   "range_cm": [
+    1,
+    105
+   ]
+  },
+  "mass_g": 13.5,
+  "mass_source": "Harmelin & Garrabou 2005: P = 0.002 H^2.61 (DRY weight g, H cm); H = 29.3 cm (2004 mean, living colonies)",
+  "mass_method": "DRY mass = 0.002 * 29.3^2.61 = 13.5 g. Wet/dry ratio NOT SOURCED, so density here (biomass/dry mass) is an UPPER BOUND.",
+  "density_per_m2": 3.007407,
+  "field_density": 12.1,
+  "field_density_source": "Harmelin & Garrabou 2005: 24.1-24.3 living colonies per 2 m2 at La Galere, 22-30 m",
+  "flag": "DISAGREE >3x (model below field by 4.0x) ; density is an UPPER BOUND (dry mass used)",
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): fan-shaped branching colony in one plane, deep red to purple, sometimes yellow tips",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Paramuricea_clavata",
+   "https://commons.wikimedia.org/wiki/File:Paramuricea_clavata_(Risso,_1826)_et_Alcyonium_coralloides_(Pallas,_1766).jpg"
+  ],
+  "position": "Rocky walls and ridges 22-34 m at La Galere (not on seagrass); patchy, dense where present",
+  "sources": [
+   {
+    "ref": "Valls 2009, memoire: Port-Cros Ecopath model (group composition, Tableau 3)",
+    "url": "https://halieutique.institut-agro.fr/files/fichiers/memoires/200910.pdf"
+   },
+   {
+    "ref": "Harmelin & Garrabou 2005, Paramuricea clavata population at La Galere, Port-Cros, Sci. Rep. Port-Cros 21:175-191 (P = 0.002 H^2.61, g DW, cm)",
+    "url": "https://portcros-parcnational.fr/sites/portcros-parcnational.fr/files/24c9757f9e8b03a9f3ed3b944c6cf4ed.pdf"
+   }
+  ],
+  "notes": "Colonial, sessile. Field value is a dense patch; model value is averaged over the whole Port-Cros area."
+ },
+ {
+  "template": "seagrass",
+  "group": "Sea stars",
+  "biomass_g_m2": 0.7,
+  "visible": true,
+  "species": "Asteroidea (species not given). Marthasterias glacialis size data available.",
+  "size": {
+   "Marthasterias_arm_length_mm": 112.4,
+   "range_mm": [
+    55,
+    170
+   ]
+  },
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "NOT SOURCED (no mass)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Valls 2009, memoire: Port-Cros Ecopath model (group composition, Tableau 3)",
+    "url": "https://halieutique.institut-agro.fr/files/fichiers/memoires/200910.pdf"
+   },
+   {
+    "ref": "Gianguzza et al. 2015, New body metrics for asteroid size and weight, Thalassas 31:73-82",
+    "url": "https://www.um.edu.mt/library/oar/bitstream/123456789/26190/1/Gianguzzaetal.2015.pdf"
+   }
+  ],
+  "notes": "Mass NOT SOURCED as a mean: Gianguzza et al. 2015 give total weight range 17.9-483 g for M. glacialis but no mean. Choice of Echinaster sepositus vs Marthasterias as representative is GAME CHOICE."
+ },
+ {
+  "template": "seagrass",
+  "group": "Bivalves",
+  "biomass_g_m2": 2.8,
+  "visible": true,
+  "species": "Pinna nobilis (fan mussel) + other Bivalvia (named in Valls 2009)",
+  "size": {
+   "shell_length_cm_mean_range": [
+    62,
+    75
+   ],
+   "range_cm": [
+    42.2,
+    88.2
+   ]
+  },
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": [
+   0.014,
+   0.08
+  ],
+  "field_density_source": "Rouanet et al. 2015: 1.4-8 ind/100 m2 in Port-Cros National Park (up to 6-13 /100 m2 in Bagaud pass)",
+  "flag": "NOT SOURCED (no mass)",
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): very large fan-shaped shell standing upright, pointed end buried, brown with scaly ridges",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Pinna_nobilis",
+   "https://commons.wikimedia.org/wiki/File:Pinna_nobilis_001.jpg",
+   "https://commons.wikimedia.org/wiki/File:Messina_Straits_Pinna_nobilis_clean.JPG"
+  ],
+  "position": "Upright, partly buried in sediment inside Posidonia meadows, 10-38 m at La Palud (Rouanet 2015)",
+  "sources": [
+   {
+    "ref": "Valls 2009, memoire: Port-Cros Ecopath model (group composition, Tableau 3)",
+    "url": "https://halieutique.institut-agro.fr/files/fichiers/memoires/200910.pdf"
+   },
+   {
+    "ref": "Rouanet, Trigos & Vicente 2015, 50-year story of a Pinna nobilis population at Port-Cros, Sci. Rep. Port-Cros 29:209-222",
+    "url": "https://www2.portcros-parcnational.fr/sites/portcros-parcnational.fr/files/bc61bba8c963c7376a908e01ea32d197.pdf"
+   }
+  ],
+  "notes": "Mass NOT SOURCED. UNVERIFIED (general knowledge, not checked against a source in this pass): P. nobilis suffered Mediterranean-wide mass mortality from 2016; a present-day scene would have few or none alive."
+ },
+ {
+  "template": "seagrass",
+  "group": "Crabs",
+  "biomass_g_m2": 3.6,
+  "visible": true,
+  "species": "Brachyura, Majidae (Valls 2009)",
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "NOT SOURCED (no mass)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Valls 2009, memoire: Port-Cros Ecopath model (group composition, Tableau 3)",
+    "url": "https://halieutique.institut-agro.fr/files/fichiers/memoires/200910.pdf"
+   }
+  ],
+  "notes": "Representative species, size and mass NOT SOURCED."
+ },
+ {
+  "template": "seagrass",
+  "group": "Decapods",
+  "biomass_g_m2": 13.4,
+  "visible": true,
+  "species": "Palinuridae, Scyllaridae, Nephropidae, Galatheidae, Paguridae, Caridea, Peneidae (Valls 2009)",
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "NOT SOURCED (no mass)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Valls 2009, memoire: Port-Cros Ecopath model (group composition, Tableau 3)",
+    "url": "https://halieutique.institut-agro.fr/files/fichiers/memoires/200910.pdf"
+   }
+  ],
+  "notes": "Representative species, size and mass NOT SOURCED."
+ },
+ {
+  "template": "seagrass",
+  "group": "Gastropods",
+  "biomass_g_m2": 17.9,
+  "visible": true,
+  "species": "Gastropoda + Polyplacophora (Valls 2009)",
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "NOT SOURCED (no mass)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Valls 2009, memoire: Port-Cros Ecopath model (group composition, Tableau 3)",
+    "url": "https://halieutique.institut-agro.fr/files/fichiers/memoires/200910.pdf"
+   }
+  ],
+  "notes": "Representative species, size and mass NOT SOURCED."
+ },
+ {
+  "template": "seagrass",
+  "group": "Brittle stars",
+  "biomass_g_m2": 0.69,
+  "visible": true,
+  "species": "Ophiuroidea (+ minor Acari, Pycnogonida) (Valls 2009)",
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "NOT SOURCED (no mass)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Valls 2009, memoire: Port-Cros Ecopath model (group composition, Tableau 3)",
+    "url": "https://halieutique.institut-agro.fr/files/fichiers/memoires/200910.pdf"
+   }
+  ],
+  "notes": "Representative species, size and mass NOT SOURCED."
+ },
+ {
+  "template": "seagrass",
+  "group": "Suspensivores",
+  "biomass_g_m2": 24.8,
+  "visible": true,
+  "species": "Porifera, Ascidiacea, Bryozoa, Hydrozoa, Anthozoa (Valls 2009 Tableau 3)",
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "NOT SOURCED (no mass)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Valls 2009, memoire: Port-Cros Ecopath model (group composition, Tableau 3)",
+    "url": "https://halieutique.institut-agro.fr/files/fichiers/memoires/200910.pdf"
+   }
+  ],
+  "notes": "Shares NOT PUBLISHED (group merged for lack of data). Individual mass NOT SOURCED."
+ },
+ {
+  "template": "seagrass",
+  "group": "Small crustaceans",
+  "biomass_g_m2": 31,
+  "visible": false,
+  "species": null,
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "SKIPPED (not visible)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Valls 2009, memoire: Port-Cros Ecopath model (group composition, Tableau 3)",
+    "url": "https://halieutique.institut-agro.fr/files/fichiers/memoires/200910.pdf"
+   }
+  ],
+  "notes": "SKIPPED (not visible / infauna)."
+ },
+ {
+  "template": "seagrass",
+  "group": "Amphipods",
+  "biomass_g_m2": 21.8,
+  "visible": false,
+  "species": null,
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "SKIPPED (not visible)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Valls 2009, memoire: Port-Cros Ecopath model (group composition, Tableau 3)",
+    "url": "https://halieutique.institut-agro.fr/files/fichiers/memoires/200910.pdf"
+   }
+  ],
+  "notes": "SKIPPED (not visible / infauna)."
+ },
+ {
+  "template": "seagrass",
+  "group": "Sea worms",
+  "biomass_g_m2": 27.6,
+  "visible": false,
+  "species": null,
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "SKIPPED (not visible)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Valls 2009, memoire: Port-Cros Ecopath model (group composition, Tableau 3)",
+    "url": "https://halieutique.institut-agro.fr/files/fichiers/memoires/200910.pdf"
+   }
+  ],
+  "notes": "SKIPPED (not visible / infauna)."
+ },
+ {
+  "template": "open_cold",
+  "group": "Large crabs",
+  "biomass_g_m2": 1.35,
+  "visible": true,
+  "species": "Cancer pagurus (edible crab)",
+  "size": {
+   "carapace_width_mm": 150,
+   "max_mm": 250
+  },
+  "mass_g": 519.0,
+  "mass_source": "Wilhelms 2013 (Thuenen WP 12), all sexes: W = 0.00025 CW^2.90285 (g, mm); CW 150 mm typical (Wikipedia)",
+  "mass_method": "W = 0.00025 * 150^2.90285 = 519 g",
+  "density_per_m2": 0.002601,
+  "field_density": null,
+  "field_density_source": "none found",
+  "flag": "NO FIELD CHECK",
+  "shape_colour": "Oval carapace with 'pie-crust' edge of nine rounded lobes; reddish-brown (young purple-brown), sometimes white patches; claw tips black (Wikipedia)",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Cancer_pagurus",
+   "https://commons.wikimedia.org/wiki/File:Cancer_pagurus.jpg",
+   "https://commons.wikimedia.org/wiki/File:Tourteau_(Cancer_pagurus)_(Ifremer_00378-48930_-_1103).jpg"
+  ],
+  "position": "Cracks and holes in rocks, also open mixed coarse ground/mud/sand to ~100 m; buried by day, forages at night (Wikipedia)",
+  "sources": [
+   {
+    "ref": "Mackinson & Daskalov 2007, North Sea Ecopath, Cefas Sci. Ser. Tech. Rep. 142",
+    "url": "https://www.cefas.co.uk/publications/techrep/tech142.pdf"
+   },
+   {
+    "ref": "Wilhelms 2013, Atlas of length-weight relationships of 93 fish and crustacean species, North Sea/NE Atlantic, Thuenen Working Paper 12",
+    "url": "https://www.thuenen.de/media/publikationen/thuenen-workingpaper/ThuenenWorkingPaper_12.pdf"
+   },
+   {
+    "ref": "Wikipedia, Cancer pagurus",
+    "url": "https://en.wikipedia.org/wiki/Cancer_pagurus"
+   }
+  ],
+  "notes": null
+ },
+ {
+  "template": "open_cold",
+  "group": "Nephrops",
+  "biomass_g_m2": 1.1,
+  "visible": true,
+  "species": "Nephrops norvegicus (Norway lobster)",
+  "size": {
+   "carapace_length_mm": 28.5
+  },
+  "mass_g": 17.3,
+  "mass_source": "Aydin & Aydin 2011 (Aegean): measured mean weight 17.3 g at mean CL 28.5 mm",
+  "mass_method": "measured mean; cross-check North Sea law (Wilhelms 2013) W = 0.00042 CL^3.11965 at 28.5 mm = 14.5 g",
+  "density_per_m2": 0.063584,
+  "field_density": 0.39,
+  "field_density_source": "ICES WGNEPS 2016: FU3-4 Skagerrak/Kattegat 0.39 burrows/m2 (burrows on mud grounds only)",
+  "flag": "DISAGREE >3x (model below field by 6.1x)",
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): slim pale orange-pink lobster with long thin banded claws",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Nephrops_norvegicus",
+   "https://commons.wikimedia.org/wiki/File:Nephrops_norvegicus.jpg"
+  ],
+  "position": "UNVERIFIED (general knowledge, not checked against a source in this pass): in its own burrow in soft mud; only out at dawn/dusk",
+  "sources": [
+   {
+    "ref": "Mackinson & Daskalov 2007, North Sea Ecopath, Cefas Sci. Ser. Tech. Rep. 142",
+    "url": "https://www.cefas.co.uk/publications/techrep/tech142.pdf"
+   },
+   {
+    "ref": "Aydin & Aydin 2011, Length-weight relationships in Nephrops norvegicus, Aegean, Medit. Mar. Sci. 12:121-128",
+    "url": "https://ejournals.epublishing.ekt.gr/index.php/hcmr-med-mar-sc/article/download/12029/12038"
+   },
+   {
+    "ref": "Wilhelms 2013, Atlas of length-weight relationships of 93 fish and crustacean species, North Sea/NE Atlantic, Thuenen Working Paper 12",
+    "url": "https://www.thuenen.de/media/publikationen/thuenen-workingpaper/ThuenenWorkingPaper_12.pdf"
+   },
+   {
+    "ref": "ICES 2016, Report of the Working Group on Nephrops Surveys (WGNEPS) 2015, ICES CM 2015/SSGIEOM:30",
+    "url": "https://core.ac.uk/download/71780795.pdf"
+   }
+  ],
+  "notes": "Model averages over the whole North Sea; burrows exist only on mud grounds, so the low model density is expected."
+ },
+ {
+  "template": "open_cold",
+  "group": "Epifaunal macrobenthos (mobile grazers)",
+  "biomass_g_m2": 78,
+  "visible": true,
+  "species": "Asterias rubens (common starfish) as representative - GAME CHOICE (group composition section of Cefas report not readable)",
+  "size": {
+   "arm_radius_mm": 60
+  },
+  "mass_g": 40.0,
+  "mass_source": "MarLIN: aggregation of 300-400 starfish/m2 weighed 12-16 kg/m2 wet -> 40 g each; mean arm radius 6 cm in one aggregation",
+  "mass_method": "12000/300 = 16000/400 = 40 g",
+  "density_per_m2": 1.95,
+  "field_density": null,
+  "field_density_source": "MarLIN: dense aggregations up to 100 /m2, feeding fronts 300-400 /m2 (patch values, not mean)",
+  "flag": "NO FIELD CHECK",
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): five tapering arms, orange to brown-violet, rows of small white spines",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Asterias_rubens",
+   "https://commons.wikimedia.org/wiki/File:Asterias_rubens.jpg",
+   "https://commons.wikimedia.org/wiki/File:Common_starfish_-_torbay.jpg"
+  ],
+  "position": "Mussel and barnacle beds, gravel, coarse sand, bedrock; intertidal to 650 m; patchy aggregations (MarLIN)",
+  "sources": [
+   {
+    "ref": "Mackinson & Daskalov 2007, North Sea Ecopath, Cefas Sci. Ser. Tech. Rep. 142",
+    "url": "https://www.cefas.co.uk/publications/techrep/tech142.pdf"
+   },
+   {
+    "ref": "MarLIN BIOTIC, Asterias rubens",
+    "url": "https://biotic.marlin.ac.uk/data/species/4137"
+   },
+   {
+    "ref": "Callaway et al. 2002, Diversity and community structure of epibenthic invertebrates and fish in the North Sea, ICES J. Mar. Sci. (abstract)",
+    "url": "https://openpolar.no/Record/ftuniveastangl:oai:ueaeprints.uea.ac.uk:31735"
+   }
+  ],
+  "notes": "Callaway et al. 2002: southern North Sea epibenthos dominated by free-living species; north of 50 m by sessile species."
+ },
+ {
+  "template": "open_cold",
+  "group": "Infaunal macrobenthos",
+  "biomass_g_m2": 136,
+  "visible": false,
+  "species": null,
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "SKIPPED (not visible)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Mackinson & Daskalov 2007, North Sea Ecopath, Cefas Sci. Ser. Tech. Rep. 142",
+    "url": "https://www.cefas.co.uk/publications/techrep/tech142.pdf"
+   }
+  ],
+  "notes": "SKIPPED (infauna)."
+ },
+ {
+  "template": "open_cold",
+  "group": "Shrimp",
+  "biomass_g_m2": 0.5,
+  "visible": true,
+  "species": "Crangon crangon (brown shrimp)",
+  "size": {
+   "total_length_mm": 40,
+   "typical_range_mm": [
+    30,
+    50
+   ],
+   "max_mm": 90
+  },
+  "mass_g": 0.393,
+  "mass_source": "Wilhelms 2013: W = 0.0000022 TL^3.278553 (g, mm); TL 30-50 mm typical (Wikipedia); 40 mm = midpoint (GAME CHOICE)",
+  "mass_method": "W(40) = 0.393 g; W(30) = 0.153 g; W(50) = 0.818 g",
+  "density_per_m2": 1.272265,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "NO FIELD CHECK",
+  "shape_colour": "Sandy brown, changes to match ground; short rostrum (Wikipedia)",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Crangon_crangon",
+   "https://commons.wikimedia.org/wiki/File:Crangon_crangon.jpg",
+   "https://commons.wikimedia.org/wiki/File:Nordseekrabbe_(Crangon_crangon).jpg"
+  ],
+  "position": "Buried in sand by day with only antennae out; shallow, estuaries and coast; feeds at night (Wikipedia)",
+  "sources": [
+   {
+    "ref": "Mackinson & Daskalov 2007, North Sea Ecopath, Cefas Sci. Ser. Tech. Rep. 142",
+    "url": "https://www.cefas.co.uk/publications/techrep/tech142.pdf"
+   },
+   {
+    "ref": "Wilhelms 2013, Atlas of length-weight relationships of 93 fish and crustacean species, North Sea/NE Atlantic, Thuenen Working Paper 12",
+    "url": "https://www.thuenen.de/media/publikationen/thuenen-workingpaper/ThuenenWorkingPaper_12.pdf"
+   },
+   {
+    "ref": "Wikipedia, Crangon crangon",
+    "url": "https://en.wikipedia.org/wiki/Crangon_crangon"
+   }
+  ],
+  "notes": null
+ },
+ {
+  "template": "open_cold",
+  "group": "Sessile epifauna",
+  "biomass_g_m2": 105,
+  "visible": true,
+  "species": null,
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "NOT SOURCED (no mass)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Mackinson & Daskalov 2007, North Sea Ecopath, Cefas Sci. Ser. Tech. Rep. 142",
+    "url": "https://www.cefas.co.uk/publications/techrep/tech142.pdf"
+   },
+   {
+    "ref": "Callaway et al. 2002, Diversity and community structure of epibenthic invertebrates and fish in the North Sea, ICES J. Mar. Sci. (abstract)",
+    "url": "https://openpolar.no/Record/ftuniveastangl:oai:ueaeprints.uea.ac.uk:31735"
+   }
+  ],
+  "notes": "Composition NOT SOURCED (Cefas section 11 not readable). Callaway 2002: sessile epibenthos dominates north of the 50 m contour. Split into soft corals/hydroids/bryozoans/anemones is GAME CHOICE."
+ },
+ {
+  "template": "open_warm",
+  "group": "Shrimp",
+  "biomass_g_m2": 2.3,
+  "visible": true,
+  "species": null,
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "NOT SOURCED (no mass)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Morato et al. 2016, Food-web and ecosystem structure of the open-ocean and deep-sea environments of the Azores, Front. Mar. Sci. 3:245",
+    "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2016.00245/pdf"
+   }
+  ],
+  "notes": "NOT SOURCED: Morato et al. 2016 do not list taxa (refer to Guenette & Morato 2001 and Supplementary Data Sheet 1, not read) and biomass was estimated by the model (EE = 0.95), not measured."
+ },
+ {
+  "template": "open_warm",
+  "group": "Crabs",
+  "biomass_g_m2": 2.0,
+  "visible": true,
+  "species": null,
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "NOT SOURCED (no mass)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Morato et al. 2016, Food-web and ecosystem structure of the open-ocean and deep-sea environments of the Azores, Front. Mar. Sci. 3:245",
+    "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2016.00245/pdf"
+   }
+  ],
+  "notes": "NOT SOURCED: Morato et al. 2016 do not list taxa (refer to Guenette & Morato 2001 and Supplementary Data Sheet 1, not read) and biomass was estimated by the model (EE = 0.95), not measured."
+ },
+ {
+  "template": "open_warm",
+  "group": "Benthic filter feeders",
+  "biomass_g_m2": 2.2,
+  "visible": true,
+  "species": null,
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "NOT SOURCED (no mass)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Morato et al. 2016, Food-web and ecosystem structure of the open-ocean and deep-sea environments of the Azores, Front. Mar. Sci. 3:245",
+    "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2016.00245/pdf"
+   }
+  ],
+  "notes": "NOT SOURCED: Morato et al. 2016 do not list taxa (refer to Guenette & Morato 2001 and Supplementary Data Sheet 1, not read) and biomass was estimated by the model (EE = 0.95), not measured."
+ },
+ {
+  "template": "open_warm",
+  "group": "Other benthos",
+  "biomass_g_m2": 1.06,
+  "visible": true,
+  "species": null,
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "NOT SOURCED (no mass)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Morato et al. 2016, Food-web and ecosystem structure of the open-ocean and deep-sea environments of the Azores, Front. Mar. Sci. 3:245",
+    "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2016.00245/pdf"
+   }
+  ],
+  "notes": "NOT SOURCED: Morato et al. 2016 do not list taxa (refer to Guenette & Morato 2001 and Supplementary Data Sheet 1, not read) and biomass was estimated by the model (EE = 0.95), not measured."
+ },
+ {
+  "template": "deep",
+  "group": "Aristeus antennatus",
+  "biomass_g_m2": 0.15,
+  "visible": true,
+  "species": "Aristeus antennatus (blue-red shrimp)",
+  "size": {
+   "carapace_length_mm_female": 35.8,
+   "carapace_length_mm_male": 24.8
+  },
+  "mass_g": 17.2,
+  "mass_source": "Deval & Kapiris 2016 (Antalya Bay): females TW = 0.0035 CL^2.375 (g, mm), mean CL 35.8 mm",
+  "mass_method": "W = 0.0035 * 35.8^2.375 = 17.2 g (female). Male (CL 24.8, TW = 0.0026 CL^2.46) = 7.0 g",
+  "density_per_m2": 0.008721,
+  "field_density": null,
+  "field_density_source": "none found",
+  "flag": "NO FIELD CHECK",
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): red to blue-red shrimp, very long antennae",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Aristeus_antennatus"
+  ],
+  "position": "UNVERIFIED (general knowledge, not checked against a source in this pass): on muddy slope bottoms, ~400-2000 m",
+  "sources": [
+   {
+    "ref": "Deval & Kapiris 2016, Biological patterns of Aristeus antennatus, Antalya Bay, Sci. Mar. 80:339-348",
+    "url": "https://scientiamarina.revistas.csic.es/index.php/scientiamarina/article/download/1639/2103?inline=1"
+   }
+  ],
+  "notes": null
+ },
+ {
+  "template": "deep",
+  "group": "Benthic invertebrates crustacea",
+  "biomass_g_m2": 0.26,
+  "visible": true,
+  "species": null,
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "NOT SOURCED (no mass)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [],
+  "notes": "NOT SOURCED (model paper not read)."
+ },
+ {
+  "template": "deep",
+  "group": "Benthic invertebrates other",
+  "biomass_g_m2": 0.63,
+  "visible": true,
+  "species": null,
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "NOT SOURCED (no mass)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [],
+  "notes": "NOT SOURCED (model paper not read)."
+ },
+ {
+  "template": "polar",
+  "group": "Lobsters/crabs",
+  "biomass_g_m2": 0.1,
+  "visible": true,
+  "species": "Paralithodes camtschaticus (red king crab) - GAME CHOICE; model group composition not read. Lithodes maja is the native alternative.",
+  "size": {
+   "carapace_width_cm_typical_max": 17,
+   "leg_span_m_max": 1.8
+  },
+  "mass_g": 2900.0,
+  "mass_source": "Wikipedia: average landed male 2.9 kg (Bering Sea, not Barents)",
+  "mass_method": "value as stated; Lithodes maja alternative: Wilhelms 2013 W = 0.00057 CL^2.99662 (no typical CL sourced)",
+  "density_per_m2": 3.4e-05,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "NO FIELD CHECK",
+  "shape_colour": "Burgundy (live), spiny carapace, long legs (Wikipedia)",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Paralithodes_camtschaticus",
+   "https://commons.wikimedia.org/wiki/File:King_crab_front_view_Paralithodes_camtschaticus_03.jpg"
+  ],
+  "position": "Adults mostly on sand and mud >200 m; juveniles from age 2 form dense 'pods' at 20-50 m (Wikipedia); introduced to Murmansk Fjord in 1960s",
+  "sources": [
+   {
+    "ref": "Wikipedia, Red king crab",
+    "url": "https://en.wikipedia.org/wiki/Red_king_crab"
+   },
+   {
+    "ref": "Wilhelms 2013, Atlas of length-weight relationships of 93 fish and crustacean species, North Sea/NE Atlantic, Thuenen Working Paper 12",
+    "url": "https://www.thuenen.de/media/publikationen/thuenen-workingpaper/ThuenenWorkingPaper_12.pdf"
+   }
+  ],
+  "notes": null
+ },
+ {
+  "template": "polar",
+  "group": "Other macrobenthos",
+  "biomass_g_m2": 13.2,
+  "visible": true,
+  "species": "Echinoderms (deep trenches), brittle stars (north), sea stars, anemones, snow crab (Jorgensen et al. 2015)",
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "NOT SOURCED (no mass)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Jorgensen et al. 2015, Distribution of benthic megafauna in the Barents Sea, ICES J. Mar. Sci. 72:595 (abstract)",
+    "url": "https://openpolar.no/Record/fthighwire:oai:open-archive.highwire.org:icesjms:72%2F2%2F595"
+   }
+  ],
+  "notes": "Mass and shares NOT SOURCED."
+ },
+ {
+  "template": "polar",
+  "group": "Epifaunal filter feeders",
+  "biomass_g_m2": 20,
+  "visible": true,
+  "species": "Sponges dominate in SW Barents (Atlantic inflow); also sea cucumbers and bivalves on banks (Jorgensen et al. 2015)",
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "NOT SOURCED (no mass)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [
+   {
+    "ref": "Jorgensen et al. 2015, Distribution of benthic megafauna in the Barents Sea, ICES J. Mar. Sci. 72:595 (abstract)",
+    "url": "https://openpolar.no/Record/fthighwire:oai:open-archive.highwire.org:icesjms:72%2F2%2F595"
+   }
+  ],
+  "notes": "Mass and shares NOT SOURCED."
+ },
+ {
+  "template": "polar_s",
+  "group": "Benthic invertebrates",
+  "biomass_g_m2": 85.5,
+  "visible": true,
+  "species": "Sterechinus neumayeri; Odontaster validus; Granaster nutrix (named for Anvers Island echinoderm survey)",
+  "size": {
+   "Sterechinus_test_diameter_mm": [
+    40,
+    60
+   ],
+   "Sterechinus_max_mm": 70.2,
+   "Sterechinus_dry_mass_g": [
+    11.9,
+    15.9
+   ]
+  },
+  "mass_g": null,
+  "mass_source": "Brey et al. 1995 give only DRY mass (11.9-15.9 g mean total DM, McMurdo); wet mass NOT SOURCED",
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": 34.9,
+  "field_density_source": "White et al. 2012 (Anvers Island): total echinoderms 34.9 ind/m2; asteroids 21.9; holothuroids 2.7. Brey 1995 (McMurdo): Sterechinus 0.27-2.7 ind/m2",
+  "flag": "NOT SOURCED (no mass)",
+  "shape_colour": "Sterechinus: up to 5 cm, bright red to dull purple, rows of long strong white-tipped spines, red algae often stuck to spines (Wikipedia)",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Sterechinus_neumayeri",
+   "https://commons.wikimedia.org/wiki/File:Sea_urchins,_Sterechinus_neumayeri.jpg",
+   "https://commons.wikimedia.org/wiki/File:Odontaster_validus_229771878.jpg"
+  ],
+  "position": "Nearshore hard bottom; Sterechinus abundance rises with brown alga Himantothallus grandifolius biomass (White 2012); densest 12-18 m at Cape Evans (Brey 1995)",
+  "sources": [
+   {
+    "ref": "Brey et al. 1995, Growth and production of Sterechinus neumayeri, McMurdo Sound, Mar. Biol. 124:279-292",
+    "url": "https://epic2-clone.awi.de/460/1/Brey95_MarBiol124.pdf"
+   },
+   {
+    "ref": "White et al. 2012, Echinoderms in nearshore hard-bottom habitats near Anvers Island, WAP, Antarct. Sci. 24:554-560 (abstract)",
+    "url": "https://www.cambridge.org/core/journals/antarctic-science/article/abundance-and-distribution-of-echinoderms-in-nearshore-hardbottom-habitats-near-anvers-island-western-antarctic-peninsula/CD91B2C486254CAB139960CE4E395A75"
+   },
+   {
+    "ref": "Wikipedia, Sterechinus neumayeri",
+    "url": "https://en.wikipedia.org/wiki/Sterechinus_neumayeri"
+   }
+  ],
+  "notes": "Model group composition NOT read (PMC page blocked). Density per individual not computed because wet mass is not sourced."
+ },
+ {
+  "template": "lake",
+  "group": "Zoobenthos",
+  "biomass_g_m2": 4.9,
+  "visible": false,
+  "species": null,
+  "size": {},
+  "mass_g": null,
+  "mass_source": null,
+  "mass_method": null,
+  "density_per_m2": null,
+  "field_density": null,
+  "field_density_source": null,
+  "flag": "SKIPPED (not visible)",
+  "shape_colour": null,
+  "photos": [],
+  "position": null,
+  "sources": [],
+  "notes": "SKIPPED: lake zoobenthos is normally chironomid larvae and oligochaetes in sediment (infauna) - not checked for Lake Annecy in this pass; no visible species sourced."
+ }
+]

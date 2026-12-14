@@ -1,0 +1,205 @@
+{
+ "name": "CoyoteIdle",
+ "clip_s": 3.3333333333333335,
+ "frames": 30,
+ "lods": [
+  {
+   "model": "HS_Crowd_CoyoteIdle",
+   "verts": 7406,
+   "tris": 11496,
+   "vat_code": 24,
+   "distance_m": 0,
+   "readback_match_worst": 0.00034,
+   "file_order_same_as_input": false
+  },
+  {
+   "model": "HS_Crowd_CoyoteIdle_LOD1",
+   "verts": 2304,
+   "tris": 2872,
+   "vat_code": 25,
+   "distance_m": 31,
+   "readback_match_worst": 0.00032,
+   "file_order_same_as_input": false
+  },
+  {
+   "model": "HS_Crowd_CoyoteIdle_LOD2",
+   "verts": 305,
+   "tris": 650,
+   "vat_code": 26,
+   "distance_m": 54,
+   "readback_match_worst": 0.00025,
+   "file_order_same_as_input": true
+  },
+  {
+   "model": "HS_Crowd_CoyoteIdle_LOD3",
+   "verts": 123,
+   "tris": 283,
+   "vat_code": 27,
+   "distance_m": 213,
+   "readback_match_worst": 0.00025,
+   "file_order_same_as_input": true
+  }
+ ],
+ "blocks": [
+  [
+   0,
+   0,
+   0,
+   7406
+  ],
+  [
+   1,
+   0,
+   60,
+   2304
+  ],
+  [
+   2,
+   2304,
+   60,
+   305
+  ],
+  [
+   3,
+   2609,
+   60,
+   123
+  ],
+  [
+   4,
+   2732,
+   60,
+   3772
+  ],
+  [
+   5,
+   6504,
+   60,
+   665
+  ],
+  [
+   8,
+   0,
+   120,
+   7406
+  ],
+  [
+   9,
+   0,
+   180,
+   2304
+  ],
+  [
+   10,
+   2304,
+   180,
+   305
+  ],
+  [
+   11,
+   2609,
+   180,
+   123
+  ],
+  [
+   12,
+   0,
+   240,
+   7406
+  ],
+  [
+   13,
+   0,
+   300,
+   2304
+  ],
+  [
+   14,
+   2304,
+   300,
+   305
+  ],
+  [
+   15,
+   2609,
+   300,
+   123
+  ],
+  [
+   16,
+   0,
+   360,
+   7406
+  ],
+  [
+   17,
+   0,
+   420,
+   2304
+  ],
+  [
+   18,
+   2304,
+   420,
+   305
+  ],
+  [
+   19,
+   2609,
+   420,
+   123
+  ],
+  [
+   20,
+   0,
+   480,
+   7406
+  ],
+  [
+   21,
+   0,
+   540,
+   2304
+  ],
+  [
+   22,
+   2304,
+   540,
+   305
+  ],
+  [
+   23,
+   2609,
+   540,
+   123
+  ],
+  [
+   24,
+   0,
+   600,
+   7406
+  ],
+  [
+   25,
+   0,
+   660,
+   2304
+  ],
+  [
+   26,
+   2304,
+   660,
+   305
+  ],
+  [
+   27,
+   2609,
+   660,
+   123
+  ]
+ ],
+ "vat_width": 7406,
+ "vat_rows": 720,
+ "vat_bytes": 42658560,
+ "fp16_position_error_m": 0.00024
+}

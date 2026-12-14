@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  HOPELESS ENCOUNTERS - EMOTES
+  ===========================================================================
+
+  DELIBERATELY EMPTY. Read this before adding anything to it.
+
+  This mod's 19 astronaut animations are driven by the DIRECTOR, through
+  Data/Animations.sbc and the two animation controllers. None of that needs
+  an emote definition, and none of it is affected by this file being empty.
+
+  Emotes were a bonus: a chat command per clip so players could play them
+  too. That bonus crashed the game on world load on 2026-08-29.
+
+  WHAT HAPPENED, so nobody re-adds it the same way.
+
+  Every emote in vanilla's own Emotes.sbc carries an <Icon> and a <Public>.
+  Ours carried neither. The emote wheel is a MyGuiControlDPad and it builds
+  one icon per slot, so a definition with no Icon hands that control a null
+  texture. The result:
+
+      Exception during loading of type : MyEmoteSwitcher
+      ...
+      System.NullReferenceException
+        at Sandbox.Game.Screens.Helpers.MyGuiControlDPad..ctor(
+             MyObjectBuilder_DPadControlVisualStyle style)
+        at Sandbox.Game.Gui.MyGuiScreenHudSpace.RecreateControls(Boolean)
+        at Sandbox.Game.Gui.MyGuiScreenHudSpace..ctor()
+
+  Nothing in that stack names this mod. The session loaded, the director came
+  online, the self-test had not run yet, and the game died building the HUD.
+
+  WHY IT WAS NOT CAUGHT. modcompile.py compiles the scripts; this is not a
+  script. DocCheck reads the documents; this was consistent with them. The
+  harnesses test pure C#; this is a data file the GAME parses. The gap was
+  real and is now covered - DocCheck asserts every emote definition in this
+  mod carries an Icon and a Public.
+
+  TO PUT THEM BACK: Emotes_CORRECTED.sbc.txt ships beside this file with the
+  vanilla-shaped definitions - Icon, Public, and a slash on every ChatCommand.
+  Rename it to Emotes.sbc and load a THROWAWAY world first. It has not been
+  proven in game, and the last one that had not was this.
+-->
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" />

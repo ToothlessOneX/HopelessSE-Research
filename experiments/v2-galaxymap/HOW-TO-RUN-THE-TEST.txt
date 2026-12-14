@@ -1,0 +1,16 @@
+CatalogueFrame.tests.cs -- the proof that two seed generators are independent.
+
+Not shipped. It is a console harness, and it needs no game assemblies, because
+Catalogue / CatalogueFrame / Seed are pure System + System.Collections.Generic.
+
+    mcs -out:frametest.exe Catalogue.cs CatalogueFrame.cs Seed.cs CatalogueFrame.tests.cs
+    mono frametest.exe          # exits 0 on ALL PASS, 1 on any failure
+
+Measured 2026-10-05, 12 of 12 pass. The load-bearing one is:
+
+    PASS  interior is byte-identical after exterior ran -- NO GLOBAL LEAK
+
+which is the whole point: running one generator must not reframe the other.
+Re-run this after ANY change to Catalogue's sizing or spacing. A refactor that
+keeps the parse clean and breaks that line is the exact defect the frame exists
+to prevent.

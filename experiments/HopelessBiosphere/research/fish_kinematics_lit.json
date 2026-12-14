@@ -1,0 +1,1810 @@
+[
+ {
+  "mode": "anguilliform",
+  "values": [
+   {
+    "name": "body wavelength, median of anguilliform species",
+    "value": 0.75,
+    "unit": "BL",
+    "species": "12 anguilliform species (incl. American eel, sea lamprey, hagfishes, amphioxus)",
+    "cite": "Di Santo, Goerig, Wainwright, Akanyeti, Liao, Castro-Santos & Lauder 2021 Convergence of undulatory swimming kinematics across a diversity of fishes (PNAS 118:e2113206118)",
+    "url": "https://liaolab.com/wp-content/uploads/2021/12/2021DiSanto_etal..pdf",
+    "note": "Text: 'thunniform (median = 1.14) to subcarangiform (median = 0.93) and anguilliform species (median = 0.75)'."
+   },
+   {
+    "name": "body wavelength, eel",
+    "value": 0.58,
+    "unit": "BL",
+    "species": "Anguilla rostrata (American eel)",
+    "cite": "Di Santo, Goerig, Wainwright, Akanyeti, Liao, Castro-Santos & Lauder 2021 Convergence of undulatory swimming kinematics across a diversity of fishes (PNAS 118:e2113206118)",
+    "url": "https://liaolab.com/wp-content/uploads/2021/12/2021DiSanto_etal..pdf",
+    "note": "Mean, n=5 sequences at ~1 BL/s."
+   },
+   {
+    "name": "head:tail amplitude ratio, amphioxus",
+    "value": 0.74,
+    "unit": "ratio",
+    "species": "amphioxus",
+    "cite": "Di Santo, Goerig, Wainwright, Akanyeti, Liao, Castro-Santos & Lauder 2021 Convergence of undulatory swimming kinematics across a diversity of fishes (PNAS 118:e2113206118)",
+    "url": "https://liaolab.com/wp-content/uploads/2021/12/2021DiSanto_etal..pdf",
+    "note": "Example of a high head:tail ratio."
+   },
+   {
+    "name": "head:tail amplitude ratio, hagfishes",
+    "value": [
+     0.38,
+     0.47
+    ],
+    "unit": "ratio",
+    "species": "Eptatretus stoutii, Myxine glutinosa",
+    "cite": "Di Santo, Goerig, Wainwright, Akanyeti, Liao, Castro-Santos & Lauder 2021 Convergence of undulatory swimming kinematics across a diversity of fishes (PNAS 118:e2113206118)",
+    "url": "https://liaolab.com/wp-content/uploads/2021/12/2021DiSanto_etal..pdf",
+    "note": "Text gives '0.38 and 0.47' for hagfishes; extraction does not say which value is which species."
+   },
+   {
+    "name": "median amplitude, sea lamprey",
+    "value": 0.03,
+    "unit": "BL",
+    "species": "Petromyzon marinus (sea lamprey)",
+    "cite": "Di Santo, Goerig, Wainwright, Akanyeti, Liao, Castro-Santos & Lauder 2021 Convergence of undulatory swimming kinematics across a diversity of fishes (PNAS 118:e2113206118)",
+    "url": "https://liaolab.com/wp-content/uploads/2021/12/2021DiSanto_etal..pdf",
+    "note": "Discussion: 'exhibits a median amplitude near 0.03 BL'; the extracted text does not say head or tail. Amplitude in this paper is peak-to-peak."
+   },
+   {
+    "name": "amplitude envelope form",
+    "value": "A(x) = a * exp(alpha*(x - 1)), x in body lengths",
+    "unit": "-",
+    "species": "Anguilla rostrata",
+    "cite": "Smits 2019 Undulatory and oscillatory swimming (J Fluid Mech 874:P1)",
+    "url": "https://core-prod.cambridgecore.org/core/services/aop-cambridge-core/content/view/74B7173131202AE623DFD70215487D30/S0022112019002842a.pdf/undulatory_and_oscillatory_swimming.pdf",
+    "note": "Smits 2019 gives the Tytell & Lauder 2004 eel form y(s)=a*e^{alpha(s/l-1)}*sin[2pi(s - c_w t)/lambda]; Smits gives no numbers for a, alpha, lambda."
+   },
+   {
+    "name": "amplitude growth rate alpha (exponential envelope)",
+    "value": 2.18,
+    "unit": "1/BL",
+    "species": "Anguilla rostrata",
+    "cite": "Ogunka et al. 2020 The Ground Effect in Anguilliform Swimming (Biomimetics 5(1):9)",
+    "url": "https://www.mdpi.com/2313-7673/5/1/9",
+    "note": "Secondary: Ogunka et al. 2020 attribute alpha = 2.18 to Tytell & Lauder 2004. Original paper not reachable from this session."
+   },
+   {
+    "name": "tail amplitude used in model a_max",
+    "value": 0.1,
+    "unit": "BL",
+    "species": "Anguilla rostrata (model)",
+    "cite": "Ogunka et al. 2020 The Ground Effect in Anguilliform Swimming (Biomimetics 5(1):9)",
+    "url": "https://www.mdpi.com/2313-7673/5/1/9",
+    "note": "Model choice, stated to lie inside the observed range 0.05-0.2 L (Tytell & Lauder 2004; Vorus & Taravella 2011). Half or full not stated in the fetched text."
+   },
+   {
+    "name": "tail amplitude, observed range",
+    "value": [
+     0.05,
+     0.2
+    ],
+    "unit": "BL",
+    "species": "Anguilla rostrata",
+    "cite": "Ogunka et al. 2020 The Ground Effect in Anguilliform Swimming (Biomimetics 5(1):9)",
+    "url": "https://www.mdpi.com/2313-7673/5/1/9",
+    "note": "Secondary range cited to Tytell & Lauder 2004 and Vorus & Taravella 2011."
+   },
+   {
+    "name": "body wavelength used in model",
+    "value": 0.65,
+    "unit": "BL",
+    "species": "anguilliform model",
+    "cite": "Ogunka et al. 2020 The Ground Effect in Anguilliform Swimming (Biomimetics 5(1):9)",
+    "url": "https://www.mdpi.com/2313-7673/5/1/9",
+    "note": "Paper uses 0.65 L; nearby range 0.6-0.65 L cited to Hultmark, Leftwich & Smits 2007 (robotic lamprey)."
+   },
+   {
+    "name": "amplitude envelope polynomial (CFD eel model)",
+    "value": {
+     "c0": 0.0367,
+     "c1": 0.0323,
+     "c2": 0.031,
+     "form": "A(x)=c0+c1*x+c2*x^2, 0<x<1"
+    },
+    "unit": "BL",
+    "species": "eel model",
+    "cite": "Kamran, Fardi, Li & Khalid (arXiv 2503.14648) On the role of morphology and kinematics of biological swimmers to spread and suppress their odors in the wake",
+    "url": "https://arxiv.org/pdf/2503.14648",
+    "note": "Used with y = A(x) sin[2pi(x/lambda - f t)] (same form as the animation). Authors cite their refs [5,10,32]; trailing-edge amplitude kept <= 0.10. Modelling envelope, not a direct measurement."
+   },
+   {
+    "name": "body wavelength used with that envelope",
+    "value": 0.8,
+    "unit": "BL",
+    "species": "eel model",
+    "cite": "Kamran, Fardi, Li & Khalid (arXiv 2503.14648) On the role of morphology and kinematics of biological swimmers to spread and suppress their odors in the wake",
+    "url": "https://arxiv.org/pdf/2503.14648",
+    "note": "Cited to Khalid et al."
+   },
+   {
+    "name": "steady swimming speed in wake study",
+    "value": 1.4,
+    "unit": "L/s",
+    "species": "Anguilla rostrata",
+    "cite": "Tytell & Lauder 2004 The hydrodynamics of eel swimming: I. Wake structure (J Exp Biol 207:1825-1841) - abstract record",
+    "url": "https://dash.harvard.edu/entities/publication/73120378-e4f3-6bd4-e053-0100007fdf3b",
+    "note": "Abstract of Tytell & Lauder 2004 I."
+   },
+   {
+    "name": "eel length in wake study",
+    "value": "approx. 20",
+    "unit": "cm",
+    "species": "Anguilla rostrata",
+    "cite": "Tytell & Lauder (SICB abstract) Kinematics and wake structure of steadily swimming eels (Anguilla rostrata)",
+    "url": "https://sicb.org/?p=35450",
+    "note": "Filmed at 250 Hz on flow tank bottom."
+   },
+   {
+    "name": "tail-beat frequency (Gray 1968 eel)",
+    "value": 1.7,
+    "unit": "Hz",
+    "species": "Anguilla anguilla, 16 cm",
+    "cite": "Videler, Mueller & Stamhuis 1999 Aquatic vertebrate locomotion: wakes from body waves (J Exp Biol 202:3423-3430)",
+    "url": "https://core.ac.uk/download/232313612.pdf",
+    "note": "Gray 1968 data reproduced by Videler et al. 1999: speed ~9 cm/s, wave speed 15 cm/s."
+   },
+   {
+    "name": "wave speed (Gray 1968 eel)",
+    "value": 15,
+    "unit": "cm/s",
+    "species": "Anguilla anguilla, 16 cm",
+    "cite": "Videler, Mueller & Stamhuis 1999 Aquatic vertebrate locomotion: wakes from body waves (J Exp Biol 202:3423-3430)",
+    "url": "https://core.ac.uk/download/232313612.pdf",
+    "note": "Swimming speed ~9 cm/s."
+   },
+   {
+    "name": "amplitude envelope shape (qualitative)",
+    "value": "increases almost linearly from head to tail",
+    "unit": "-",
+    "species": "eel",
+    "cite": "Videler, Mueller & Stamhuis 1999 Aquatic vertebrate locomotion: wakes from body waves (J Exp Biol 202:3423-3430)",
+    "url": "https://core.ac.uk/download/232313612.pdf",
+    "note": ""
+   },
+   {
+    "name": "propulsive wavelength, shallow-bodied group",
+    "value": "0.72 +/- 0.11",
+    "unit": "TL",
+    "species": "17 shallow-bodied individuals/species (meta-analysis)",
+    "cite": "van Weerden, Reid & Hemelrijk 2014 A meta-analysis of steady undulatory swimming (Fish and Fisheries 15:397-409)",
+    "url": "https://core.ac.uk/download/232474561.pdf",
+    "note": "Group mean at 0.5-2 TL/s. Authors say shallow-bodied fish swim with kinematics 'commonly ascribed to anguilliform fish'; group is not strictly anguilliform."
+   },
+   {
+    "name": "tail-beat amplitude 2A, shallow-bodied group",
+    "value": "0.15 +/- 0.04",
+    "unit": "TL (peak-to-peak, 2A)",
+    "species": "shallow-bodied group",
+    "cite": "van Weerden, Reid & Hemelrijk 2014 A meta-analysis of steady undulatory swimming (Fish and Fisheries 15:397-409)",
+    "url": "https://core.ac.uk/download/232474561.pdf",
+    "note": "2A = distance between maximum lateral excursions of the tail tip."
+   },
+   {
+    "name": "Strouhal number, shallow-bodied group",
+    "value": "0.35 +/- 0.10",
+    "unit": "-",
+    "species": "shallow-bodied group",
+    "cite": "van Weerden, Reid & Hemelrijk 2014 A meta-analysis of steady undulatory swimming (Fish and Fisheries 15:397-409)",
+    "url": "https://core.ac.uk/download/232474561.pdf",
+    "note": ""
+   },
+   {
+    "name": "tail-beat frequency, shallow-bodied group",
+    "value": "3.02 +/- 0.73",
+    "unit": "Hz",
+    "species": "shallow-bodied group",
+    "cite": "van Weerden, Reid & Hemelrijk 2014 A meta-analysis of steady undulatory swimming (Fish and Fisheries 15:397-409)",
+    "url": "https://core.ac.uk/download/232474561.pdf",
+    "note": "At 0.5-2 TL/s."
+   },
+   {
+    "name": "how much of the body moves",
+    "value": "whole body; at least one complete wavelength along the body",
+    "unit": "-",
+    "species": "eel/lamprey",
+    "cite": "Sfakiotakis, Lane & Davies 1999 Review of fish swimming modes for aquatic locomotion (IEEE J Oceanic Eng 24:237-252)",
+    "url": "https://ims.ut.ee/images/2/2e/Sfakiotakis%26etal19999.pdf",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "mode": "subcarangiform",
+  "values": [
+   {
+    "name": "body wavelength, median of subcarangiform species",
+    "value": 0.93,
+    "unit": "BL",
+    "species": "27 subcarangiform species",
+    "cite": "Di Santo, Goerig, Wainwright, Akanyeti, Liao, Castro-Santos & Lauder 2021 Convergence of undulatory swimming kinematics across a diversity of fishes (PNAS 118:e2113206118)",
+    "url": "https://liaolab.com/wp-content/uploads/2021/12/2021DiSanto_etal..pdf",
+    "note": ""
+   },
+   {
+    "name": "body wavelength, brook trout",
+    "value": 1.0,
+    "unit": "BL",
+    "species": "Salvelinus fontinalis",
+    "cite": "Di Santo, Goerig, Wainwright, Akanyeti, Liao, Castro-Santos & Lauder 2021 Convergence of undulatory swimming kinematics across a diversity of fishes (PNAS 118:e2113206118)",
+    "url": "https://liaolab.com/wp-content/uploads/2021/12/2021DiSanto_etal..pdf",
+    "note": "Mean, n=5 at ~1 BL/s."
+   },
+   {
+    "name": "body wavelength, Atlantic salmon",
+    "value": 0.74,
+    "unit": "BL",
+    "species": "Salmo salar",
+    "cite": "Di Santo, Goerig, Wainwright, Akanyeti, Liao, Castro-Santos & Lauder 2021 Convergence of undulatory swimming kinematics across a diversity of fishes (PNAS 118:e2113206118)",
+    "url": "https://liaolab.com/wp-content/uploads/2021/12/2021DiSanto_etal..pdf",
+    "note": "Noted as shorter than most other species."
+   },
+   {
+    "name": "propulsive wavelength vs length",
+    "value": "lambda = 1.43 * L^0.83 (both in cm), r^2 = 0.83",
+    "unit": "cm",
+    "species": "Salmo gairdneri (rainbow trout), L 5.5-56.0 cm",
+    "cite": "Webb, Kostecki & Stevens 1984 The effect of size and swimming speed on locomotor kinematics of rainbow trout (J Exp Biol 109:77-95)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/109/1/77/2431967/jexbio_109_1_77.pdf",
+    "note": "Eq. 4. Independent of speed. Specific wavelength about 1 at 5.5 cm falling to about 0.7 for the largest fish."
+   },
+   {
+    "name": "tail trailing-edge amplitude vs length",
+    "value": "a = 0.36 * L^0.74 (cm), r^2 = 0.85",
+    "unit": "cm",
+    "species": "Salmo gairdneri",
+    "cite": "Webb, Kostecki & Stevens 1984 The effect of size and swimming speed on locomotor kinematics of rainbow trout (J Exp Biol 109:77-95)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/109/1/77/2431967/jexbio_109_1_77.pdf",
+    "note": "Eq. 5. Independent of speed. Paper does not state full or half excursion ('trailing edge amplitude')."
+   },
+   {
+    "name": "specific tail amplitude a/L",
+    "value": {
+     "L=5 cm": 0.24,
+     "L=50 cm": 0.13
+    },
+    "unit": "L",
+    "species": "Salmo gairdneri",
+    "cite": "Webb, Kostecki & Stevens 1984 The effect of size and swimming speed on locomotor kinematics of rainbow trout (J Exp Biol 109:77-95)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/109/1/77/2431967/jexbio_109_1_77.pdf",
+    "note": "Same half/full ambiguity as above."
+   },
+   {
+    "name": "tail-beat frequency vs speed and length",
+    "value": "f = 7.9 * L^-0.59 + 1.15 * V/L (r^2 = 0.99)",
+    "unit": "f Hz, L cm, V cm/s",
+    "species": "Salmo gairdneri",
+    "cite": "Webb, Kostecki & Stevens 1984 The effect of size and swimming speed on locomotor kinematics of rainbow trout (J Exp Biol 109:77-95)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/109/1/77/2431967/jexbio_109_1_77.pdf",
+    "note": "Eq. 7 as printed (+/- 0.56, 0.02, 0.02 on terms). Exponent sign read from extracted text; check printed PDF."
+   },
+   {
+    "name": "a/L assumed by Hunter & Zweifel",
+    "value": 0.21,
+    "unit": "L",
+    "species": "several teleosts incl. rainbow trout",
+    "cite": "Webb, Kostecki & Stevens 1984 The effect of size and swimming speed on locomotor kinematics of rainbow trout (J Exp Biol 109:77-95)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/109/1/77/2431967/jexbio_109_1_77.pdf",
+    "note": "Cited by Webb et al. 1984, who argue a/L actually declines with L."
+   },
+   {
+    "name": "propulsive wavelength, salmonids (cited)",
+    "value": [
+     0.7,
+     0.9
+    ],
+    "unit": "L",
+    "species": "salmonids",
+    "cite": "Dewar & Graham 1994 Studies of tropical tuna swimming performance in a large water tunnel. III. Kinematics (J Exp Biol 192:45-59)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/192/1/45/2854456/jexbio_192_1_45.pdf",
+    "note": "Given by Dewar & Graham 1994 as the salmonid comparison value."
+   },
+   {
+    "name": "propulsive wavelength, deep-bodied group",
+    "value": "0.91 +/- 0.12",
+    "unit": "TL",
+    "species": "20 deep-bodied individuals/species (meta-analysis)",
+    "cite": "van Weerden, Reid & Hemelrijk 2014 A meta-analysis of steady undulatory swimming (Fish and Fisheries 15:397-409)",
+    "url": "https://core.ac.uk/download/232474561.pdf",
+    "note": "At 0.5-2 TL/s; group is not a named mode."
+   },
+   {
+    "name": "tail-beat amplitude 2A, deep-bodied group",
+    "value": "0.15 +/- 0.03",
+    "unit": "TL (peak-to-peak)",
+    "species": "deep-bodied group",
+    "cite": "van Weerden, Reid & Hemelrijk 2014 A meta-analysis of steady undulatory swimming (Fish and Fisheries 15:397-409)",
+    "url": "https://core.ac.uk/download/232474561.pdf",
+    "note": ""
+   },
+   {
+    "name": "Strouhal number, deep-bodied group",
+    "value": "0.28 +/- 0.06",
+    "unit": "-",
+    "species": "deep-bodied group",
+    "cite": "van Weerden, Reid & Hemelrijk 2014 A meta-analysis of steady undulatory swimming (Fish and Fisheries 15:397-409)",
+    "url": "https://core.ac.uk/download/232474561.pdf",
+    "note": ""
+   },
+   {
+    "name": "tail-beat frequency, deep-bodied group",
+    "value": "2.76 +/- 0.88",
+    "unit": "Hz",
+    "species": "deep-bodied group",
+    "cite": "van Weerden, Reid & Hemelrijk 2014 A meta-analysis of steady undulatory swimming (Fish and Fisheries 15:397-409)",
+    "url": "https://core.ac.uk/download/232474561.pdf",
+    "note": ""
+   },
+   {
+    "name": "speeds tested (EMG + midline)",
+    "value": [
+     0.7,
+     1.2,
+     1.6,
+     2.0,
+     2.4
+    ],
+    "unit": "L/s",
+    "species": "Micropterus salmoides (largemouth bass)",
+    "cite": "Jayne & Lauder 1995 Red muscle motor patterns during steady swimming in largemouth bass (J Exp Biol 198:1575) - abstract",
+    "url": "https://acnpsearch.tweb-dev.unibo.it/singlejournalindex/29250215",
+    "note": "Abstract: lateral displacement and bending amplitudes increased by up to about 50% with speed. Jayne & Lauder 1995a midline-kinematics numbers not reachable."
+   },
+   {
+    "name": "how much of the body moves",
+    "value": "amplitude limited anteriorly, increases only in posterior half",
+    "unit": "-",
+    "species": "trout/cod/bass type",
+    "cite": "Sfakiotakis, Lane & Davies 1999 Review of fish swimming modes for aquatic locomotion (IEEE J Oceanic Eng 24:237-252)",
+    "url": "https://ims.ut.ee/images/2/2e/Sfakiotakis%26etal19999.pdf",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "mode": "carangiform",
+  "values": [
+   {
+    "name": "body wavelength, Atlantic mackerel",
+    "value": 0.96,
+    "unit": "BL",
+    "species": "Scomber scombrus",
+    "cite": "Di Santo, Goerig, Wainwright, Akanyeti, Liao, Castro-Santos & Lauder 2021 Convergence of undulatory swimming kinematics across a diversity of fishes (PNAS 118:e2113206118)",
+    "url": "https://liaolab.com/wp-content/uploads/2021/12/2021DiSanto_etal..pdf",
+    "note": "Mean, n=5 at ~1 BL/s. Note: Di Santo et al. list only 4 carangiform species and give no carangiform median in the text."
+   },
+   {
+    "name": "body wavelength (qualitative)",
+    "value": "roughly equal to fish length",
+    "unit": "L",
+    "species": "Pollachius virens, Scomber scombrus",
+    "cite": "Videler & Hess 1984 Fast continuous swimming of two pelagic predators, saithe (Pollachius virens) and mackerel (Scomber scombrus): a kinematic analysis (J Exp Biol 109:209-228)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/109/1/209/2432345/jexbio_109_1_209.pdf",
+    "note": ""
+   },
+   {
+    "name": "wave speed per tail-beat period, posterior half",
+    "value": {
+     "saithe": [
+      0.94,
+      1.27
+     ],
+     "mackerel": [
+      1.02,
+      1.3
+     ]
+    },
+    "unit": "L per period (= wavelength in L)",
+    "species": "Pollachius virens; Scomber scombrus",
+    "cite": "Videler & Hess 1984 Fast continuous swimming of two pelagic predators, saithe (Pollachius virens) and mackerel (Scomber scombrus): a kinematic analysis (J Exp Biol 109:209-228)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/109/1/209/2432345/jexbio_109_1_209.pdf",
+    "note": "Reported as V in L per period (Tables 1-2) by the fetch tool; L per period equals wavelength in L. Check table in PDF."
+   },
+   {
+    "name": "tail-tip amplitude a = h1(1)",
+    "value": {
+     "saithe": [
+      0.059,
+      0.101
+     ],
+     "mackerel": [
+      0.083,
+      0.117
+     ]
+    },
+    "unit": "L (half amplitude)",
+    "species": "Pollachius virens (L 0.35-0.40 m); Scomber scombrus (L 0.30-0.34 m)",
+    "cite": "Videler & Hess 1984 Fast continuous swimming of two pelagic predators, saithe (Pollachius virens) and mackerel (Scomber scombrus): a kinematic analysis (J Exp Biol 109:209-228)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/109/1/209/2432345/jexbio_109_1_209.pdf",
+    "note": "a is the first-harmonic Fourier amplitude at the tail point; as a Fourier amplitude it is the half (zero-to-peak) value, but the paper does not state 'half' in words."
+   },
+   {
+    "name": "tail amplitude ratio",
+    "value": "mackerel about 25% greater than saithe",
+    "unit": "-",
+    "species": "Scomber scombrus vs Pollachius virens",
+    "cite": "Videler & Hess 1984 Fast continuous swimming of two pelagic predators, saithe (Pollachius virens) and mackerel (Scomber scombrus): a kinematic analysis (J Exp Biol 109:209-228)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/109/1/209/2432345/jexbio_109_1_209.pdf",
+    "note": ""
+   },
+   {
+    "name": "head amplitude (qualitative)",
+    "value": "smallest at ~0.25 L from nose, somewhat larger at the nose",
+    "unit": "-",
+    "species": "Pollachius virens, Scomber scombrus",
+    "cite": "Videler & Hess 1984 Fast continuous swimming of two pelagic predators, saithe (Pollachius virens) and mackerel (Scomber scombrus): a kinematic analysis (J Exp Biol 109:209-228)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/109/1/209/2432345/jexbio_109_1_209.pdf",
+    "note": "No numbers in text; envelope fitted with cubic splines at 21 knots (knot values not published)."
+   },
+   {
+    "name": "speed vs tail-beat period",
+    "value": {
+     "saithe": "u = -0.03 + 0.85/T",
+     "mackerel": "u = 1.08 + 0.66/T"
+    },
+    "unit": "u in L/s, T in s",
+    "species": "Pollachius virens; Scomber scombrus",
+    "cite": "Videler & Hess 1984 Fast continuous swimming of two pelagic predators, saithe (Pollachius virens) and mackerel (Scomber scombrus): a kinematic analysis (J Exp Biol 109:209-228)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/109/1/209/2432345/jexbio_109_1_209.pdf",
+    "note": "Authors warn scatter is large."
+   },
+   {
+    "name": "speed range filmed",
+    "value": {
+     "saithe": [
+      1.8,
+      6.2
+     ],
+     "mackerel": [
+      3.9,
+      11.2
+     ]
+    },
+    "unit": "L/s",
+    "species": "Pollachius virens; Scomber scombrus",
+    "cite": "Videler & Hess 1984 Fast continuous swimming of two pelagic predators, saithe (Pollachius virens) and mackerel (Scomber scombrus): a kinematic analysis (J Exp Biol 109:209-228)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/109/1/209/2432345/jexbio_109_1_209.pdf",
+    "note": ""
+   },
+   {
+    "name": "U/V (slip) table means",
+    "value": {
+     "saithe posterior": 0.82,
+     "saithe whole body": 0.87,
+     "mackerel posterior": 0.72,
+     "mackerel whole body": 0.81
+    },
+    "unit": "-",
+    "species": "Pollachius virens; Scomber scombrus",
+    "cite": "Videler & Hess 1984 Fast continuous swimming of two pelagic predators, saithe (Pollachius virens) and mackerel (Scomber scombrus): a kinematic analysis (J Exp Biol 109:209-228)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/109/1/209/2432345/jexbio_109_1_209.pdf",
+    "note": ""
+   },
+   {
+    "name": "amplitude envelope polynomial (saithe, Videler 1993)",
+    "value": {
+     "c0": 0.02,
+     "c1": -0.0825,
+     "c2": 0.1625,
+     "form": "A(x)=c0+c1*x+c2*x^2, 0<x<1"
+    },
+    "unit": "L",
+    "species": "Pollachius virens (saithe) data, used for carangiform jack model",
+    "cite": "Khalid, Wang, Akhtar, Hemmati, Dong & Liu (arXiv 2010.04748) Larger wavelengths suit the hydrodynamics of carangiform swimmers",
+    "url": "https://ar5iv.arxiv.org/html/2010.04748",
+    "note": "Coefficients 'calculated based on the data provided for a steadily swimming saithe' (Videler 1993). Paper lists A(0)=0.02, A(0.2)=0.01, A(1.0)=0.10. Used with z = A sin[2pi(x/lambda - f t) + phi]."
+   },
+   {
+    "name": "body wavelength, crevalle jack",
+    "value": 1.05,
+    "unit": "L",
+    "species": "Caranx hippos",
+    "cite": "Khalid, Wang, Akhtar, Hemmati, Dong & Liu (arXiv 2010.04748) Larger wavelengths suit the hydrodynamics of carangiform swimmers",
+    "url": "https://ar5iv.arxiv.org/html/2010.04748",
+    "note": "'measured original wavelength from the midline profiles is approximately 1.05L' (data from Liu et al. 2017)."
+   },
+   {
+    "name": "Strouhal number, crevalle jack",
+    "value": 0.3,
+    "unit": "-",
+    "species": "Caranx hippos",
+    "cite": "Khalid, Wang, Akhtar, Hemmati, Dong & Liu (arXiv 2010.04748) Larger wavelengths suit the hydrodynamics of carangiform swimmers",
+    "url": "https://ar5iv.arxiv.org/html/2010.04748",
+    "note": "Field recordings, Re 110,000-457,000 (Liu et al. 2017 data)."
+   },
+   {
+    "name": "Strouhal number, chub mackerel",
+    "value": "approx. 0.4",
+    "unit": "-",
+    "species": "Scomber japonicus",
+    "cite": "Smits 2019 Undulatory and oscillatory swimming (J Fluid Mech 874:P1)",
+    "url": "https://core-prod.cambridgecore.org/core/services/aop-cambridge-core/content/view/74B7173131202AE623DFD70215487D30/S0022112019002842a.pdf/undulatory_and_oscillatory_swimming.pdf",
+    "note": "Nauen & Lauder 2002, as cited by Smits 2019."
+   },
+   {
+    "name": "propulsive wavelength, chub mackerel (Donley & Dickson 2000)",
+    "value": {
+     "%FL": "116 +/- 4",
+     "%TL": "109 +/- 3",
+     "range %FL": "97-144",
+     "range %TL": "98-119"
+    },
+    "unit": "% body length",
+    "species": "Scomber japonicus, 14.0-23.4 cm FL, 30-110 cm/s (1.4-5.9 FL/s)",
+    "cite": "Dowis, Sepulveda, Graham & Dickson 2003 Swimming performance studies on the eastern Pacific bonito Sarda chiliensis, a close relative of the tunas (family Scombridae). II. Kinematics (J Exp Biol 206:2749-2758)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/206/16/2749/1245530/2749.pdf",
+    "note": "From Dowis et al. 2003 Table 1 (PWL means +/- S.E.M.). Table column alignment in the extracted text is uncertain."
+   },
+   {
+    "name": "yaw, chub mackerel (Donley & Dickson 2000)",
+    "value": "3.8 +/- 1.5",
+    "unit": "% FL",
+    "species": "Scomber japonicus",
+    "cite": "Dowis, Sepulveda, Graham & Dickson 2003 Swimming performance studies on the eastern Pacific bonito Sarda chiliensis, a close relative of the tunas (family Scombridae). II. Kinematics (J Exp Biol 206:2749-2758)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/206/16/2749/1245530/2749.pdf",
+    "note": "Head yaw amplitude; half/full not stated in fetched text."
+   },
+   {
+    "name": "propulsive wavelength, chub mackerel (Dickson et al. 2002)",
+    "value": {
+     "%FL": "106 +/- 2",
+     "%TL": "98 +/- 2"
+    },
+    "unit": "% body length",
+    "species": "Scomber japonicus, 15.6-26.3 cm",
+    "cite": "Dowis, Sepulveda, Graham & Dickson 2003 Swimming performance studies on the eastern Pacific bonito Sarda chiliensis, a close relative of the tunas (family Scombridae). II. Kinematics (J Exp Biol 206:2749-2758)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/206/16/2749/1245530/2749.pdf",
+    "note": "Dowis et al. 2003 Table 1; yaw 2.2 +/- 0.4. Column alignment uncertain."
+   },
+   {
+    "name": "propulsive wavelength, Atlantic mackerel (Videler & Hess 1984 via table)",
+    "value": {
+     "value": 89,
+     "range": "78-106"
+    },
+    "unit": "% body length",
+    "species": "Scomber scombrus, 30-34 cm",
+    "cite": "Dowis, Sepulveda, Graham & Dickson 2003 Swimming performance studies on the eastern Pacific bonito Sarda chiliensis, a close relative of the tunas (family Scombridae). II. Kinematics (J Exp Biol 206:2749-2758)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/206/16/2749/1245530/2749.pdf",
+    "note": "Dowis et al. 2003 Table 1 row citing Videler & Hess 1984; yaw listed 3.0-3.6. %FL vs %TL column not certain in extraction."
+   },
+   {
+    "name": "how much of the body moves",
+    "value": "undulations confined to last third of body length",
+    "unit": "-",
+    "species": "mackerel/jack type",
+    "cite": "Sfakiotakis, Lane & Davies 1999 Review of fish swimming modes for aquatic locomotion (IEEE J Oceanic Eng 24:237-252)",
+    "url": "https://ims.ut.ee/images/2/2e/Sfakiotakis%26etal19999.pdf",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "mode": "thunniform",
+  "values": [
+   {
+    "name": "body wavelength, thunniform median",
+    "value": 1.14,
+    "unit": "BL",
+    "species": "1 thunniform species in dataset",
+    "cite": "Di Santo, Goerig, Wainwright, Akanyeti, Liao, Castro-Santos & Lauder 2021 Convergence of undulatory swimming kinematics across a diversity of fishes (PNAS 118:e2113206118)",
+    "url": "https://liaolab.com/wp-content/uploads/2021/12/2021DiSanto_etal..pdf",
+    "note": ""
+   },
+   {
+    "name": "body wavelength, yellowfin tuna",
+    "value": 1.17,
+    "unit": "BL",
+    "species": "Thunnus albacares",
+    "cite": "Di Santo, Goerig, Wainwright, Akanyeti, Liao, Castro-Santos & Lauder 2021 Convergence of undulatory swimming kinematics across a diversity of fishes (PNAS 118:e2113206118)",
+    "url": "https://liaolab.com/wp-content/uploads/2021/12/2021DiSanto_etal..pdf",
+    "note": "Mean, n=5 at ~1 BL/s. Tuna had higher head amplitude than eel, trout or mackerel (qualitative)."
+   },
+   {
+    "name": "propulsive wavelength by size class",
+    "value": {
+     "32 cm": 1.29,
+     "42 cm": 1.24,
+     "53 cm": 1.23
+    },
+    "unit": "L (fork length)",
+    "species": "Thunnus albacares",
+    "cite": "Dewar & Graham 1994 Studies of tropical tuna swimming performance in a large water tunnel. III. Kinematics (J Exp Biol 192:45-59)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/192/1/45/2854456/jexbio_192_1_45.pdf",
+    "note": "Table 4. Described as 30-60% longer than salmonids (0.7-0.9 L)."
+   },
+   {
+    "name": "caudal amplitude (peak-to-peak) by size class",
+    "value": {
+     "32 cm": 0.2,
+     "42 cm": 0.18,
+     "53 cm": 0.17
+    },
+    "unit": "L (fork length), peak-to-peak",
+    "species": "Thunnus albacares",
+    "cite": "Dewar & Graham 1994 Studies of tropical tuna swimming performance in a large water tunnel. III. Kinematics (J Exp Biol 192:45-59)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/192/1/45/2854456/jexbio_192_1_45.pdf",
+    "note": "Distance between lateral extremes of the caudal wave; independent of speed; range 0.17-0.20 L."
+   },
+   {
+    "name": "yaw (head) by size class",
+    "value": {
+     "32 cm": 0.038,
+     "42 cm": 0.043,
+     "53 cm": 0.028
+    },
+    "unit": "L (fork length)",
+    "species": "Thunnus albacares",
+    "cite": "Dewar & Graham 1994 Studies of tropical tuna swimming performance in a large water tunnel. III. Kinematics (J Exp Biol 192:45-59)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/192/1/45/2854456/jexbio_192_1_45.pdf",
+    "note": "'Amplitude of wave no. 1'; half or full not stated (caudal amplitude in same paper is full). Overall range 0.023-0.05 L."
+   },
+   {
+    "name": "yaw vs speed",
+    "value": "yaw = 0.047 - 0.0002*U",
+    "unit": "yaw in L, U in cm/s",
+    "species": "Thunnus albacares",
+    "cite": "Dewar & Graham 1994 Studies of tropical tuna swimming performance in a large water tunnel. III. Kinematics (J Exp Biol 192:45-59)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/192/1/45/2854456/jexbio_192_1_45.pdf",
+    "note": "Regression on all data; yaw decreased with U."
+   },
+   {
+    "name": "tail-beat frequency vs speed (slope, intercept)",
+    "value": {
+     "32 cm": [
+      0.037,
+      1.6
+     ],
+     "42 cm": [
+      0.033,
+      0.95
+     ],
+     "53 cm": [
+      0.021,
+      1.08
+     ]
+    },
+    "unit": "TBF Hz vs U cm/s (units from Fig. 1 axes)",
+    "species": "Thunnus albacares",
+    "cite": "Dewar & Graham 1994 Studies of tropical tuna swimming performance in a large water tunnel. III. Kinematics (J Exp Biol 192:45-59)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/192/1/45/2854456/jexbio_192_1_45.pdf",
+    "note": "Table 1 gives slope and intercept without units or equation form; Fig. 1 axes are TBF (Hz) and swimming velocity (cm/s). r^2 = 0.47, 0.69, 0.68."
+   },
+   {
+    "name": "propulsive wavelength, kawakawa (Donley & Dickson 2000)",
+    "value": {
+     "%FL": "96 +/- 2",
+     "%TL": "93 +/- 1",
+     "range": "89-96"
+    },
+    "unit": "% body length",
+    "species": "Euthynnus affinis, 15.1-25.5 cm FL, 30-120 cm/s (1.6-5.0 FL/s)",
+    "cite": "Dowis, Sepulveda, Graham & Dickson 2003 Swimming performance studies on the eastern Pacific bonito Sarda chiliensis, a close relative of the tunas (family Scombridae). II. Kinematics (J Exp Biol 206:2749-2758)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/206/16/2749/1245530/2749.pdf",
+    "note": "From Dowis et al. 2003 Table 1; PWL +/- S.E.M.; range column (%FL or %TL) uncertain. Donley & Dickson found PWL greater in chub mackerel than kawakawa."
+   },
+   {
+    "name": "yaw, kawakawa (Donley & Dickson 2000)",
+    "value": "3.5 +/- 1.2",
+    "unit": "% FL",
+    "species": "Euthynnus affinis",
+    "cite": "Dowis, Sepulveda, Graham & Dickson 2003 Swimming performance studies on the eastern Pacific bonito Sarda chiliensis, a close relative of the tunas (family Scombridae). II. Kinematics (J Exp Biol 206:2749-2758)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/206/16/2749/1245530/2749.pdf",
+    "note": ""
+   },
+   {
+    "name": "propulsive wavelength, yellowfin and skipjack (Knower 1998)",
+    "value": {
+     "yellowfin": 103,
+     "skipjack": 97
+    },
+    "unit": "% body length",
+    "species": "Thunnus albacares; Katsuwonus pelamis",
+    "cite": "Dowis, Sepulveda, Graham & Dickson 2003 Swimming performance studies on the eastern Pacific bonito Sarda chiliensis, a close relative of the tunas (family Scombridae). II. Kinematics (J Exp Biol 206:2749-2758)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/206/16/2749/1245530/2749.pdf",
+    "note": "Dowis et al. 2003 Table 1; %FL/%TL column uncertain."
+   },
+   {
+    "name": "tail-beat frequency vs speed, bonito",
+    "value": "TBF = 0.017*speed + 0.75",
+    "unit": "Hz; speed cm/s (tested 50-130 cm/s)",
+    "species": "Sarda chiliensis (eastern Pacific bonito; scombrid close to tunas)",
+    "cite": "Dowis, Sepulveda, Graham & Dickson 2003 Swimming performance studies on the eastern Pacific bonito Sarda chiliensis, a close relative of the tunas (family Scombridae). II. Kinematics (J Exp Biol 206:2749-2758)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/206/16/2749/1245530/2749.pdf",
+    "note": "Measured range 1.5-3.2 Hz. Speed unit inferred from stated test range; check Fig. 1."
+   },
+   {
+    "name": "tail-beat amplitude vs speed, bonito (full)",
+    "value": "amplitude = 0.06*speed + 14.0",
+    "unit": "% FL (peak-to-peak)",
+    "species": "Sarda chiliensis",
+    "cite": "Dowis, Sepulveda, Graham & Dickson 2003 Swimming performance studies on the eastern Pacific bonito Sarda chiliensis, a close relative of the tunas (family Scombridae). II. Kinematics (J Exp Biol 206:2749-2758)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/206/16/2749/1245530/2749.pdf",
+    "note": "Range 16-24 %FL; paper notes zmax at tail tip is half of tail-beat amplitude."
+   },
+   {
+    "name": "propulsive wavelength, bonito",
+    "value": "120 +/- 6 (range 110-129)",
+    "unit": "% TL",
+    "species": "Sarda chiliensis",
+    "cite": "Dowis, Sepulveda, Graham & Dickson 2003 Swimming performance studies on the eastern Pacific bonito Sarda chiliensis, a close relative of the tunas (family Scombridae). II. Kinematics (J Exp Biol 206:2749-2758)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/206/16/2749/1245530/2749.pdf",
+    "note": ""
+   },
+   {
+    "name": "max tail-beat frequency example",
+    "value": 14.5,
+    "unit": "Hz",
+    "species": "Euthynnus affinis (kawakawa), 40 cm",
+    "cite": "Sfakiotakis, Lane & Davies 1999 Review of fish swimming modes for aquatic locomotion (IEEE J Oceanic Eng 24:237-252)",
+    "url": "https://ims.ut.ee/images/2/2e/Sfakiotakis%26etal19999.pdf",
+    "note": "'tail-beat frequencies as high as 14.5 Hz are documented for a 40-cm-long Kawakawa'."
+   },
+   {
+    "name": "how much of the body moves",
+    "value": "significant lateral movement only at caudal fin (>90% of thrust)",
+    "unit": "-",
+    "species": "tuna",
+    "cite": "Sfakiotakis, Lane & Davies 1999 Review of fish swimming modes for aquatic locomotion (IEEE J Oceanic Eng 24:237-252)",
+    "url": "https://ims.ut.ee/images/2/2e/Sfakiotakis%26etal19999.pdf",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "mode": "body_caudal_all_modes",
+  "values": [
+   {
+    "name": "amplitude envelope polynomial (all species, representative fit)",
+    "value": {
+     "c0": 0.05,
+     "c1": -0.13,
+     "c2": 0.28,
+     "form": "y = c0 + c1*x + c2*x^2",
+     "r_squared": 0.59
+    },
+    "unit": "BL, peak-to-peak",
+    "species": "44 species pooled",
+    "cite": "Di Santo, Goerig, Wainwright, Akanyeti, Liao, Castro-Santos & Lauder 2021 Convergence of undulatory swimming kinematics across a diversity of fishes (PNAS 118:e2113206118)",
+    "url": "https://liaolab.com/wp-content/uploads/2021/12/2021DiSanto_etal..pdf",
+    "note": "Fig. 3B caption as extracted: 'y = 0.05 [?] 0.13x + 0.28x2'; the operator before 0.13x was lost in PDF extraction and is read as minus. CONFIRM in the PDF before use. Amplitude here is peak-to-peak (maximal excursion). x 'standardized to BL'. 90% of individuals fit with R^2>0.9 individually."
+   },
+   {
+    "name": "head amplitude, median all species",
+    "value": {
+     "median": 0.03,
+     "IQR": [
+      0.02,
+      0.05
+     ]
+    },
+    "unit": "BL, peak-to-peak",
+    "species": "44 species",
+    "cite": "Di Santo, Goerig, Wainwright, Akanyeti, Liao, Castro-Santos & Lauder 2021 Convergence of undulatory swimming kinematics across a diversity of fishes (PNAS 118:e2113206118)",
+    "url": "https://liaolab.com/wp-content/uploads/2021/12/2021DiSanto_etal..pdf",
+    "note": ""
+   },
+   {
+    "name": "tail amplitude, median all species",
+    "value": {
+     "median": 0.18,
+     "IQR": [
+      0.15,
+      0.21
+     ]
+    },
+    "unit": "BL, peak-to-peak",
+    "species": "44 species",
+    "cite": "Di Santo, Goerig, Wainwright, Akanyeti, Liao, Castro-Santos & Lauder 2021 Convergence of undulatory swimming kinematics across a diversity of fishes (PNAS 118:e2113206118)",
+    "url": "https://liaolab.com/wp-content/uploads/2021/12/2021DiSanto_etal..pdf",
+    "note": "Discussion also says up to 0.3 BL at the tail."
+   },
+   {
+    "name": "Strouhal number range (all species)",
+    "value": {
+     "range": [
+      0.15,
+      0.82
+     ],
+     "median": 0.29,
+     "IQR": [
+      0.24,
+      0.35
+     ]
+    },
+    "unit": "-",
+    "species": "44 species",
+    "cite": "Di Santo, Goerig, Wainwright, Akanyeti, Liao, Castro-Santos & Lauder 2021 Convergence of undulatory swimming kinematics across a diversity of fishes (PNAS 118:e2113206118)",
+    "url": "https://liaolab.com/wp-content/uploads/2021/12/2021DiSanto_etal..pdf",
+    "note": "SI Appendix Fig. S2."
+   },
+   {
+    "name": "speed range in dataset",
+    "value": [
+     0.2,
+     25
+    ],
+    "unit": "BL/s",
+    "species": "44 species",
+    "cite": "Di Santo, Goerig, Wainwright, Akanyeti, Liao, Castro-Santos & Lauder 2021 Convergence of undulatory swimming kinematics across a diversity of fishes (PNAS 118:e2113206118)",
+    "url": "https://liaolab.com/wp-content/uploads/2021/12/2021DiSanto_etal..pdf",
+    "note": "Wavelength comparison across 4 species done at ~1 BL/s."
+   },
+   {
+    "name": "raw data location",
+    "value": "Dryad doi:10.5061/dryad.bg79cnp9x (Megakine.csv, resultsMeansSE.csv, MidlinesAdj.csv, elsa_phaseEnv.csv, Swimmingmode.xlsx)",
+    "unit": "-",
+    "species": "44 species",
+    "cite": "Goerig, Di Santo et al. 2021 Dryad dataset doi:10.5061/dryad.bg79cnp9x (data for Di Santo et al. 2021)",
+    "url": "https://datadryad.org/stash/dataset/doi:10.5061/dryad.bg79cnp9x",
+    "note": "Not downloaded (no downloads allowed). Dataset S2 in the PNAS SI gives species-specific parameters. Zenodo 4623882 was not found by search."
+   },
+   {
+    "name": "Strouhal range for efficient cruising",
+    "value": [
+     0.2,
+     0.4
+    ],
+    "unit": "-",
+    "species": "dolphins, sharks, bony fish",
+    "cite": "Taylor, Nudds & Thomas 2003 Flying and swimming animals cruise at a Strouhal number tuned for high power efficiency (Nature 425:707-711)",
+    "url": "https://www.neuroscience.ox.ac.uk/publications/164990",
+    "note": "'dolphins, sharks and bony fish, which swim at 0.2 < St < 0.4'. St = fA/U."
+   },
+   {
+    "name": "Strouhal range (Triantafyllou et al. 1993)",
+    "value": [
+     0.2,
+     0.35
+    ],
+    "unit": "-",
+    "species": "fish and cetaceans",
+    "cite": "Smits 2019 Undulatory and oscillatory swimming (J Fluid Mech 874:P1)",
+    "url": "https://core-prod.cambridgecore.org/core/services/aop-cambridge-core/content/view/74B7173131202AE623DFD70215487D30/S0022112019002842a.pdf/undulatory_and_oscillatory_swimming.pdf",
+    "note": "As cited by Smits 2019."
+   },
+   {
+    "name": "speed-frequency-length relation",
+    "value": "V = 1/4 * [L * (3f - 4)]",
+    "unit": "V cm/s, L cm, f beats/s",
+    "species": "dace, trout, goldfish (fish up to 30 cm)",
+    "cite": "Bainbridge 1958 The speed of swimming of fish as related to size and to the frequency and amplitude of the tail beat (J Exp Biol 35:109) - as summarised by USGS UMESC fish-passage library",
+    "url": "https://www.umesc.usgs.gov/data_library/fisheries/fish_passage/bainbridge.html",
+    "note": "Holds above 5 tail beats per second."
+   },
+   {
+    "name": "tail amplitude (typical)",
+    "value": [
+     0.15,
+     0.2
+    ],
+    "unit": "L",
+    "species": "fishes generally",
+    "cite": "Smits 2019 Undulatory and oscillatory swimming (J Fluid Mech 874:P1)",
+    "url": "https://core-prod.cambridgecore.org/core/services/aop-cambridge-core/content/view/74B7173131202AE623DFD70215487D30/S0022112019002842a.pdf/undulatory_and_oscillatory_swimming.pdf",
+    "note": "'typically 15-20% or so of the body length', roughly constant with speed, citing Bainbridge 1958; half/full not stated."
+   }
+  ]
+ },
+ {
+  "mode": "labriform",
+  "values": [
+   {
+    "name": "SPECIES NOTE",
+    "value": "Drucker & Jensen 1996 studied the striped surfperch Embiotoca lateralis, not E. jacksoni",
+    "unit": "-",
+    "species": "Embiotoca lateralis",
+    "cite": "Drucker & Jensen 1996 Pectoral fin locomotion in the striped surfperch. I. Kinematic effects of swimming speed and body size (J Exp Biol 199:2235-2242)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/199/10/2235/3391476/jexbio_199_10_2235.pdf",
+    "note": "E. jacksoni appears only in the reference list of that paper."
+   },
+   {
+    "name": "pectoral fin amplitude plateau",
+    "value": [
+     0.35,
+     0.4
+    ],
+    "unit": "SL (fin-tip amplitude A/SL)",
+    "species": "Embiotoca lateralis, 6-23 cm SL",
+    "cite": "Drucker & Jensen 1996 Pectoral fin locomotion in the striped surfperch. I. Kinematic effects of swimming speed and body size (J Exp Biol 199:2235-2242)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/199/10/2235/3391476/jexbio_199_10_2235.pdf",
+    "note": "Amplitude rises over low speeds (to ~60% Up-c) then plateaus."
+   },
+   {
+    "name": "pectoral duty factor (protraction fraction) change",
+    "value": {
+     "from": "0.78 +/- 0.05",
+     "to": "0.45 +/- 0.04"
+    },
+    "unit": "fraction of stride",
+    "species": "Embiotoca lateralis",
+    "cite": "Drucker & Jensen 1996 Pectoral fin locomotion in the striped surfperch. I. Kinematic effects of swimming speed and body size (J Exp Biol 199:2235-2242)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/199/10/2235/3391476/jexbio_199_10_2235.pdf",
+    "note": "Average across four size classes over the speed range."
+   },
+   {
+    "name": "pectoral fin-beat frequency",
+    "value": "rises linearly with speed to Up-c (corrected frequency); Fig. 2 axis 0-7 strokes/s",
+    "unit": "Hz",
+    "species": "Embiotoca lateralis",
+    "cite": "Drucker & Jensen 1996 Pectoral fin locomotion in the striped surfperch. I. Kinematic effects of swimming speed and body size (J Exp Biol 199:2235-2242)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/199/10/2235/3391476/jexbio_199_10_2235.pdf",
+    "note": "No numeric Hz values in the text."
+   },
+   {
+    "name": "pectoral-caudal gait transition speed Up-c vs length",
+    "value": "Up-c (TL/s) = 3.16 + b*TL(cm), r = 0.97, b negative (declines with length)",
+    "unit": "TL/s",
+    "species": "Embiotoca lateralis",
+    "cite": "Drucker & Jensen 1996 Pectoral fin locomotion in the striped surfperch. II. Scaling swimming kinematics and performance at a gait transition (J Exp Biol 199:2243-2252)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/199/10/2243/3391875/jexbio_199_10_2243.pdf",
+    "note": "Intercept 3.16 read from Table 2; slope b could not be read reliably from the extracted table. Also: '2.0 TL/s represents approximately 80% Up-c for a 15 cm striped surfperch'; 1.8 SL/s was Up-c for 23 cm fish (dj96a)."
+   },
+   {
+    "name": "angular fin-beat amplitude at Up-c",
+    "value": "2.31 +/- 0.14",
+    "unit": "rad",
+    "species": "Embiotoca lateralis",
+    "cite": "Drucker & Jensen 1996 Pectoral fin locomotion in the striped surfperch. II. Scaling swimming kinematics and performance at a gait transition (J Exp Biol 199:2243-2252)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/199/10/2243/3391875/jexbio_199_10_2243.pdf",
+    "note": "Independent of body mass."
+   },
+   {
+    "name": "fin-beat frequency scaling at Up-c",
+    "value": "fp proportional to Mb^-0.12",
+    "unit": "-",
+    "species": "Embiotoca lateralis",
+    "cite": "Drucker & Jensen 1996 Pectoral fin locomotion in the striped surfperch. II. Scaling swimming kinematics and performance at a gait transition (J Exp Biol 199:2243-2252)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/199/10/2243/3391875/jexbio_199_10_2243.pdf",
+    "note": ""
+   },
+   {
+    "name": "pectoral-only speed limit (gait transition)",
+    "value": {
+     "cm/s": [
+      70,
+      90
+     ],
+     "L/s": [
+      3,
+      3.5
+     ]
+    },
+    "unit": "-",
+    "species": "Scarus schlegeli (parrotfish), 20.1-25.3 cm TL",
+    "cite": "Korsmeyer, Steffensen & Herskin 2002 Energetics of median and paired fin swimming, body and caudal fin swimming, and gait transition in parrotfish (Scarus schlegeli) and triggerfish (Rhinecanthus aculeatus) (J Exp Biol 205:1253-1263)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/205/9/1253/1243803/1253.pdf",
+    "note": "Pectoral fins synchronous above ~1.5 L/s (35 cm/s); above transition: burst-and-coast body-caudal swimming with pectorals flat. Fin-beat frequencies shown only in Fig. 1."
+   },
+   {
+    "name": "Ucrit (30 min)",
+    "value": "3.2 +/- 0.3 (range 2.8-3.7)",
+    "unit": "L/s",
+    "species": "Scarus schlegeli",
+    "cite": "Korsmeyer, Steffensen & Herskin 2002 Energetics of median and paired fin swimming, body and caudal fin swimming, and gait transition in parrotfish (Scarus schlegeli) and triggerfish (Rhinecanthus aculeatus) (J Exp Biol 205:1253-1263)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/205/9/1253/1243803/1253.pdf",
+    "note": ""
+   },
+   {
+    "name": "pectoral fin-beat frequency vs speed",
+    "value": {
+     "22 cm/s": 2.9,
+     "59 cm/s": 4.2
+    },
+    "unit": "Hz",
+    "species": "Gomphosus varius (bird wrasse)",
+    "cite": "Walker & Westneat 1997 Labriform propulsion in fishes: kinematics of flapping aquatic flight in the bird wrasse Gomphosus varius (Labridae) (J Exp Biol 200:1549-1569)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/200/11/1549/3405067/jexbio_200_11_1549.pdf",
+    "note": "Linear increase; filmed 1-4 TL/s; purely labriform at all test speeds."
+   },
+   {
+    "name": "pectoral fin double amplitude",
+    "value": [
+     125,
+     173
+    ],
+    "unit": "degrees",
+    "species": "Gomphosus varius",
+    "cite": "Walker & Westneat 1997 Labriform propulsion in fishes: kinematics of flapping aquatic flight in the bird wrasse Gomphosus varius (Labridae) (J Exp Biol 200:1549-1569)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/200/11/1549/3405067/jexbio_200_11_1549.pdf",
+    "note": ""
+   },
+   {
+    "name": "stride length",
+    "value": {
+     "22 cm/s": 0.46,
+     "59 cm/s": 0.89
+    },
+    "unit": "TL",
+    "species": "Gomphosus varius",
+    "cite": "Walker & Westneat 1997 Labriform propulsion in fishes: kinematics of flapping aquatic flight in the bird wrasse Gomphosus varius (Labridae) (J Exp Biol 200:1549-1569)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/200/11/1549/3405067/jexbio_200_11_1549.pdf",
+    "note": ""
+   },
+   {
+    "name": "pectoral fin-beat frequency vs speed",
+    "value": {
+     "0.3 TL/s": 1.2,
+     "1.0 TL/s": 2.1
+    },
+    "unit": "Hz",
+    "species": "Lepomis macrochirus (bluegill)",
+    "cite": "Gibb, Jayne & Lauder 1994 Kinematics of pectoral fin locomotion in the bluegill sunfish Lepomis macrochirus (J Exp Biol 189:133-161) - abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9317492/",
+    "note": "Abstract; amplitudes of fin movement generally decreased with speed."
+   }
+  ]
+ },
+ {
+  "mode": "balistiform",
+  "values": [
+   {
+    "name": "dorsal+anal (median fin) gait upper speed",
+    "value": 1.5,
+    "unit": "L/s",
+    "species": "Rhinecanthus aculeatus (Picasso triggerfish), 16.0-19.0 cm TL",
+    "cite": "Korsmeyer, Steffensen & Herskin 2002 Energetics of median and paired fin swimming, body and caudal fin swimming, and gait transition in parrotfish (Scarus schlegeli) and triggerfish (Rhinecanthus aculeatus) (J Exp Biol 205:1253-1263)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/205/9/1253/1243803/1253.pdf",
+    "note": "Pectorals used only at <=1.0 L/s for manoeuvring."
+   },
+   {
+    "name": "intermittent body-caudal (BCF) speeds",
+    "value": {
+     "cm/s": [
+      25,
+      60
+     ],
+     "L/s": [
+      1.5,
+      3.0
+     ]
+    },
+    "unit": "-",
+    "species": "Rhinecanthus aculeatus",
+    "cite": "Korsmeyer, Steffensen & Herskin 2002 Energetics of median and paired fin swimming, body and caudal fin swimming, and gait transition in parrotfish (Scarus schlegeli) and triggerfish (Rhinecanthus aculeatus) (J Exp Biol 205:1253-1263)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/205/9/1253/1243803/1253.pdf",
+    "note": ""
+   },
+   {
+    "name": "continuous BCF above",
+    "value": {
+     "cm/s": 65,
+     "L/s": 3.5
+    },
+    "unit": "-",
+    "species": "Rhinecanthus aculeatus",
+    "cite": "Korsmeyer, Steffensen & Herskin 2002 Energetics of median and paired fin swimming, body and caudal fin swimming, and gait transition in parrotfish (Scarus schlegeli) and triggerfish (Rhinecanthus aculeatus) (J Exp Biol 205:1253-1263)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/205/9/1253/1243803/1253.pdf",
+    "note": "During BCF the dorsal and anal fins beat at the caudal frequency."
+   },
+   {
+    "name": "Ucrit (30 min)",
+    "value": "4.1 +/- 0.7 (range 3.2-5.0)",
+    "unit": "L/s",
+    "species": "Rhinecanthus aculeatus",
+    "cite": "Korsmeyer, Steffensen & Herskin 2002 Energetics of median and paired fin swimming, body and caudal fin swimming, and gait transition in parrotfish (Scarus schlegeli) and triggerfish (Rhinecanthus aculeatus) (J Exp Biol 205:1253-1263)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/205/9/1253/1243803/1253.pdf",
+    "note": "Fin-beat frequencies only in Fig. 2B (axis 0-8 beats/s)."
+   },
+   {
+    "name": "first BCF recruitment speed (Ut low)",
+    "value": {
+     "range": [
+      2.52,
+      5.43
+     ],
+     "mean": 3.97
+    },
+    "unit": "SL/s",
+    "species": "13 balistoids (B. conspicillum lowest, O. niger highest)",
+    "cite": "George & Westneat 2018 Functional morphology of endurance swimming performance and gait transition strategies in balistoid fishes (bioRxiv 446526, preprint)",
+    "url": "https://www.biorxiv.org/content/10.1101/446526v1.full-text",
+    "note": "Preprint."
+   },
+   {
+    "name": "BCF-dominated gait speed (Ut high)",
+    "value": [
+     3.34,
+     6.12
+    ],
+    "unit": "SL/s",
+    "species": "balistoids (R. aculeatus lowest, O. niger highest)",
+    "cite": "George & Westneat 2018 Functional morphology of endurance swimming performance and gait transition strategies in balistoid fishes (bioRxiv 446526, preprint)",
+    "url": "https://www.biorxiv.org/content/10.1101/446526v1.full-text",
+    "note": "Preprint; two filefishes never reached it."
+   },
+   {
+    "name": "percent of speed range in balistiform gait",
+    "value": [
+     44.3,
+     94.2
+    ],
+    "unit": "%",
+    "species": "R. aculeatus (lowest) to Paraluteres prionurus (highest)",
+    "cite": "George & Westneat 2018 Functional morphology of endurance swimming performance and gait transition strategies in balistoid fishes (bioRxiv 446526, preprint)",
+    "url": "https://www.biorxiv.org/content/10.1101/446526v1.full-text",
+    "note": "Preprint."
+   },
+   {
+    "name": "Ucrit range",
+    "value": {
+     "range": [
+      4.21,
+      7.05
+     ],
+     "mean": 5.44
+    },
+    "unit": "SL/s",
+    "species": "balistoids",
+    "cite": "George & Westneat 2018 Functional morphology of endurance swimming performance and gait transition strategies in balistoid fishes (bioRxiv 446526, preprint)",
+    "url": "https://www.biorxiv.org/content/10.1101/446526v1.full-text",
+    "note": "Preprint."
+   },
+   {
+    "name": "how much of the body moves",
+    "value": "body held rigid at low speed; dorsal and anal fins undulate; body-caudal recruited at higher speed",
+    "unit": "-",
+    "species": "triggerfishes",
+    "cite": "Korsmeyer, Steffensen & Herskin 2002 Energetics of median and paired fin swimming, body and caudal fin swimming, and gait transition in parrotfish (Scarus schlegeli) and triggerfish (Rhinecanthus aculeatus) (J Exp Biol 205:1253-1263)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/205/9/1253/1243803/1253.pdf",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "mode": "diodontiform_tetraodontiform",
+  "values": [
+   {
+    "name": "fin oscillation frequency, all fins",
+    "value": [
+     2.1,
+     9.2
+    ],
+    "unit": "Hz",
+    "species": "Chilomycterus schoepfi (striped burrfish, Diodontidae)",
+    "cite": "Arreola & Westneat 1996 Mechanics of propulsion by multiple fins: kinematics of aquatic locomotion in the burrfish (Chilomycterus schoepfi) (Proc R Soc B) - abstract",
+    "url": "https://acnpsearch.tweb-dev.unibo.it/singlejournalindex/2705865",
+    "note": "Increases with speed; speeds 0.5-6.3 SL/s; pectorals usually 180 deg out of phase; reduced frequency 0.65-12.1."
+   },
+   {
+    "name": "dorsal/anal/caudal common frequency vs speed",
+    "value": {
+     "1.0 BL/s": 3.4,
+     "2.0 BL/s": 5.2,
+     "3.0 BL/s": 6.3
+    },
+    "unit": "Hz",
+    "species": "Diodon holocanthus (porcupinefish), BL 11.4 cm",
+    "cite": "Li, Li, Li, Xiao & Liu 2018 Multi-fin kinematics and hydrodynamics in pufferfish steady swimming (Ocean Engineering)",
+    "url": "https://strathprints.strath.ac.uk/64095/1/Li_etal_OE_2018_Multi_fin_kinematics_and_hydrodynamics_in_pufferfish.pdf",
+    "note": "Dorsal, anal and caudal share one frequency in steady swimming."
+   },
+   {
+    "name": "caudal fin oscillation amplitude",
+    "value": {
+     "1.0 BL/s": 0.91,
+     "2.0 BL/s": 0.94,
+     "3.0 BL/s": 0.92
+    },
+    "unit": "cm",
+    "species": "Diodon holocanthus, BL 11.4 cm",
+    "cite": "Li, Li, Li, Xiao & Liu 2018 Multi-fin kinematics and hydrodynamics in pufferfish steady swimming (Ocean Engineering)",
+    "url": "https://strathprints.strath.ac.uk/64095/1/Li_etal_OE_2018_Multi_fin_kinematics_and_hydrodynamics_in_pufferfish.pdf",
+    "note": "Speed increase is mainly by frequency, not amplitude. Pectorals held against the body (not oscillating) in this study."
+   },
+   {
+    "name": "Strouhal number",
+    "value": {
+     "1.0 BL/s": 0.272,
+     "2.0 BL/s": 0.215,
+     "3.0 BL/s": 0.173
+    },
+    "unit": "-",
+    "species": "Diodon holocanthus",
+    "cite": "Li, Li, Li, Xiao & Liu 2018 Multi-fin kinematics and hydrodynamics in pufferfish steady swimming (Ocean Engineering)",
+    "url": "https://strathprints.strath.ac.uk/64095/1/Li_etal_OE_2018_Multi_fin_kinematics_and_hydrodynamics_in_pufferfish.pdf",
+    "note": ""
+   },
+   {
+    "name": "waves on fins, diodontiform",
+    "value": "up to two full wavelengths visible across the (pectoral) fins",
+    "unit": "-",
+    "species": "diodontiform",
+    "cite": "Sfakiotakis, Lane & Davies 1999 Review of fish swimming modes for aquatic locomotion (IEEE J Oceanic Eng 24:237-252)",
+    "url": "https://ims.ut.ee/images/2/2e/Sfakiotakis%26etal19999.pdf",
+    "note": ""
+   },
+   {
+    "name": "waves on fins, tetraodontiform",
+    "value": "wavelength of the propulsive wave is very large (oscillatory)",
+    "unit": "-",
+    "species": "tetraodontiform",
+    "cite": "Sfakiotakis, Lane & Davies 1999 Review of fish swimming modes for aquatic locomotion (IEEE J Oceanic Eng 24:237-252)",
+    "url": "https://ims.ut.ee/images/2/2e/Sfakiotakis%26etal19999.pdf",
+    "note": "No numeric wave count; puffer (Tetraodontidae) frequency data not found."
+   }
+  ]
+ },
+ {
+  "mode": "ostraciiform",
+  "values": [
+   {
+    "name": "gait speed bands",
+    "value": {
+     "pectoral/anal dominant": "0-1",
+     "anal/dorsal dominant": "1-5",
+     "caudal burst-and-coast": "5+"
+    },
+    "unit": "TL/s",
+    "species": "Ostracion meleagris camurum (spotted boxfish)",
+    "cite": "Hove, O'Bryan, Gordon, Webb & Weihs 2001 Boxfishes (Teleostei: Ostraciidae) as a model system for fishes swimming with many fins: kinematics (J Exp Biol 204:1459-1471)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/3143878/jexbio_204_8_1459.pdf",
+    "note": ""
+   },
+   {
+    "name": "fin-beat frequency vs speed, slopes",
+    "value": {
+     "dorsal": 0.54,
+     "anal": 0.46,
+     "pectoral": 0.35
+    },
+    "unit": "beats/s per TL/s (figure units s^-1)",
+    "species": "Ostracion meleagris camurum",
+    "cite": "Hove, O'Bryan, Gordon, Webb & Weihs 2001 Boxfishes (Teleostei: Ostraciidae) as a model system for fishes swimming with many fins: kinematics (J Exp Biol 204:1459-1471)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/3143878/jexbio_204_8_1459.pdf",
+    "note": "Slopes from text (r^2 0.82, 0.73, 0.65); intercepts only in Figs 5-6."
+   },
+   {
+    "name": "caudal burst frequency",
+    "value": {
+     "5 TL/s": 0.5,
+     "5.7 TL/s": 1.5
+    },
+    "unit": "Hz",
+    "species": "Ostracion meleagris camurum",
+    "cite": "Hove, O'Bryan, Gordon, Webb & Weihs 2001 Boxfishes (Teleostei: Ostraciidae) as a model system for fishes swimming with many fins: kinematics (J Exp Biol 204:1459-1471)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/3143878/jexbio_204_8_1459.pdf",
+    "note": ""
+   },
+   {
+    "name": "relative fin amplitude (tip displacement / fin span)",
+    "value": {
+     "pectoral": "~1.0 rising to ~2",
+     "anal": "~1.5 rising to ~2.5",
+     "dorsal": "1.5-2"
+    },
+    "unit": "ratio",
+    "species": "Ostracion meleagris camurum",
+    "cite": "Hove, O'Bryan, Gordon, Webb & Weihs 2001 Boxfishes (Teleostei: Ostraciidae) as a model system for fishes swimming with many fins: kinematics (J Exp Biol 204:1459-1471)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/3143878/jexbio_204_8_1459.pdf",
+    "note": "Asymptotes reached between 3 and 6 TL/s."
+   },
+   {
+    "name": "body yaw (snout excursion / TL)",
+    "value": [
+     0.7,
+     3.8
+    ],
+    "unit": "% TL",
+    "species": "Ostracion meleagris camurum, 10.2-15 cm",
+    "cite": "Hove, O'Bryan, Gordon, Webb & Weihs 2001 Boxfishes (Teleostei: Ostraciidae) as a model system for fishes swimming with many fins: kinematics (J Exp Biol 204:1459-1471)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/3143878/jexbio_204_8_1459.pdf",
+    "note": "Over 0.5-5 TL/s."
+   },
+   {
+    "name": "how much of the body moves",
+    "value": "carapace prevents body flexure forward of the caudal peduncle; only caudal fin and peduncle bend",
+    "unit": "-",
+    "species": "Ostracion meleagris camurum",
+    "cite": "Hove, O'Bryan, Gordon, Webb & Weihs 2001 Boxfishes (Teleostei: Ostraciidae) as a model system for fishes swimming with many fins: kinematics (J Exp Biol 204:1459-1471)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/3143878/jexbio_204_8_1459.pdf",
+    "note": "Sfakiotakis 1999: 'pendulum-like oscillation of the (rather stiff) caudal fin'."
+   }
+  ]
+ },
+ {
+  "mode": "rajiform",
+  "values": [
+   {
+    "name": "waves per fin length, most undulatory",
+    "value": 1.3,
+    "unit": "waves per fin length",
+    "species": "Dasyatis sabina, D. say",
+    "cite": "Rosenberger 2001 Pectoral fin locomotion in batoid fishes: undulation versus oscillation (J Exp Biol 204:379-394) - abstract",
+    "url": "https://next.sciencegate.app/document/10.1242/jeb.204.2.379",
+    "note": "Average. Speeds 1-3 disc lengths/s; 8 batoid species."
+   },
+   {
+    "name": "highest mean fin-beat frequency (Rosenberger 2001)",
+    "value": 4.2,
+    "unit": "Hz",
+    "species": "Rhinobatos lentiginosus (Atlantic guitarfish)",
+    "cite": "Di Santo, Blevins & Lauder 2017 Batoid locomotion: effects of speed on pectoral fin deformation in the little skate, Leucoraja erinacea (J Exp Biol 220:705)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/doi/10.1242/jeb.148767/2039719/jeb_148767v1.pdf",
+    "note": "As cited by Di Santo et al. 2017."
+   },
+   {
+    "name": "lowest mean fin-beat frequency (Rosenberger 2001)",
+    "value": 0.78,
+    "unit": "Hz",
+    "species": "Pteroplatytrygon violacea (pelagic stingray)",
+    "cite": "Di Santo, Blevins & Lauder 2017 Batoid locomotion: effects of speed on pectoral fin deformation in the little skate, Leucoraja erinacea (J Exp Biol 220:705)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/doi/10.1242/jeb.148767/2039719/jeb_148767v1.pdf",
+    "note": "As cited by Di Santo et al. 2017."
+   },
+   {
+    "name": "fin-beat frequency min-max (Rosenberger 2001)",
+    "value": [
+     1.38,
+     2.07
+    ],
+    "unit": "Hz",
+    "species": "Raja eglanteria (clearnose skate)",
+    "cite": "Di Santo, Blevins & Lauder 2017 Batoid locomotion: effects of speed on pectoral fin deformation in the little skate, Leucoraja erinacea (J Exp Biol 220:705)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/doi/10.1242/jeb.148767/2039719/jeb_148767v1.pdf",
+    "note": "As cited by Di Santo et al. 2017."
+   },
+   {
+    "name": "fin-beat frequency vs speed",
+    "value": {
+     "1 BL/s": 1.66,
+     "2 BL/s": 2.11
+    },
+    "unit": "Hz",
+    "species": "Leucoraja erinacea (little skate)",
+    "cite": "Di Santo, Blevins & Lauder 2017 Batoid locomotion: effects of speed on pectoral fin deformation in the little skate, Leucoraja erinacea (J Exp Biol 220:705)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/doi/10.1242/jeb.148767/2039719/jeb_148767v1.pdf",
+    "note": "'about 1.66 to 2.11 Hz'."
+   },
+   {
+    "name": "fin amplitude at max disc width",
+    "value": {
+     "mean": "13.8 +/- 0.8",
+     "max": 20.5
+    },
+    "unit": "mm",
+    "species": "Leucoraja erinacea",
+    "cite": "Di Santo, Blevins & Lauder 2017 Batoid locomotion: effects of speed on pectoral fin deformation in the little skate, Leucoraja erinacea (J Exp Biol 220:705)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/doi/10.1242/jeb.148767/2039719/jeb_148767v1.pdf",
+    "note": "Not separated by speed."
+   },
+   {
+    "name": "fin-beat frequency vs speed",
+    "value": {
+     "1.5 DL/s": "2.53 +/- 0.16",
+     "2.5 DL/s": "3.80 +/- 0.18"
+    },
+    "unit": "Hz",
+    "species": "Potamotrygon orbignyi (freshwater stingray)",
+    "cite": "Blevins 2012 Undulatory locomotion in freshwater stingray Potamotrygon orbignyi: kinematics, pectoral fin morphology, and ground effects on rajiform swimming (PhD thesis, Harvard), ch. 1",
+    "url": "https://core.ac.uk/download/28940564.pdf",
+    "note": "Speeds ~0.20 and 0.33 m/s."
+   },
+   {
+    "name": "wave number on fin",
+    "value": {
+     "per disc length": "1.10 +/- 0.08",
+     "per disc perimeter": "1.65 +/- 0.12"
+    },
+    "unit": "waves",
+    "species": "Potamotrygon orbignyi",
+    "cite": "Blevins 2012 Undulatory locomotion in freshwater stingray Potamotrygon orbignyi: kinematics, pectoral fin morphology, and ground effects on rajiform swimming (PhD thesis, Harvard), ch. 1",
+    "url": "https://core.ac.uk/download/28940564.pdf",
+    "note": "Undulators >1 wave, oscillators <1."
+   },
+   {
+    "name": "pectoral wavelength",
+    "value": "12.5 +/- 0.7",
+    "unit": "cm",
+    "species": "Potamotrygon orbignyi",
+    "cite": "Blevins 2012 Undulatory locomotion in freshwater stingray Potamotrygon orbignyi: kinematics, pectoral fin morphology, and ground effects on rajiform swimming (PhD thesis, Harvard), ch. 1",
+    "url": "https://core.ac.uk/download/28940564.pdf",
+    "note": "Did not change with speed."
+   },
+   {
+    "name": "maximum fin amplitude",
+    "value": {
+     "cm": "1.66 +/- 0.04",
+     "disc widths": 0.15
+    },
+    "unit": "-",
+    "species": "Potamotrygon orbignyi",
+    "cite": "Blevins 2012 Undulatory locomotion in freshwater stingray Potamotrygon orbignyi: kinematics, pectoral fin morphology, and ground effects on rajiform swimming (PhD thesis, Harvard), ch. 1",
+    "url": "https://core.ac.uk/download/28940564.pdf",
+    "note": "Mid-disc mean 1.41 +/- 0.06 cm."
+   },
+   {
+    "name": "Strouhal number",
+    "value": "0.2 +/- 0.01",
+    "unit": "-",
+    "species": "Potamotrygon orbignyi",
+    "cite": "Blevins 2012 Undulatory locomotion in freshwater stingray Potamotrygon orbignyi: kinematics, pectoral fin morphology, and ground effects on rajiform swimming (PhD thesis, Harvard), ch. 1",
+    "url": "https://core.ac.uk/download/28940564.pdf",
+    "note": "Slip 0.7 +/- 0.04; stride 8.7 +/- 0.3 cm; mid-disc wavespeed 31.0-46.0 cm/s."
+   },
+   {
+    "name": "fraction of fin with amplitude > 0.5 cm",
+    "value": "about 25%",
+    "unit": "-",
+    "species": "Potamotrygon orbignyi",
+    "cite": "Blevins & Lauder 2012 Rajiform locomotion: three-dimensional kinematics of the pectoral fin surface during swimming in the freshwater stingray Potamotrygon orbignyi (J Exp Biol 215:3231-3241) - abstract",
+    "url": "https://dash.harvard.edu/entities/publication/73120379-107b-6bd4-e053-0100007fdf3b",
+    "note": "Amplitude levels off past mid-disc."
+   },
+   {
+    "name": "slip range (Rosenberger & Westneat 1999)",
+    "value": [
+     0.6,
+     0.9
+    ],
+    "unit": "-",
+    "species": "Taeniura lymma (bluespotted ribbontail ray)",
+    "cite": "Blevins 2012 Undulatory locomotion in freshwater stingray Potamotrygon orbignyi: kinematics, pectoral fin morphology, and ground effects on rajiform swimming (PhD thesis, Harvard), ch. 1",
+    "url": "https://core.ac.uk/download/28940564.pdf",
+    "note": "As cited by Blevins 2012."
+   }
+  ]
+ },
+ {
+  "mode": "mobuliform",
+  "values": [
+   {
+    "name": "waves per fin length",
+    "value": 0.4,
+    "unit": "waves per fin length",
+    "species": "Rhinoptera bonasus (cownose ray)",
+    "cite": "Rosenberger 2001 Pectoral fin locomotion in batoid fishes: undulation versus oscillation (J Exp Biol 204:379-394) - abstract",
+    "url": "https://next.sciencegate.app/document/10.1242/jeb.204.2.379",
+    "note": "Most oscillatory of 8 species; lowest fin-beat frequency and highest fin amplitude (no numbers in abstract)."
+   },
+   {
+    "name": "non-dimensional wavenumber K = 2*pi*b/lambda",
+    "value": 2.23,
+    "unit": "-",
+    "species": "Manta birostris",
+    "cite": "Fish, Schreiber, Moored, Liu, Dong & Bart-Smith 2016 Hydrodynamic performance of aquatic flapping: efficiency of underwater flight in the manta (Aerospace 3:20)",
+    "url": "https://www.mdpi.com/2226-4310/3/3/20",
+    "note": "Fitted to match lateral images of the animal (30 deg twist at 3/4 span); b = half-span."
+   },
+   {
+    "name": "Strouhal number",
+    "value": [
+     0.2,
+     0.4
+    ],
+    "unit": "-",
+    "species": "Manta birostris (model of)",
+    "cite": "Fish, Schreiber, Moored, Liu, Dong & Bart-Smith 2016 Hydrodynamic performance of aquatic flapping: efficiency of underwater flight in the manta (Aerospace 3:20)",
+    "url": "https://www.mdpi.com/2226-4310/3/3/20",
+    "note": "Abstract: routine and high speeds within 'optimal range (0.2-0.4)'. Model frequency, not a measured fin-beat frequency."
+   },
+   {
+    "name": "foraging speed (satellite tags, literature)",
+    "value": [
+     0.25,
+     0.47
+    ],
+    "unit": "m/s",
+    "species": "Manta birostris",
+    "cite": "Fish, Schreiber, Moored, Liu, Dong & Bart-Smith 2016 Hydrodynamic performance of aquatic flapping: efficiency of underwater flight in the manta (Aerospace 3:20)",
+    "url": "https://www.mdpi.com/2226-4310/3/3/20",
+    "note": ""
+   },
+   {
+    "name": "oscillatory classification",
+    "value": "rays are oscillatory when undulation wavelength exceeds pectoral fin chord",
+    "unit": "-",
+    "species": "manta, cownose",
+    "cite": "Smits 2019 Undulatory and oscillatory swimming (J Fluid Mech 874:P1)",
+    "url": "https://core-prod.cambridgecore.org/core/services/aop-cambridge-core/content/view/74B7173131202AE623DFD70215487D30/S0022112019002842a.pdf/undulatory_and_oscillatory_swimming.pdf",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "mode": "amiiform",
+  "values": [
+   {
+    "name": "dorsal ribbon-fin wave frequency (ribbon fin only)",
+    "value": {
+     "anterior": "2.42 +/- 0.71",
+     "posterior": "2.45 +/- 0.72"
+    },
+    "unit": "Hz",
+    "species": "Amia calva (bowfin), BL 30.1 +/- 2.1 cm, fin 13.6 +/- 1.3 cm",
+    "cite": "Jagnandan & Sanford 2013 Kinematics of ribbon-fin locomotion in the bowfin, Amia calva (J Exp Zool A 319A:569-583)",
+    "url": "https://hofstra.edu/pdf/academics/colleges/hclas/bio/bio_jagnandan_sanford.pdf",
+    "note": "With pectoral fins also used: 2.68 / 2.72 Hz. Speed controlled mainly by wave frequency."
+   },
+   {
+    "name": "waves on dorsal fin",
+    "value": "less than two at all speeds",
+    "unit": "waves",
+    "species": "Amia calva",
+    "cite": "Jagnandan & Sanford 2013 Kinematics of ribbon-fin locomotion in the bowfin, Amia calva (J Exp Zool A 319A:569-583)",
+    "url": "https://hofstra.edu/pdf/academics/colleges/hclas/bio/bio_jagnandan_sanford.pdf",
+    "note": ""
+   },
+   {
+    "name": "ribbon-fin wavelength",
+    "value": {
+     "cm": "6.61 +/- 0.79",
+     "fin lengths": [
+      0.49,
+      0.571
+     ]
+    },
+    "unit": "-",
+    "species": "Amia calva",
+    "cite": "Jagnandan & Sanford 2013 Kinematics of ribbon-fin locomotion in the bowfin, Amia calva (J Exp Zool A 319A:569-583)",
+    "url": "https://hofstra.edu/pdf/academics/colleges/hclas/bio/bio_jagnandan_sanford.pdf",
+    "note": ""
+   },
+   {
+    "name": "ribbon-fin amplitude",
+    "value": {
+     "cm": "0.91 +/- 0.16",
+     "fin lengths": 0.067
+    },
+    "unit": "-",
+    "species": "Amia calva",
+    "cite": "Jagnandan & Sanford 2013 Kinematics of ribbon-fin locomotion in the bowfin, Amia calva (J Exp Zool A 319A:569-583)",
+    "url": "https://hofstra.edu/pdf/academics/colleges/hclas/bio/bio_jagnandan_sanford.pdf",
+    "note": ""
+   },
+   {
+    "name": "steady ribbon-fin-only speeds",
+    "value": [
+     0.12,
+     0.73
+    ],
+    "unit": "BL/s",
+    "species": "Amia calva",
+    "cite": "Jagnandan & Sanford 2013 Kinematics of ribbon-fin locomotion in the bowfin, Amia calva (J Exp Zool A 319A:569-583)",
+    "url": "https://hofstra.edu/pdf/academics/colleges/hclas/bio/bio_jagnandan_sanford.pdf",
+    "note": "Tested 0.2-1.0 BL/s."
+   }
+  ]
+ },
+ {
+  "mode": "gymnotiform",
+  "values": [
+   {
+    "name": "anal ribbon-fin frequency / undulations on fin / wavelength by speed",
+    "value": {
+     "0 cm/s (hover, head wave)": {
+      "Hz": "4.5 +/- 0.8",
+      "undulations": "3.8 +/- 0.7",
+      "wavelength_cm": "2.5 +/- 0.5"
+     },
+     "2.6 cm/s (head wave)": {
+      "Hz": "5.1 +/- 1.5",
+      "undulations": "2.3 +/- 0.5",
+      "wavelength_cm": "4.5 +/- 1.0"
+     },
+     "6.1 cm/s (head wave)": {
+      "Hz": "6.4 +/- 5.6",
+      "undulations": "2.7 +/- 0.7",
+      "wavelength_cm": "3.8 +/- 1.0"
+     },
+     "14.9 cm/s (head wave)": {
+      "Hz": "9.3 +/- 1.2",
+      "undulations": "2.5 +/- 0.4",
+      "wavelength_cm": "4.2 +/- 0.7"
+     },
+     "19.7 cm/s": {
+      "Hz": "9.5 +/- 4.3",
+      "undulations": "3.1 +/- 0.2",
+      "wavelength_cm": "3.4 +/- 0.2"
+     },
+     "32.6 cm/s": {
+      "Hz": "9.9 +/- 2.8",
+      "undulations": "2.4 +/- 0.1",
+      "wavelength_cm": "4.4 +/- 0.2"
+     }
+    },
+    "unit": "-",
+    "species": "Apteronotus albifrons (black ghost knifefish), 12.0 and 14.2 cm",
+    "cite": "Ruiz-Torres, Curet, Lauder & MacIver 2013 Kinematics of the ribbon fin in hovering and swimming of the electric ghost knifefish (J Exp Biol 216:823-834; correction 2014 J Exp Biol 217:3765)",
+    "url": "https://robotics.northwestern.edu/documents/publications/Ruiz13a_kinematics_ribbon_fin.pdf",
+    "note": "Table 1. Speeds 0-2.3 BL/s. At low speeds a counter-propagating tail wave also exists. Fin base 9.5 cm (12.0 cm fish) and 10.5 cm (14.2 cm fish)."
+   },
+   {
+    "name": "ribbon-fin angular amplitude",
+    "value": "up to about +/-90 deg (corrected figures)",
+    "unit": "degrees",
+    "species": "Apteronotus albifrons",
+    "cite": "Ruiz-Torres, Curet, Lauder & MacIver 2013 Kinematics of the ribbon fin in hovering and swimming of the electric ghost knifefish (J Exp Biol 216:823-834; correction 2014 J Exp Biol 217:3765)",
+    "url": "https://robotics.northwestern.edu/documents/publications/Ruiz13a_kinematics_ribbon_fin.pdf",
+    "note": "2014 correction: original amplitudes underestimated by 2.9-3.6x."
+   },
+   {
+    "name": "undulating-fin frequency limit (general)",
+    "value": "rarely exceed 10 Hz (seahorse dorsal fin up to ~40 Hz)",
+    "unit": "Hz",
+    "species": "MPF undulators generally",
+    "cite": "Sfakiotakis, Lane & Davies 1999 Review of fish swimming modes for aquatic locomotion (IEEE J Oceanic Eng 24:237-252)",
+    "url": "https://ims.ut.ee/images/2/2e/Sfakiotakis%26etal19999.pdf",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "mode": "fast_start_c_start",
+  "values": [
+   {
+    "name": "Domenici & Blake 1997 review numbers",
+    "value": "NOT OBTAINED - only abstract reachable",
+    "unit": "-",
+    "species": "-",
+    "cite": "Domenici & Blake 1997 The kinematics and performance of fish fast-start swimming (J Exp Biol 200:1165-1178) - abstract only",
+    "url": "https://tethys.pnnl.gov/publications/kinematics-performance-fish-fast-start-swimming",
+    "note": "Full text not reachable via search results; values below come from primary papers."
+   },
+   {
+    "name": "stage 1 duration (single-bend example)",
+    "value": 100,
+    "unit": "ms",
+    "species": "Cyprinus carpio (carp), 22.5-27.5 cm FL",
+    "cite": "Spierts & van Leeuwen 1999 Kinematics and muscle dynamics of C- and S-starts of carp (Cyprinus carpio L.) (J Exp Biol 202:393-406)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/202/4/393/2597183/jexbio_202_4_393.pdf",
+    "note": "Fig. 3 example."
+   },
+   {
+    "name": "stage 1 + stage 2 duration (double-bend C-start)",
+    "value": [
+     50,
+     100
+    ],
+    "unit": "ms",
+    "species": "Cyprinus carpio",
+    "cite": "Spierts & van Leeuwen 1999 Kinematics and muscle dynamics of C- and S-starts of carp (Cyprinus carpio L.) (J Exp Biol 202:393-406)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/202/4/393/2597183/jexbio_202_4_393.pdf",
+    "note": "'approximately 50-100 ms'."
+   },
+   {
+    "name": "C-start turning angle",
+    "value": {
+     "typical": "approx. 150",
+     "example": 155
+    },
+    "unit": "degrees",
+    "species": "Cyprinus carpio",
+    "cite": "Spierts & van Leeuwen 1999 Kinematics and muscle dynamics of C- and S-starts of carp (Cyprinus carpio L.) (J Exp Biol 202:393-406)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/202/4/393/2597183/jexbio_202_4_393.pdf",
+    "note": "Max turning rate 4 deg/ms in example."
+   },
+   {
+    "name": "peak acceleration",
+    "value": 54,
+    "unit": "m/s^2",
+    "species": "Cyprinus carpio",
+    "cite": "Spierts & van Leeuwen 1999 Kinematics and muscle dynamics of C- and S-starts of carp (Cyprinus carpio L.) (J Exp Biol 202:393-406)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/202/4/393/2597183/jexbio_202_4_393.pdf",
+    "note": "At 0.3 FL."
+   },
+   {
+    "name": "stage 1 turn angle",
+    "value": {
+     "away responses": "82.3 (2SE 9.2)",
+     "towards responses": "79.2 (2SE 20.0)"
+    },
+    "unit": "degrees",
+    "species": "Pterophyllum eimekei (angelfish), 4.9-13.5 cm TL",
+    "cite": "Domenici & Blake 1993 Escape trajectories in angelfish (Pterophyllum eimekei) (J Exp Biol 177:253-272)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/177/1/253/3381550/jexbio_177_1_253.pdf",
+    "note": "Escape turn: 75.4 (away), 71.2 (towards). No stage durations in this paper."
+   },
+   {
+    "name": "stage 1 turn angle",
+    "value": {
+     "fast": "72.2 +/- 7.8",
+     "slow": "53.1 +/- 5.4"
+    },
+    "unit": "degrees",
+    "species": "Squalus acanthias (spiny dogfish), 58.6 cm TL",
+    "cite": "Domenici, Standen & Levine 2004 Escape manoeuvres in the spiny dogfish (Squalus acanthias) (J Exp Biol 207:2339-2349)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/207/13/2339/1248820/2339.pdf",
+    "note": "Stage durations in Table 1 could not be read reliably."
+   },
+   {
+    "name": "peak acceleration",
+    "value": {
+     "fast": "31.5 +/- 3.3",
+     "slow": "19.4 +/- 1.5"
+    },
+    "unit": "m/s^2",
+    "species": "Squalus acanthias",
+    "cite": "Domenici, Standen & Levine 2004 Escape manoeuvres in the spiny dogfish (Squalus acanthias) (J Exp Biol 207:2339-2349)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/207/13/2339/1248820/2339.pdf",
+    "note": "Peak velocity 1.19 (fast) and 0.79 (slow) m/s."
+   },
+   {
+    "name": "max acceleration, single events",
+    "value": {
+     "trout": 97.8,
+     "pike": 244.9
+    },
+    "unit": "m/s^2",
+    "species": "Salmo gairdneri (31.6 cm FL); Esox lucius (37.8 cm FL)",
+    "cite": "Harper & Blake 1990 Fast-start performance of rainbow trout Salmo gairdneri and northern pike Esox lucius (J Exp Biol 150:321-342)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/150/1/321/2640040/jexbio_150_1_321.pdf",
+    "note": "Mean maximum: 59.7 +/- 8.3 (trout), 120.2 +/- 20.0 (pike). Mean over escape: 22.4 +/- 2.8, 37.6 +/- 6.1."
+   },
+   {
+    "name": "total escape duration",
+    "value": {
+     "trout": 0.125,
+     "pike": 0.108
+    },
+    "unit": "s",
+    "species": "Salmo gairdneri; Esox lucius",
+    "cite": "Harper & Blake 1990 Fast-start performance of rainbow trout Salmo gairdneri and northern pike Esox lucius (J Exp Biol 150:321-342)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/150/1/321/2640040/jexbio_150_1_321.pdf",
+    "note": "No per-stage durations."
+   },
+   {
+    "name": "max velocity",
+    "value": {
+     "trout": 4.19,
+     "pike": 7.06
+    },
+    "unit": "m/s",
+    "species": "Salmo gairdneri; Esox lucius",
+    "cite": "Harper & Blake 1990 Fast-start performance of rainbow trout Salmo gairdneri and northern pike Esox lucius (J Exp Biol 150:321-342)",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/150/1/321/2640040/jexbio_150_1_321.pdf",
+    "note": "Mean maxima 2.77 and 3.97 m/s."
+   },
+   {
+    "name": "max acceleration range (7 species)",
+    "value": [
+     22.7,
+     39.5
+    ],
+    "unit": "m/s^2",
+    "species": "Etheostoma, Cottus, Notropis, Lepomis, Perca, Salmo gairdneri, Esox hybrid",
+    "cite": "Webb 1978 Fast-start performance and body form in seven species of teleost fish (J Exp Biol 74:211) - abstract",
+    "url": "https://next.sciencegate.app/document/10.1242/jeb.74.1.211",
+    "note": "Mean to end of stage 2: 6.1-12.3 m/s^2; 15 C. Stage duration linear with length (no numbers in abstract)."
+   },
+   {
+    "name": "stage 1 + stage 2 duration",
+    "value": 0.02,
+    "unit": "s",
+    "species": "Pagrus major (juvenile red sea bream)",
+    "cite": "Kimura & Kawabata 2018 Effect of initial body orientation on escape probability of prey fish escaping from predators (Biology Open 7:bio023812)",
+    "url": "https://rcastoragev2.blob.core.windows.net/b202b0457bfe8736495faac19a0afa1c/PMC6078344.pdf",
+    "note": "Average; max turning rate ~4554 deg/s (successful escapes)."
+   },
+   {
+    "name": "response latency (minimum)",
+    "value": [
+     5,
+     20
+    ],
+    "unit": "ms",
+    "species": "fish generally",
+    "cite": "Roche, Tytell & Domenici 2023 Kinematics and behaviour in fish escape responses: guidelines for conducting, analysing and reporting experiments (J Exp Biol 226:jeb245686)",
+    "url": "https://journals.biologists.com/jeb/article/226/14/jeb245686/324853/Kinematics-and-behaviour-in-fish-escape-responses",
+    "note": "Cited to Eaton & Hackett 1984; Domenici & Hale 2019."
+   },
+   {
+    "name": "average turning rate vs size",
+    "value": {
+     "5 cm": 5500,
+     "10 cm": 3000,
+     "25 cm": 1500
+    },
+    "unit": "deg/s",
+    "species": "fish generally",
+    "cite": "Roche, Tytell & Domenici 2023 Kinematics and behaviour in fish escape responses: guidelines for conducting, analysing and reporting experiments (J Exp Biol 226:jeb245686)",
+    "url": "https://journals.biologists.com/jeb/article/226/14/jeb245686/324853/Kinematics-and-behaviour-in-fish-escape-responses",
+    "note": "Cited to Domenici 2001."
+   }
+  ]
+ }
+]

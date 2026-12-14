@@ -1,0 +1,1132 @@
+{
+ "Pseudanthias squamipinnis": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found. Subcarangiform order-level guess not verified.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Sparisoma viride": {
+  "cruise_mode": "labriform",
+  "burst_mode": "body-caudal fin (BCF) bursts, burst-and-coast (classic mode name not stated in source)",
+  "habits": "Swims with pectoral fins only at prolonged speeds; switches to body-caudal bursts above about 3-3.5 TL/s (Scarus schlegeli). Ucrit 2.8-3.7 TL/s (prolonged, not cruise). Cruise speed for this species: not found. Family-level: data are for Scarus schlegeli (Scaridae); this species not tested.",
+  "cruise_bl_s": null,
+  "level": "family",
+  "sources": [
+   {
+    "value": "labriform cruise and BCF burst in parrotfish (Scaridae), family-level",
+    "cite": "Korsmeyer KE, Steffensen JF, Herskin J (2002) Energetics of median and paired fin swimming, body and caudal fin swimming, and gait transition in parrotfish (Scarus schlegeli) and triggerfish (Rhinecanthus aculeatus). J Exp Biol 205:1253-1263",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/205/9/1253/1243803/1253.pdf"
+   }
+  ]
+ },
+ "Scarus coeruleus": {
+  "cruise_mode": "labriform",
+  "burst_mode": "body-caudal fin (BCF) bursts, burst-and-coast (classic mode name not stated in source)",
+  "habits": "Swims with pectoral fins only at prolonged speeds; switches to body-caudal bursts above about 3-3.5 TL/s (Scarus schlegeli). Ucrit 2.8-3.7 TL/s (prolonged, not cruise). Cruise speed for this species: not found. Genus-level: data are for congener S. schlegeli.",
+  "cruise_bl_s": null,
+  "level": "genus",
+  "sources": [
+   {
+    "value": "labriform cruise; BCF burst above ~3-3.5 TL/s in Scarus schlegeli",
+    "cite": "Korsmeyer KE, Steffensen JF, Herskin J (2002) Energetics of median and paired fin swimming, body and caudal fin swimming, and gait transition in parrotfish (Scarus schlegeli) and triggerfish (Rhinecanthus aculeatus). J Exp Biol 205:1253-1263",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/205/9/1253/1243803/1253.pdf"
+   }
+  ]
+ },
+ "Scarus vetula": {
+  "cruise_mode": "labriform",
+  "burst_mode": "body-caudal fin (BCF) bursts, burst-and-coast (classic mode name not stated in source)",
+  "habits": "Swims with pectoral fins only at prolonged speeds; switches to body-caudal bursts above about 3-3.5 TL/s (Scarus schlegeli). Ucrit 2.8-3.7 TL/s (prolonged, not cruise). Cruise speed for this species: not found. Genus-level: data are for congener S. schlegeli.",
+  "cruise_bl_s": null,
+  "level": "genus",
+  "sources": [
+   {
+    "value": "labriform cruise; BCF burst above ~3-3.5 TL/s in Scarus schlegeli",
+    "cite": "Korsmeyer KE, Steffensen JF, Herskin J (2002) Energetics of median and paired fin swimming, body and caudal fin swimming, and gait transition in parrotfish (Scarus schlegeli) and triggerfish (Rhinecanthus aculeatus). J Exp Biol 205:1253-1263",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/205/9/1253/1243803/1253.pdf"
+   }
+  ]
+ },
+ "Chlorurus sordidus": {
+  "cruise_mode": "labriform",
+  "burst_mode": "body-caudal fin (BCF) bursts, burst-and-coast (classic mode name not stated in source)",
+  "habits": "Swims with pectoral fins only at prolonged speeds; switches to body-caudal bursts above about 3-3.5 TL/s (Scarus schlegeli). Ucrit 2.8-3.7 TL/s (prolonged, not cruise). Cruise speed for this species: not found. Family-level: data are for Scarus schlegeli (Scaridae); this species not tested.",
+  "cruise_bl_s": null,
+  "level": "family",
+  "sources": [
+   {
+    "value": "labriform cruise and BCF burst in parrotfish (Scaridae), family-level",
+    "cite": "Korsmeyer KE, Steffensen JF, Herskin J (2002) Energetics of median and paired fin swimming, body and caudal fin swimming, and gait transition in parrotfish (Scarus schlegeli) and triggerfish (Rhinecanthus aculeatus). J Exp Biol 205:1253-1263",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/205/9/1253/1243803/1253.pdf"
+   }
+  ]
+ },
+ "Bolbometopon muricatum": {
+  "cruise_mode": "labriform",
+  "burst_mode": "body-caudal fin (BCF) bursts, burst-and-coast (classic mode name not stated in source)",
+  "habits": "Swims with pectoral fins only at prolonged speeds; switches to body-caudal bursts above about 3-3.5 TL/s (Scarus schlegeli). Ucrit 2.8-3.7 TL/s (prolonged, not cruise). Cruise speed for this species: not found. Family-level: data are for Scarus schlegeli (Scaridae); this species not tested.",
+  "cruise_bl_s": null,
+  "level": "family",
+  "sources": [
+   {
+    "value": "labriform cruise and BCF burst in parrotfish (Scaridae), family-level",
+    "cite": "Korsmeyer KE, Steffensen JF, Herskin J (2002) Energetics of median and paired fin swimming, body and caudal fin swimming, and gait transition in parrotfish (Scarus schlegeli) and triggerfish (Rhinecanthus aculeatus). J Exp Biol 205:1253-1263",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/205/9/1253/1243803/1253.pdf"
+   }
+  ]
+ },
+ "Acanthurus coeruleus": {
+  "cruise_mode": "labriform",
+  "burst_mode": null,
+  "habits": "Genus Acanthurus: 99% of observed fish used pectoral fins (n=290) on Indo-Pacific reefs; A. coeruleus itself not observed. Acanthuridae field speeds 1.02-4.32 TL/s across 15 species (family range, Fulton et al. 2005). Burst mode: not found.",
+  "cruise_bl_s": null,
+  "level": "genus",
+  "sources": [
+   {
+    "value": "Acanthurus = pectoral (labriform) swimmers",
+    "cite": "Fulton CJ (2007) Swimming speed performance in coral reef fishes: field validations reveal distinct functional groups. Coral Reefs 26:217-228",
+    "url": "https://link.springer.com/article/10.1007/s00338-007-0195-0"
+   },
+   {
+    "value": "Acanthurus fin use 0.99 pectoral",
+    "cite": "Fulton CJ (2005) Wave energy and the role of swimming in reef fish ecology. PhD thesis, James Cook University (Table 2.1 fin use by genus)",
+    "url": "https://researchonline.jcu.edu.au/1296/2/02whole.pdf"
+   },
+   {
+    "value": "Acanthuridae labriform; field speed range",
+    "cite": "Fulton CJ, Bellwood DR, Wainwright PC (2005) Wave energy and swimming performance shape coral reef fish assemblages. Proc R Soc B 272:827-832",
+    "url": "https://fishlab.ucdavis.edu/wp-content/uploads/sites/397/2020/05/Fulton-et-al-2005.pdf"
+   }
+  ]
+ },
+ "Acanthurus triostegus": {
+  "cruise_mode": "labriform",
+  "burst_mode": null,
+  "habits": "Studied species; genus Acanthurus 99% pectoral fin use. Flagged as a positive outlier for field swimming speed (faster than its size predicts); numeric value not given in text. Acanthuridae field speeds 1.02-4.32 TL/s across 15 species (family range, Fulton et al. 2005). Burst mode: not found.",
+  "cruise_bl_s": null,
+  "level": "species",
+  "sources": [
+   {
+    "value": "Acanthurus pectoral; A. triostegus positive field-speed outlier",
+    "cite": "Fulton CJ (2007) Swimming speed performance in coral reef fishes: field validations reveal distinct functional groups. Coral Reefs 26:217-228",
+    "url": "https://link.springer.com/article/10.1007/s00338-007-0195-0"
+   },
+   {
+    "value": "Acanthurus fin use 0.99 pectoral",
+    "cite": "Fulton CJ (2005) Wave energy and the role of swimming in reef fish ecology. PhD thesis, James Cook University (Table 2.1 fin use by genus)",
+    "url": "https://researchonline.jcu.edu.au/1296/2/02whole.pdf"
+   }
+  ]
+ },
+ "Paracanthurus hepatus": {
+  "cruise_mode": "labriform",
+  "burst_mode": null,
+  "habits": "Family-level only: acanthurids 'tend to use a labriform gait'. Note the family is not uniform (Naso swims with the caudal fin). Acanthuridae field speeds 1.02-4.32 TL/s across 15 species (family range, Fulton et al. 2005). Burst mode: not found.",
+  "cruise_bl_s": null,
+  "level": "family",
+  "sources": [
+   {
+    "value": "Acanthuridae tend to use labriform gait",
+    "cite": "Fulton CJ, Bellwood DR, Wainwright PC (2005) Wave energy and swimming performance shape coral reef fish assemblages. Proc R Soc B 272:827-832",
+    "url": "https://fishlab.ucdavis.edu/wp-content/uploads/sites/397/2020/05/Fulton-et-al-2005.pdf"
+   }
+  ]
+ },
+ "Zebrasoma flavescens": {
+  "cruise_mode": "labriform",
+  "burst_mode": null,
+  "habits": "Genus Zebrasoma: 100% pectoral fin use (n=68). Acanthuridae field speeds 1.02-4.32 TL/s across 15 species (family range, Fulton et al. 2005). Burst mode: not found.",
+  "cruise_bl_s": null,
+  "level": "genus",
+  "sources": [
+   {
+    "value": "Zebrasoma = pectoral (labriform)",
+    "cite": "Fulton CJ (2007) Swimming speed performance in coral reef fishes: field validations reveal distinct functional groups. Coral Reefs 26:217-228",
+    "url": "https://link.springer.com/article/10.1007/s00338-007-0195-0"
+   },
+   {
+    "value": "Zebrasoma fin use 1.00 pectoral",
+    "cite": "Fulton CJ (2005) Wave energy and the role of swimming in reef fish ecology. PhD thesis, James Cook University (Table 2.1 fin use by genus)",
+    "url": "https://researchonline.jcu.edu.au/1296/2/02whole.pdf"
+   }
+  ]
+ },
+ "Naso lituratus": {
+  "cruise_mode": "subcarangiform",
+  "burst_mode": null,
+  "habits": "Genus Naso: 98% of observed fish used the caudal fin (n=157); Fulton groups Naso with the caudal (body-caudal, 'subcarangiform') swimmers. Unlike other surgeonfishes. Burst mode and speed: not found.",
+  "cruise_bl_s": null,
+  "level": "genus",
+  "sources": [
+   {
+    "value": "Naso = caudal (body-caudal) swimmers",
+    "cite": "Fulton CJ (2007) Swimming speed performance in coral reef fishes: field validations reveal distinct functional groups. Coral Reefs 26:217-228",
+    "url": "https://link.springer.com/article/10.1007/s00338-007-0195-0"
+   },
+   {
+    "value": "Naso fin use 0.98 caudal",
+    "cite": "Fulton CJ (2005) Wave energy and the role of swimming in reef fish ecology. PhD thesis, James Cook University (Table 2.1 fin use by genus)",
+    "url": "https://researchonline.jcu.edu.au/1296/2/02whole.pdf"
+   }
+  ]
+ },
+ "Pomacanthus imperator": {
+  "cruise_mode": "labriform",
+  "burst_mode": null,
+  "habits": "Genus Pomacanthus: 69% pectoral-only, 31% pectoral plus caudal fin use (n=104); Fulton 2007 places Pomacanthus in the pectoral group. Burst mode and speed: not found.",
+  "cruise_bl_s": null,
+  "level": "genus",
+  "sources": [
+   {
+    "value": "Pomacanthus = pectoral (labriform)",
+    "cite": "Fulton CJ (2007) Swimming speed performance in coral reef fishes: field validations reveal distinct functional groups. Coral Reefs 26:217-228",
+    "url": "https://link.springer.com/article/10.1007/s00338-007-0195-0"
+   },
+   {
+    "value": "Pomacanthus fin use 0.69 pectoral / 0.31 pectoral-caudal",
+    "cite": "Fulton CJ (2005) Wave energy and the role of swimming in reef fish ecology. PhD thesis, James Cook University (Table 2.1 fin use by genus)",
+    "url": "https://researchonline.jcu.edu.au/1296/2/02whole.pdf"
+   }
+  ]
+ },
+ "Pomacanthus paru": {
+  "cruise_mode": "labriform",
+  "burst_mode": null,
+  "habits": "Genus Pomacanthus: 69% pectoral-only, 31% pectoral plus caudal fin use (n=104); Fulton 2007 places Pomacanthus in the pectoral group. Burst mode and speed: not found.",
+  "cruise_bl_s": null,
+  "level": "genus",
+  "sources": [
+   {
+    "value": "Pomacanthus = pectoral (labriform)",
+    "cite": "Fulton CJ (2007) Swimming speed performance in coral reef fishes: field validations reveal distinct functional groups. Coral Reefs 26:217-228",
+    "url": "https://link.springer.com/article/10.1007/s00338-007-0195-0"
+   },
+   {
+    "value": "Pomacanthus fin use 0.69 pectoral / 0.31 pectoral-caudal",
+    "cite": "Fulton CJ (2005) Wave energy and the role of swimming in reef fish ecology. PhD thesis, James Cook University (Table 2.1 fin use by genus)",
+    "url": "https://researchonline.jcu.edu.au/1296/2/02whole.pdf"
+   }
+  ]
+ },
+ "Holacanthus ciliaris": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "Not resolved: genus not studied, and the family is split (Pomacanthus labriform; Centropyge and Pygoplites pectoral-caudal) (Fulton 2007). Burst mode and speed: not found.",
+  "cruise_bl_s": null,
+  "level": "family",
+  "sources": [
+   {
+    "value": "Pomacanthidae split between pectoral and pectoral-caudal groups",
+    "cite": "Fulton CJ (2007) Swimming speed performance in coral reef fishes: field validations reveal distinct functional groups. Coral Reefs 26:217-228",
+    "url": "https://link.springer.com/article/10.1007/s00338-007-0195-0"
+   }
+  ]
+ },
+ "Centropyge loricula": {
+  "cruise_mode": "labriform with caudal assist (pectoral-caudal; Fulton's 'chaetodontiform' / augmented body-caudal group)",
+  "burst_mode": null,
+  "habits": "Genus Centropyge: 89% of fish used pectoral plus caudal fins together (n=152). Pectoral-caudal group field speed averaged 44% of Ucrit (group mean). Burst mode and species speed: not found.",
+  "cruise_bl_s": null,
+  "level": "genus",
+  "sources": [
+   {
+    "value": "Centropyge = pectoral-caudal group",
+    "cite": "Fulton CJ (2007) Swimming speed performance in coral reef fishes: field validations reveal distinct functional groups. Coral Reefs 26:217-228",
+    "url": "https://link.springer.com/article/10.1007/s00338-007-0195-0"
+   },
+   {
+    "value": "Centropyge fin use 0.89 pectoral-caudal",
+    "cite": "Fulton CJ (2005) Wave energy and the role of swimming in reef fish ecology. PhD thesis, James Cook University (Table 2.1 fin use by genus)",
+    "url": "https://researchonline.jcu.edu.au/1296/2/02whole.pdf"
+   }
+  ]
+ },
+ "Zanclus cornutus": {
+  "cruise_mode": "labriform",
+  "burst_mode": null,
+  "habits": "Monotypic genus: 100% pectoral fin use (n=36). Burst mode and speed: not found.",
+  "cruise_bl_s": null,
+  "level": "genus",
+  "sources": [
+   {
+    "value": "Zanclus = pectoral (labriform)",
+    "cite": "Fulton CJ (2007) Swimming speed performance in coral reef fishes: field validations reveal distinct functional groups. Coral Reefs 26:217-228",
+    "url": "https://link.springer.com/article/10.1007/s00338-007-0195-0"
+   },
+   {
+    "value": "Zanclus fin use 1.00 pectoral",
+    "cite": "Fulton CJ (2005) Wave energy and the role of swimming in reef fish ecology. PhD thesis, James Cook University (Table 2.1 fin use by genus)",
+    "url": "https://researchonline.jcu.edu.au/1296/2/02whole.pdf"
+   }
+  ]
+ },
+ "Haemulon flavolineatum": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "Swimming mode: not found. Juveniles form large inactive multispecies resting schools on reefs by day, migrate 100-300 m along fixed routes into seagrass to feed at dusk, and return on the same routes at dawn; can home about 3 km.",
+  "cruise_bl_s": null,
+  "level": "species",
+  "sources": [
+   {
+    "value": "daytime resting schools; dusk/dawn migration routes",
+    "cite": "Ogden JC, Ehrlich PR (1977) The behavior of heterotypic resting schools of juvenile grunts (Pomadasyidae). Mar Biol 42:273-280",
+    "url": "https://digitalcommons.usf.edu/bin_facpub/407"
+   }
+  ]
+ },
+ "Haemulon sciurus": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "Swimming mode: not found. Genus-level habit only: juvenile Haemulon (H. flavolineatum, H. plumieri) rest in schools by day and migrate 100-300 m to seagrass at dusk; H. sciurus not named in the abstract.",
+  "cruise_bl_s": null,
+  "level": "genus",
+  "sources": [
+   {
+    "value": "Haemulon resting schools and twilight migration (congeners)",
+    "cite": "Ogden JC, Ehrlich PR (1977) The behavior of heterotypic resting schools of juvenile grunts (Pomadasyidae). Mar Biol 42:273-280",
+    "url": "https://digitalcommons.usf.edu/bin_facpub/407"
+   }
+  ]
+ },
+ "Pterois volitans": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "Swimming mode: not found. Hunts by slow stalking and sit-and-wait ambush; spreads its long pectoral fins to restrict prey and drives it into crevices; blows directed water jets at prey while slowly approaching; most active at dusk and dawn. Balistiform order-level guess not verified.",
+  "cruise_bl_s": null,
+  "level": "species",
+  "sources": [
+   {
+    "value": "slow approach with water jets at prey",
+    "cite": "Albins MA, Lyons PJ (2012) Invasive red lionfish Pterois volitans blow directed jets of water at prey fish. Mar Ecol Prog Ser 448:1-5",
+    "url": "https://int-res.com/abstracts/meps/v448/p1-5"
+   },
+   {
+    "value": "slow stalking, sit-and-wait, pectoral fin spreading, crepuscular",
+    "cite": "Online Guide to the Animals of Trinidad and Tobago (UWI): Pterois volitans (Red Lionfish)",
+    "url": "https://sta.uwi.edu/fst/lifesciences/sites/default/files/lifesciences/documents/ogatt/Pterois_volitans%20-%20Red%20Lionfish.pdf"
+   }
+  ]
+ },
+ "Scorpaena plumieri": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found. Balistiform order-level guess not verified.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Synodus intermedius": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found. Order-level guess not verified.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Ostorhinchus aureus": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Pempheris schomburgkii": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Myripristis jacobus": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Holocentrus adscensionis": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "Swimming mode: not found. Nocturnal; hides in crevices and under ledges by day; swims over sand and seagrass at night to feed.",
+  "cruise_bl_s": null,
+  "level": "species",
+  "sources": [
+   {
+    "value": "nocturnal; day shelter; night foraging over sand/seagrass",
+    "cite": "Florida Museum of Natural History, Discover Fishes: Squirrelfish Holocentrus adscensionis (prepared by C. Bester)",
+    "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/squirrelfish/"
+   }
+  ]
+ },
+ "Gramma loreto": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found. Wikipedia says it orients parallel to the nearest surface (upside down under ledges), but that statement has no citation, so it is not used. Labriform order-level guess not verified.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Opistognathus aurifrons": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "Not found in readable text. Colin (1973) is the primary behaviour study of this species, but its text could not be read here; values left null. Labriform order-level guess not verified.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": [
+   {
+    "value": "primary behaviour reference (not read)",
+    "cite": "Colin PL (1973) Daily activity patterns and effects of environmental conditions on the behavior of the yellowhead jawfish, Opistognathus aurifrons, with notes on its ecology. Zoologica 57(10):137-169 (bibliographic record only; full text could not be read)",
+    "url": "https://biodiversitylibrary.org/part/203242"
+   }
+  ]
+ },
+ "Malacoctenus triangulatus": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Paralabrax clathratus": {
+  "cruise_mode": "subcarangiform",
+  "burst_mode": null,
+  "habits": "Family-level only: the serranid genera studied on reefs (Cephalopholis, Epinephelus, Plectropomus) swim with the caudal fin (body-caudal group). This species not studied. Burst mode and speed: not found.",
+  "cruise_bl_s": null,
+  "level": "family",
+  "sources": [
+   {
+    "value": "Serranidae genera = caudal (body-caudal) swimmers",
+    "cite": "Fulton CJ (2007) Swimming speed performance in coral reef fishes: field validations reveal distinct functional groups. Coral Reefs 26:217-228",
+    "url": "https://link.springer.com/article/10.1007/s00338-007-0195-0"
+   }
+  ]
+ },
+ "Paralabrax nebulifer": {
+  "cruise_mode": "subcarangiform",
+  "burst_mode": null,
+  "habits": "Family-level only: the serranid genera studied on reefs (Cephalopholis, Epinephelus, Plectropomus) swim with the caudal fin (body-caudal group). This species not studied. Burst mode and speed: not found.",
+  "cruise_bl_s": null,
+  "level": "family",
+  "sources": [
+   {
+    "value": "Serranidae genera = caudal (body-caudal) swimmers",
+    "cite": "Fulton CJ (2007) Swimming speed performance in coral reef fishes: field validations reveal distinct functional groups. Coral Reefs 26:217-228",
+    "url": "https://link.springer.com/article/10.1007/s00338-007-0195-0"
+   }
+  ]
+ },
+ "Stereolepis gigas": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Scorpaenichthys marmoratus": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Ophiodon elongatus": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Hexagrammos decagrammus": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Girella nigricans": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found. Labriform order-level guess not verified.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Medialuna californiensis": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found. Labriform order-level guess not verified.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Hermosilla azurea": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found. Labriform order-level guess not verified.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Atherinops affinis": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Atherinopsis californiensis": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Heterodontus francisci": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "Swimming mode: not found. Slow-moving and nocturnal; uses its broad muscular pelvic fins to move along the bottom; rests in the same site from dawn to dusk; moves to deeper water (>30 m) in winter.",
+  "cruise_bl_s": null,
+  "level": "species",
+  "sources": [
+   {
+    "value": "nocturnal, bottom-crawling on pelvic fins, daytime resting site",
+    "cite": "Florida Museum of Natural History, Discover Fishes: Horn shark (citing Compagno 2001; Ebert 2003)",
+    "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/horn-shark/"
+   }
+  ]
+ },
+ "Alloclinus holderi": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Gibbonsia elegans": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Latridopsis ciliaris": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found. Labriform order-level guess not verified.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Odax pullus": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found. Subcarangiform order-level guess not verified.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Orthopristis chrysoptera": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found. Subcarangiform order-level guess not verified.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Fundulus heteroclitus": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Fundulus majalis": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Menidia menidia": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. A Ucrit study exists ('Critical swimming capacity of the Atlantic silverside, Menidia menidia') but its values were not retrieved.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Opsanus tau": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Centropristis striata": {
+  "cruise_mode": "subcarangiform",
+  "burst_mode": null,
+  "habits": "Family-level only: the serranid genera studied on reefs (Cephalopholis, Epinephelus, Plectropomus) swim with the caudal fin (body-caudal group). This species not studied. Burst mode and speed: not found.",
+  "cruise_bl_s": null,
+  "level": "family",
+  "sources": [
+   {
+    "value": "Serranidae genera = caudal (body-caudal) swimmers",
+    "cite": "Fulton CJ (2007) Swimming speed performance in coral reef fishes: field validations reveal distinct functional groups. Coral Reefs 26:217-228",
+    "url": "https://link.springer.com/article/10.1007/s00338-007-0195-0"
+   }
+  ]
+ },
+ "Elops saurus": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Megalops atlanticus": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "Swimming mode: not found. Rolls at the surface to gulp air (juveniles are obligate air-breathers); jumps; enters rivers; long migrations to offshore spawning areas. Speed: not found.",
+  "cruise_bl_s": null,
+  "level": "species",
+  "sources": [
+   {
+    "value": "air-breathing rolls, jumping, migrations",
+    "cite": "Florida Museum of Natural History, Discover Fishes: Tarpon Megalops atlanticus",
+    "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tarpon"
+   }
+  ]
+ },
+ "Albula vulpes": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "Swimming mode: not found. Ucrit 96 cm/s at its optimal temperature of 28.0 C (maximum, not cruise); BL/s not given.",
+  "cruise_bl_s": null,
+  "level": "species",
+  "sources": [
+   {
+    "value": "Ucrit 96 cm/s at 28 C",
+    "cite": "Nowell LB et al. (2015) Swimming energetics and thermal ecology of adult bonefish (Albula vulpes). Environ Biol Fishes 98:2133-2146",
+    "url": "https://experts.illinois.edu/en/publications/swimming-energetics-and-thermal-ecology-of-adult-bonefish-albula--2/"
+   }
+  ]
+ },
+ "Rachycentron canadum": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "Swimming mode: not found. Juveniles strongly prefer to school; caudal fin amplitude and stroke frequency did not differ by school position. Carangiform order-level guess not verified.",
+  "cruise_bl_s": null,
+  "level": "species",
+  "sources": [
+   {
+    "value": "juvenile schooling",
+    "cite": "Shore SK. Kinematic effects on schooling in juvenile Rachycentron canadum. College of Charleston thesis (year not stated on page)",
+    "url": "https://repository.library.cofc.edu/handle/123456789/5109"
+   }
+  ]
+ },
+ "Exocoetus volitans": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "Underwater swimming mode: not found. Gliding: 'monoplane' flying fish (one pair of long, narrow pectoral wings); leaves the water at up to 45 deg; at 15 m/s glide speed it sinks 1.4 m/s. Underwater BL/s: not found.",
+  "cruise_bl_s": null,
+  "level": "genus",
+  "sources": [
+   {
+    "value": "monoplane wing type; exit angle; glide sinking speed",
+    "cite": "Fish FE (1990) Wing design and scaling of flying fish with regard to flight performance. J Zool Lond 221:391-403",
+    "url": "https://health-sciences.wcupa.edu/sciences-mathematics/biology/fFish/documents/1990JZWing%20design.pdf"
+   }
+  ]
+ },
+ "Cheilopogon heterurus": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "Underwater swimming mode: not found. Family-level gliding data (Cypselurus, biplane type; Cheilopogon not named in source): taxis at the surface with the long lower caudal lobe still sculling in the water (average taxi 9 m) to reach about 10-20 m/s, then glides 15-92 m; up to 12 successive glides; up to 6-7 m above the water.",
+  "cruise_bl_s": null,
+  "level": "family",
+  "sources": [
+   {
+    "value": "taxiing glide, glide distances (Cypselurus)",
+    "cite": "Fish FE (1990) Wing design and scaling of flying fish with regard to flight performance. J Zool Lond 221:391-403",
+    "url": "https://health-sciences.wcupa.edu/sciences-mathematics/biology/fFish/documents/1990JZWing%20design.pdf"
+   }
+  ]
+ },
+ "Belone belone": {
+  "cruise_mode": "anguilliform",
+  "burst_mode": null,
+  "habits": "Family-level: Atlantic needlefish Strongylura marina (Belonidae) swims anguilliform; at low speed the pectoral fins oscillate and dorsal/anal fins move actively, at high speed pectorals are held flush. Tested 0.25-2.0 L/s (lab range, not a cruise value).",
+  "cruise_bl_s": null,
+  "level": "family",
+  "sources": [
+   {
+    "value": "Belonidae anguilliform with fins (Strongylura marina)",
+    "cite": "Liao JC (2002) Swimming in needlefish (Belonidae): anguilliform locomotion with fins. J Exp Biol 205:2875-2884; and SICB abstract 'Locomotion in needlefish: anguilliform swimming with fins'",
+    "url": "https://sicb.org/?p=37432"
+   }
+  ]
+ },
+ "Tylosurus crocodilus": {
+  "cruise_mode": "anguilliform",
+  "burst_mode": null,
+  "habits": "Family-level: Atlantic needlefish Strongylura marina (Belonidae) swims anguilliform; at low speed the pectoral fins oscillate and dorsal/anal fins move actively, at high speed pectorals are held flush. Tested 0.25-2.0 L/s (lab range, not a cruise value).",
+  "cruise_bl_s": null,
+  "level": "family",
+  "sources": [
+   {
+    "value": "Belonidae anguilliform with fins (Strongylura marina)",
+    "cite": "Liao JC (2002) Swimming in needlefish (Belonidae): anguilliform locomotion with fins. J Exp Biol 205:2875-2884; and SICB abstract 'Locomotion in needlefish: anguilliform swimming with fins'",
+    "url": "https://sicb.org/?p=37432"
+   }
+  ]
+ },
+ "Lampris guttatus": {
+  "cruise_mode": "labriform",
+  "burst_mode": null,
+  "habits": "Swims by continuously flapping its large red pectoral fins like wings; the flapping heats the body (whole-body endothermy). Mesopelagic. FishBase also lists 'oscillation of median or pectoral fins'. Amiiform order-level guess contradicted. Burst mode and speed: not found.",
+  "cruise_bl_s": null,
+  "level": "species",
+  "sources": [
+   {
+    "value": "pectoral flapping propulsion",
+    "cite": "Wegner NC, Snodgrass OE, Dewar H, Hyde JR (2015) Whole-body endothermy in a mesopelagic fish, the opah, Lampris guttatus. Science 348:786-789 (as reported by NOAA/ScienceDaily)",
+    "url": "https://www.sciencedaily.com/releases/2015/05/150514142944.htm"
+   },
+   {
+    "value": "median/pectoral fin oscillation",
+    "cite": "FishBase swimming table (fb2407 snapshot, local copy): Lampris guttatus AdultType 'oscillation of median or pectoral fins', AdultMode blank",
+    "url": "https://fishbase.se/references/FBRefSummary.php?id=9574"
+   }
+  ]
+ },
+ "Alopias vulpinus": {
+  "cruise_mode": "thunniform (proposed)",
+  "burst_mode": "tail strike: rapid forward undulation of the anterior body sending a wave to the tail tip (59% of strikes), or lateral whipping strike of the caudal fin, to stun prey",
+  "habits": "Medial red muscle; authors propose a lamnid-like (thunniform) propulsion mechanism ('may exhibit'), so treat thunniform as tentative. Uses the elongate upper caudal lobe to stun prey. Cruise speed: not found.",
+  "cruise_bl_s": null,
+  "level": "species",
+  "sources": [
+   {
+    "value": "medial red muscle; lamnid-like (thunniform) mechanism proposed",
+    "cite": "Bernal D, McGillivray D, Aalbers S, Donley J, Syme D, Sepulveda C. Divergent locomotor muscle design among thresher sharks. SICB meeting abstract P1.97 (c. 2008)",
+    "url": "https://sicb.org/?p=28623"
+   },
+   {
+    "value": "caudal-fin tail strikes",
+    "cite": "Aalbers SA, Bernal D, Sepulveda CA (2010) The functional role of the caudal fin in the feeding ecology of the common thresher shark Alopias vulpinus. J Fish Biol 76:1863-1868",
+    "url": "https://pier.org/userdocs/images/files/Aalbers%20et%20al%202010%20thresher%20feeding.pdf"
+   }
+  ]
+ },
+ "Rhincodon typus": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "Mode not named in sources (Wilga & Lauder place Rhincodon in body type 1 with lamnids but give no mode). Active swimming speed 0.58-0.81 m/s (sharks 4 m and 7 m TL), stroke frequency 0.35-0.65 Hz; glides on descents (46-60% of descent time); descends 8-49% faster than it ascends. BL/s not published (not calculated here). Carangiform order-level guess not verified.",
+  "cruise_bl_s": null,
+  "level": "species",
+  "sources": [
+   {
+    "value": "speed, stroke rate, descent gliding",
+    "cite": "Meekan MG, Fuiman LA, Davis R, Berger Y, Thums M (2015) Swimming strategy and body plan of the world's largest fish: implications for foraging efficiency and thermoregulation. Front Mar Sci 2:64",
+    "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2015.00064/full"
+   },
+   {
+    "value": "body type 1 grouping; no mode",
+    "cite": "Wilga CAD, Lauder GV (2004) Biomechanics of locomotion in sharks, rays, and chimeras. Ch. 5 in Biology of Sharks and Their Relatives, CRC Press, pp 139-164",
+    "url": "https://bpb-us-e1.wpmucdn.com/sites.harvard.edu/dist/6/58/files/2022/03/Wilga.Lauder.2004.pdf"
+   }
+  ]
+ },
+ "Cyclothone braueri": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "Swimming mode: not found. Genus-level: scattering layers of Cyclothone spp. do not migrate vertically (Kaartvedt et al. 2023, citing earlier work).",
+  "cruise_bl_s": null,
+  "level": "genus",
+  "sources": [
+   {
+    "value": "Cyclothone spp. do not migrate vertically",
+    "cite": "Kaartvedt S, Christiansen S, Titelman J (2023) Mid-summer fish behavior in a high-latitude twilight zone. Limnol Oceanogr 68:1654-1669",
+    "url": "https://zenodo.org/records/8322116/files/Limnology%20Oceanography%20-%202023%20-%20Kaartvedt.pdf"
+   }
+  ]
+ },
+ "Argyropelecus aculeatus": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Chauliodus sloani": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "Swimming mode: not found. Vertical distribution limited by temperature: stays deep year-round in tropical waters; ascends to surface waters in temperate regions. Feeds mainly on migrating myctophids. Day/night depths and speed: not found.",
+  "cruise_bl_s": null,
+  "level": "species",
+  "sources": [
+   {
+    "value": "temperature-limited vertical migration",
+    "cite": "Nole EL et al. (2020) Trophic ecology, habitat, and migratory behaviour of the viperfish Chauliodus sloani reveal a key mesopelagic player. Sci Rep 10:20996",
+    "url": "https://archimer.ifremer.fr/doc/00662/77417"
+   }
+  ]
+ },
+ "Stomias boa": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Melanocetus johnsonii": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Anoplogaster cornuta": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Hoplostethus atlanticus": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "Swimming mode: not found. Forms dense near-bottom aggregations (>4000 fish/ha) in a canyon with strong water movement; most fish were inactive and could be approached closely; proposed to rest between foraging trips. Speed: not found.",
+  "cruise_bl_s": null,
+  "level": "species",
+  "sources": [
+   {
+    "value": "near-bottom aggregations, mostly inactive",
+    "cite": "Lorance P, Uiblein F, Latrouite D (2002) Habitat, behaviour and colour patterns of orange roughy Hoplostethus atlanticus in the Bay of Biscay. J Mar Biol Assoc UK, doi:10.1017/s0025315402005519",
+    "url": "https://openpolar.no/Record/crcambridgeupr:10.1017%2Fs0025315402005519"
+   }
+  ]
+ },
+ "Beryx splendens": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Anoplopoma fimbria": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Lophius piscatorius": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "Swimming mode: not found. Sit-and-wait ambush predator on the bottom: digs a hiding recess with pectoral and pelvic fins, rests with slow breathing, casts its lure (illicium) at prey, walks on its fins; prey detection range about 5 m.",
+  "cruise_bl_s": null,
+  "level": "species",
+  "sources": [
+   {
+    "value": "ROV observations: sit-and-wait, recess digging, lure casting, walking",
+    "cite": "Laurenson CH, Hudson IR, Jones DOB, Priede IG (2004) Deep water observations of Lophius piscatorius in the north-eastern Atlantic Ocean by means of a remotely operated vehicle. J Fish Biol 65:947-960",
+    "url": "https://pure.uhi.ac.uk/en/publications/deep-water-observations-of-lophius-piscatorius-in-the-north-easte/"
+   }
+  ]
+ },
+ "Chimaera monstrosa": {
+  "cruise_mode": "pectoral-fin undulation and flapping (no Breder/Lindsey name given in sources)",
+  "burst_mode": "whole-body undulation at high speed (shown for Hydrolagus colliei, same family)",
+  "habits": "Family-level: chimaeras undulate the pectoral fins, not the body, in steady swimming; data from Hydrolagus colliei. Speed: not found.",
+  "cruise_bl_s": null,
+  "level": "family",
+  "sources": [
+   {
+    "value": "Holocephali pectoral flapping/undulation",
+    "cite": "Wilga CAD, Lauder GV (2004) Biomechanics of locomotion in sharks, rays, and chimeras. Ch. 5 in Biology of Sharks and Their Relatives, CRC Press, pp 139-164",
+    "url": "https://bpb-us-e1.wpmucdn.com/sites.harvard.edu/dist/6/58/files/2022/03/Wilga.Lauder.2004.pdf"
+   },
+   {
+    "value": "Chimaeridae gait transitions (H. colliei)",
+    "cite": "Mehlhorn AE, Donatelli CM, Hall KC (2021) The curious case of chimaera kinematics: gait transitions in the spotted ratfish (Hydrolagus colliei). SICB 2021 abstract P40-1",
+    "url": "https://sicb.org/abstracts/the-curious-case-of-chimaera-kinematics-gait-transitions-in-the-spotted-ratfish-hydrolagus-colliei/"
+   }
+  ]
+ },
+ "Hydrolagus colliei": {
+  "cruise_mode": "pectoral-fin undulation, then flapping (no Breder/Lindsey name given in sources)",
+  "burst_mode": "whole-body undulation at high speed",
+  "habits": "Gait sequence: pectoral undulation at slow speed; oscillatory pectoral flapping with pelvic fin movement after a transition at 0.3-0.5 BL/s; whole-body undulation from about 0.6 BL/s (tested 0.1-0.8 BL/s). Typical cruise speed: not found.",
+  "cruise_bl_s": null,
+  "level": "species",
+  "sources": [
+   {
+    "value": "gait transitions in H. colliei",
+    "cite": "Mehlhorn AE, Donatelli CM, Hall KC (2021) The curious case of chimaera kinematics: gait transitions in the spotted ratfish (Hydrolagus colliei). SICB 2021 abstract P40-1",
+    "url": "https://sicb.org/abstracts/the-curious-case-of-chimaera-kinematics-gait-transitions-in-the-spotted-ratfish-hydrolagus-colliei/"
+   },
+   {
+    "value": "chimaeras undulate/flap pectoral fins in steady swimming",
+    "cite": "Wilga CAD, Lauder GV (2004) Biomechanics of locomotion in sharks, rays, and chimeras. Ch. 5 in Biology of Sharks and Their Relatives, CRC Press, pp 139-164",
+    "url": "https://bpb-us-e1.wpmucdn.com/sites.harvard.edu/dist/6/58/files/2022/03/Wilga.Lauder.2004.pdf"
+   }
+  ]
+ },
+ "Hexanchus griseus": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "Mode not named in sources (hexanchiforms grouped with slow benthic/demersal sharks, Wilga & Lauder). Diel vertical migration: 200-300 m at night, deeper than 500 m by day. Positively buoyant: glides uphill for minutes; works harder on descent. Activity stays fairly high at both depths. Speed in BL/s: not found.",
+  "cruise_bl_s": null,
+  "level": "species",
+  "sources": [
+   {
+    "value": "DVM depths, positive buoyancy, uphill gliding",
+    "cite": "Nakamura I, Meyer CG, Sato K (2015) Unexpected positive buoyancy in deep sea sharks, Hexanchus griseus, and Echinorhinus cookei. PLoS ONE 10:e0127667",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26061525"
+   },
+   {
+    "value": "diel vertical migration and activity",
+    "cite": "Coffey DM, Royer MA, Meyer CG, Holland KN (2020) Diel patterns in swimming behavior of a vertically migrating deepwater shark, the bluntnose sixgill (Hexanchus griseus). PLoS ONE 15:e0228253",
+    "url": "https://ideas.repec.org/a/plo/pone00/0228253.html"
+   },
+   {
+    "value": "slow benthic/demersal body type 3",
+    "cite": "Wilga CAD, Lauder GV (2004) Biomechanics of locomotion in sharks, rays, and chimeras. Ch. 5 in Biology of Sharks and Their Relatives, CRC Press, pp 139-164",
+    "url": "https://bpb-us-e1.wpmucdn.com/sites.harvard.edu/dist/6/58/files/2022/03/Wilga.Lauder.2004.pdf"
+   }
+  ]
+ },
+ "Somniosus microcephalus": {
+  "cruise_mode": "carangiform",
+  "burst_mode": null,
+  "habits": "Order-level statement: Wilga & Lauder describe squaliforms (which include Somniosus) as carangiform. Very slow: cruising 0.34 m/s, max 0.74 m/s, tail-beat 0.15 Hz (sharks 204-343 kg; lengths not stated, so BL/s not published). Anguilliform order-level guess contradicted.",
+  "cruise_bl_s": null,
+  "level": "family",
+  "sources": [
+   {
+    "value": "squaliforms carangiform; Somniosus in body type 4",
+    "cite": "Wilga CAD, Lauder GV (2004) Biomechanics of locomotion in sharks, rays, and chimeras. Ch. 5 in Biology of Sharks and Their Relatives, CRC Press, pp 139-164",
+    "url": "https://bpb-us-e1.wpmucdn.com/sites.harvard.edu/dist/6/58/files/2022/03/Wilga.Lauder.2004.pdf"
+   },
+   {
+    "value": "cruise 0.34 m/s, TBF 0.15 Hz",
+    "cite": "Watanabe YY, Lydersen C, Fisk AT, Kovacs KM (2012) The slowest fish: swim speed and tail-beat frequency of Greenland sharks. J Exp Mar Biol Ecol 426-427:5-11",
+    "url": "https://scholar.uwindsor.ca/glierpub/385"
+   }
+  ]
+ },
+ "Etmopterus spinax": {
+  "cruise_mode": "carangiform",
+  "burst_mode": null,
+  "habits": "Order-level statement: squaliforms (including Etmopterus) described as carangiform. Burst mode, habits and speed: not found. Anguilliform order-level guess contradicted.",
+  "cruise_bl_s": null,
+  "level": "family",
+  "sources": [
+   {
+    "value": "squaliforms carangiform; Etmopterus in body type 4",
+    "cite": "Wilga CAD, Lauder GV (2004) Biomechanics of locomotion in sharks, rays, and chimeras. Ch. 5 in Biology of Sharks and Their Relatives, CRC Press, pp 139-164",
+    "url": "https://bpb-us-e1.wpmucdn.com/sites.harvard.edu/dist/6/58/files/2022/03/Wilga.Lauder.2004.pdf"
+   }
+  ]
+ },
+ "Myxine glutinosa": {
+  "cruise_mode": "anguilliform",
+  "burst_mode": null,
+  "habits": "Anguilliform with unusually large side-to-side head movements. Swam at about 0.5-1.25 BL/s in a flow tank (test range, not a field cruise value).",
+  "cruise_bl_s": null,
+  "level": "species",
+  "sources": [
+   {
+    "value": "anguilliform with large head motions; 0.5-1.25 BL/s tested",
+    "cite": "Lim JL, Winegard TM. Very bendable bodies: a kinematic analysis of hagfish swimming. SICB meeting abstract P1.114 (c. 2011)",
+    "url": "https://sicb.org/?p=24913"
+   }
+  ]
+ },
+ "Mallotus villosus": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. A paper exists ('Swimming energetics of the Barents Sea capelin (Mallotus villosus) during the spawning migration period', J Exp Mar Biol Ecol 2006, doi:10.1016/j.jembe.2005.10.012) but no values could be read.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Ammodytes hexapterus": {
+  "cruise_mode": "anguilliform",
+  "burst_mode": null,
+  "habits": "Genus-level (Ammodytes): anguilliform in pelagic swimming; actively swims head-first into sand as refuge (burrowing takes about 1 s, 0.55-1.75 s); once buried moves like a snake (non-slipping wave). Speed: not found.",
+  "cruise_bl_s": null,
+  "level": "genus",
+  "sources": [
+   {
+    "value": "anguilliform swimming; burrowing kinematics",
+    "cite": "Gidmark NJ et al. (2011) Locomotory transition from water to sand and its effects on undulatory kinematics in sand lances (Ammodytidae). J Exp Biol 214:657-664",
+    "url": "https://cob.silverchair.com/jeb/article/214/4/657/10720/Locomotory-transition-from-water-to-sand-and-its"
+   }
+  ]
+ },
+ "Anarhichas lupus": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Cyclopterus lumpus": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "Swimming mode: not found. Sluggish benthic species; attaches to surfaces with a ventral suction disc (struggled to stay attached above 70-110 cm/s current). Ucrit 1.3-1.7 BL/s for 300 g fish at 3-15 C (maximum, not cruise).",
+  "cruise_bl_s": null,
+  "level": "species",
+  "sources": [
+   {
+    "value": "sluggish, benthic, suction disc; Ucrit 1.3-1.7 BL/s",
+    "cite": "Hvas M, Folkedal O, Imsland A, Oppedal F (2018) Metabolic rates, swimming capabilities, thermal niche and stress response of the lumpfish, Cyclopterus lumpus. Biol Open 7:bio036079",
+    "url": "https://doaj.org/article/f44f9e1b96a347fd850e7edf4a270b7c"
+   }
+  ]
+ },
+ "Myoxocephalus scorpius": {
+  "cruise_mode": null,
+  "burst_mode": "C-start fast-start (body-caudal transient)",
+  "habits": "Benthic ambush predator with very little steady swimming; escapes by C-start fast-starts. Peak fast-start speed 2.5-5.8 BL/s depending on temperature and acclimation (adults about 157 mm TL). Steady cruise mode and speed: not found.",
+  "cruise_bl_s": null,
+  "level": "species",
+  "sources": [
+   {
+    "value": "ambush predator; C-start escapes; peak velocities",
+    "cite": "Temple GK, Johnston IA (1998) Testing hypotheses concerning the phenotypic plasticity of escape performance in fish of the family Cottidae. J Exp Biol 201:317-331",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/201/3/317/3398578/jexbio_201_3_317.pdf"
+   }
+  ]
+ },
+ "Champsocephalus gunnari": {
+  "cruise_mode": "labriform",
+  "burst_mode": "subcarangiform at higher speeds",
+  "habits": "Suborder-level statement for notothenioids (including icefish, Channichthyidae): labriform with large pectoral fins; some switch to subcarangiform at higher speeds. Antarctic fishes typically swim about 1-2 SL/s (general value cited by the authors, not for this species). Labriform order-level guess is consistent.",
+  "cruise_bl_s": null,
+  "level": "family",
+  "sources": [
+   {
+    "value": "notothenioids labriform; subcarangiform at higher speed",
+    "cite": "O'Brien KM, Skilbeck C, Sidell BD, Egginton S (2003) Muscle fine structure may maintain the function of oxidative fibres in haemoglobinless Antarctic fishes. J Exp Biol 206:411-421",
+    "url": "https://cob.silverchair.com/jeb/article-pdf/206/2/411/1247002/411.pdf"
+   }
+  ]
+ },
+ "Tinca tinca": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found. Subcarangiform order-level guess not verified.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Silurus glanis": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found. Anguilliform order-level guess not verified.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Catostomus commersonii": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "Swimming mode: not found. Constant-acceleration maximum velocity 3.28 +/- 0.90 BL/s (burst test, not cruise). Moves to shallower water near sunrise and sunset to feed (FishBase summary, not used as a source). Subcarangiform order-level guess not verified.",
+  "cruise_bl_s": null,
+  "level": "species",
+  "sources": [
+   {
+    "value": "constant-acceleration max velocity, White Sucker",
+    "cite": "(2014) Comparative swimming performance of five Catostomus species and Roundtail Chub. N Am J Fish Manage, doi:10.1080/02755947.2014.902412",
+    "url": "https://openpolar.no/Record/crwiley:10.1080%2F02755947.2014.902412"
+   }
+  ]
+ },
+ "Acipenser fulvescens": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "Body-caudal undulation; kinematics 'generally similar to those of teleosts', but the paper names no Breder/Lindsey mode. Tail-beat frequency, amplitude and wavelength rise linearly with speed. 2-min Ucrit about 2.45 BL/s (15.7 cm fish, 15 C) - maximum, not cruise.",
+  "cruise_bl_s": null,
+  "level": "species",
+  "sources": [
+   {
+    "value": "cruising kinematics; Ucrit 2.45 BL/s",
+    "cite": "Webb PW (1986) Kinematics of lake sturgeon, Acipenser fulvescens, at cruising speeds. Can J Zool 64:2137-2141",
+    "url": "https://www.umesc.usgs.gov/data_library/fisheries/fish_passage/webb2.html"
+   }
+  ]
+ },
+ "Lepisosteus osseus": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "Body-caudal steady swimming and fast-starts with body flexion similar to tiger musky; mode name not stated. Ucrit 1.9 BL/s; first began to swim (vs. holding station) at 1.21 BL/s. Cruise value: not found.",
+  "cruise_bl_s": null,
+  "level": "species",
+  "sources": [
+   {
+    "value": "steady swimming and fast-starts; Ucrit 1.9 BL/s",
+    "cite": "Webb PW, Hardy DH, Mehl VL (1992) The effect of armored skin on the swimming of longnose gar, Lepisosteus osseus. Can J Zool 70:1173-1179",
+    "url": "https://www.umesc.usgs.gov/data_library/fisheries/fish_passage/webb5.html"
+   }
+  ]
+ },
+ "Dorosoma cepedianum": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found. Carangiform order-level guess not verified.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ },
+ "Gambusia affinis": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "Swimming mode: not found. Ucrit 27.6 cm/s (males) and 22.9 cm/s (females) for about 2.1 cm fish (maximum, not cruise); BL/s not published. Burst swimming used under 15-20 s for escape and prey capture.",
+  "cruise_bl_s": null,
+  "level": "species",
+  "sources": [
+   {
+    "value": "Ucrit by sex",
+    "cite": "Li J, Lin X, Xu Z, Sun J (2017) Differences in swimming ability and its response to starvation among male and female Gambusia affinis. Biol Open 6:625-632",
+    "url": "https://rcastoragev2.blob.core.windows.net/b43dee292543d55bb993dc2f53e40cb6/PMC5450316.pdf"
+   }
+  ]
+ },
+ "Cottus bairdii": {
+  "cruise_mode": null,
+  "burst_mode": null,
+  "habits": "No published source found in this search. Cruise mode, burst mode, habits and speed: not found.",
+  "cruise_bl_s": null,
+  "level": null,
+  "sources": []
+ }
+}

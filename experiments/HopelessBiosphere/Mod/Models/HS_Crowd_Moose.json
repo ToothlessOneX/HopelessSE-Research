@@ -1,0 +1,113 @@
+{
+ "species": "Moose",
+ "sources": [
+  "ADW Alces alces",
+  "FEIS Alces americanus",
+  "Wikimedia Commons: Cameron Pass Moose 2 (6171191228).jpg (KimonBerlin, CC BY-SA 2.0)",
+  "Heglund & Taylor 1988",
+  "Alexander & Jayes 1983"
+ ],
+ "ik_miss_mm": {
+  "walk": 0.0,
+  "run": 53.1,
+  "idle": 0.0
+ },
+ "lods": [
+  {
+   "clip": "Moose",
+   "code": 19,
+   "seconds": 1.3293317245539067,
+   "lod_chain": "Models\\HS_Crowd_Moose_LOD1:48,Models\\HS_Crowd_Moose_LOD2:75",
+   "models": [
+    {
+     "model": "HS_Crowd_Moose_LOD1",
+     "verts": 1010,
+     "tris": 1199,
+     "readback_worst": 0.000636
+    },
+    {
+     "model": "HS_Crowd_Moose_LOD2",
+     "verts": 358,
+     "tris": 349,
+     "readback_worst": 0.000572
+    },
+    {
+     "model": "HS_Crowd_Moose",
+     "verts": 2879,
+     "tris": 3999,
+     "readback_worst": 0.000671
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.061,
+    "2": 0.0965
+   }
+  },
+  {
+   "clip": "MooseRun",
+   "code": 20,
+   "seconds": 0.5578584550972521,
+   "lod_chain": "Models\\HS_Crowd_MooseRun_LOD1:50,Models\\HS_Crowd_MooseRun_LOD2:110",
+   "models": [
+    {
+     "model": "HS_Crowd_MooseRun_LOD1",
+     "verts": 1010,
+     "tris": 1199,
+     "readback_worst": 0.000636
+    },
+    {
+     "model": "HS_Crowd_MooseRun_LOD2",
+     "verts": 358,
+     "tris": 349,
+     "readback_worst": 0.000572
+    },
+    {
+     "model": "HS_Crowd_MooseRun",
+     "verts": 2879,
+     "tris": 3999,
+     "readback_worst": 0.000671
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0642,
+    "2": 0.1421
+   }
+  },
+  {
+   "clip": "MooseIdle",
+   "code": 21,
+   "seconds": 6.0,
+   "lod_chain": "Models\\HS_Crowd_MooseIdle_LOD1:50,Models\\HS_Crowd_MooseIdle_LOD2:65",
+   "models": [
+    {
+     "model": "HS_Crowd_MooseIdle_LOD1",
+     "verts": 1010,
+     "tris": 1199,
+     "readback_worst": 0.000636
+    },
+    {
+     "model": "HS_Crowd_MooseIdle_LOD2",
+     "verts": 358,
+     "tris": 349,
+     "readback_worst": 0.000572
+    },
+    {
+     "model": "HS_Crowd_MooseIdle",
+     "verts": 2879,
+     "tris": 3999,
+     "readback_worst": 0.000671
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0636,
+    "2": 0.0836
+   }
+  }
+ ],
+ "vat": {
+  "vat_width": 7406,
+  "vat_rows": 1500,
+  "vat_mb": 88.9,
+  "blocks": 80
+ }
+}

@@ -1,0 +1,10 @@
+using System.Reflection;
+[assembly: AssemblyTitle("Hopeless Cosmos")]
+[assembly: AssemblyProduct("Hopeless Cosmos")]
+[assembly: AssemblyDescription("A solar system of physical bodies for Space Engineers: one Sun, a real day, tilt and year on every planet.")]
+[assembly: AssemblyCompany("Hopeless Engineering")]
+[assembly: AssemblyCopyright("Copyright (c) 2026 David Mulkey, Hopeless Engineering. All rights reserved.")]
+[assembly: AssemblyVersion("0.4.5.0")]
+[assembly: AssemblyFileVersion("0.4.5.0")]
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("SunCheck")]
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("ShaderOut")]

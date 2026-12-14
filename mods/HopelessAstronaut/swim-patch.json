@@ -1,0 +1,36 @@
+{
+  "_why": "The Swim state the vanilla controller refuses to give us. A FIXED-clip Track node, not a dynamic track, so the mod can reach it with the one-argument TriggerCharacterAnimationEvent and needs no parameter and no VRage.Generics access. Both transitions are NAMED, so neither fires on its own: the mod drives entry and exit. Neither carries a `flying` condition, which is the whole reason we own this controller.",
+  "_clip": "Models\\Characters\\Animations\\freefall_loop.mwm :: AnimStack::Take 001 is the only LOOPING free-body clip that ships (arms and legs out, horizontal). It is a placeholder chosen because it loops and reads as floating, not because it is a swim stroke. A real stroke is a .mwm from Blender; this proves the state.",
+  "states": [
+    {
+      "stateMachine": "SMBody",
+      "name": "Swim",
+      "model": "Models\\Characters\\Animations\\freefall_loop.mwm",
+      "clip": "AnimStack::Take 001",
+      "loop": true,
+      "speed": 1
+    }
+  ],
+  "transitions": [
+    {
+      "stateMachine": "SMBody",
+      "name": "swim_start",
+      "from": "Any",
+      "to": "Swim",
+      "timeInSec": 0.35,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "swim_stop",
+      "from": "Swim",
+      "to": "Idle",
+      "timeInSec": 0.35,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+[h1]Hopeless Missile Controller[/h1]
+One 1x1x1 block (large and small grid) that turns a grid you build into a guided missile. It replaces the vanilla AI Flight / AI Offensive blocks on missiles. Server-side, synced in multiplayer, works on dedicated servers. No other mod needed.
+
+[h2]Target modes[/h2]
+[list]
+[*][b]HOST[/b] - at launch, the missile takes the launch ship's target: your lock, a custom turret controller, an AI offensive block, or the turrets' target.
+[*][b]GPS[/b] - give a GPS point and a search radius. The missile searches there by priority (closest, largest, fastest) with a fallback (strike the point, search, self-destruct, disarm).
+[*][b]TV guidance[/b] - put a camera on the nose. View it from any cockpit (toolbar action or /hm cam): hold right mouse to steer, left click to lock, middle click for autonomous.
+[*][b]Aim at[/b] - centre, weapons, propulsion or power, like the vanilla turret subsystem targeting.
+[*][b]New target[/b] - a flying missile takes the launch ship's current target.
+[/list]
+
+[h2]Flight and safety[/h2]
+[list]
+[*]Clearance, tracking and arming delays. Warheads arm only after the arming time AND the safe distance from the launch ship.
+[*]Proximity fuse; impact fuse while steered by hand; max flight time (armed: self-destruct, unarmed: inert).
+[*]Friendly-fire guard (default ON) and "who may fire" (block access, owner only, faction only).
+[*]Self-test of every thruster, gyro, warhead, camera, tank and battery. Nothing moves, nothing arms.
+[*][b]Training mode[/b]: warheads never arm; a close pass scores a training hit in the stats.
+[*]Damage report in flight: lost thrusters and gyros show on the screen.
+[/list]
+
+[h2]Cluster and nesting[/h2]
+[list]
+[*]Blocks named [b][Cluster][/b] release submunitions near the target (spin-up, sequential or all at once).
+[*]A missile can carry missiles with their own controller. They wait (RIDING) until the parent releases them, then fly to their own GPS area or take the parent's target. Put the [Cluster] tag on the parent's side of the link.
+[/list]
+
+[h2]Screens[/h2]
+[list]
+[*][b]Missile Controller[/b] app on the block's own touch screen: aim and left-click. Checklist with range estimate, settings, presets, LAUNCH with confirm, TEST.
+[*][b]Missile Launcher[/b] app for any LCD: every missile on the ship, bays ("Missile 3 [Bay A]"), sort, FIRE (tap twice), TV, NEW TGT, last flight, rearm progress and parts.
+[*][b]Missile Stats[/b] app: shots, hits, best closest approach, fuel per player and per faction.
+[*]HUD markers for your own missiles in flight (/hm markers to turn off).
+[*][b]Missile Track[/b] app: top-down track of the last flight from this ship.
+[*][b]Missile Help[/b] app: 9-page quick guide (touch < > on LCD panels).
+[*][b]Missile Logs[/b] app: last 10 flights from this ship; tap one for its track.
+[*][b]Pad status lights[/b]: a light named [Status] shows ready / fault / riding / rebuilding.
+[*]Screen themes: blue, amber, green, night (red).
+[/list]
+
+[h2]Logistics[/h2]
+[list]
+[*][b]Auto-rearm[/b]: a projector and welders named [b][Rearm][/b] rebuild the missile; a new controller takes the old one's settings; the launcher shows missing parts.
+[*][b]Flight recorder[/b]: every flight writes a CSV to the world's Storage folder; open it in FlightReplay.html (3D replay).
+[*][b]Cues[/b]: sound blocks / lights named [Launch FX], [Ready FX], [Confirm FX], plus the mod's own launch, ready and confirm sounds.
+[*][b]Copy to bay[/b]: one missile's settings to its whole bay (two taps).
+[*][b]Maintenance self-test[/b] every 10 minutes; [b]low-stock alert[/b] for rearm parts.
+[/list]
+
+[h2]Quick start[/h2]
+[olist]
+[*]Build a missile: thrusters toward the nose, gyro, warhead(s), power or hydrogen.
+[*]Place the Missile Controller with its screen (FWD arrows) toward the nose and the UP tag away from gravity.
+[*]Attach it to your ship with a merge block, connector or rotor. Name the link [Launch] (optional).
+[*]Lock a target, then press LAUNCH on the screen (confirm), or use the toolbar action "Launch missile".
+[/olist]
+
+[h2]Server admins[/h2]
+World Storage "config.txt": MaxInFlightPerOwner, TvGuidance, NewTarget, Nesting, Cluster, Rearm, Touch, ForceFriendlyGuard, HudMarkers, Sounds, StatusLights, RearmAlertBelow, AutoTestMinutes. All ON by default. /hm reload as admin.
+
+[h2]Programmable Block[/h2]
+Properties HM.HandoffEntity, HM.HandoffPos, HM.Status, HM.RangeEst, HM.Phase, HM.Notice, HM.Ready, HM.Riding, HM.LastEvent, HM.RearmProgress. Actions HM.Launch, HM.Reset, HM.SelfTest, HM.Retarget.
+
+Chat: /hm cam, /hm touch, /hm perf, /hm markers, /hm reload.
+
+By David Mulkey (Hopeless), Hopeless Engineering. (c) 2026, all rights reserved.

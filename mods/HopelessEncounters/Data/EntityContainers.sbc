@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <!--
+    WHY THIS FILE EXISTS.
+
+    Every character this mod spawned had no health, and nothing in the mod
+    could tell. The game said so on every spawn and the line went unread:
+
+        Stat component has not been created for character:
+        MyObjectBuilder_Character/HopelessStaff,
+        container defined: False, stat component defined: False
+
+    MyCharacter.get_Integrity opens by setting a local to 100 and only
+    overwrites it when StatComp and StatComp.Health are both present. With no
+    stat component it returns 100 FOREVER - not an error, not a zero, just a
+    number that never moves.
+
+    Everything downstream read that number. HullFraction was always 1.0, so
+    LastHealth was always 1.0, so the 'hurt' world key was never true, so the
+    medic's treat goal - weight 4.0, the entire reason a medic is a separate
+    family - could never fire. And the damage test in ThinkPerson, which
+    compares this tick's fraction against the last one, could never trip
+    either: staff did not notice being shot.
+
+    A character gets its stat component from a CONTAINER definition keyed on
+    its own subtype, not from the character definition. Vanilla ships one for
+    Default_Astronaut and one for NPC_Astronaut; ours had neither, because
+    nothing in the mod's data ever declared one.
+
+    NPC_Character is vanilla's own NPC stat component and carries exactly one
+    stat: Health. That is the right set. Station staff should be shootable and
+    treatable; they should not starve, and they should not take radiation
+    damage standing on a hull, which is what the Default_Astronaut set would
+    give them.
+  -->
+  <EntityContainers>
+
+    <Container>
+      <Id>
+        <TypeId>MyObjectBuilder_Character</TypeId>
+        <SubtypeId>HopelessStaff</SubtypeId>
+      </Id>
+      <DefaultComponents>
+        <Component BuilderType="MyObjectBuilder_CharacterStatComponent" SubtypeId="NPC_Character" ForceCreate="true"/>
+      </DefaultComponents>
+    </Container>
+
+    <Container>
+      <Id>
+        <TypeId>MyObjectBuilder_Character</TypeId>
+        <SubtypeId>HopelessStaffF</SubtypeId>
+      </Id>
+      <DefaultComponents>
+        <Component BuilderType="MyObjectBuilder_CharacterStatComponent" SubtypeId="NPC_Character" ForceCreate="true"/>
+      </DefaultComponents>
+    </Container>
+
+  </EntityContainers>
+</Definitions>

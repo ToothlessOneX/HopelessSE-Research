@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <CubeBlocks>
+        <Definition xsi:type="MyObjectBuilder_UpgradeModuleDefinition">
+            <Id>
+                <TypeId>UpgradeModule</TypeId>
+                <SubtypeId>HopelessMissileController_Large</SubtypeId>
+            </Id>
+            <DisplayName>Missile Controller</DisplayName>
+            <Icon>Textures\GUI\Icons\HopelessMissileController.dds</Icon>
+            <Description>Hopeless Engineering missile guidance computer. Replaces AI Flight and AI Offensive blocks on a missile: launch detection, clearance, arming and tracking delays, target capture at launch, proportional navigation and proximity fuse. Configure it in the terminal. by David Mulkey (Hopeless Engineering)</Description>
+            <CubeSize>Large</CubeSize>
+            <BlockTopology>TriangleMesh</BlockTopology>
+            <Size x="1" y="1" z="1" />
+            <ModelOffset x="0" y="0" z="0" />
+            <Model>Models\HopelessMissileController_Large.mwm</Model>
+            <Components>
+                <Component Subtype="SteelPlate" Count="20" />
+                <Component Subtype="Construction" Count="15" />
+                <Component Subtype="Computer" Count="25" />
+                <Component Subtype="Display" Count="1" />
+            </Components>
+            <CriticalComponent Subtype="Computer" Index="0" />
+            <MountPoints>
+                <MountPoint Side="Front" StartX="0" StartY="0" EndX="1" EndY="1" />
+                <MountPoint Side="Back" StartX="0" StartY="0" EndX="1" EndY="1" Default="true" />
+                <MountPoint Side="Left" StartX="0" StartY="0" EndX="1" EndY="1" />
+                <MountPoint Side="Right" StartX="0" StartY="0" EndX="1" EndY="1" />
+                <MountPoint Side="Top" StartX="0" StartY="0" EndX="1" EndY="1" />
+                <MountPoint Side="Bottom" StartX="0" StartY="0" EndX="1" EndY="1" />
+            </MountPoints>
+            <BlockPairName>HopelessMissileController</BlockPairName>
+            <EdgeType>Light</EdgeType>
+            <BuildTimeSeconds>15</BuildTimeSeconds>
+            <Upgrades />
+            <ScreenAreas>
+                <ScreenArea Name="CockpitScreen_01" DisplayName="Missile Screen" TextureResolution="512" ScreenWidth="11" ScreenHeight="9" Script="HopelessMissileStatus" />
+            </ScreenAreas>
+            <DamageEffectName>Damage_Electrical_Damaged</DamageEffectName>
+            <DamagedSound>ParticleElectrical</DamagedSound>
+            <EmissiveColorPreset>Default</EmissiveColorPreset>
+            <DestroyEffect>BlockDestroyedExplosion_Large</DestroyEffect>
+            <DestroySound>WepSmallWarheadExpl</DestroySound>
+            <PCU>50</PCU>
+            <IsAirTight>false</IsAirTight>
+        </Definition>
+        <Definition xsi:type="MyObjectBuilder_UpgradeModuleDefinition">
+            <Id>
+                <TypeId>UpgradeModule</TypeId>
+                <SubtypeId>HopelessMissileController_Small</SubtypeId>
+            </Id>
+            <DisplayName>Missile Controller</DisplayName>
+            <Icon>Textures\GUI\Icons\HopelessMissileController.dds</Icon>
+            <Description>Hopeless Engineering missile guidance computer. Replaces AI Flight and AI Offensive blocks on a missile: launch detection, clearance, arming and tracking delays, target capture at launch, proportional navigation and proximity fuse. Configure it in the terminal. by David Mulkey (Hopeless Engineering)</Description>
+            <CubeSize>Small</CubeSize>
+            <BlockTopology>TriangleMesh</BlockTopology>
+            <Size x="1" y="1" z="1" />
+            <ModelOffset x="0" y="0" z="0" />
+            <Model>Models\HopelessMissileController_Small.mwm</Model>
+            <Components>
+                <Component Subtype="SteelPlate" Count="2" />
+                <Component Subtype="Construction" Count="2" />
+                <Component Subtype="Computer" Count="6" />
+                <Component Subtype="Display" Count="1" />
+            </Components>
+            <CriticalComponent Subtype="Computer" Index="0" />
+            <MountPoints>
+                <MountPoint Side="Front" StartX="0" StartY="0" EndX="1" EndY="1" />
+                <MountPoint Side="Back" StartX="0" StartY="0" EndX="1" EndY="1" Default="true" />
+                <MountPoint Side="Left" StartX="0" StartY="0" EndX="1" EndY="1" />
+                <MountPoint Side="Right" StartX="0" StartY="0" EndX="1" EndY="1" />
+                <MountPoint Side="Top" StartX="0" StartY="0" EndX="1" EndY="1" />
+                <MountPoint Side="Bottom" StartX="0" StartY="0" EndX="1" EndY="1" />
+            </MountPoints>
+            <BlockPairName>HopelessMissileController</BlockPairName>
+            <EdgeType>Light</EdgeType>
+            <BuildTimeSeconds>6</BuildTimeSeconds>
+            <Upgrades />
+            <ScreenAreas>
+                <ScreenArea Name="CockpitScreen_01" DisplayName="Missile Screen" TextureResolution="512" ScreenWidth="11" ScreenHeight="9" Script="HopelessMissileStatus" />
+            </ScreenAreas>
+            <DamageEffectName>Damage_Electrical_Damaged</DamageEffectName>
+            <DamagedSound>ParticleElectrical</DamagedSound>
+            <EmissiveColorPreset>Default</EmissiveColorPreset>
+            <DestroyEffect>BlockDestroyedExplosion_Small</DestroyEffect>
+            <DestroySound>WepSmallWarheadExpl</DestroySound>
+            <PCU>50</PCU>
+            <IsAirTight>false</IsAirTight>
+        </Definition>
+    </CubeBlocks>
+</Definitions>

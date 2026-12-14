@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HopelessGate: registers the key a dial keeps its address under (system and 7th glyph) in the block's
+     mod storage. Without this registration the game does not save the value. Key: GateDial.StoreKey. -->
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <EntityComponents>
+        <EntityComponent xsi:type="MyObjectBuilder_ModStorageComponentDefinition">
+            <Id>
+                <TypeId>ModStorageComponent</TypeId>
+                <SubtypeId>HopelessGate</SubtypeId>
+            </Id>
+            <RegisteredStorageGuids>
+                <guid>6a7e0001-0c1d-4e5b-8f3a-2d9c1b7e4a10</guid>
+            </RegisteredStorageGuids>
+        </EntityComponent>
+    </EntityComponents>
+</Definitions>

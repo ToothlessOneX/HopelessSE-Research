@@ -1,0 +1,112 @@
+{
+ "species": "RooseveltElk",
+ "sources": [
+  "Wikimedia Commons: Cervus canadensis 32zz.jpg (David J. Stang, CC BY-SA 4.0)",
+  "Robb 2001 (cow mass, secondary)",
+  "Heglund & Taylor 1988",
+  "Alexander & Jayes 1983"
+ ],
+ "ik_miss_mm": {
+  "walk": 0.0,
+  "run": 54.1,
+  "idle": 0.0
+ },
+ "lods": [
+  {
+   "clip": "RooseveltElk",
+   "code": 31,
+   "seconds": 1.1082927920769434,
+   "lod_chain": "Models\\HS_Crowd_RooseveltElk_LOD1:35,Models\\HS_Crowd_RooseveltElk_LOD2:89",
+   "models": [
+    {
+     "model": "HS_Crowd_RooseveltElk_LOD1",
+     "verts": 974,
+     "tris": 1200,
+     "readback_worst": 0.000599
+    },
+    {
+     "model": "HS_Crowd_RooseveltElk_LOD2",
+     "verts": 330,
+     "tris": 348,
+     "readback_worst": 0.000586
+    },
+    {
+     "model": "HS_Crowd_RooseveltElk",
+     "verts": 2756,
+     "tris": 4000,
+     "readback_worst": 0.00061
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0318,
+    "2": 0.1146
+   }
+  },
+  {
+   "clip": "RooseveltElkRun",
+   "code": 32,
+   "seconds": 0.5393985530269843,
+   "lod_chain": "Models\\HS_Crowd_RooseveltElkRun_LOD1:35,Models\\HS_Crowd_RooseveltElkRun_LOD2:101",
+   "models": [
+    {
+     "model": "HS_Crowd_RooseveltElkRun_LOD1",
+     "verts": 974,
+     "tris": 1200,
+     "readback_worst": 0.000599
+    },
+    {
+     "model": "HS_Crowd_RooseveltElkRun_LOD2",
+     "verts": 330,
+     "tris": 348,
+     "readback_worst": 0.000586
+    },
+    {
+     "model": "HS_Crowd_RooseveltElkRun",
+     "verts": 2756,
+     "tris": 4000,
+     "readback_worst": 0.00061
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0397,
+    "2": 0.1301
+   }
+  },
+  {
+   "clip": "RooseveltElkIdle",
+   "code": 33,
+   "seconds": 6.0,
+   "lod_chain": "Models\\HS_Crowd_RooseveltElkIdle_LOD1:35,Models\\HS_Crowd_RooseveltElkIdle_LOD2:90",
+   "models": [
+    {
+     "model": "HS_Crowd_RooseveltElkIdle_LOD1",
+     "verts": 974,
+     "tris": 1200,
+     "readback_worst": 0.000599
+    },
+    {
+     "model": "HS_Crowd_RooseveltElkIdle_LOD2",
+     "verts": 330,
+     "tris": 348,
+     "readback_worst": 0.000586
+    },
+    {
+     "model": "HS_Crowd_RooseveltElkIdle",
+     "verts": 2756,
+     "tris": 4000,
+     "readback_worst": 0.00061
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0299,
+    "2": 0.1165
+   }
+  }
+ ],
+ "vat": {
+  "vat_width": 7406,
+  "vat_rows": 1740,
+  "vat_mb": 103.1,
+  "blocks": 107
+ }
+}

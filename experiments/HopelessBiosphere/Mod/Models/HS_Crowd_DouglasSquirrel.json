@@ -1,0 +1,112 @@
+{
+ "species": "DouglasSquirrel",
+ "sources": [
+  "ADW Tamiasciurus douglasii",
+  "Wikimedia Commons: Douglas Squirrel DSC3742vvc.jpg (VJAnderson, CC BY-SA 4.0)",
+  "Heglund & Taylor 1988",
+  "Alexander & Jayes 1983"
+ ],
+ "ik_miss_mm": {
+  "walk": 1.6,
+  "run": 19.0,
+  "idle": 0.0
+ },
+ "lods": [
+  {
+   "clip": "DouglasSquirrel",
+   "code": 37,
+   "seconds": 0.15052400601841703,
+   "lod_chain": "Models\\HS_Crowd_DouglasSquirrel_LOD1:8,Models\\HS_Crowd_DouglasSquirrel_LOD2:11",
+   "models": [
+    {
+     "model": "HS_Crowd_DouglasSquirrel_LOD1",
+     "verts": 485,
+     "tris": 500,
+     "readback_worst": 6e-05
+    },
+    {
+     "model": "HS_Crowd_DouglasSquirrel_LOD2",
+     "verts": 216,
+     "tris": 160,
+     "readback_worst": 6.1e-05
+    },
+    {
+     "model": "HS_Crowd_DouglasSquirrel",
+     "verts": 1421,
+     "tris": 1800,
+     "readback_worst": 6.7e-05
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0091,
+    "2": 0.0133
+   }
+  },
+  {
+   "clip": "DouglasSquirrelRun",
+   "code": 38,
+   "seconds": 0.1765563084974343,
+   "lod_chain": "Models\\HS_Crowd_DouglasSquirrelRun_LOD1:8,Models\\HS_Crowd_DouglasSquirrelRun_LOD2:13",
+   "models": [
+    {
+     "model": "HS_Crowd_DouglasSquirrelRun_LOD1",
+     "verts": 485,
+     "tris": 500,
+     "readback_worst": 6e-05
+    },
+    {
+     "model": "HS_Crowd_DouglasSquirrelRun_LOD2",
+     "verts": 216,
+     "tris": 160,
+     "readback_worst": 6.1e-05
+    },
+    {
+     "model": "HS_Crowd_DouglasSquirrelRun",
+     "verts": 1421,
+     "tris": 1800,
+     "readback_worst": 6.7e-05
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0097,
+    "2": 0.0156
+   }
+  },
+  {
+   "clip": "DouglasSquirrelIdle",
+   "code": 39,
+   "seconds": 6.0,
+   "lod_chain": "Models\\HS_Crowd_DouglasSquirrelIdle_LOD1:6,Models\\HS_Crowd_DouglasSquirrelIdle_LOD2:6",
+   "models": [
+    {
+     "model": "HS_Crowd_DouglasSquirrelIdle_LOD1",
+     "verts": 485,
+     "tris": 500,
+     "readback_worst": 6e-05
+    },
+    {
+     "model": "HS_Crowd_DouglasSquirrelIdle_LOD2",
+     "verts": 216,
+     "tris": 160,
+     "readback_worst": 6.1e-05
+    },
+    {
+     "model": "HS_Crowd_DouglasSquirrelIdle",
+     "verts": 1421,
+     "tris": 1800,
+     "readback_worst": 6.7e-05
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0033,
+    "2": 0.007
+   }
+  }
+ ],
+ "vat": {
+  "vat_width": 7406,
+  "vat_rows": 1920,
+  "vat_mb": 113.8,
+  "blocks": 125
+ }
+}

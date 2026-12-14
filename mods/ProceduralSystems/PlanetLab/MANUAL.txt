@@ -1,0 +1,987 @@
+================================================================================
+ PLANETLAB -- THE MANUAL
+================================================================================
+
+ Installing it is INSTALL.txt. This is what everything in the window does.
+
+ CONTENTS
+
+    1  What PlanetLab is, and what it is not
+    2  Five minutes, start to finish
+    3  The window
+    4  World       archetype, name, seed, resolution
+    5  Shape       the nine knobs that bend the terrain
+    6  Surface     materials, lakes, ore, the sea
+    7  Output      the mod it writes, and where it puts it
+    8  The slope meter, and why it is not decoration
+    9  The twenty archetypes
+   10  Putting a world you made into the game
+   11  What PlanetLab cannot do, and what PlanetSculpt can
+   12  Troubleshooting
+   13  Every file in this folder
+   14  2026 Studio & Next-Gen Terrain Additions
+
+
+================================================================================
+ 1  WHAT PLANETLAB IS, AND WHAT IT IS NOT
+================================================================================
+
+ Every planet in Procedural Systems is six 16-bit PNGs -- one per face of a
+ cube -- plus six more that say what material is where. The game wraps that
+ cube onto a sphere. PlanetLab is the program that wrote them, with the
+ hard-coded numbers turned into sliders.
+
+ So it is not a planet editor in the sense of sculpting. You do not paint a
+ mountain. You choose one of twenty terrain functions, give it a seed, bend the
+ result with nine global controls, and look at what came out. That is how
+ procedural terrain is actually made, and it is why a seed is worth writing
+ down: the same archetype and the same seed and the same knobs give the same
+ world, on any machine, forever.
+
+ WHAT IT WRITES
+
+     front.png back.png left.png right.png up.png down.png
+         The heightmaps. 16-bit greyscale, one per cube face.
+
+     front_mat.png ... down_mat.png
+         The material maps. Red channel is the elevation band, green is the
+         biome, blue is ore. Without them a planet is one material from pole
+         to pole.
+
+     Data/WaterConfig.xml
+         Only when Sea level is above 0. The world's real sea level, keyed to
+         its own generator, so Water Mod floods it to the line the preview
+         draws. Inert without Water Mod and it adds no dependency.
+
+     A whole mod, around them
+         metadata.mod, modinfo.sbmi, a README and Data/<Name>.sbc with the
+         planet definition in it, laid out so the game loads the folder as
+         it stands. By default it is written straight into the game's Mods
+         folder: tick it in the mod list and the world is there.
+
+ SO IS THE PLANET COMPLETE? YES.
+
+     Everything the game needs to build and run the world is in that folder.
+     Ore included: the ore deposits are painted into the BLUE CHANNEL of the
+     six material maps, and the ore TABLE that says what each of those values
+     means -- which ore, how deep it starts, how thick it is -- is in the
+     definition the folder ships. Measured on a 256-per-face Continental
+     world: 51 distinct ore values across 0.14 per cent of the surface, and
+     every one of them has a matching <Ore Value=...> line in the .sbc beside
+     it. Nothing has to be added by hand.
+
+ WHAT IT DOES NOT AUTHOR FROM SCRATCH
+
+     This section used to be headed "WHAT IT DOES NOT WRITE" and listed "ore
+     tables" first, which read as "it does not do ore". It does do ore. The
+     distinction is between WRITING a thing and INVENTING one.
+
+     The ore table, atmosphere, gravity, climate rules and environment items
+     are all written into your mod -- they are just not made up. They are
+     copied unchanged from the archetype you started from, because none of
+     them can be derived from a heightmap and inventing them would give you a
+     world that loads cleanly and is wrong in ways nobody could see. Section 7
+     says why that is the honest answer rather than a limitation.
+
+
+================================================================================
+ 2  FIVE MINUTES, START TO FINISH
+================================================================================
+
+ 1. Open it. The World tab is showing.
+
+ 2. Pick an archetype. The report on the right immediately tells you what that
+    world inherits, how tall it is, and how many material bands it has.
+
+ 3. Leave the resolution at 512. This is the iterating resolution: about
+    twenty seconds a world.
+
+ 4. Press Generate.
+
+ 5. Look at the preview and read the slope numbers under it.
+
+ 6. Go to Shape, move something, press Generate again. Watch the numbers move.
+
+ 7. When you like it, put the resolution up to 2048 and generate once more with
+    the SAME seed and the SAME knobs. You will get the same world at four times
+    the detail. Then read section 10.
+
+ The seed box has a Roll button next to it. Rolling is the fastest way to see
+ what an archetype's range actually is, and it costs twenty seconds a look.
+
+
+================================================================================
+ 3  THE WINDOW
+================================================================================
+
+ LEFT, four tabs and the Generate button. The button is pinned to the bottom
+ and cannot be pushed off by a tall tab; the tabs scroll if their contents do
+ not fit.
+
+ UNDER THE BUTTON, a progress bar and a line of status. The bar is honest --
+ it moves when work is finished, not on a timer.
+
+ TOP RIGHT, a view selector, Spin and compare. Six faces are generated every time.
+ Globe, the default, shows the whole ball; the six face names show one square
+ each. Changing it redraws immediately, without regenerating anything. Spin
+ turns the globe a fifth of a turn, and switches to it if you were on a face.
+
+ THE GLOBE is the world as you will approach it, sampled from the six faces
+ through the game's own face mapping -- so what you turn around is what the
+ game will build. DRAG IT to turn it: sideways spins, up and down pitches, and
+ it stops short of the poles because past vertical a globe appears to rotate
+ backwards and reads as a fault.
+
+ ITS COLOUR IS THE WORLD'S OWN MATERIALS, when the material maps exist. Each
+ band in <face>_mat.png is looked up in the game's own voxel material
+ definitions and drawn as Far3Color -- literally the colour Space Engineers
+ paints that material from orbit, which is the question a globe asks. So a
+ Continental world shows its deserts as sand, its grass as grass, and the lake
+ areas as ice, because that is what will be under you.
+
+ WITH "write material maps" OFF, or on a folder that has none, it falls back
+ to an ELEVATION ramp: basin blue, lowland green, bare peaks. That ramp has
+ never seen a material map and will happily paint green on a world of rock and
+ ice, and blue in a basin that holds no water. It is a shape aid, not a
+ forecast. The globe uses materials whenever it can and the ramp only when it
+ cannot.
+
+ SIX MATERIALS HAVE NO Far3Color in the game files -- the Mars and Moon rocks
+ and soils, Sand_02 and Stone_04. For those the mean of the game's own
+ thumbnail texture is used, which was checked against five materials that have
+ both and agreed to within about six per cent. Their ColorKey was deliberately
+ NOT used: it is a mask key rather than an appearance, and MarsSoil's is a
+ yellow-green, which would have made Mars green.
+
+ THE SEA, from the Sea level slider, is drawn in two depths rather than one
+ flat blue. A single colour makes the ocean a silhouette, and you cannot tell a
+ flooded basin from an abyss -- which is most of what "is this mostly ocean" is
+ actually asking. It is also where the water really will be: the same number is
+ written into Data/WaterConfig.xml, so with Water Mod installed the planet
+ floods to this line.
+
+ COMPARE keeps the world you generated BEFORE this one and draws the two side
+ by side, older on the left, at the same angle and turning together. Two globes
+ at different rotations compare their rotations as much as their terrain. Each
+ carries its name and its slope numbers underneath. The previous world cannot
+ be rebuilt after the fact -- regenerating under the same name writes over its
+ maps -- so it is kept in memory at the moment it is replaced. A face is a square picture of a curved thing, and the
+ curvature is where a continent stops at the edge of one face and never
+ resumes on the next. That is not visible one square at a time.
+
+ IT IS ALWAYS THE SETTINGS AS THEY STAND. Every control that changes the world
+ rebuilds it, so the picture never shows one world while the sliders describe
+ another. It waits for you to stop moving rather than rebuilding on every pixel
+ of a drag, so dragging costs nothing and the picture arrives a moment after
+ you let go.
+
+ AND IT ARRIVES COARSE FIRST, THEN SHARPENS. Twice over, on two ladders.
+
+ The world is BUILT at 48 samples per face, then 96, then 192. The first rung
+ is there in about a fifth of a second and the last in a couple of seconds, so
+ you get something to look at immediately and detail if you pause.
+
+ The globe is DRAWN at 8 screen pixels per sample, then 4, then 2, then 1. The
+ first pass costs about seven milliseconds against a hundred and thirty for the
+ exact one, which is what makes dragging the globe feel attached to the mouse.
+
+ Any change abandons both ladders and starts again, so holding a drag never
+ queues work up behind you.
+
+ EVERY RUNG IS THE SAME PICTURE, NOT AN APPROXIMATION OF IT. A coarse render
+ pass computes every Nth pixel and fills the block around it, through the same
+ shading code the exact pass uses -- so it agrees with the exact pass exactly,
+ pixel for pixel, at every point it samples. It is checked that way rather than
+ asserted. The globe therefore sharpens as it refines and never shifts, which
+ matters: a preview that changed while you watched would be a preview you could
+ not trust to be the world you are about to write.
+
+ THIS IS NEW, AND IT REPLACED A LIE. Every control that changes the world
+ used to change what Generate would write and leave the globe exactly as it
+ was, showing the previous world. The worst of them was the sea slider, whose
+ entire stated purpose was to change the preview.
+
+ THE ONLY DIFFERENCE BETWEEN THE PREVIEW AND THE OUTPUT IS SAMPLING. The same
+ terrain function and the same curve, floor and terrace arithmetic -- literally
+ the same function, pulled out of the writer so there cannot be two copies of
+ it to drift apart. Only the resolution differs, and the caption under the
+ picture always says which resolution you are looking at.
+
+ A PREVIEW HAS NO MATERIAL MAPS, so it is coloured by an elevation ramp and the
+ caption says so. Painting materials needs a full-resolution pass over the
+ written files. After a Generate the globe is the real thing: the six faces are
+ handed over by the writer that made them, coloured by the game's own Far3Color
+ values, and no file is read back.
+
+ The red means the same thing on the globe as on a face, and is measured the
+ same way: real slope, per face, at the world's own vertical scale. It is not
+ taken from the little picture on screen, or it would change with the zoom and
+ stop meaning anything.
+
+ THE FLAT VIEW is shaded relief of one face, lit from the north-west, AT THE
+ WORLD'S OWN VERTICAL SCALE. That last part matters. A preview with a fixed
+ exaggeration makes every world look like the same cliff country, which is
+ exactly how a heightmap full of vertical walls once got all the way to a
+ subscriber. Here, a gentle world looks gentle. Ground steeper than 75 degrees
+ is painted red, so you can see the unplayable parts rather than infer them.
+
+ THE REPORT, bottom right, is the whole history of the run: what was asked
+ for, what the raw terrain range was, how big the files are, how many material
+ bands were painted, and then the slope table. It scrolls.
+
+
+================================================================================
+ 4  WORLD
+================================================================================
+
+ ARCHETYPE
+
+ Which of the twenty terrain functions to run. Section 9 lists them with what
+ each one inherits and how tall it is. Choosing one rewrites the two hill
+ sliders to that world's shipped values, so you always start from something
+ that is known to work and move away from it deliberately.
+
+ NAME FOR THE NEW WORLD
+
+ Blank means "call it what the archetype is called". Whatever it is, it
+ becomes three things at once: the mod's folder, the planet's SubtypeId, and
+ the map folder the definition points at. PlanetLab keeps all three the same,
+ which is the thing most easily got wrong by hand and the reason a planet
+ spawns as a featureless sphere.
+
+ It is checked as you press Generate, and refused with a reason if it would
+ not work. Section 10 lists what is refused and why every one of them fails
+ silently in the game rather than loudly. Spaces become underscores, because a
+ folder name with a space in it is a different kind of argument.
+
+ Roll fills the box with a generated one. It is the SAME generator Procedural
+ Systems uses for its own planets -- the same syllable pools, the same rule
+ against three consonants or three vowels in a row -- so a world you made by
+ hand reads as part of the system rather than as the one somebody typed.
+
+ Every candidate is put through the name check before it reaches the box, so
+ Roll cannot hand you a name that Generate would then refuse. It also skips a
+ short list of syllable collisions that are fine in a word and not fine on a
+ planet somebody streams. The mod's own generator has no such filter and
+ cannot be given one: adding a rejection rule would change the order of the
+ draws and rename the planets in every world already saved.
+
+ SURPRISE ME
+
+ Rolls the archetype, the seed, a name and every shape control at once, and
+ does not press Generate -- rolling is cheap and generating is not.
+
+ THE ROLL IS GATED, and the gates are measured rather than assumed. Twenty-four
+ gated draws against twenty-four uniform draws over the full slider ranges,
+ every one generated and measured:
+
+                     over 75 deg worst    one-texel walls worst
+     gated                  1.25%                0.1564%
+     ungated               14.53%                2.0622%
+
+ An order of magnitude on both of the numbers that decide whether a world is
+ somewhere you can stand. Three of the nine controls cause it, and each is a
+ defect this project shipped once: hill span decides whether a slope is a hill or a wall,
+ terraces with a low softening make vertical risers, and roughness at full is
+ scree. The sliders still reach all of it -- you can see what you are doing;
+ the button cannot.
+
+ SEED
+
+ A whole number. Same seed, same archetype, same knobs, same world -- that is
+ the guarantee, and the mod depends on it hard enough that two of its
+ regression tests are nothing but a hash of a generated world. Roll picks a
+ random one.
+
+ Different seeds of the same archetype are genuinely different worlds, not
+ variations on one. The seed goes into the noise fields, so continents land
+ elsewhere and mountains grow elsewhere.
+
+ RESOLUTION PER FACE
+
+     32      a thumbnail. Useful for nothing but proving it runs.
+     128     the shape, in a couple of seconds.
+     512     the iterating resolution. Twenty seconds a world.
+     2048    what the mod ships. Seven minutes a world.
+     8192    hours, gigabytes, and Space Engineers will stream it slowly.
+
+ 1024 IS MISSING ON PURPOSE. It is not an oversight and it is not a bug. Space
+ Engineers builds a pruning tree over the heightmap to skip empty voxel space,
+ and the tree requires a resolution it can halve down to its leaf size. 1024
+ fails that requirement, the game quietly gives up on the optimisation, and the
+ planet is slower forever with nothing anywhere saying why. The valid set is
+ 32, 128, 512, 2048, 8192 and that is the whole set.
+
+
+================================================================================
+ 5  SHAPE
+================================================================================
+
+ Nine controls. They apply at two different points in the pipeline and it
+ matters which, so each one below says where.
+
+ --------------------------------------------------------------------------
+ HILL MIN, HILL MAX
+ --------------------------------------------------------------------------
+
+ These are not applied to the maps at all. They go into the definition, and
+ the game applies them: the 16-bit height in the PNG is stretched between Min
+ and Max, as a fraction of the planet's radius.
+
+ So Max minus Min is the vertical range of the entire world, and it is the
+ single most powerful control here. A 60 km planet with a span of 0.20 has 12
+ km between its lowest point and its highest. The same maps at a span of 0.05
+ have 3 km, and every slope in the world is four times gentler.
+
+ IF THE SLOPE METER SAYS A WORLD IS UNPLAYABLE, THIS IS USUALLY THE FIX. It
+ costs nothing, it needs no regeneration, and it is what rescued two shipped
+ worlds. Halve the span and read the numbers again.
+
+ Min is normally negative: it is how far below the reference sphere the deepest
+ basin goes.
+
+ --------------------------------------------------------------------------
+ HEIGHT CURVE                          applied after normalisation
+ --------------------------------------------------------------------------
+
+ A gamma on the normalised height, where 0 is the lowest point on the whole
+ world and 1 is the highest.
+
+     below 1     lifts the low ground and flattens the peaks. More plain,
+                 less mountain. Good for making a hostile world landable.
+     above 1     sinks the low ground and keeps the high ground's shape.
+                 This is how you get real basins out of a world that has
+                 none, without touching the terrain function.
+
+ It is applied globally across all six faces, which is why it is here and not
+ something you could do per face: a gamma against one face's own range would
+ make each face a different world and the seams would show.
+
+ --------------------------------------------------------------------------
+ BASIN FLOOR, ...KEEPING              applied after normalisation
+ --------------------------------------------------------------------------
+
+ Flatten everything below a height. Floor is the height; keeping is how much
+ of the depth below it survives.
+
+     keeping 1.00    off
+     keeping 0.30    basins are a third as deep as they were, and read as
+                     floors rather than as more hills that happen to be low
+     keeping 0.00    a perfectly flat plate
+
+ This is what makes a sea floor look like a sea floor. Continental and Rift
+ already do this internally; these sliders let you do it to any world.
+
+ --------------------------------------------------------------------------
+ ROUGHNESS, ...AT FREQUENCY           applied BEFORE normalisation, per face
+ --------------------------------------------------------------------------
+
+ An extra fine noise field added to the raw terrain. Because it goes in before
+ the global range is known, it participates in the normalisation like any other
+ terrain, which is what keeps it seamless across faces.
+
+ A little of it stops big smooth primitives looking glassy. A lot is scree.
+ Frequency is how fine the grain is: higher is finer. 22 is a natural-looking
+ default; over 40 starts to look like noise rather than ground, and at 512 you
+ will not see the difference that you will see at 2048.
+
+ Roughness is the one control that can make a world FAIL the slope check that
+ passed without it. It adds gradient everywhere. Watch the p99.9 line.
+
+ --------------------------------------------------------------------------
+ TERRACES, ...SOFTENED BY             applied after normalisation
+ --------------------------------------------------------------------------
+
+ Quantise height into steps. Mesas, lava flows, ice shelves: any landscape
+ whose story is layers that eroded at different rates.
+
+ Terraces is the number of steps over the world's whole vertical range, so 14
+ steps on a 12 km span is a riser every 850 m. Softened-by blends the
+ staircase back toward the smooth height.
+
+ SOFTNESS BELOW ABOUT 0.3 MAKES VERTICAL RISERS, and vertical risers are
+ exactly the defect this project spent a week removing from one world after a
+ subscriber could not land on it. The slider is bounded away from zero for that
+ reason. Generate, then read the over-75 line, every time you touch this.
+
+
+================================================================================
+ 6  SURFACE
+================================================================================
+
+ WRITE MATERIAL MAPS
+
+ The six _mat.png files. Painting them costs about two thirds again on top of
+ the heightmaps, so turning them off while you are only looking at the shape
+ takes about two fifths off the wait. Turn them back on before you generate
+ the world you mean to keep, or the planet is one material from pole to pole.
+
+ The bands are per archetype: how many, which material, and at what heights.
+ They are chosen by quantile against the world's own height distribution, so a
+ world you have bent still gets the same PROPORTION of each material as the
+ shipped world it came from. That is deliberate. Banding by absolute height
+ instead turned one shipped desert world green across its highlands when it was
+ regenerated, which is the kind of thing nobody notices until it is published.
+
+ LAKES AND OASES
+
+ Six of the twenty archetypes were authored with standing water: Archipelago,
+ Continental, Dunes, Shattered, Tundra, Volcanic. On those, this paints the
+ water material into closed basins. On the other fourteen it does nothing at
+ all, because there is nothing to paint.
+
+ Turning it off leaves the basins dry. That is a real choice on a world you
+ mean to be arid, and it is the only way to get a dry Dunes.
+
+ ORE PATCHES, AND ORE PATCH SIZE
+
+ Two sliders, and they are separate for a reason.
+
+ ORE PATCHES is how MANY deposits there are. ORE PATCH SIZE is how big each one
+ is. 1.00 on either matches the stock planet this world inherits its ore table
+ from, and that is the number a player's expectations are set by: they have
+ mined Mars, and a world that says it inherits from Mars and gives them a third
+ of the iron feels broken rather than challenging. Move them if you mean to.
+
+ WHY NOT ONE "ABUNDANCE" SLIDER. Because total ore is not what a player
+ experiences. The material maps that shipped before this carried Keen's total
+ ore coverage almost exactly -- about three and a half per cent either way --
+ and subscribers still reported they could not find ore. They were right: the
+ maps carried roughly 290 deposits a face against Keen's 5,890. The same paint
+ in twenty times fewer and seventeen times bigger blobs means flying twenty
+ times further between finds. Count is what you feel. Size is what you feel
+ when you get there.
+
+ Total ore moves as the SQUARE of the size slider and linearly with the count
+ one, so small moves on size go a long way.
+
+ WHICH ORES, AND HOW DEEP, still come from the inherited definition. Neither
+ slider adds an ore a world should not have, or moves where a seam begins.
+ Those live in the <OreMappings> block of the .sbc, and terrain/apply_ore.py is
+ how you change them -- see ORE YOU CHOOSE YOURSELF, below.
+
+ ORE YOU CHOOSE YOURSELF
+
+ The sliders move deposits around. Changing WHICH ore a planet carries, and how
+ deep each one starts, is a change to the ore table in
+ Data/ProcSys_PlanetGenerators.sbc.
+
+     python3 -m terrain.apply_ore --export    write today's ore out as a file
+     python3 -m terrain.apply_ore             put your version back
+     python3 -m terrain.apply_ore --check     say what would change, write nothing
+
+ The file lands in Storage\ProceduralSystems, OUTSIDE the mod, which is the
+ whole point: a Workshop update replaces the mod folder and cannot reach it.
+ Run the second command again after any update and your ore is back. It is
+ idempotent, it keeps the original as .before-ore, and it refuses an ore value
+ the planet's maps do not actually carry.
+
+ THAT REFUSAL IS THE IMPORTANT PART. The ore channel of a map stores a BYTE,
+ and the game looks that byte up in this planet's OreMappings. Change what an
+ existing value MEANS and every deposit already painted becomes that ore, with
+ no map work at all. Invent a new value and the lookup misses: the ore is
+ painted, never spawns, and nothing is logged anywhere.
+
+ AND NOT AN OVERRIDE MOD. The obvious idea is a small mod loaded after this one
+ that redeclares the planet. Definitions do override that way. Maps do not: a
+ planet's maps are looked up through the mod that DECLARED it, falling back
+ only to the base game, and nothing searches other mods. An override mod that
+ changes three ore lines therefore takes ownership of where the heightmaps
+ live, finds none, and produces a planet with no maps at all.
+
+ SEA LEVEL
+
+ Draws water on the preview at that normalised height, AS YOU MOVE IT, and
+ writes it as the world's real sea level into Data/WaterConfig.xml. With Water
+ Mod (workshop 2200451495) installed, the planet floods to exactly the line the
+ preview draws. 0 is a dry world and writes no water file at all.
+
+ IT USED TO CHANGE NOTHING IN THE FILES, and said so. That was honest but it
+ was also the wrong behaviour: Water Mod matches on the generator's SubtypeId,
+ a PlanetLab world has a brand new one, so it matched nothing in Procedural
+ Systems' own water config and never flooded however wet the archetype was. The
+ slider drew a shoreline the game would never produce.
+
+ THE GROUND IS THE SAME EITHER WAY. This decides where the surface of the water
+ sits, not where the basin is. Moving it does not rebuild the terrain, which is
+ why it redraws instantly while the shape sliders take a moment.
+
+ NO DEPENDENCY IS ADDED and nobody is force-subscribed. Water Mod finds the
+ file by scanning every mod in the world for it, so without Water Mod it is
+ simply never read, and the game itself only parses *.sbc out of Data/.
+
+ Methane worlds get a methane sea, Volcanic gets lava, Archipelago and Floe get
+ the shallow-water profile, everything else gets water. Those four profiles are
+ the ones Procedural Systems already ships, copied rather than invented --
+ including the buoyancy that makes a methane sea 529 kg/m3 rather than water
+ with a brown filter on it.
+
+
+================================================================================
+ 7  OUTPUT
+================================================================================
+
+ INSTALL IT AS A MOD, READY TO PLAY ON YOUR OWN
+
+ Ticked, PlanetLab writes a finished Space Engineers mod into the game's own
+ Mods folder. There is nothing to assemble and nothing to paste:
+
+     <Name>\
+         metadata.mod
+         modinfo.sbmi
+         README.txt
+         <Name>_definition.sbc.txt            the definition on its own, to
+                                              paste elsewhere. Optional.
+         Data\<Name>.sbc                      the planet definition
+         Data\WaterConfig.xml                 only if Sea level is above 0
+         Data\PlanetDataFiles\<Name>\         six heightmaps, six material
+                                              maps
+
+ Start the game, tick <Name> in the world's mod list, and the world exists.
+ Section 10 is the whole procedure and it is three lines long.
+
+ The box is off, and greyed, if Space Engineers is not installed on this
+ machine. The same mod folder is still written; you copy it across yourself.
+
+ FOLDER
+
+ Where that mod folder goes. With the box above ticked it is the game's Mods
+ folder and the field is fixed, because the value that works is not a matter
+ of preference.
+
+ ALSO WRITE THE DEFINITION ON ITS OWN
+
+ definition_snippet.sbc.txt, for when you already have a planet mod and would
+ rather add this world to it than have another entry in the mod list. It is
+ the same definition, with a comment saying where the maps go. The installed
+ mod does not need it.
+
+ WHAT THE DEFINITION IS
+
+ The ARCHETYPE'S OWN DEFINITION, with three things changed: the SubtypeId, the
+ FolderName, and the HillParams.
+
+ It is not written from scratch, and that is on purpose. A planet generator
+ carries ore mappings, climate rules, atmosphere, gravity, complex materials
+ and environment items, and none of it is derivable from a heightmap.
+ Inventing it would produce a world that loads cleanly and is wrong in ways
+ nobody could see. Copying the one you started from and renaming it is honest,
+ and it is exactly what you would do by hand.
+
+ The FolderName is rewritten and not only the SubtypeId. If it were not, a
+ world you renamed would quietly load the ORIGINAL world's terrain: the planet
+ appears, the game says nothing, and it is the wrong planet.
+
+ OPEN THE FOLDER
+
+ Opens it in Explorer, Finder, or whatever your desktop uses.
+
+
+================================================================================
+ 8  THE SLOPE METER, AND WHY IT IS NOT DECORATION
+================================================================================
+
+ After every generation PlanetLab measures the ground it just made and prints
+ four numbers.
+
+     median        the slope of ordinary ground. Under about 20 degrees is a
+                   place you drive a rover.
+     p99           the steepest one percent.
+     p99.9         the steepest one in a thousand.
+     over 75 deg   the fraction of the world that is effectively a wall.
+
+ They are compared against an envelope measured off KEEN'S OWN EIGHT PLANETS
+ -- EarthLike, Mars, Alien, Titan, Europa, Triton, Moon, Pertam. Those worlds
+ are the standard because they are what every player's hands are trained on:
+
+     p99          32.2 to 66.1 degrees
+     p99.9        48.1 to 82.2 degrees
+     over 75      never more than 0.2487 percent, which is Pertam
+
+ Those figures are re-measured from Keen's own files every time the checks are
+ run, not remembered. They were corrected on 2026-09-01: the numbers this
+ manual and the program had carried for a long time came from a measurement
+ nobody had repeated, and when one was finally repeated none of them came
+ back. The old upper limits were also too low to contain three of Keen's own
+ planets, so PlanetLab could tell you a world was steeper than anything Keen
+ ships when it was not.
+
+ A world outside that envelope is not necessarily bad. Some are meant to be
+ hostile. But a world outside it is a world where a player will find a place a
+ ship cannot land and a rover cannot climb, and you should know that before
+ they do rather than after.
+
+ WHY THIS IS ON THE SAME SCREEN AS THE GENERATE BUTTON
+
+ Two shipped worlds went out with ground nobody could land on. Every check
+ passed. The maps were seamless, the definitions loaded, the ore was right, the
+ gallery looked wonderful. It took a subscriber flying to one, because a
+ picture of a sphere cannot show a cliff and nothing in the project measured an
+ angle. The number in the corner of this window is that lesson.
+
+ The measurement is diameter-independent -- it is an angle, computed from the
+ gradient, the hill span and the resolution -- so a number measured at 512 is
+ the same number you will get at 2048, and you can iterate at the fast
+ resolution and trust the result.
+
+ THE THREE FIXES, IN THE ORDER THEY COST YOU ANYTHING
+
+     1. Reduce the hill span. Free, instant, no regeneration.
+     2. Height curve below 1. Flattens peaks, keeps the plan shape.
+     3. Change archetype or seed. The terrain itself is the problem.
+
+
+================================================================================
+ 9  THE TWENTY ARCHETYPES
+================================================================================
+
+ "Inherits" is the stock planet whose ore table, atmosphere and gravity the
+ definition copies. "Span" is the shipped hill range: the vertical scale that
+ world was tuned at.
+
+   ARCHETYPE      SPAN   INHERITS    BANDS  WATER   WHAT IT IS
+   ------------------------------------------------------------------------
+   Archipelago    0.100  EarthLike     7    yes     drowned ranges, island chains
+   Basin          0.080  Moon          3    no      wide shallow depressions
+   Canyon         0.200  Mars          6    no      incised plateau, deep cuts
+   Cinder         0.180  Moon          5    no      ash cones and vents
+   Continental    0.150  EarthLike     7    yes     land, sea, and a coastline
+   Cratered       0.100  Moon          3    no      impacts on impacts
+   Dunes          0.070  Pertam        6    yes     sand seas, oases
+   Fissure        0.140  Europa        5    no      cracked ice crust
+   Floe           0.210  Triton        5    no      broken ice plates
+   Glacial        0.100  Europa        4    no      ice sheet, smooth and vast
+   Highland       0.200  EarthLike     7    no      high rolling country
+   Mesa           0.180  Mars          6    no      flat tops, hard edges
+   Methane        0.050  Titan         3    no      soft, low, wet-looking
+   Rift           0.250  Triton        1    no      one enormous tectonic scar
+   Seam           0.230  Moon          7    no      ridge lines and welds
+   Shattered      0.200  Pertam        6    yes     fractured desert plates
+   Spire          0.025  Alien         7    no      towers on a plain
+   Terminator     0.280  EarthLike     7    no      the deepest cracks here
+   Tundra         0.120  EarthLike     7    yes     cold plains, frozen lakes
+   Volcanic       0.190  Alien         7    yes     flows, calderas, lava
+
+ SPIRE'S SPAN IS NOT A TYPO. 0.025 against Terminator's 0.280 is eleven times
+ flatter, and it is what makes towers into towers rather than into a wall of
+ unclimbable spikes. That world shipped at a much larger span, with eleven
+ percent of its surface over 75 degrees, and this is the number that fixed it.
+
+ Quagi is in the mod and is not in this list. It has no terrain function: its
+ maps were already in the mod folder when the project inherited them, and
+ nothing here can regenerate them.
+
+
+================================================================================
+ 10  PUTTING A WORLD YOU MADE INTO THE GAME
+================================================================================
+
+ With "install it as a mod" ticked, which is the default:
+
+     1. Generate at 2048. Anything smaller is visibly low-detail on the ground.
+     2. Start Space Engineers. New game, or edit an existing world's settings.
+     3. Tick your world's name in the mod list.
+
+ That is the entire procedure. No files to copy, no XML to paste, no folder
+ names to match up.
+
+ FOR MULTIPLAYER IT HAS TO GO TO THE WORKSHOP FIRST
+
+ Space Engineers will not enable multiplayer on a world that uses a LOCAL mod.
+ It has no way to send the files to the other players, so it refuses outright
+ rather than failing quietly -- but it refuses at the moment you try to host,
+ which is well after the moment you made the world.
+
+ A folder PlanetLab writes is a complete, publishable mod: metadata.mod, the
+ definition, and the maps, all named consistently. Publishing it is the step
+ between playing alone and playing together, and PlanetLab cannot do it for
+ you. Once it is on the Workshop, the people joining you download it the way
+ they download any other mod.
+
+ AND IT PUTS ITSELF IN THE ROTATION
+
+ If Procedural Systems is enabled in the same world, it finds your planet on
+ load and adds it to the generator pools by itself, with its real hill params,
+ its ore table and a proper survey line. You do not add it to a pool, edit the
+ config, or type its name anywhere. /procsys doctor lists what it found and
+ what it skipped.
+
+ Without Procedural Systems the world still exists: spawn it from the admin
+ planet list in a creative world.
+
+ THE NAME IS THE ONE THING THAT MATTERS
+
+ PlanetLab refuses a name that would not work, at the moment you type it
+ rather than after seven minutes of generation, because every one of these
+ fails SILENTLY in the game rather than loudly:
+
+     a stock planet's name          the game settles the clash on its own
+     anything containing tutorial, example, debug, testmap, placeholder
+                                    or template
+                                    Procedural Systems throws those out, since
+                                    modders copy Keen's tutorial definitions to
+                                    start from
+     anything starting with ProcSys reserved for the mod's own worlds, which it
+                                    skips when looking for planets to add
+     spaces or punctuation          it becomes a folder name and an XML id
+
+ WHAT TO DO WITH IT
+
+ Go and land on it. The slope meter tells you what the ground is; only flying
+ to it tells you whether it is a place.
+
+ IF THE PLANET IS A FEATURELESS SPHERE, the game did not find the maps. In a
+ mod PlanetLab wrote that should not happen, since it writes the definition
+ and the map folder together. If you moved things by hand, it is FolderName
+ not matching the folder, or the PNGs in a subfolder inside it.
+
+ IF THE PLANET IS NOT IN THE MOD LIST, the folder is not directly inside the
+ Mods folder. Mods\Testbed\metadata.mod is right; Mods\PlanetLab worlds\
+ Testbed\metadata.mod is one level too deep.
+
+
+================================================================================
+ 11  WHAT PLANETLAB CANNOT DO, AND WHAT PLANETSCULPT CAN
+================================================================================
+
+ IT CANNOT SCULPT, AND PLANETSCULPT CAN. There is no brush in PlanetLab;
+ terrain here comes from a function and a seed. That was the honest end of the
+ story until now. PlanetSculpt sits in this same folder, opens the six faces
+ PlanetLab wrote, and lets you put a hand on them: eleven brushes, nine tip
+ shapes, seven kinds of erosion, and layers so the generated world underneath
+ survives everything you do on top of it.
+
+     Double-click PlanetSculpt.cmd, or:  py planetsculpt.py
+
+ PLANETSCULPT.txt IN THIS FOLDER IS ITS MANUAL. Every brush, every tip shape,
+ every slider and what each one is for, the way this file does for PlanetLab.
+
+ The two are the two ends of one pipeline and they read and write the same
+ folder of six PNGs. Make the world here; shape it there; point PlanetLab's
+ Output at the result. Nothing about the shipped worlds changes, and nothing
+ you sculpt can reach the mod's own maps by accident.
+
+ A NOTE ON SIZE, BECAUSE IT IS THE ONE THING TO KNOW BEFORE YOU START.
+ PlanetSculpt is comfortable at 512 per face and fine at 1024. At 2048 it still
+ works and every stroke takes about a sixth of a second, which you will feel.
+ The C# PlanetSculpt in the Discord is the one for 2048.
+
+ It cannot make an archetype. The twenty are code; a twenty-first is a python
+ function in terrain/newarch.py, not a setting.
+
+ It cannot INVENT an ore table, atmosphere or gravity. It writes all of them
+ into your mod; it copies them from the archetype rather than making them up,
+ and section 7 says why that is the right answer. The ore DEPOSITS are yours,
+ painted into the material maps from your own seed.
+
+ PRESETS
+
+ Save writes the archetype, the seed and every shape control to a small JSON
+ file; Load puts them back. Not the name, the output folder or the install
+ checkbox -- those are facts about one run rather than about the world, and a
+ preset carrying them would quietly retarget your folder when you loaded a
+ shape you liked. A preset from an older build sets what it has and says which
+ fields it did not carry, rather than defaulting them silently.
+
+ It cannot show you the ground. The globe and the faces are relief and slope,
+ not materials: what colour the surface ends up, where the lakes sit and what
+ the vegetation does are decided by the archetype's own tables and are only
+ visible in the game.
+
+ It cannot check that the game likes your definition beyond parsing it. The
+ definition is read back as XML before the mod is written, because a comment
+ containing a double hyphen once made a file the game rejected whole while the
+ mod still appeared ticked and loaded. Parsing is not the same as the game
+ being happy with it; that is what loading the game does.
+
+ IT DOES NOT TOUCH THE MOD. PlanetLab reads ProcSys_PlanetGenerators.sbc to
+ copy a definition out of it and never writes to it. Generating a world called
+ Shattered writes into YOUR output folder, not into the mod's map folder, and
+ the shipped worlds cannot be changed from here by accident.
+
+
+================================================================================
+ 12  TROUBLESHOOTING
+================================================================================
+
+ IT FAILED, AND THERE IS A TRACEBACK IN THE REPORT
+     That is the whole error, not a summary. The last line names the problem.
+     A MemoryError at 8192 means what it says.
+
+ THE PREVIEW IS BLANK
+     It should not be: the window builds a world from the settings it opens on
+     and every control rebuilds it. Give it a moment -- a coarse build is about
+     a fifth of a second and it waits for you to stop moving. If it stays blank,
+     your Tk is older than 8.6 and cannot read the PNG. INSTALL.txt has the
+     version check.
+
+ THE REPORT SAYS THE SETTINGS HAVE NOT BEEN MEASURED
+     Working as intended. Slope is not resolution independent -- the same world
+     measures p99 33.6 degrees at 48 samples per face and 42.7 at 512 -- so the
+     preview does not guess at numbers for you. The picture is always the
+     current settings; the NUMBERS are only ever from a real Generate. Leaving
+     the last run's numbers up would be worse: it is the one table that decides
+     whether a world is somewhere you can stand.
+
+ SOMETHING WENT WRONG AND I CANNOT REPRODUCE IT
+     Every session is recorded. On Windows:
+         %APPDATA%\PlanetLab\logs\planetlab.log
+     elsewhere ~/.config/PlanetLab/logs/planetlab.log. The window prints the
+     path when it opens. It carries every setting of every world generated,
+     what was actually written and how big, what was measured, and any failure
+     with its full traceback. Send that file rather than a description.
+
+ THE PREVIEW IS MOSTLY RED
+     That is the world telling you the truth. Read section 8.
+
+ IT SAYS "OUTSIDE THE ENVELOPE" ON A SHIPPED ARCHETYPE
+     Some of them are, and the mod is being fixed world by world. It is not
+     PlanetLab being wrong about your settings.
+
+ "No ProcSys_PlanetGenerators.sbc at ..."
+     Only the snippet needs it. INSTALL.txt says how to point at it.
+
+ GENERATION IS SLOW
+     It is one core by design, so the window stays alive and the progress bar
+     stays honest. Use 512 to iterate. Seven minutes at 2048 is the price of
+     the resolution the mod ships at.
+
+ I CHANGED A KNOB AND NOTHING CHANGED
+     Sliders take effect on the NEXT Generate. The only control that redraws
+     without regenerating is the face selector.
+
+ I WANT THE WORLD I MADE LAST TUESDAY BACK
+     Archetype, seed, and the eight knob values reproduce it exactly. The
+     report prints the archetype, the seed and the hill params of every run;
+     the rest is worth writing down.
+
+
+================================================================================
+ 13  EVERY FILE IN THIS FOLDER
+================================================================================
+
+     planetlab.py            the generator. Run this one to MAKE a world.
+     planetsculpt.py         the sculpting tool. Run this one to SHAPE one.
+     pipeline.py             the knobs: curve, floor, terraces, roughness,
+                             and the definition snippet
+     PlanetLab.cmd           Windows launcher for PlanetLab
+     PlanetSculpt.cmd        Windows launcher for PlanetSculpt. A folder of six
+                             face PNGs can be dropped onto it to open that world
+     planetlab.sh            mac and Linux launcher
+     planetsculpt.sh         mac and Linux launcher
+     INSTALL.txt             getting python and numpy
+     MANUAL.txt              this file
+     PLANETSCULPT.txt        PlanetSculpt's own manual: every brush, tip and
+                             slider, and what each one is for
+     water.py                the Water Mod config both programs write when a
+                             world has a sea. It creates no dependency: without
+                             Water Mod the file is simply never read
+     matcolors.py            what the game draws each material as from orbit,
+                             which is what the preview paints with
+     logbook.py              where a crash gets written down
+
+     sculpt/
+         brush.py            the brush: dabs, strokes, layers. A brush is a
+                             function of the ANGLE from where you clicked, which
+                             is the whole reason a stroke can cross a cube edge
+         tips.py             the nine tip shapes
+         erosion.py          the seven erosion brushes
+         worlds.py           test terrain the checks are measured on
+         render.py           the side-by-side picture in the Discord guide
+
+     terrain/
+         gen_planet_maps.py  the noise, the cube faces, the PNG writer, and
+                             fourteen of the twenty archetypes
+         newarch.py          Spire and Terminator, the two rebuilt worlds
+         moonarch.py         Cinder, Fissure, Floe and Seam
+         gen_mat.py          material maps: bands, biome, lakes
+         repaint_ore.py      ore deposits
+         ore_profiles.json   how many deposits, how deep, per parent planet
+         slope.py            the slope meter
+
+ These are the mod's own generation modules, copied unchanged except for their
+ imports. That is the point: a world you make here is made by the same code
+ that made the shipped ones, so it will not turn out subtly different when you
+ fly to it.
+
+
+================================================================================
+ 14  2026 STUDIO & NEXT-GEN TERRAIN ADDITIONS (DAVID MULKEY & CLARA)
+================================================================================
+
+ THE 22ND SHIPPED ARCHETYPE: TECTONIC & ETOPO5 HYPSOMETRY
+     Selecting "Tectonic" generates a 12-plate warped Voronoi world with
+     Euler-pole rotations, C1-continuous convergent mountain belts, subduction
+     trenches, island arcs, mid-ocean ridges, and continental rifts. Enabling
+     "ETOPO5 Earth hypsometry" maps elevation percentiles onto Earth's real
+     hypsometric curve (abyssal plains, 4-degree continental slopes, shallow
+     shelves, lowlands, and alpine peaks). Also shipped ready to play in
+     Procedural Systems as ProcSys_Tectonic.
+
+ GEOLOGICAL RELIEF, KARST & DRY-SLOPE MICRO-RELIEF
+     Mountain relief and Folded strata add sharp folded bedrock ridges and
+     dipping sedimentary rock ledges strictly on highlands and steep outcrops
+     so floodplains remain rover-friendly. Karst sinkholes and Dry-slope
+     relief carve humid carbonate dolines and arid badland ribs respectively,
+     while keeping ocean basins completely untouched.
+
+ WATERSHEDS, INLAND LAKES & POLAR CRYOSPHERE
+     River carving runs a spherical D8 Priority-Flood solve across all six
+     cube faces, carving dendritic valleys weighted by upwind rainfall.
+     Inland lakes preserves elevated depressions and paints shores or winter
+     lake ice. Polar ice caps accumulates shallow-ice glacier domes and snow
+     sheets at high latitudes and alpine altitudes.
+
+ WHITTAKER CLIMATE, SOLAR SLOPE ASPECT & RIPARIAN BIOMES
+     When "3-Cell climate & rain-shadow biomes" is on, material and biome
+     channels respond to pole/equator slope insolation aspect, 3-cell trade
+     and westerly winds, rain shadows, Whittaker 2D temperature x rainfall,
+     and green riparian river corridors flowing even across deserts.
+
+ BUILT-IN 80-DEGREE WALL GUARD
+     Repairs gnomonic sampling cliffs > 80 degrees and 75-degree narrow fins
+     across faces, diagonals, and cube borders prior to export while leaving
+     compliant terrain byte-exact.
+
+ 5 LIVE GLOBE INSPECTION OVERLAYS & INTERACTIVE GLOBE PROBE
+     Above the 3D globe preview, switch anytime between:
+       Surface   realistic SE materials (or elevation ramp) + >75 deg red
+       Slope     teal <25 deg, lime, amber, orange, bright magenta >75 deg
+       Hydro     inland lakes (cyan), D8 rivers (sky blue), glaciers (white)
+       Climate   Whittaker desert / savanna / forest / boreal / polar bands
+       Ore       color-coded ore veins overlaid on shaded grey terrain
+     Hover anywhere across the globe to inspect exact Latitude/Longitude,
+     normalized elevation (SEA vs LAND), slope angle in degrees, climate
+     temperature/rainfall, and ore vein family under the cursor.
+
+ PER-ORE MIX DESIGNER (SURFACE TAB)
+     Tune overall Ore patches & patch size OR pick an Ore Mix preset (Rich
+     Industrial, Scarce Survival, Precious / Endgame, Fuel & Ice Heavy) and
+     fine-tune per-ore weights from 0.0x to 3.0x (Iron through Ice & Uranium).
+     Families absent from the chosen archetype's <OreMappings> are marked
+     (n/a) automatically, and custom mixes travel inside PL1: Share Codes.
+
+ ATMO TAB (SKY, GRAVITY & ENVIRONMENT DESIGNER)
+     Choose from 9 curated sky scatter presets (Earth Azure, Mars Ochre, Titan
+     Amber, Alien Emerald, Twilight Violet, Frozen Cyan, Toxic Sulfur, Vacuum /
+     Moon, or Default) and override SurfaceGravity, HasAtmosphere, Breathable
+     O2, Atmosphere Density, and DefaultSurfaceTemperature right in the .sbc.
+
+ SHARE CODES, STUDIO CARD & PLANETSCULPT HANDOFF
+     Under Output -> Presets & Share Codes, "Copy Share Code" and "Paste Share
+     Code" exchange compact PL1:... recipes via the clipboard. "Export Card
+     PNG" writes a pure-NumPy 1024x512 Workshop thumbnail card, and "Open in
+     PlanetSculpt" launches PlanetSculpt (upgraded to the 2026 studio chrome)
+     directly on your generated maps.
+
+ NEW MODULES IN THIS FOLDER
+     ui_modern.py            2026 dark-studio canvas widgets + HiDPI/titlebar
+     card_export.py          PL1: share codes and 1024x512 PNG card renderer
+     terrain/tectonics.py    12-plate tectonics + ETOPO5 hypsometry + bicubic
+     terrain/relief.py       gated mountain bedrock relief and folded strata
+     terrain/karst.py        carbonate sinkholes and arid dry-slope relief
+     terrain/rivers.py       6-face D8 Priority-Flood rivers and inland lakes
+     terrain/cryosphere.py   shallow-ice polar and alpine glaciers
+     terrain/climate.py      Whittaker climate, solar aspect, riparian painting
+     terrain/wall_guard.py   gnomonic 80-degree Lipschitz wall and fin repair
+     terrain/atmosphere.py   Space Engineers sky/scatter/gravity XML presets

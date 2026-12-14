@@ -1,0 +1,60 @@
+{
+ "pose_jump_phase_handed_over_m": {
+  "max": 0.0058,
+  "p99": 0.0054,
+  "median": 0.0014
+ },
+ "pose_jump_no_phase_m": {
+  "max": 0.6245,
+  "median": 0.4024
+ },
+ "ground_jump_m": {
+  "1 m cache": {
+   "max": 1.503,
+   "p99": 0.097,
+   "median": 0.0,
+   "cache_kb_per_km2": 3914.1
+  },
+  "2 m cache": {
+   "max": 3.735,
+   "p99": 0.868,
+   "median": 0.001,
+   "cache_kb_per_km2": 980.5
+  },
+  "4 m cache": {
+   "max": 4.671,
+   "p99": 1.723,
+   "median": 0.006,
+   "cache_kb_per_km2": 246.1
+  },
+  "8 m cache": {
+   "max": 4.865,
+   "p99": 2.185,
+   "median": 0.028,
+   "cache_kb_per_km2": 62.0
+  },
+  "16 m cache": {
+   "max": 4.689,
+   "p99": 2.991,
+   "median": 0.108,
+   "cache_kb_per_km2": 15.8
+  }
+ },
+ "crowd_lod": {
+  "per_band": [
+   16,
+   112,
+   872,
+   0
+  ],
+  "verts_per_frame": 642504,
+  "tris_per_frame": 1072400,
+  "verts_full_detail": 7406000,
+  "tris_full_detail": 11496000
+ },
+ "crowd_distance_m": {
+  "min": 24.3,
+  "median": 111.5,
+  "max": 204.8
+ }
+}

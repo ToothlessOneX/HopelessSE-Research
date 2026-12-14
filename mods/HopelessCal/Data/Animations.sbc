@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Animations>
+    <Animation>
+      <Id>
+        <TypeId>AnimationDefinition</TypeId>
+        <SubtypeId>HopelessCal01</SubtypeId>
+      </Id>
+      <DisplayName>Hopeless Cal01</DisplayName>
+      <Description>STEP-1 PIPELINE PROOF, not a shipping clip. Verifies ORIENTATION, SCALE, DEFORMATION and LAYER behaviour in one short loop. HANDEDNESS: left is +X. The serig README says 'left is -X'; the built rig and the SE-space signatures both disagree (CTL-ik_hand.L rests at +0.572, LeftLightDummy at +0.151). Authoring the left hand at -X put it 0.904 m from a 0.526 m arm, so the IK extended across the chest and fell 0.377 m short. Targets below are measured to sit at ~91% of arm extension so the pose is reachable, not clamped.</Description>
+      <Icon>Textures\GUI\Icons\Fake.dds</Icon>
+      <AnimationModel>Models\Characters\Animations\HopelessCal01.mwm</AnimationModel>
+      <ClipIndex>0</ClipIndex>
+      <InfluenceArea>Body</InfluenceArea>
+      <Loop>true</Loop>
+      <AllowInCockpit>true</AllowInCockpit>
+      <AllowWithWeapon>true</AllowWithWeapon>
+      <Public>false</Public>
+    </Animation>
+  </Animations>
+</Definitions>

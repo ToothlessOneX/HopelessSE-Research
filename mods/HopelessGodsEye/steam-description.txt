@@ -1,0 +1,81 @@
+[h1]Hopeless God's Eye[/h1]
+[b]An orbital camera view of your world, on any LCD or cockpit screen.[/b]
+By David Mulkey (Hopeless Engineering). Inspired by God's Eye View (github.com/bilawalsidhu/gods-eye-view).
+
+No programmable block. No plugin needed. Set a screen's Content to [b]Script > God's Eye View[/b], or build one of the God's Eye HD screens.
+
+[h2]What you see[/h2]
+[list]
+[*]The real ground under a camera that circles its target. Heights are read from the planet itself.
+[*]Ships and stations drawn from their real blocks. Glass, thrusters, weapons, power and machinery each have their own colour.
+[*]Engineers, asteroids, and planets from orbit with their atmosphere.
+[*]Six vision modes: Normal, CRT, NVG, FLIR (ironbow or white-hot), Noir and Satellite.
+[*]Contacts list, target callout, trails, velocity vectors, range rings, mini-map, faction tags and colours.
+[*]Your GPS markers, your turret ranges, gravity and weather at the view, and the ore under the cursor.
+[*]The target's numbers: blocks, damage, mass, power, thrust and cargo.
+[/list]
+
+[h2]Touch, with no other mod[/h2]
+Aim at the screen and use the mouse. Your crosshair is the cursor.
+[list]
+[*]Click buttons and contacts, drag to turn the camera, wheel to zoom.
+[*]Your tools and weapons do not fire while you aim at a screen.
+[*]Number keys and arrows work on the screen under your aim: 1-6 vision modes, 7/8/9 views, 0 auto, arrows for target and zoom. They do not change your toolbar while you aim at the screen.
+[*]Cockpits and corner LCDs: calibrate once with three clicks (CAL).
+[/list]
+
+[h2]Screen roles[/h2]
+[list]
+[*][b]Main[/b] - the full console.
+[*][b]Map[/b] - top-down, north up.
+[*][b]Chase[/b] - follows your ship.
+[*][b]Intel[/b] - a contact board with threat and closest approach.
+[*][b]Holo[/b] - a hologram of one ship, or of the whole system.
+[*][b]System[/b] - a map of the whole star system.
+[/list]
+
+[h2]System map[/h2]
+[list]
+[*]Every planet and moon, with its gravity edge measured from the game's own gravity.
+[*]Touch a planet to plan a route: it climbs out of the gravity well, goes round bodies in the way, and shows distance, time and hydrogen.
+[*][b]GPS[/b] puts the route in your GPS list. [b]FLY[/b] gives it to your ship's remote control and turns the autopilot on.
+[*]Hostile sightings from the last 4 hours, ore found by surveys, faction holdings, and Hopeless Encounters sites.
+[/list]
+
+[h2]Alarms and automation[/h2]
+[list]
+[*]Name a block or group (Alarm=). A collision warning or a near hostile switches on its lights, triggers its timers and plays its sound blocks.
+[*]Toolbar and timer actions: next / previous / auto, zoom, vision mode, layout, replay, survey, pause, cinematic, top / oblique / low view.
+[*]Screens with the same Link name follow the same target.
+[/list]
+
+[h2]HD screens[/h2]
+Four blocks (large, large wide, small, small wide). They are copies of the vanilla LCD panels, with the same model, cost and mount points, but with a 2048 texture instead of 512. Text and ground are 4x sharper on each side, and the screen shows the full console.
+
+[h2]Multiplayer[/h2]
+With the mod on the server, every player's screens also show ships and stations beyond their sync distance (within 50 km). The server checks who sends a FLY or alarm order before it changes any block.
+
+[h2]Settings[/h2]
+Use the God's Eye panel in the LCD's terminal, or the block's Custom Data:
+[code]
+[GodsEye]
+Mode=flir
+Role=main
+Target=
+Alarm=Warning Lights
+Keys=on
+[/code]
+Features start on. The full list is in SETTINGS.md in the mod folder.
+
+[h2]Chat[/h2]
+[list]
+[*][b]/godseye[/b] - status
+[*][b]/godseye test[/b] - self-test
+[*][b]/godseye log[/b] - every screen's state to a file and to the game log
+[/list]
+
+[h2]Performance[/h2]
+Each frame is timed. With Resolution=auto, the ground cells grow when a frame costs too much and shrink when there is time to spare. Ground sampling is limited to 1.5 ms per frame per screen.
+
+[h2]Bug reports[/h2]
+Please include your game log (%AppData%\SpaceEngineers\SpaceEngineers.log). The mod's lines start with [HopelessGodsEye]. The output of /godseye test helps too.

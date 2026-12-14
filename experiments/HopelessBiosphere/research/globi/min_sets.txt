@@ -1,0 +1,10 @@
+tundra | 8 herbivores with local food, 29 food genera | K=5: 7 : GRASS, Salix, MOSS, SEDGE, Carex, Equisetum, LICHEN
+boreal | 12 herbivores with local food, 42 food genera | K=5: 12 : GRASS, Rubus, Betula, Salix, Populus, Larix, Picea, Amelanchier, Equisetum, Eriophorum, LICHEN, Potentilla
+tropical | 9 herbivores with local food, 86 food genera | K=5: 7 : Astrocaryum, Cecropia, Inga, Anacardium, Attalea, Faramea, Alchornea
+deciduous | 11 herbivores with local food, 152 food genera | K=5: 12 : Acer, Fagus, GRASS, Quercus, Rubus, Malus, Taraxacum, Betula, Elymus, Rumex, Ranunculus, SEDGE
+temperate_rain | 6 herbivores with local food, 14 food genera | K=5: 10 : GRASS, Abies, Acer, Rubus, Vaccinium, Pseudotsuga, Arctostaphylos, LICHEN, MOSS, Picea
+chaparral | 4 herbivores with local food, 32 food genera | K=5: 6 : Avena, GRASS, Quercus, Arctostaphylos, Brassica, Juglans
+desert | 7 herbivores with local food, 28 food genera | K=5: 18 : GRASS, Artemisia, Sphaeralcea, Agave, Ambrosia, Arctostaphylos, Boerhavia, Brandegea, Bromus, Calochortus, Chylismia, Cirsium, Cryptantha, Echinocereus, Encelia, Fallugia, Opuntia, Palafoxia
+grassland | 6 herbivores with local food, 7 food genera | K=5: 6 : GRASS, Agrostis, Carex, Lespedeza, Antennaria, Mimosa
+cold_desert | 6 herbivores with local food, 10 food genera | K=5: 5 : GRASS, Artemisia, Astragalus, Chrysothamnus, Crepis
+UNION of minimum sets (all 10 biomes): 76 genera; without MOSS/LICHEN ground: 74

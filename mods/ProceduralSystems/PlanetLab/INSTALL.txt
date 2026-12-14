@@ -1,0 +1,224 @@
+================================================================================
+ PLANETLAB -- INSTALLING IT
+================================================================================
+
+ PlanetLab makes Space Engineers planet maps on your own machine: the same
+ twenty terrain functions the Procedural Systems worlds were built from, with
+ the knobs exposed.
+
+ PLANETSCULPT IS IN THIS FOLDER TOO, and it needs nothing PlanetLab does not.
+ Install once and both run. PlanetLab generates a world; PlanetSculpt opens the
+ six faces it wrote and lets you carve them by hand -- eleven brushes, nine tip
+ shapes, seven kinds of erosion, and layers that keep the generated world
+ underneath intact. Everywhere below that says
+
+     py planetlab.py       or   double-click PlanetLab.cmd
+
+ you can equally say
+
+     py planetsculpt.py    or   double-click PlanetSculpt.cmd
+
+ They need two things. One of them you probably already have.
+
+     Python 3.8 or newer, with tkinter
+     numpy
+
+ There is no installer, no setup.py, no virtual environment and no build step.
+ The whole program is the folder you are reading this in. Delete the folder and
+ it is uninstalled.
+
+
+================================================================================
+ WINDOWS
+================================================================================
+
+ 1. GET PYTHON
+
+    https://www.python.org/downloads/windows/
+
+    Take the "Windows installer (64-bit)" for the latest 3.x. On the first
+    screen of the installer:
+
+        [x] Add python.exe to PATH          <- tick this
+        Install Now
+
+    That default install includes tkinter and the py launcher. You do not need
+    to change any other option.
+
+    DO NOT use the Microsoft Store version if you can avoid it. It works, but
+    it sandboxes file access in ways that make the folder picker behave oddly.
+
+ 2. GET NUMPY
+
+    Open Command Prompt (press Start, type cmd, Enter) and run:
+
+        py -m pip install numpy
+
+    If that says "py is not recognized", python is not on your PATH. Either
+    re-run the installer and tick the box, or use the full path:
+
+        "%LOCALAPPDATA%\Programs\Python\Python312\python.exe" -m pip install numpy
+
+ 3. RUN IT
+
+    Double-click PlanetLab.cmd in this folder.
+
+    Or from a Command Prompt, in this folder:
+
+        py planetlab.py
+
+    If a window opens with "PlanetLab" in the top left, you are done.
+
+
+================================================================================
+ MACOS
+================================================================================
+
+ The python that ships with macOS is not enough on its own: Apple's build has a
+ tkinter that is either missing or ancient, and PlanetLab needs 8.6 to draw its
+ preview.
+
+ 1. GET PYTHON
+
+    https://www.python.org/downloads/macos/
+
+    Take the "macOS 64-bit universal2 installer". The python.org build bundles
+    its own Tcl/Tk 8.6, which is the whole reason to prefer it over Homebrew's.
+
+    If you would rather use Homebrew:
+
+        brew install python-tk
+
+    installs the Tk part that brew's python leaves out.
+
+ 2. GET NUMPY
+
+        python3 -m pip install numpy
+
+    If pip refuses with "externally-managed-environment", that is a newer
+    Python protecting the system install. Either:
+
+        python3 -m pip install --user numpy
+
+    or make a virtual environment:
+
+        python3 -m venv ~/planetlab-env
+        ~/planetlab-env/bin/pip install numpy
+        ~/planetlab-env/bin/python planetlab.py
+
+ 3. RUN IT
+
+        python3 planetlab.py
+
+    or  ./planetlab.sh   (you may need: chmod +x planetlab.sh)
+
+
+================================================================================
+ LINUX
+================================================================================
+
+ tkinter is packaged separately from python on every major distribution, and it
+ is the one thing people are missing.
+
+    Debian, Ubuntu, Mint, Pop!_OS
+        sudo apt install python3 python3-tk python3-numpy
+
+    Fedora, RHEL
+        sudo dnf install python3 python3-tkinter python3-numpy
+
+    Arch, Manjaro
+        sudo pacman -S python tk python-numpy
+
+    openSUSE
+        sudo zypper install python3 python3-tk python3-numpy
+
+ Then:
+
+        python3 planetlab.py
+
+ If you prefer pip to your distribution's numpy, and pip refuses with
+ "externally-managed-environment", use a virtual environment as in the macOS
+ section above. Do not pass --break-system-packages on a machine you care
+ about.
+
+
+================================================================================
+ CHECKING IT BEFORE YOU START
+================================================================================
+
+ One command answers both questions at once:
+
+     Windows     py -c "import tkinter, numpy; print(tkinter.TkVersion, numpy.__version__)"
+     mac/Linux   python3 -c "import tkinter, numpy; print(tkinter.TkVersion, numpy.__version__)"
+
+ A good answer looks like:
+
+     8.6 2.1.3
+
+ Anything below Tk 8.6 will start but will not draw the preview, because the
+ preview is a PNG handed straight to Tk and 8.5 cannot read one.
+
+
+================================================================================
+ WHAT GOES WRONG, AND WHAT IT MEANS
+================================================================================
+
+ ModuleNotFoundError: No module named 'tkinter'
+     The GUI toolkit is not installed. Linux: install python3-tk. macOS with
+     Homebrew: brew install python-tk. Windows: re-run the python installer
+     and leave "tcl/tk and IDLE" ticked, which it is by default.
+
+ ModuleNotFoundError: No module named 'numpy'
+     pip install numpy, with the SAME python you are launching PlanetLab with.
+     Having two pythons and installing into the other one is the single most
+     common cause of this. Check with:
+         py -m pip --version          (Windows)
+         python3 -m pip --version     (mac, Linux)
+
+ _tkinter.TclError: no display name and no $DISPLAY environment variable
+     You are on a headless machine or inside WSL without an X server.
+     PlanetLab is a desktop program; run it on the desktop.
+
+ The window opens but everything is grey on grey
+     A very old Tk. Check the version with the command above.
+
+ It says "No ProcSys_PlanetGenerators.sbc at ..."
+     Only the definition snippet needs that file, and only to copy a
+     definition out of it. PlanetLab looks in this folder's parent, which is
+     correct when it sits inside the mod folder where it shipped. If you moved
+     it somewhere else, point it back:
+
+         Windows     set PROCSYS_SBC=C:\path\to\Data\ProcSys_PlanetGenerators.sbc
+         mac/Linux   export PROCSYS_SBC=/path/to/Data/ProcSys_PlanetGenerators.sbc
+
+     Everything else -- heightmaps, material maps, the slope report -- works
+     without it.
+
+
+================================================================================
+ HOW MUCH MACHINE IT WANTS
+================================================================================
+
+ Measured on one machine, for a whole world -- all six faces, heightmaps
+ written, material maps off:
+
+     512      about 20 seconds       under 100 MB
+     2048     about 7 minutes        about 420 MB at peak
+     8192     hours, and gigabytes
+
+ Those are honest numbers off a stopwatch, not estimates, but they are one
+ machine's. Yours will differ by whatever your single-core speed differs by.
+ Material maps cost about two thirds again on top of those times. The slope
+ measurement is free: a tenth of a second, whatever the resolution.
+
+ The cost is per pixel, so it is sixteen times worse each step up. 2048 is what
+ the mod ships and what you should generate for anything you intend to play on.
+ 512 is for iterating: twenty seconds is short enough to move a slider and
+ look, which is the whole point of having sliders. Find the shape at 512, then
+ generate it once at 2048 with the same seed and the same knobs and go and make
+ a coffee.
+
+ It is single-threaded on purpose. A background thread does the work so the
+ window keeps redrawing, and the progress bar is honest.
+
+ Next: MANUAL.txt, which is what every control does and why.

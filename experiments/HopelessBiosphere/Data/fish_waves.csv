@@ -1,0 +1,299 @@
+# row,species,L_m,lambda_L,z_snout_m,a0,a1,a2,f_hz,pose,common_name  (HopelessBiosphere fish body wave; sources: research/fish_waves_sources.json)
+0,Abramis brama,0.2500,0.940,-0.1250,0.023299,-0.073380,0.145352,1.556,0,Freshwater bream
+1,Abudefduf saxatilis,0.1500,0.940,-0.0750,0.023299,-0.073380,0.145352,1.556,0,Sergeant-major
+2,Abudefduf vaigiensis,0.1200,0.940,-0.0600,0.023299,-0.073380,0.145352,1.556,0,Indo-Pacific sergeant
+3,Acanthocybium solandri,1.7000,1.135,-0.8500,0.020842,-0.054285,0.131568,1.740,0,Wahoo
+4,Acanthurus coeruleus,0.2500,0.940,-0.1250,0.023299,-0.073380,0.145352,1.556,0,Blue tang surgeonfish
+5,Acanthurus triostegus,0.1700,0.940,-0.0850,0.023299,-0.073380,0.145352,1.556,0,Convict surgeonfish
+6,Achoerodus viridis,0.3720,0.940,-0.1860,0.023299,-0.073380,0.145352,1.556,0,Eastern blue groper
+7,Acipenser fulvescens,0.9750,0.940,-0.4875,0.023299,-0.073380,0.145352,1.556,0,Lake sturgeon
+8,Aetobatus narinari,1.4000,0.940,-0.7000,0.023299,-0.073380,0.145352,1.556,0,Whitespotted eagle ray
+9,Albula vulpes,0.6240,0.940,-0.3120,0.023299,-0.073380,0.145352,1.556,0,Bonefish
+10,Alloclinus holderi,0.0600,0.940,-0.0300,0.023299,-0.073380,0.145352,1.556,0,Island kelpfish
+11,Alopias vulpinus,4.5000,0.940,-2.2500,0.023299,-0.073380,0.145352,1.556,0,Thresher
+12,Ameiurus nebulosus,0.2500,0.940,-0.1250,0.023299,-0.073380,0.145352,1.556,0,Brown bullhead
+13,Amia calva,0.5340,0.940,-0.2670,0.023299,-0.073380,0.145352,1.556,0,Bowfin
+14,Ammodytes hexapterus,0.1700,0.756,-0.0850,0.018331,-0.032704,0.095999,1.690,0,Pacific sand lance
+15,Amphiprion clarkii,0.0900,0.940,-0.0450,0.023299,-0.073380,0.145352,1.556,0,Yellowtail clownfish
+16,Amphiprion ocellaris,0.0660,0.940,-0.0330,0.023299,-0.073380,0.145352,1.556,0,Clown anemonefish
+17,Amphiprion percula,0.0660,0.940,-0.0330,0.023299,-0.073380,0.145352,1.556,0,Orange clownfish
+18,Anarhichas lupus,0.9000,0.940,-0.4500,0.023299,-0.073380,0.145352,1.556,0,Atlantic wolffish
+19,Anchoa mitchilli,0.0600,0.940,-0.0300,0.023299,-0.073380,0.145352,1.556,0,Bay anchovy
+20,Anguilla anguilla,0.3500,0.756,-0.1750,0.018331,-0.032704,0.095999,1.690,0,European eel
+21,Anguilla rostrata,0.5000,0.645,-0.2500,0.012612,-0.010678,0.070556,1.613,0,American eel
+22,Anoplogaster cornuta,0.1080,0.940,-0.0540,0.023299,-0.073380,0.145352,1.556,0,Common fangtooth
+23,Anoplopoma fimbria,0.8000,0.940,-0.4000,0.023299,-0.073380,0.145352,1.556,0,Sablefish
+24,Archosargus probatocephalus,0.3500,1.077,-0.1750,0.024748,-0.112334,0.191145,1.940,0,Sheepshead
+25,Arctogadus glacialis,0.1950,0.940,-0.0975,0.023299,-0.073380,0.145352,1.556,0,Arctic cod
+26,Argyropelecus aculeatus,0.0498,0.940,-0.0249,0.023299,-0.073380,0.145352,1.556,0,Lovely hatchetfish
+27,Arothron hispidus,0.3000,0.940,-0.1500,0.023299,-0.073380,0.145352,1.556,0,White-spotted puffer
+28,Atherinops affinis,0.2800,0.940,-0.1400,0.023299,-0.073380,0.145352,1.556,0,Topsmelt silverside
+29,Atherinopsis californiensis,0.4000,0.940,-0.2000,0.023299,-0.073380,0.145352,1.556,0,Jack silverside
+30,Aulostomus maculatus,0.6000,0.940,-0.3000,0.023299,-0.073380,0.145352,1.556,0,Trumpetfish
+31,Bairdiella chrysoura,0.2000,0.940,-0.1000,0.023299,-0.073380,0.145352,1.556,0,Goldtail croaker
+32,Balistes vetula,0.3000,0.940,-0.1500,0.023299,-0.073380,0.145352,1.556,0,Queen triggerfish
+33,Bathypterois grallator,0.3000,0.940,-0.1500,0.023299,-0.073380,0.145352,1.556,0,Tripodfish
+34,Belone belone,0.4500,0.756,-0.2250,0.018331,-0.032704,0.095999,1.690,0,Garfish
+35,Benthosema glaciale,0.0618,0.957,-0.0309,0.021022,-0.083173,0.157846,1.810,0,Glacier lantern fish
+36,Beryx splendens,0.4000,0.940,-0.2000,0.023299,-0.073380,0.145352,1.556,0,Splendid alfonsino
+37,Bolbometopon muricatum,0.7000,0.940,-0.3500,0.023299,-0.073380,0.145352,1.556,0,Green humphead parrotfish
+38,Boreogadus saida,0.2500,0.940,-0.1250,0.023299,-0.073380,0.145352,1.556,0,Polar cod
+39,Brachyistius frenatus,0.1320,0.940,-0.0660,0.023299,-0.073380,0.145352,1.556,0,Kelp perch
+40,Brevoortia tyrannus,0.3000,0.957,-0.1500,0.021022,-0.083173,0.157846,1.810,0,Atlantic menhaden
+41,Caranx ignobilis,1.0000,0.957,-0.5000,0.021022,-0.083173,0.157846,1.810,0,Giant trevally
+42,Caranx ruber,0.5000,0.957,-0.2500,0.021022,-0.083173,0.157846,1.810,0,Bar jack
+43,Carassius carassius,0.1500,0.940,-0.0750,0.023299,-0.073380,0.145352,1.556,0,Crucian carp
+44,Carcharhinus falciformis,2.5000,0.957,-1.2500,0.021022,-0.083173,0.157846,1.810,0,Silky shark
+45,Carcharhinus longimanus,2.7000,0.957,-1.3500,0.021022,-0.083173,0.157846,1.810,0,Oceanic whitetip shark
+46,Carcharhinus melanopterus,1.2000,0.957,-0.6000,0.021022,-0.083173,0.157846,1.810,0,Blacktip reef shark
+47,Carcharhinus perezi,1.8000,0.957,-0.9000,0.021022,-0.083173,0.157846,1.810,0,Caribbean reef shark
+48,Carcharodon carcharias,3.8400,1.135,-1.9200,0.020842,-0.054285,0.131568,1.740,0,Great white shark
+49,Catostomus commersonii,0.4070,0.963,-0.2035,0.048690,-0.079513,0.145939,1.389,0,White sucker
+50,Centropristis striata,0.3000,0.940,-0.1500,0.023299,-0.073380,0.145352,1.556,0,Black seabass
+51,Centropyge loricula,0.0900,0.940,-0.0450,0.023299,-0.073380,0.145352,1.556,0,Flame angel
+52,Cephalopholis miniata,0.3000,0.940,-0.1500,0.023299,-0.073380,0.145352,1.556,0,Coral hind
+53,Cetorhinus maximus,7.0000,0.957,-3.5000,0.021022,-0.083173,0.157846,1.810,0,Basking shark
+54,Chaetodon auriga,0.1500,0.940,-0.0750,0.023299,-0.073380,0.145352,1.556,0,Threadfin butterflyfish
+55,Chaetodon lunula,0.1200,0.940,-0.0600,0.023299,-0.073380,0.145352,1.556,0,Raccoon butterflyfish
+56,Chaetodon striatus,0.0960,0.940,-0.0480,0.023299,-0.073380,0.145352,1.556,0,Banded butterflyfish
+57,Champsocephalus gunnari,0.3500,0.940,-0.1750,0.023299,-0.073380,0.145352,1.556,0,Mackerel icefish
+58,Chauliodus sloani,0.2100,0.940,-0.1050,0.023299,-0.073380,0.145352,1.556,0,Sloane's viperfish
+59,Cheilinus undulatus,0.6000,0.940,-0.3000,0.023299,-0.073380,0.145352,1.556,0,Humphead wrasse
+60,Cheilopogon heterurus,0.1500,0.940,-0.0750,0.023299,-0.073380,0.145352,1.556,0,Mediterranean flyingfish
+61,Chimaera monstrosa,0.9000,0.940,-0.4500,0.023299,-0.073380,0.145352,1.556,0,Rabbit fish
+62,Chlorurus sordidus,0.2400,0.940,-0.1200,0.023299,-0.073380,0.145352,1.556,0,Daisy parrotfish
+63,Chromis cyanea,0.0900,0.940,-0.0450,0.023299,-0.073380,0.145352,1.556,0,Blue chromis
+64,Chromis punctipinnis,0.1500,0.940,-0.0750,0.023299,-0.073380,0.145352,1.556,0,Blacksmith
+65,Chromis viridis,0.0600,0.940,-0.0300,0.023299,-0.073380,0.145352,1.556,0,Blue green damselfish
+66,Clupea harengus,0.3000,0.957,-0.1500,0.021022,-0.083173,0.157846,1.810,0,Atlantic herring
+67,Clupea pallasii,0.2500,0.957,-0.1250,0.021022,-0.083173,0.157846,1.810,0,Pacific herring
+68,Conger conger,1.0000,0.940,-0.5000,0.023299,-0.073380,0.145352,1.556,0,European conger
+69,Coregonus clupeaformis,0.5410,0.940,-0.2705,0.023299,-0.073380,0.145352,1.556,0,Lake whitefish
+70,Coris gaimard,0.2000,0.940,-0.1000,0.023299,-0.073380,0.145352,1.556,0,African coris
+71,Coryphaena hippurus,1.0000,1.135,-0.5000,0.020842,-0.054285,0.131568,1.740,0,Common dolphinfish
+72,Coryphaenoides armatus,0.6120,0.940,-0.3060,0.023299,-0.073380,0.145352,1.556,0,Abyssal grenadier
+73,Coryphaenoides rupestris,0.6600,0.940,-0.3300,0.023299,-0.073380,0.145352,1.556,0,Roundnose grenadier
+74,Cottus bairdii,0.0840,0.940,-0.0420,0.023299,-0.073380,0.145352,1.556,0,Mottled sculpin
+75,Ctenolabrus rupestris,0.1100,0.940,-0.0550,0.023299,-0.073380,0.145352,1.556,0,Goldsinny-wrasse
+76,Cyclopterus lumpus,0.3660,0.940,-0.1830,0.023299,-0.073380,0.145352,1.556,0,Lumpfish
+77,Cyclothone braueri,0.0276,0.940,-0.0138,0.023299,-0.073380,0.145352,1.556,0,Garrick
+78,Cynoscion nebulosus,0.3600,0.940,-0.1800,0.023299,-0.073380,0.145352,1.556,0,Spotted weakfish
+79,Cyprinus carpio,0.3100,0.940,-0.1550,0.023299,-0.073380,0.145352,1.556,0,Common carp
+80,Damalichthys vacca,0.2652,0.940,-0.1326,0.023299,-0.073380,0.145352,1.556,0,Pile perch
+81,Dascyllus aruanus,0.0600,0.940,-0.0300,0.023299,-0.073380,0.145352,1.556,0,Whitetail dascyllus
+82,Dascyllus trimaculatus,0.0840,0.940,-0.0420,0.023299,-0.073380,0.145352,1.556,0,Threespot dascyllus
+83,Dasyatis americana,0.9000,0.940,-0.4500,0.023299,-0.073380,0.145352,1.556,0,Southern stingray
+84,Decapterus macarellus,0.3000,1.050,-0.1500,0.022035,-0.104301,0.171208,1.490,0,Mackerel scad
+85,Diaphus theta,0.0684,0.957,-0.0342,0.021022,-0.083173,0.157846,1.810,0,California headlightfish
+86,Diodon holocanthus,0.1500,0.940,-0.0750,0.023299,-0.073380,0.145352,1.556,0,Longspined porcupinefish
+87,Dissostichus mawsoni,1.2700,0.940,-0.6350,0.023299,-0.073380,0.145352,1.556,0,Antarctic toothfish
+88,Dorosoma cepedianum,0.3500,0.957,-0.1750,0.021022,-0.083173,0.157846,1.810,0,American gizzard shad
+89,Elacatinus oceanops,0.0300,0.940,-0.0150,0.023299,-0.073380,0.145352,1.556,0,Neon goby
+90,Elagatis bipinnulata,0.9000,0.957,-0.4500,0.021022,-0.083173,0.157846,1.810,0,Rainbow runner
+91,Elops saurus,0.6000,0.940,-0.3000,0.023299,-0.073380,0.145352,1.556,0,Ladyfish
+92,Embiotoca jacksoni,0.2340,0.940,-0.1170,0.023299,-0.073380,0.145352,1.556,0,Black perch
+93,Embiotoca lateralis,0.2280,0.940,-0.1140,0.023299,-0.073380,0.145352,1.556,0,Striped seaperch
+94,Engraulis encrasicolus,0.1350,0.957,-0.0675,0.021022,-0.083173,0.157846,1.810,0,European anchovy
+95,Engraulis mordax,0.1500,0.940,-0.0750,0.023299,-0.073380,0.145352,1.556,0,Californian anchovy
+96,Engraulis ringens,0.1400,0.940,-0.0700,0.023299,-0.073380,0.145352,1.556,0,Anchoveta
+97,Epinephelus itajara,1.5000,0.940,-0.7500,0.023299,-0.073380,0.145352,1.556,0,Atlantic goliath grouper
+98,Epinephelus striatus,0.7320,0.940,-0.3660,0.023299,-0.073380,0.145352,1.556,0,Nassau grouper
+99,Esox lucius,0.4000,0.827,-0.2000,0.022861,-0.068500,0.150914,1.484,0,Northern pike
+100,Esox masquinongy,0.9500,0.940,-0.4750,0.023299,-0.073380,0.145352,1.556,0,Muskellunge
+101,Etheostoma caeruleum,0.0530,0.957,-0.0265,0.021022,-0.083173,0.157846,1.810,0,Rainbow darter
+102,Etmopterus spinax,0.4500,0.957,-0.2250,0.021022,-0.083173,0.157846,1.810,0,Velvet belly
+103,Euthynnus alletteratus,0.8000,1.135,-0.4000,0.020842,-0.054285,0.131568,1.740,0,Little tunny
+104,Exocoetus volitans,0.2000,0.940,-0.1000,0.023299,-0.073380,0.145352,1.556,0,Tropical two-wing flyingfish
+105,Fistularia commersonii,1.0000,0.940,-0.5000,0.023299,-0.073380,0.145352,1.556,0,Bluespotted cornetfish
+106,Fundulus heteroclitus,0.0890,0.940,-0.0445,0.023299,-0.073380,0.145352,1.556,0,Mummichog
+107,Fundulus majalis,0.1080,0.940,-0.0540,0.023299,-0.073380,0.145352,1.556,0,Striped killifish
+108,Gadus chalcogrammus,0.5460,0.940,-0.2730,0.023299,-0.073380,0.145352,1.556,0,Alaska pollock
+109,Gadus macrocephalus,0.7140,0.940,-0.3570,0.023299,-0.073380,0.145352,1.556,0,Pacific cod
+110,Gadus morhua,1.0000,0.940,-0.5000,0.023299,-0.073380,0.145352,1.556,0,Atlantic cod
+111,Gambusia affinis,0.0390,0.940,-0.0195,0.023299,-0.073380,0.145352,1.556,0,Mosquitofish
+112,Gasterosteus aculeatus,0.0510,0.940,-0.0255,0.023299,-0.073380,0.145352,1.556,0,Three-spined stickleback
+113,Gibbonsia elegans,0.0960,0.940,-0.0480,0.023299,-0.073380,0.145352,1.556,0,Spotted kelpfish
+114,Ginglymostoma cirratum,3.0400,0.957,-1.5200,0.021022,-0.083173,0.157846,1.810,0,Nurse shark
+115,Girella nigricans,0.3960,0.940,-0.1980,0.023299,-0.073380,0.145352,1.556,0,Opaleye
+116,Gobiodon okinawae,0.0210,0.940,-0.0105,0.023299,-0.073380,0.145352,1.556,0,Okinawa goby
+117,Gobiosoma bosc,0.0405,0.940,-0.0203,0.023299,-0.073380,0.145352,1.556,0,Naked goby
+118,Gramma loreto,0.0480,0.940,-0.0240,0.023299,-0.073380,0.145352,1.556,0,Royal gramma
+119,Gymnothorax funebris,1.5000,0.940,-0.7500,0.023299,-0.073380,0.145352,1.556,0,Green moray
+120,Gymnothorax javanicus,1.8000,0.940,-0.9000,0.023299,-0.073380,0.145352,1.556,0,Giant moray
+121,Haemulon flavolineatum,0.1700,0.940,-0.0850,0.023299,-0.073380,0.145352,1.556,0,French grunt
+122,Haemulon sciurus,0.2500,0.940,-0.1250,0.023299,-0.073380,0.145352,1.556,0,Bluestriped grunt
+123,Halichoeres garnoti,0.1158,0.940,-0.0579,0.023299,-0.073380,0.145352,1.556,0,Yellowhead wrasse
+124,Halichoeres semicinctus,0.2280,0.940,-0.1140,0.023299,-0.073380,0.145352,1.556,0,Rock wrasse
+125,Helicolenus dactylopterus,0.2500,0.940,-0.1250,0.023299,-0.073380,0.145352,1.556,0,Blackbelly rosefish
+126,Heniochus acuminatus,0.1500,0.940,-0.0750,0.023299,-0.073380,0.145352,1.556,0,Pennant coralfish
+127,Hermosilla azurea,0.2700,0.940,-0.1350,0.023299,-0.073380,0.145352,1.556,0,Zebra-perch sea chub
+128,Heterodontus francisci,0.9700,0.940,-0.4850,0.023299,-0.073380,0.145352,1.556,0,Horn shark
+129,Hexagrammos decagrammus,0.3660,0.940,-0.1830,0.023299,-0.073380,0.145352,1.556,0,Kelp greenling
+130,Hexanchus griseus,3.0000,0.940,-1.5000,0.023299,-0.073380,0.145352,1.556,0,Bluntnose sixgill shark
+131,Hippocampus erectus,0.1068,0.940,-0.0534,0.023299,-0.073380,0.145352,1.556,2,Lined seahorse
+132,Hippocampus hippocampus,0.0900,0.940,-0.0450,0.023299,-0.073380,0.145352,1.556,2,Short-snouted seahorse
+133,Hippoglossus hippoglossus,2.8200,0.756,-1.4100,0.018331,-0.032704,0.095999,1.690,1,Atlantic halibut
+134,Holacanthus ciliaris,0.3000,0.940,-0.1500,0.023299,-0.073380,0.145352,1.556,0,Queen angelfish
+135,Holocentrus adscensionis,0.2500,0.940,-0.1250,0.023299,-0.073380,0.145352,1.556,0,Squirrelfish
+136,Hoplostethus atlanticus,0.4000,0.940,-0.2000,0.023299,-0.073380,0.145352,1.556,0,Orange roughy
+137,Hydrolagus colliei,0.6000,0.940,-0.3000,0.023299,-0.073380,0.145352,1.556,0,Spotted ratfish
+138,Hypanus sabinus,0.2700,0.940,-0.1350,0.023299,-0.073380,0.145352,1.556,0,Atlantic stingray
+139,Hypsypops rubicundus,0.1800,0.940,-0.0900,0.023299,-0.073380,0.145352,1.556,0,Garibaldi damselfish
+140,Ictalurus punctatus,0.5700,0.940,-0.2850,0.023299,-0.073380,0.145352,1.556,0,Channel catfish
+141,Istiophorus platypterus,2.7000,1.135,-1.3500,0.020842,-0.054285,0.131568,1.740,0,Indo-Pacific sailfish
+142,Isurus oxyrinchus,2.7000,1.135,-1.3500,0.020842,-0.054285,0.131568,1.740,0,Shortfin mako
+143,Katsuwonus pelamis,0.8000,1.135,-0.4000,0.020842,-0.054285,0.131568,1.740,0,Skipjack tuna
+144,Labroides dimidiatus,0.0840,0.940,-0.0420,0.023299,-0.073380,0.145352,1.556,0,Bluestreak cleaner wrasse
+145,Labrus bergylta,0.5000,0.940,-0.2500,0.023299,-0.073380,0.145352,1.556,0,Ballan wrasse
+146,Lactophrys triqueter,0.2000,0.940,-0.1000,0.023299,-0.073380,0.145352,1.556,0,Smooth trunkfish
+147,Lagodon rhomboides,0.1800,0.940,-0.0900,0.023299,-0.073380,0.145352,1.556,0,Pinfish
+148,Lampris guttatus,1.2000,0.940,-0.6000,0.023299,-0.073380,0.145352,1.556,0,Opah
+149,Latridopsis ciliaris,0.6300,0.940,-0.3150,0.023299,-0.073380,0.145352,1.556,0,Blue moki
+150,Leiostomus xanthurus,0.2500,1.065,-0.1250,0.031983,-0.078046,0.161543,1.430,0,Spot croaker
+151,Lepisosteus osseus,0.1750,0.940,-0.0875,0.023299,-0.073380,0.145352,1.556,0,Longnose gar
+152,Lepomis gibbosus,0.0990,0.940,-0.0495,0.023299,-0.073380,0.145352,1.556,0,Pumpkinseed
+153,Lepomis macrochirus,0.1910,0.908,-0.0955,0.012381,-0.058287,0.098799,1.942,0,Bluegill
+154,Lophius piscatorius,1.0000,0.940,-0.5000,0.023299,-0.073380,0.145352,1.556,0,Angler
+155,Lota lota,0.4000,0.940,-0.2000,0.023299,-0.073380,0.145352,1.556,0,Burbot
+156,Lutjanus apodus,0.3500,0.940,-0.1750,0.023299,-0.073380,0.145352,1.556,0,Schoolmaster snapper
+157,Lutjanus bohar,0.7600,0.940,-0.3800,0.023299,-0.073380,0.145352,1.556,0,Two-spot red snapper
+158,Lutjanus kasmira,0.2500,0.940,-0.1250,0.023299,-0.073380,0.145352,1.556,0,Common bluestripe snapper
+159,Makaira nigricans,2.9000,1.135,-1.4500,0.020842,-0.054285,0.131568,1.740,0,Blue marlin
+160,Malacoctenus triangulatus,0.0450,0.940,-0.0225,0.023299,-0.073380,0.145352,1.556,0,Saddled blenny
+161,Mallotus villosus,0.1500,0.940,-0.0750,0.023299,-0.073380,0.145352,1.556,0,Capelin
+162,Manta birostris,4.5000,0.940,-2.2500,0.023299,-0.073380,0.145352,1.556,0,Oceanic manta ray
+163,Medialuna californiensis,0.2880,0.940,-0.1440,0.023299,-0.073380,0.145352,1.556,0,Halfmoon
+164,Megalops atlanticus,1.3000,0.940,-0.6500,0.023299,-0.073380,0.145352,1.556,0,Tarpon
+165,Melanocetus johnsonii,0.0174,0.940,-0.0087,0.023299,-0.073380,0.145352,1.556,0,Humpback anglerfish
+166,Menidia menidia,0.1150,0.940,-0.0575,0.023299,-0.073380,0.145352,1.556,0,Atlantic silverside
+167,Merluccius merluccius,0.4500,0.940,-0.2250,0.023299,-0.073380,0.145352,1.556,0,European hake
+168,Merluccius productus,0.6000,0.940,-0.3000,0.023299,-0.073380,0.145352,1.556,0,North Pacific hake
+169,Micropogonias undulatus,0.3000,0.940,-0.1500,0.023299,-0.073380,0.145352,1.556,0,Atlantic croaker
+170,Micropterus dolomieu,0.0800,0.963,-0.0400,0.035430,-0.080853,0.142089,1.225,0,Smallmouth bass
+171,Micropterus salmoides,0.4000,0.753,-0.2000,0.011488,-0.070644,0.135426,1.791,0,Largemouth black bass
+172,Mobula mobular,2.2500,0.940,-1.1250,0.023299,-0.073380,0.145352,1.556,0,Spinetail devil ray
+173,Mola mola,1.9980,0.940,-0.9990,0.023299,-0.073380,0.145352,1.556,0,Ocean sunfish
+174,Morone saxatilis,1.2000,0.957,-0.6000,0.021022,-0.083173,0.157846,1.810,0,Striped bass
+175,Mugil cephalus,0.5000,1.171,-0.2500,0.038008,-0.138337,0.210220,1.180,0,Flathead grey mullet
+176,Mustelus canis,1.0000,0.940,-0.5000,0.023299,-0.073380,0.145352,1.556,0,Dusky smooth-hound
+177,Mycteroperca bonaci,0.7000,0.940,-0.3500,0.023299,-0.073380,0.145352,1.556,0,Black grouper
+178,Myctophum punctatum,0.0660,0.957,-0.0330,0.021022,-0.083173,0.157846,1.810,0,Spotted lanternfish
+179,Myliobatis californica,1.0000,0.940,-0.5000,0.023299,-0.073380,0.145352,1.556,0,Bat eagle ray
+180,Myoxocephalus scorpius,0.2400,0.940,-0.1200,0.023299,-0.073380,0.145352,1.556,0,Shorthorn sculpin
+181,Myripristis jacobus,0.2000,0.940,-0.1000,0.023299,-0.073380,0.145352,1.556,0,Blackbar soldierfish
+182,Myxine glutinosa,0.3000,0.967,-0.1500,0.081251,-0.036119,0.146006,1.489,0,Atlantic hagfish
+183,Naso lituratus,0.2760,0.940,-0.1380,0.023299,-0.073380,0.145352,1.556,0,Orangespine unicornfish
+184,Notemigonus crysoleucas,0.1440,0.940,-0.0720,0.023299,-0.073380,0.145352,1.556,0,Golden shiner
+185,Notolabrus tetricus,0.3000,0.940,-0.1500,0.023299,-0.073380,0.145352,1.556,0,Blue-throated wrasse
+186,Notropis hudsonius,0.0900,0.940,-0.0450,0.023299,-0.073380,0.145352,1.556,0,Spottail shiner
+187,Ocyurus chrysurus,0.4000,0.940,-0.2000,0.023299,-0.073380,0.145352,1.556,0,Yellowtail snapper
+188,Odax pullus,0.2400,0.940,-0.1200,0.023299,-0.073380,0.145352,1.556,0,Butterfish
+189,Oncorhynchus mykiss,0.6000,0.861,-0.3000,0.018581,-0.067866,0.133416,1.313,0,Rainbow trout
+190,Oncorhynchus nerka,0.4500,0.940,-0.2250,0.023299,-0.073380,0.145352,1.556,0,Sockeye salmon
+191,Oncorhynchus tshawytscha,0.7000,0.940,-0.3500,0.023299,-0.073380,0.145352,1.556,0,Chinook salmon
+192,Ophiodon elongatus,0.9120,0.940,-0.4560,0.023299,-0.073380,0.145352,1.556,0,Lingcod
+193,Opistognathus aurifrons,0.0600,0.940,-0.0300,0.023299,-0.073380,0.145352,1.556,0,Yellowhead jawfish
+194,Opsanus tau,0.2592,0.940,-0.1296,0.023299,-0.073380,0.145352,1.556,0,Oyster toadfish
+195,Orthopristis chrysoptera,0.3000,0.940,-0.1500,0.023299,-0.073380,0.145352,1.556,0,Pigfish
+196,Ostorhinchus aureus,0.0870,0.940,-0.0435,0.023299,-0.073380,0.145352,1.556,0,Ring-tailed cardinalfish
+197,Ostracion meleagris,0.1500,0.940,-0.0750,0.023299,-0.073380,0.145352,1.556,0,Spotted boxfish
+198,Oxyjulis californica,0.1500,0.940,-0.0750,0.023299,-0.073380,0.145352,1.556,0,Señorita
+199,Pagothenia borchgrevinki,0.1680,0.940,-0.0840,0.023299,-0.073380,0.145352,1.556,0,Bald notothen
+200,Paracanthurus hepatus,0.1860,0.940,-0.0930,0.023299,-0.073380,0.145352,1.556,0,Palette surgeonfish
+201,Paralabrax clathratus,0.4320,0.940,-0.2160,0.023299,-0.073380,0.145352,1.556,0,Kelp bass
+202,Paralabrax nebulifer,0.4020,0.940,-0.2010,0.023299,-0.073380,0.145352,1.556,0,Barred sand bass
+203,Paralichthys dentatus,0.5640,0.756,-0.2820,0.018331,-0.032704,0.095999,1.690,-1,Summer flounder
+204,Paralichthys lethostigma,0.5000,0.756,-0.2500,0.018331,-0.032704,0.095999,1.690,-1,Southern flounder
+205,Parma microlepis,0.0840,0.940,-0.0420,0.023299,-0.073380,0.145352,1.556,0,White-ear scalyfin
+206,Pempheris schomburgkii,0.0900,0.940,-0.0450,0.023299,-0.073380,0.145352,1.556,0,Glassy sweeper
+207,Perca flavescens,0.1910,0.694,-0.0955,0.006542,-0.041883,0.090105,3.145,0,American yellow perch
+208,Perca fluviatilis,0.2500,0.957,-0.1250,0.021022,-0.083173,0.157846,1.810,0,European perch
+209,Pimephales promelas,0.0730,0.940,-0.0365,0.023299,-0.073380,0.145352,1.556,0,Fathead minnow
+210,Platichthys flesus,0.5000,0.756,-0.2500,0.018331,-0.032704,0.095999,1.690,1,European flounder
+211,Plectropomus leopardus,0.3500,0.940,-0.1750,0.023299,-0.073380,0.145352,1.556,0,Leopard coralgrouper
+212,Pleuragramma antarcticum,0.1500,0.940,-0.0750,0.023299,-0.073380,0.145352,1.556,0,Antarctic silverfish
+213,Pleuronectes platessa,0.4000,0.756,-0.2000,0.018331,-0.032704,0.095999,1.690,1,European plaice
+214,Pogonias cromis,0.5000,0.940,-0.2500,0.023299,-0.073380,0.145352,1.556,0,Black drum
+215,Pollachius pollachius,0.7500,0.940,-0.3750,0.023299,-0.073380,0.145352,1.556,0,Pollack
+216,Pomacanthus imperator,0.2400,0.940,-0.1200,0.023299,-0.073380,0.145352,1.556,0,Emperor angelfish
+217,Pomacanthus paru,0.2800,0.940,-0.1400,0.023299,-0.073380,0.145352,1.556,0,French angelfish
+218,Pomacentrus moluccensis,0.0540,0.940,-0.0270,0.023299,-0.073380,0.145352,1.556,0,Lemon damsel
+219,Pomatomus saltatrix,0.6000,1.066,-0.3000,0.030895,-0.110810,0.179698,1.355,0,Bluefish
+220,Pomoxis nigromaculatus,0.2750,0.940,-0.1375,0.023299,-0.073380,0.145352,1.556,0,Black crappie
+221,Prionace glauca,3.3500,0.940,-1.6750,0.023299,-0.073380,0.145352,1.556,0,Blue shark
+222,Pseudanthias squamipinnis,0.0900,0.940,-0.0450,0.023299,-0.073380,0.145352,1.556,0,Sea goldie
+223,Pterois volitans,0.2742,0.940,-0.1371,0.023299,-0.073380,0.145352,1.556,0,Red lionfish
+224,Pylodictis olivaris,0.9300,0.940,-0.4650,0.023299,-0.073380,0.145352,1.556,0,Flathead catfish
+225,Rachycentron canadum,1.1000,0.957,-0.5500,0.021022,-0.083173,0.157846,1.810,0,Cobia
+226,Reinhardtius hippoglossoides,0.5600,0.756,-0.2800,0.018331,-0.032704,0.095999,1.690,1,Greenland halibut
+227,Rhacochilus toxotes,0.2820,0.940,-0.1410,0.023299,-0.073380,0.145352,1.556,0,Rubberlip seaperch
+228,Rhincodon typus,10.0000,0.957,-5.0000,0.021022,-0.083173,0.157846,1.810,0,Whale shark
+229,Rhinecanthus aculeatus,0.1500,0.940,-0.0750,0.023299,-0.073380,0.145352,1.556,0,White-banded triggerfish
+230,Rhinichthys atratulus,0.0570,0.940,-0.0285,0.023299,-0.073380,0.145352,1.556,0,Blacknose dace
+231,Rutilus rutilus,0.2500,0.940,-0.1250,0.023299,-0.073380,0.145352,1.556,0,Roach
+232,Salmo salar,0.3800,0.743,-0.1900,0.019996,-0.054844,0.129003,1.690,0,Atlantic salmon
+233,Salmo trutta,0.7200,0.924,-0.3600,0.027503,-0.028025,0.128562,1.103,0,Sea trout
+234,Salvelinus alpinus,0.4000,0.940,-0.2000,0.023299,-0.073380,0.145352,1.556,0,Arctic char
+235,Salvelinus fontinalis,0.2640,0.925,-0.1320,0.014442,-0.053894,0.110349,2.036,0,Brook trout
+236,Salvelinus namaycush,0.5000,0.940,-0.2500,0.023299,-0.073380,0.145352,1.556,0,Lake trout
+237,Sander lucioperca,0.5000,0.957,-0.2500,0.021022,-0.083173,0.157846,1.810,0,Pike-perch
+238,Sander vitreus,0.5400,1.135,-0.2700,0.021022,-0.083173,0.157846,0.952,0,Walleye
+239,Sarda chiliensis,0.6120,1.135,-0.3060,0.020842,-0.054285,0.131568,1.740,0,Eastern Pacific bonito
+240,Sardina pilchardus,0.2000,0.957,-0.1000,0.021022,-0.083173,0.157846,1.810,0,European pilchard
+241,Sardinops sagax,0.2000,0.957,-0.1000,0.021022,-0.083173,0.157846,1.810,0,Pacific sardine
+242,Scardinius erythrophthalmus,0.2000,0.940,-0.1000,0.023299,-0.073380,0.145352,1.556,0,Rudd
+243,Scarus coeruleus,0.3500,0.940,-0.1750,0.023299,-0.073380,0.145352,1.556,0,Blue parrotfish
+244,Scarus vetula,0.3200,0.940,-0.1600,0.023299,-0.073380,0.145352,1.556,0,Queen parrotfish
+245,Sciaenops ocellatus,1.0000,0.940,-0.5000,0.023299,-0.073380,0.145352,1.556,0,Red drum
+246,Scomber japonicus,0.3000,0.957,-0.1500,0.021022,-0.083173,0.157846,1.810,0,Pacific Chub mackerel
+247,Scomber scombrus,0.3000,0.875,-0.1500,0.019847,-0.056898,0.119952,2.445,0,Atlantic mackerel
+248,Scomberomorus maculatus,0.5460,1.135,-0.2730,0.020842,-0.054285,0.131568,1.740,0,Atlantic Spanish mackerel
+249,Scorpaena plumieri,0.3000,0.940,-0.1500,0.023299,-0.073380,0.145352,1.556,0,Spotted scorpionfish
+250,Scorpaenichthys marmoratus,0.5940,0.940,-0.2970,0.023299,-0.073380,0.145352,1.556,0,Cabezon
+251,Sebastes atrovirens,0.2520,0.940,-0.1260,0.023299,-0.073380,0.145352,1.556,0,Kelp rockfish
+252,Sebastes carnatus,0.2340,0.940,-0.1170,0.023299,-0.073380,0.145352,1.556,0,Gopher rockfish
+253,Sebastes caurinus,0.3480,0.940,-0.1740,0.023299,-0.073380,0.145352,1.556,0,Copper rockfish
+254,Sebastes chrysomelas,0.2340,0.940,-0.1170,0.023299,-0.073380,0.145352,1.556,0,Black-and-yellow rockfish
+255,Sebastes mystinus,0.3660,0.940,-0.1830,0.023299,-0.073380,0.145352,1.556,0,Blue rockfish
+256,Sebastes nebulosus,0.2700,0.940,-0.1350,0.023299,-0.073380,0.145352,1.556,0,China rockfish
+257,Sebastes serranoides,0.3660,0.940,-0.1830,0.023299,-0.073380,0.145352,1.556,0,Olive rockfish
+258,Sebastolobus alascanus,0.4800,0.940,-0.2400,0.023299,-0.073380,0.145352,1.556,0,Shortspine thornyhead
+259,Selar crumenophthalmus,0.4200,0.957,-0.2100,0.021022,-0.083173,0.157846,1.810,0,Bigeye scad
+260,Semicossyphus pulcher,0.5460,0.940,-0.2730,0.023299,-0.073380,0.145352,1.556,0,California sheephead
+261,Semotilus atromaculatus,0.1910,0.940,-0.0955,0.023299,-0.073380,0.145352,1.556,0,Creek chub
+262,Seriola dumerili,1.0000,0.957,-0.5000,0.021022,-0.083173,0.157846,1.810,0,Greater amberjack
+263,Seriola lalandi,0.8000,0.957,-0.4000,0.021022,-0.083173,0.157846,1.810,0,Yellowtail amberjack
+264,Siganus doliatus,0.2000,0.957,-0.1000,0.021022,-0.083173,0.157846,1.810,0,Barred spinefoot
+265,Silurus glanis,1.6380,0.756,-0.8190,0.018331,-0.032704,0.095999,1.690,0,Wels catfish
+266,Solea solea,0.3500,0.940,-0.1750,0.023299,-0.073380,0.145352,1.556,1,Common sole
+267,Somniosus microcephalus,2.5620,0.957,-1.2810,0.021022,-0.083173,0.157846,1.810,0,Greenland shark
+268,Sparisoma viride,0.3800,0.940,-0.1900,0.023299,-0.073380,0.145352,1.556,0,Stoplight parrotfish
+269,Sphyraena barracuda,1.4000,0.940,-0.7000,0.023299,-0.073380,0.145352,1.556,0,Great barracuda
+270,Sphyrna lewini,3.6000,0.957,-1.8000,0.021022,-0.083173,0.157846,1.810,0,Scalloped hammerhead
+271,Sphyrna tiburo,0.8000,1.035,-0.4000,0.035527,-0.095063,0.177098,1.456,0,Bonnethead
+272,Sprattus sprattus,0.1200,0.957,-0.0600,0.021022,-0.083173,0.157846,1.810,0,European sprat
+273,Squalus acanthias,1.0000,1.110,-0.5000,0.017881,0.007100,0.082381,1.073,0,Piked dogfish
+274,Stegastes partitus,0.0600,0.940,-0.0300,0.023299,-0.073380,0.145352,1.556,0,Bicolor damselfish
+275,Stenobrachius leucopsarus,0.0780,0.957,-0.0390,0.021022,-0.083173,0.157846,1.810,0,Northern lampfish
+276,Stereolepis gigas,1.5000,0.940,-0.7500,0.023299,-0.073380,0.145352,1.556,0,Giant seabass
+277,Stomias boa,0.1932,0.940,-0.0966,0.023299,-0.073380,0.145352,1.556,0,Boa dragonfish
+278,Symphodus melops,0.2000,0.940,-0.1000,0.023299,-0.073380,0.145352,1.556,0,Corkwing wrasse
+279,Syngnathus fuscus,0.1700,0.940,-0.0850,0.023299,-0.073380,0.145352,1.556,0,Northern pipefish
+280,Synodus intermedius,0.4000,0.940,-0.2000,0.023299,-0.073380,0.145352,1.556,0,Sand diver
+281,Taeniura lymma,0.2100,0.940,-0.1050,0.023299,-0.073380,0.145352,1.556,0,Ribbontail stingray
+282,Thalassoma bifasciatum,0.1500,0.940,-0.0750,0.023299,-0.073380,0.145352,1.556,0,Bluehead
+283,Thalassoma lunare,0.2700,0.940,-0.1350,0.023299,-0.073380,0.145352,1.556,0,Moon wrasse
+284,Thunnus alalunga,1.0000,1.135,-0.5000,0.020842,-0.054285,0.131568,1.740,0,Albacore
+285,Thunnus albacares,1.5000,1.135,-0.7500,0.020842,-0.054285,0.131568,1.740,0,Yellowfin tuna
+286,Thunnus thynnus,2.0000,1.135,-1.0000,0.020842,-0.054285,0.131568,1.740,0,Atlantic bluefin tuna
+287,Thymallus thymallus,0.3000,0.940,-0.1500,0.023299,-0.073380,0.145352,1.556,0,Grayling
+288,Tinca tinca,0.2000,0.940,-0.1000,0.023299,-0.073380,0.145352,1.556,0,Tench
+289,Trachurus symmetricus,0.5500,1.135,-0.2750,0.020842,-0.054285,0.131568,1.740,0,Pacific jack mackerel
+290,Trachurus trachurus,0.2200,0.957,-0.1100,0.021022,-0.083173,0.157846,1.810,0,Atlantic horse mackerel
+291,Trematomus bernacchii,0.2500,0.940,-0.1250,0.023299,-0.073380,0.145352,1.556,0,Emerald rockcod
+292,Triaenodon obesus,1.6000,0.957,-0.8000,0.021022,-0.083173,0.157846,1.810,0,Whitetip reef shark
+293,Triakis semifasciata,1.6000,0.940,-0.8000,0.023299,-0.073380,0.145352,1.556,0,Leopard shark
+294,Tylosurus crocodilus,0.9000,0.756,-0.4500,0.018331,-0.032704,0.095999,1.690,0,Hound needlefish
+295,Xiphias gladius,3.0000,1.135,-1.5000,0.020842,-0.054285,0.131568,1.740,0,Swordfish
+296,Zanclus cornutus,0.2100,0.940,-0.1050,0.023299,-0.073380,0.145352,1.556,0,Moorish idol
+297,Zebrasoma flavescens,0.1200,0.940,-0.0600,0.023299,-0.073380,0.145352,1.556,0,Yellow tang

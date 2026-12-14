@@ -1,0 +1,9 @@
+SCAN A (2026-11-08, before the rebuild): plugin ground, no fine tiles, seed 1, every 128 m (summary; the full output was in the console)
+SCAN 930594 land points (15247 km2)
+SCAN FAULTS: steps over 6 m in 2 m: 579 (0.04 per km2); spikes over 20 m: 455
+SCAN SLOPES (16 m): over 35 deg 1.0 %, over 50 deg 0.15 %
+SCAN SLOPE plan 0-300 m: median 7.7 deg
+SCAN SLOPE 300-800: median 2.7 deg
+SCAN SLOPE 800-1300: median 27.6 deg
+SCAN SLOPE 1300-1800: median 27.8 deg
+worst fault: step 124 m

@@ -1,0 +1,553 @@
+{
+ "Abramis brama": {
+  "pic": "Abbra_u1.jpg",
+  "rect": [
+   0.0,
+   0.15,
+   0.8,
+   0.7
+  ],
+  "mode": "photo",
+  "why": "QA 2026-11-01 (by eye on a 10 % grid): first outline was a shapeless blob (fish beside a second fish in the aquarium shot)"
+ },
+ "Anchoa mitchilli": {
+  "pic": "Anmit_u1.jpg",
+  "rect": [
+   0.06,
+   0.2,
+   0.98,
+   0.72
+  ],
+  "mode": "photo",
+  "why": "QA 2026-11-01 (by eye on a 10 % grid): first outline filled the whole picture (ruler)"
+ },
+ "Anguilla anguilla": {
+  "pic": "Anang_u5.JPG",
+  "rect": [
+   0.06,
+   0.3,
+   0.97,
+   0.68
+  ],
+  "mode": "photo",
+  "why": "QA 2026-11-01 (by eye on a 10 % grid): first outline followed a curled eel; this photo shows it straight"
+ },
+ "Anguilla rostrata": {
+  "pic": "Anros_u2.gif",
+  "rect": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "mode": "drawing",
+  "why": "QA 2026-11-01 (by eye on a 10 % grid): first outline followed a curled eel; this drawing shows it straight"
+ },
+ "Carassius carassius": {
+  "pic": "Cacar_u5.jpg",
+  "rect": [
+   0.0,
+   0.2,
+   1.0,
+   0.75
+  ],
+  "mode": "poly",
+  "why": "QA 2026-11-01 (by eye on a 10 % grid): first outline was a shapeless blob; photo cut-out took only the flank, outline drawn by eye",
+  "poly": [
+   [
+    0.02,
+    0.5
+   ],
+   [
+    0.08,
+    0.3
+   ],
+   [
+    0.25,
+    0.15
+   ],
+   [
+    0.45,
+    0.08
+   ],
+   [
+    0.65,
+    0.12
+   ],
+   [
+    0.8,
+    0.3
+   ],
+   [
+    0.88,
+    0.35
+   ],
+   [
+    0.98,
+    0.15
+   ],
+   [
+    1.0,
+    0.5
+   ],
+   [
+    0.98,
+    0.8
+   ],
+   [
+    0.88,
+    0.62
+   ],
+   [
+    0.8,
+    0.65
+   ],
+   [
+    0.6,
+    0.82
+   ],
+   [
+    0.4,
+    0.85
+   ],
+   [
+    0.2,
+    0.78
+   ],
+   [
+    0.07,
+    0.65
+   ]
+  ]
+ },
+ "Cheilopogon heterurus": {
+  "mode": "borrow",
+  "from": "Exocoetus volitans",
+  "why": "QA 2026-11-01 (by eye on a 10 % grid): first outline came from a pile of fish; no single-fish picture. GAME CHOICE: outline of the flying fish Exocoetus volitans (same family)"
+ },
+ "Chromis cyanea": {
+  "pic": "Chcya_u4.jpg",
+  "rect": [
+   0.08,
+   0.0,
+   0.92,
+   0.45
+  ],
+  "mode": "photo",
+  "why": "QA 2026-11-01 (by eye on a 10 % grid): first outline filled the whole picture (grid board)"
+ },
+ "Chromis punctipinnis": {
+  "pic": "Chpun_ui.jpg",
+  "rect": [
+   0.18,
+   0.12,
+   0.99,
+   0.78
+  ],
+  "mode": "photo",
+  "why": "QA 2026-11-01 (by eye on a 10 % grid): first outline followed the weed"
+ },
+ "Conger conger": {
+  "mode": "borrow",
+  "from": "Anguilla anguilla",
+  "why": "QA 2026-11-01 (by eye on a 10 % grid): first outline followed an S-curved eel; GAME CHOICE: straight outline of Anguilla anguilla (Anguilliformes)"
+ },
+ "Elacatinus oceanops": {
+  "pic": "Eloce_u0.jpg",
+  "rect": [
+   0.08,
+   0.2,
+   0.99,
+   0.8
+  ],
+  "rot": -14,
+  "mode": "photo",
+  "why": "QA 2026-11-01 (by eye on a 10 % grid): first outline was a blob; the fish lies 14 deg up to the right"
+ },
+ "Epinephelus striatus": {
+  "pic": "EPSTR_U0.GIF",
+  "rect": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "mode": "drawing",
+  "why": "QA 2026-11-01 (by eye on a 10 % grid): first outline lost the tail (drawing with a black head band)"
+ },
+ "Gibbonsia elegans": {
+  "mode": "borrow",
+  "from": "Malacoctenus triangulatus",
+  "why": "QA 2026-11-01 (by eye on a 10 % grid): first outline failed: the fish matches the weed in both photos; GAME CHOICE: outline of a fellow blenny"
+ },
+ "Alloclinus holderi": {
+  "mode": "borrow",
+  "from": "Malacoctenus triangulatus",
+  "why": "QA 2026-11-01 (by eye on a 10 % grid): first outline followed the rock; GAME CHOICE: outline of a fellow blenny"
+ },
+ "Gramma loreto": {
+  "pic": "Grlor_u0.jpg",
+  "rect": [
+   0.06,
+   0.08,
+   0.88,
+   0.9
+  ],
+  "rot": 20,
+  "mode": "photo",
+  "why": "QA 2026-11-01 (by eye on a 10 % grid): first outline was a blob"
+ },
+ "Gymnothorax funebris": {
+  "mode": "borrow",
+  "from": "Anguilla anguilla",
+  "why": "QA 2026-11-01 (by eye on a 10 % grid): first outline followed a curled moray; GAME CHOICE: straight eel outline (Anguilliformes); morays are deeper, depth is a known gap"
+ },
+ "Gymnothorax javanicus": {
+  "mode": "borrow",
+  "from": "Anguilla anguilla",
+  "why": "QA 2026-11-01 (by eye on a 10 % grid): first outline followed a curled moray; GAME CHOICE: straight eel outline (Anguilliformes)"
+ },
+ "Haemulon flavolineatum": {
+  "pic": "Hafla_u2.jpg",
+  "rect": [
+   0.24,
+   0.18,
+   0.86,
+   0.7
+  ],
+  "rot": 8,
+  "mode": "photo",
+  "why": "QA 2026-11-01 (by eye on a 10 % grid): first outline filled the whole picture (stamp)"
+ },
+ "Halichoeres garnoti": {
+  "pic": "Hagar_u1.jpg",
+  "rect": [
+   0.08,
+   0.25,
+   0.92,
+   0.62
+  ],
+  "mode": "photo",
+  "why": "QA 2026-11-01 (by eye on a 10 % grid): first outline held two fish"
+ },
+ "Hypanus sabinus": {
+  "mode": "borrow",
+  "from": "Dasyatis americana",
+  "why": "QA 2026-11-01 (by eye on a 10 % grid): first outline failed on the net; GAME CHOICE: outline of Dasyatis americana (same family)"
+ },
+ "Oxyjulis californica": {
+  "pic": "Oxcal_u1.jpg",
+  "rect": [
+   0.0,
+   0.22,
+   0.97,
+   0.6
+  ],
+  "mode": "photo",
+  "why": "QA 2026-11-01 (by eye on a 10 % grid): first outline held the ruler"
+ },
+ "Salmo salar": {
+  "pic": "Sasal_u3.jpg",
+  "rect": [
+   0.0,
+   0.1,
+   1.0,
+   0.6
+  ],
+  "mode": "photo",
+  "why": "QA 2026-11-01 (by eye on a 10 % grid): first outline came from a head-only drawing"
+ },
+ "Silurus glanis": {
+  "pic": "Sigla_ua.jpg",
+  "rect": [
+   0.04,
+   0.48,
+   0.96,
+   0.94
+  ],
+  "mode": "photo",
+  "why": "QA 2026-11-01 (by eye on a 10 % grid): first outline followed a coiled drawing"
+ },
+ "Thymallus thymallus": {
+  "pic": "Ththy_um.jpg",
+  "rect": [
+   0.1,
+   0.25,
+   0.95,
+   0.72
+  ],
+  "mode": "photo",
+  "why": "QA 2026-11-01 (by eye on a 10 % grid): first outline filled the picture; NOTE several FishBase Ththy pictures show a tuna"
+ },
+ "Pimephales promelas": {
+  "pic": "Pipro_m0.jpg",
+  "rect": [
+   0.07,
+   0.1,
+   0.96,
+   0.78
+  ],
+  "mode": "photo",
+  "why": "QA 2026-11-01 (by eye on a 10 % grid): first outline held two fish"
+ },
+ "Gobiosoma bosc": {
+  "pic": "Gobos_u2.jpg",
+  "rect": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "mode": "poly",
+  "why": "QA 2026-11-01 (by eye on a 10 % grid): first outline was a blob; photo cut-out took the blue panel, outline drawn by eye",
+  "poly": [
+   [
+    0.03,
+    0.55
+   ],
+   [
+    0.1,
+    0.35
+   ],
+   [
+    0.25,
+    0.2
+   ],
+   [
+    0.45,
+    0.15
+   ],
+   [
+    0.65,
+    0.15
+   ],
+   [
+    0.75,
+    0.25
+   ],
+   [
+    0.85,
+    0.2
+   ],
+   [
+    0.97,
+    0.4
+   ],
+   [
+    0.97,
+    0.7
+   ],
+   [
+    0.85,
+    0.8
+   ],
+   [
+    0.75,
+    0.7
+   ],
+   [
+    0.5,
+    0.75
+   ],
+   [
+    0.3,
+    0.8
+   ],
+   [
+    0.1,
+    0.75
+   ]
+  ]
+ },
+ "Rhacochilus toxotes": {
+  "pic": "Rhtox_u1.jpg",
+  "rect": [
+   0.0,
+   0.03,
+   1.0,
+   0.68
+  ],
+  "mode": "poly",
+  "why": "QA 2026-11-01 (by eye on a 10 % grid): first outline held a second shape; photo cut-out took only the flank, outline drawn by eye",
+  "poly": [
+   [
+    0.0,
+    0.6
+   ],
+   [
+    0.05,
+    0.4
+   ],
+   [
+    0.2,
+    0.2
+   ],
+   [
+    0.4,
+    0.1
+   ],
+   [
+    0.6,
+    0.12
+   ],
+   [
+    0.75,
+    0.3
+   ],
+   [
+    0.85,
+    0.42
+   ],
+   [
+    0.97,
+    0.2
+   ],
+   [
+    0.95,
+    0.5
+   ],
+   [
+    0.97,
+    0.8
+   ],
+   [
+    0.85,
+    0.6
+   ],
+   [
+    0.75,
+    0.65
+   ],
+   [
+    0.6,
+    0.85
+   ],
+   [
+    0.4,
+    0.92
+   ],
+   [
+    0.2,
+    0.85
+   ],
+   [
+    0.05,
+    0.75
+   ]
+  ]
+ },
+ "Thalassoma bifasciatum": {
+  "pic": "Thbif_u0.jpg",
+  "rect": [
+   0.03,
+   0.25,
+   0.95,
+   0.75
+  ],
+  "mode": "photo",
+  "why": "QA 2026-11-01 (by eye on a 10 % grid): first outline had holes"
+ },
+ "Fistularia commersonii": {
+  "pic": "Ficom_u7.jpg",
+  "rect": [
+   0.03,
+   0.3,
+   0.86,
+   0.65
+  ],
+  "mode": "photo",
+  "why": "QA 2026-11-01 (by eye on a 10 % grid): first outline followed a bent fish; this photo shows it straight"
+ },
+ "Hippocampus erectus": {
+  "pic": "Hiere_u0.gif",
+  "rect": null,
+  "rot": 90,
+  "mode": "drawing",
+  "why": "QA 2026-11-01: a seahorse stands upright; the picture is turned 90 deg so the head leads along the model's length axis, and the game stands the model up (fish_waves.csv pose 2)"
+ },
+ "Hippocampus hippocampus": {
+  "pic": "Hihip_u2.gif",
+  "rect": null,
+  "rot": 90,
+  "mode": "drawing",
+  "why": "QA 2026-11-01: a seahorse stands upright; the picture is turned 90 deg so the head leads along the model's length axis, and the game stands the model up (fish_waves.csv pose 2)"
+ },
+ "Diaphus theta": {
+  "mode": "borrow",
+  "from": "Myctophum punctatum",
+  "why": "no FishBase picture of this species (404); GAME CHOICE: outline of a fellow lanternfish (Myctophidae) until a photo is supplied"
+ },
+ "Bathypterois grallator": {
+  "mode": "borrow",
+  "from": "Synodus intermedius",
+  "why": "no FishBase picture of this species (404); GAME CHOICE: outline of a lizardfish (same order, Aulopiformes) until a photo is supplied; the tripod fin rays are missing"
+ },
+ "Mola mola": {
+  "pic": "Momol_u1.gif",
+  "rect": null,
+  "mode": "drawing",
+  "body_poly": [
+   [
+    0.25,
+    0.46
+   ],
+   [
+    0.28,
+    0.38
+   ],
+   [
+    0.33,
+    0.32
+   ],
+   [
+    0.42,
+    0.28
+   ],
+   [
+    0.5,
+    0.27
+   ],
+   [
+    0.58,
+    0.29
+   ],
+   [
+    0.63,
+    0.33
+   ],
+   [
+    0.66,
+    0.42
+   ],
+   [
+    0.66,
+    0.55
+   ],
+   [
+    0.63,
+    0.62
+   ],
+   [
+    0.56,
+    0.66
+   ],
+   [
+    0.47,
+    0.67
+   ],
+   [
+    0.38,
+    0.64
+   ],
+   [
+    0.31,
+    0.58
+   ],
+   [
+    0.26,
+    0.52
+   ]
+  ],
+  "why": "QA 2026-11-01: the automatic fin split took the tall dorsal and anal fins into the body (a bloated model); body drawn by eye on a 5 % grid, the clavus counts as the tail fin"
+ }
+}

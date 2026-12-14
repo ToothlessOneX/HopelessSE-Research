@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <CategoryClasses>
+        <Category xsi:type="MyObjectBuilder_GuiBlockCategoryDefinition">
+            <Id>
+                <TypeId>GuiBlockCategoryDefinition</TypeId>
+                <SubtypeId>HopelessGodsEye</SubtypeId>
+            </Id>
+            <DisplayName>God&apos;s Eye</DisplayName>
+            <Name>God&apos;s Eye</Name>
+            <StrictSearch>true</StrictSearch>
+            <ItemIds>
+                <string>TextPanel/HopelessGodsEyeHD_Large</string>
+                <string>TextPanel/HopelessGodsEyeHD_LargeWide</string>
+                <string>TextPanel/HopelessGodsEyeHD_Small</string>
+                <string>TextPanel/HopelessGodsEyeHD_SmallWide</string>
+            </ItemIds>
+        </Category>
+    </CategoryClasses>
+</Definitions>

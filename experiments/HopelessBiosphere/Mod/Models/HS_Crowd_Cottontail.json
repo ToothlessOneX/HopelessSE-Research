@@ -1,0 +1,116 @@
+{
+ "species": "Cottontail",
+ "sources": [
+  "ADW Sylvilagus floridanus",
+  "Mammals of Texas online (TTU)",
+  "owner's standing photo 2026-11-04",
+  "Wikimedia Commons photo, Morpeth 2025-07-05",
+  "Heglund & Taylor 1988",
+  "Alexander & Jayes 1983",
+  "Evol. Biol. 2022 doi 10.1007/s11692-022-09584-y",
+  "bioRxiv 10.1101/2022.02.02.478798"
+ ],
+ "ik_miss_mm": {
+  "hop": 0.0,
+  "run": 27.2,
+  "idle": 0.0
+ },
+ "lods": [
+  {
+   "clip": "Cottontail",
+   "code": 13,
+   "seconds": 0.2447895229263163,
+   "lod_chain": "Models\\HS_Crowd_Cottontail_LOD1:13,Models\\HS_Crowd_Cottontail_LOD2:34",
+   "models": [
+    {
+     "model": "HS_Crowd_Cottontail_LOD1",
+     "verts": 732,
+     "tris": 800,
+     "readback_worst": 0.000131
+    },
+    {
+     "model": "HS_Crowd_Cottontail_LOD2",
+     "verts": 266,
+     "tris": 220,
+     "readback_worst": 0.000101
+    },
+    {
+     "model": "HS_Crowd_Cottontail",
+     "verts": 2245,
+     "tris": 3000,
+     "readback_worst": 0.000131
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0109,
+    "2": 0.0441
+   }
+  },
+  {
+   "clip": "CottontailRun",
+   "code": 14,
+   "seconds": 0.1456786855966029,
+   "lod_chain": "Models\\HS_Crowd_CottontailRun_LOD1:13,Models\\HS_Crowd_CottontailRun_LOD2:36",
+   "models": [
+    {
+     "model": "HS_Crowd_CottontailRun_LOD1",
+     "verts": 732,
+     "tris": 800,
+     "readback_worst": 0.000131
+    },
+    {
+     "model": "HS_Crowd_CottontailRun_LOD2",
+     "verts": 266,
+     "tris": 220,
+     "readback_worst": 0.000101
+    },
+    {
+     "model": "HS_Crowd_CottontailRun",
+     "verts": 2245,
+     "tris": 3000,
+     "readback_worst": 0.000131
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0127,
+    "2": 0.0464
+   }
+  },
+  {
+   "clip": "CottontailIdle",
+   "code": 15,
+   "seconds": 3.0,
+   "lod_chain": "Models\\HS_Crowd_CottontailIdle_LOD1:13,Models\\HS_Crowd_CottontailIdle_LOD2:15",
+   "models": [
+    {
+     "model": "HS_Crowd_CottontailIdle_LOD1",
+     "verts": 732,
+     "tris": 800,
+     "readback_worst": 0.000131
+    },
+    {
+     "model": "HS_Crowd_CottontailIdle_LOD2",
+     "verts": 266,
+     "tris": 220,
+     "readback_worst": 0.000101
+    },
+    {
+     "model": "HS_Crowd_CottontailIdle",
+     "verts": 2245,
+     "tris": 3000,
+     "readback_worst": 0.000131
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0067,
+    "2": 0.0183
+   }
+  }
+ ],
+ "vat": {
+  "vat_width": 7406,
+  "vat_rows": 1140,
+  "vat_mb": 67.5,
+  "blocks": 53
+ }
+}

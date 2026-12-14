@@ -1,0 +1,3015 @@
+<?xml version="1.0"?>
+<!-- HopelessBiosphere voxel materials. Terrain textures: our own (v0.21: photo scans from ambientCG, CC0, tools/make_scan_set.sh) except the coral and marsh sets; foliage cards are ours.
+     {FOLDER} is replaced with the plugin folder at load. Foliage density (game choice, denser than vanilla grass 5): seagrass 8, kelp 4. Card sizes: seagrass 0.8 m (Zostera marina leaves 0.3-1 m), understory kelp 2.5 m. -->
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<VoxelMaterials>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_SeabedSand (HopelessBiosphere) -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_SeabedSand</SubtypeId>
+			</Id>
+			<MaterialTypeName>Sand</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\Sand_02_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\SeaSand_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\SeaSand_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\SeaSand_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\SeaSand_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\SeaSand_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\SeaSand_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\SeaSand_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\SeaSand_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\SeaSand_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>1.100</InitialScale> <!-- SeaSand tile 2.2 m = InitialScale x 2 m -->
+			<ScaleMultiplier>4</ScaleMultiplier>
+			<Far1Distance>22</Far1Distance>
+			<Far2Distance>500</Far2Distance>
+			<Far1Scale>100</Far1Scale>
+			<Far2Scale>1000</Far2Scale>
+
+			<Friction>0.85</Friction>
+			<Restitution>0.3</Restitution>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Sand_02</DamagedMaterial>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_Beach (HopelessBiosphere): pale beach sand at the water line, vanilla SandWhite textures (photos: Cayo Costa swash beach) -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_Beach</SubtypeId>
+			</Id>
+			<MaterialTypeName>Sand</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\Sand_02_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\BeachSand_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\BeachSand_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\BeachSand_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\BeachSand_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\BeachSand_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\BeachSand_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\BeachSand_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\BeachSand_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\BeachSand_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>1.500</InitialScale> <!-- BeachSand tile 3.0 m = InitialScale x 2 m -->
+			<ScaleMultiplier>4</ScaleMultiplier>
+			<Far1Distance>22</Far1Distance>
+			<Far2Distance>500</Far2Distance>
+			<Far1Scale>100</Far1Scale>
+			<Far2Scale>1000</Far2Scale>
+
+			<Friction>0.85</Friction>
+			<Restitution>0.3</Restitution>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Sand_02</DamagedMaterial>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_Shingle (HopelessBiosphere): pebble beach, our own seamless textures (tools/make_shingle.py, photos: geograph shingle beaches) -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_Shingle</SubtypeId>
+			</Id>
+			<MaterialTypeName>Rock</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\Sand_02_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\Shingle_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\Shingle_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\Shingle_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\Shingle_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\Shingle_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\Shingle_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\Shingle_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\Shingle_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\Shingle_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>0.563</InitialScale> <!-- near tile = InitialScale x 2 m (the shader's TILING_MULTIPLIER, measured by Hopeless Water's LakeIce): the texture's own size -->
+			<ScaleMultiplier>4</ScaleMultiplier>
+			<Far1Distance>22</Far1Distance>
+			<Far2Distance>500</Far2Distance>
+			<Far1Scale>100</Far1Scale>
+			<Far2Scale>1000</Far2Scale>
+
+			<Friction>0.85</Friction>
+			<Restitution>0.3</Restitution>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Sand_02</DamagedMaterial>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_IceShore (HopelessBiosphere): ice-scoured shore, a boulder-strewn tidal flat (tools/make_iceshore.py; photos: Ungava Bay tidal flats) -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_IceShore</SubtypeId>
+			</Id>
+			<MaterialTypeName>Rock</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\Sand_02_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\IceShore_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\IceShore_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\IceShore_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\IceShore_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\IceShore_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\IceShore_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\IceShore_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\IceShore_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\IceShore_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>1.638</InitialScale> <!-- near tile = InitialScale x 2 m (the shader's TILING_MULTIPLIER, measured by Hopeless Water's LakeIce): the texture's own size -->
+			<ScaleMultiplier>4</ScaleMultiplier>
+			<Far1Distance>22</Far1Distance>
+			<Far2Distance>500</Far2Distance>
+			<Far1Scale>100</Far1Scale>
+			<Far2Scale>1000</Far2Scale>
+
+			<Friction>0.85</Friction>
+			<Restitution>0.3</Restitution>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Sand_02</DamagedMaterial>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_DeepOoze (HopelessBiosphere): deep-sea floor below 200 m, pale calcareous ooze with burrows, casts and feeding tracks (tools/make_ooze.py) -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_DeepOoze</SubtypeId>
+			</Id>
+			<MaterialTypeName>Sand</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\Sand_02_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\DeepOoze_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\DeepOoze_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\DeepOoze_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\DeepOoze_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\DeepOoze_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\DeepOoze_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\DeepOoze_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\DeepOoze_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\DeepOoze_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>1.536</InitialScale> <!-- near tile = InitialScale x 2 m (the shader's TILING_MULTIPLIER, measured by Hopeless Water's LakeIce): the texture's own size -->
+			<ScaleMultiplier>4</ScaleMultiplier>
+			<Far1Distance>22</Far1Distance>
+			<Far2Distance>500</Far2Distance>
+			<Far1Scale>100</Far1Scale>
+			<Far2Scale>1000</Far2Scale>
+
+			<Friction>0.85</Friction>
+			<Restitution>0.3</Restitution>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Sand_02</DamagedMaterial>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_CoralReef (HopelessBiosphere): reef floor between the colonies: pale carbonate sand and dead-coral rubble (tools/make_coralrubble.py) -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_CoralReef</SubtypeId>
+			</Id>
+			<MaterialTypeName>Rock</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\Sand_02_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\CoralReef_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\CoralReef_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\CoralReef_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\CoralReef_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\CoralReef_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\CoralReef_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\CoralReef_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\CoralReef_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\CoralReef_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>1.229</InitialScale> <!-- near tile = InitialScale x 2 m (the shader's TILING_MULTIPLIER, measured by Hopeless Water's LakeIce): the texture's own size -->
+			<ScaleMultiplier>4</ScaleMultiplier>
+			<Far1Distance>22</Far1Distance>
+			<Far2Distance>500</Far2Distance>
+			<Far1Scale>100</Far1Scale>
+			<Far2Scale>1000</Far2Scale>
+
+			<Friction>0.85</Friction>
+			<Restitution>0.3</Restitution>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Sand_02</DamagedMaterial>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_SaltMarsh (HopelessBiosphere): high marsh, salt-marsh mud (tools/make_marshmud.py) under short-form cordgrass foliage cards baked from the 3D model (tools/bake_cards.py; cards 0.5 x 0.5 m, Spartina alterniflora short form to 0.6 m) -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_SaltMarsh</SubtypeId>
+			</Id>
+			<MaterialTypeName>Soil</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\Soil_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\Marsh_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\Marsh_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\Marsh_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\Marsh_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\Marsh_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\Marsh_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\Marsh_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\Marsh_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\Marsh_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>1.024</InitialScale> <!-- near tile = InitialScale x 2 m (the shader's TILING_MULTIPLIER, measured by Hopeless Water's LakeIce): the texture's own size -->
+			<ScaleMultiplier>4</ScaleMultiplier>
+			<Far1Distance>22</Far1Distance>
+			<Far2Distance>500</Far2Distance>
+			<Far1Scale>100</Far1Scale>
+			<Far2Scale>1000</Far2Scale>
+
+			<Friction>0.85</Friction>
+			<Restitution>0.3</Restitution>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Soil</DamagedMaterial>
+					<FoliageColorTextureArray>
+				<Color>{FOLDER}\Textures\Seabed\Cordgrass_01_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Cordgrass_02_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Cordgrass_03_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Cordgrass_04_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Textures\Seabed\Cordgrass_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Cordgrass_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Cordgrass_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Cordgrass_04_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>8</FoliageDensity>
+			<FoliageScale>
+				<X>0.5</X>
+				<Y>0.5</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.25</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_SaltMarshLow (HopelessBiosphere): low marsh at the water line, the same mud under tall-form cordgrass cards (0.9 x 1.3 m; tall form to 2.1 m) -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_SaltMarshLow</SubtypeId>
+			</Id>
+			<MaterialTypeName>Soil</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\Soil_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\Marsh_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\Marsh_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\Marsh_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\Marsh_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\Marsh_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\Marsh_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\Marsh_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\Marsh_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\Marsh_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>1.024</InitialScale> <!-- near tile = InitialScale x 2 m (the shader's TILING_MULTIPLIER, measured by Hopeless Water's LakeIce): the texture's own size -->
+			<ScaleMultiplier>4</ScaleMultiplier>
+			<Far1Distance>22</Far1Distance>
+			<Far2Distance>500</Far2Distance>
+			<Far1Scale>100</Far1Scale>
+			<Far2Scale>1000</Far2Scale>
+
+			<Friction>0.85</Friction>
+			<Restitution>0.3</Restitution>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Soil</DamagedMaterial>
+					<FoliageColorTextureArray>
+				<Color>{FOLDER}\Textures\Seabed\CordgrassTall_01_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\CordgrassTall_02_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\CordgrassTall_03_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\CordgrassTall_04_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Textures\Seabed\CordgrassTall_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\CordgrassTall_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\CordgrassTall_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\CordgrassTall_04_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>5</FoliageDensity>
+			<FoliageScale>
+				<X>0.9</X>
+				<Y>1.3</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.25</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_Seagrass (HopelessBiosphere) -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_Seagrass</SubtypeId>
+			</Id>
+			<MaterialTypeName>Sand</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\Sand_02_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\SeagrassSand_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\SeagrassSand_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\SeagrassSand_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\SeagrassSand_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\SeagrassSand_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\SeagrassSand_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\SeagrassSand_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\SeagrassSand_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\SeagrassSand_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>1.500</InitialScale> <!-- SeagrassSand tile 3.0 m = InitialScale x 2 m -->
+			<ScaleMultiplier>4</ScaleMultiplier>
+			<Far1Distance>22</Far1Distance>
+			<Far2Distance>500</Far2Distance>
+			<Far1Scale>100</Far1Scale>
+			<Far2Scale>1000</Far2Scale>
+
+			<Friction>0.85</Friction>
+			<Restitution>0.3</Restitution>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Sand_02</DamagedMaterial>
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Textures\Seabed\Seagrass_01_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Seagrass_02_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Seagrass_03_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Seagrass_04_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Textures\Seabed\Seagrass_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Seagrass_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Seagrass_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Seagrass_04_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>8</FoliageDensity>
+			<FoliageScale>
+				<X>0.6</X>
+				<Y>0.8</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.25</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_KelpReef (HopelessBiosphere) -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_KelpReef</SubtypeId>
+			</Id>
+			<MaterialTypeName>Rock</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>5</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\EarthStone_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>2.000</InitialScale> <!-- KelpRock tile 4.0 m = InitialScale x 2 m -->
+			<ScaleMultiplier>8</ScaleMultiplier>
+			<Far1Distance>70</Far1Distance>
+			<Far2Distance>320</Far2Distance>
+			<Far1Scale>350</Far1Scale>
+			<Far2Scale>1500</Far2Scale>
+			<Far3Distance>10000</Far3Distance>
+			<Far3Color>
+				<X>0.11</X>
+				<Y>0.10</Y>
+				<Z>0.08</Z>
+				<W>1.0</W>
+			</Far3Color>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Stone</DamagedMaterial>
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_01_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_02_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_03_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_04_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_04_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>4</FoliageDensity>
+			<FoliageScale>
+				<X>1.4</X>
+				<Y>2.5</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.3</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_KelpReefMid (HopelessBiosphere): same rock and cards, its own kelp depth band for the 3D kelp -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_KelpReefMid</SubtypeId>
+			</Id>
+			<MaterialTypeName>Rock</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>5</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\EarthStone_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>2.000</InitialScale> <!-- KelpRock tile 4.0 m = InitialScale x 2 m -->
+			<ScaleMultiplier>8</ScaleMultiplier>
+			<Far1Distance>70</Far1Distance>
+			<Far2Distance>320</Far2Distance>
+			<Far1Scale>350</Far1Scale>
+			<Far2Scale>1500</Far2Scale>
+			<Far3Distance>10000</Far3Distance>
+			<Far3Color>
+				<X>0.11</X>
+				<Y>0.10</Y>
+				<Z>0.08</Z>
+				<W>1.0</W>
+			</Far3Color>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Stone</DamagedMaterial>
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_01_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_02_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_03_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_04_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_04_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>4</FoliageDensity>
+			<FoliageScale>
+				<X>1.4</X>
+				<Y>2.5</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.3</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_KelpReefDeep (HopelessBiosphere): same rock and cards, its own kelp depth band for the 3D kelp -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_KelpReefDeep</SubtypeId>
+			</Id>
+			<MaterialTypeName>Rock</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>5</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\EarthStone_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>2.000</InitialScale> <!-- KelpRock tile 4.0 m = InitialScale x 2 m -->
+			<ScaleMultiplier>8</ScaleMultiplier>
+			<Far1Distance>70</Far1Distance>
+			<Far2Distance>320</Far2Distance>
+			<Far1Scale>350</Far1Scale>
+			<Far2Scale>1500</Far2Scale>
+			<Far3Distance>10000</Far3Distance>
+			<Far3Color>
+				<X>0.11</X>
+				<Y>0.10</Y>
+				<Z>0.08</Z>
+				<W>1.0</W>
+			</Far3Color>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Stone</DamagedMaterial>
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_01_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_02_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_03_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_04_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_04_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>4</FoliageDensity>
+			<FoliageScale>
+				<X>1.4</X>
+				<Y>2.5</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.3</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_LakeBed (HopelessBiosphere): fine lake sediment, vanilla Soil textures -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_LakeBed</SubtypeId>
+			</Id>
+			<MaterialTypeName>Soil</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\Soil_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\LakeBed_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\LakeBed_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\LakeBed_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\LakeBed_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\LakeBed_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\LakeBed_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\LakeBed_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\LakeBed_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\LakeBed_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>1.500</InitialScale> <!-- LakeBed tile 3.0 m = InitialScale x 2 m -->
+			<ScaleMultiplier>8</ScaleMultiplier>
+			<Far1Distance>30</Far1Distance>
+			<Far2Distance>500</Far2Distance>
+			<Far1Scale>200</Far1Scale>
+			<Far2Scale>1000</Far2Scale>
+			<TilingScale>32</TilingScale>
+			<Far3Distance>5000</Far3Distance>
+			<Far3Color>
+				<X>0.13</X>
+				<Y>0.10</Y>
+				<Z>0.05</Z>
+				<W>1.0</W>
+			</Far3Color>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Soil</DamagedMaterial>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_CoralReefMid (HopelessBiosphere): same reef floor, its own coral zone for the 3D coral patches -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_CoralReefMid</SubtypeId>
+			</Id>
+			<MaterialTypeName>Rock</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\Sand_02_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\CoralReef_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\CoralReef_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\CoralReef_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\CoralReef_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\CoralReef_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\CoralReef_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\CoralReef_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\CoralReef_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\CoralReef_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>1.229</InitialScale> <!-- near tile = InitialScale x 2 m (the shader's TILING_MULTIPLIER, measured by Hopeless Water's LakeIce): the texture's own size -->
+			<ScaleMultiplier>4</ScaleMultiplier>
+			<Far1Distance>22</Far1Distance>
+			<Far2Distance>500</Far2Distance>
+			<Far1Scale>100</Far1Scale>
+			<Far2Scale>1000</Far2Scale>
+
+			<Friction>0.85</Friction>
+			<Restitution>0.3</Restitution>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Sand_02</DamagedMaterial>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_CoralReefDeep (HopelessBiosphere): same reef floor, its own coral zone for the 3D coral patches -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_CoralReefDeep</SubtypeId>
+			</Id>
+			<MaterialTypeName>Rock</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\Sand_02_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\CoralReef_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\CoralReef_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\CoralReef_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\CoralReef_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\CoralReef_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\CoralReef_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\CoralReef_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\CoralReef_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\CoralReef_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>1.229</InitialScale> <!-- near tile = InitialScale x 2 m (the shader's TILING_MULTIPLIER, measured by Hopeless Water's LakeIce): the texture's own size -->
+			<ScaleMultiplier>4</ScaleMultiplier>
+			<Far1Distance>22</Far1Distance>
+			<Far2Distance>500</Far2Distance>
+			<Far1Scale>100</Far1Scale>
+			<Far2Scale>1000</Far2Scale>
+
+			<Friction>0.85</Friction>
+			<Restitution>0.3</Restitution>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Sand_02</DamagedMaterial>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_KelpCanopy06 (HopelessBiosphere): same rock and cards, the giant-kelp band 6-8 m for the 3D kelp canopy -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_KelpCanopy06</SubtypeId>
+			</Id>
+			<MaterialTypeName>Rock</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>5</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\EarthStone_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>2.000</InitialScale> <!-- KelpRock tile 4.0 m = InitialScale x 2 m -->
+			<ScaleMultiplier>8</ScaleMultiplier>
+			<Far1Distance>70</Far1Distance>
+			<Far2Distance>320</Far2Distance>
+			<Far1Scale>350</Far1Scale>
+			<Far2Scale>1500</Far2Scale>
+			<Far3Distance>10000</Far3Distance>
+			<Far3Color>
+				<X>0.11</X>
+				<Y>0.10</Y>
+				<Z>0.08</Z>
+				<W>1.0</W>
+			</Far3Color>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Stone</DamagedMaterial>
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_01_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_02_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_03_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_04_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_04_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>4</FoliageDensity>
+			<FoliageScale>
+				<X>1.4</X>
+				<Y>2.5</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.3</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_KelpCanopy08 (HopelessBiosphere): same rock and cards, the giant-kelp band 8-10 m for the 3D kelp canopy -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_KelpCanopy08</SubtypeId>
+			</Id>
+			<MaterialTypeName>Rock</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>5</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\EarthStone_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>2.000</InitialScale> <!-- KelpRock tile 4.0 m = InitialScale x 2 m -->
+			<ScaleMultiplier>8</ScaleMultiplier>
+			<Far1Distance>70</Far1Distance>
+			<Far2Distance>320</Far2Distance>
+			<Far1Scale>350</Far1Scale>
+			<Far2Scale>1500</Far2Scale>
+			<Far3Distance>10000</Far3Distance>
+			<Far3Color>
+				<X>0.11</X>
+				<Y>0.10</Y>
+				<Z>0.08</Z>
+				<W>1.0</W>
+			</Far3Color>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Stone</DamagedMaterial>
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_01_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_02_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_03_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_04_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_04_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>4</FoliageDensity>
+			<FoliageScale>
+				<X>1.4</X>
+				<Y>2.5</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.3</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_KelpCanopy10 (HopelessBiosphere): same rock and cards, the giant-kelp band 10-12 m for the 3D kelp canopy -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_KelpCanopy10</SubtypeId>
+			</Id>
+			<MaterialTypeName>Rock</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>5</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\EarthStone_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>2.000</InitialScale> <!-- KelpRock tile 4.0 m = InitialScale x 2 m -->
+			<ScaleMultiplier>8</ScaleMultiplier>
+			<Far1Distance>70</Far1Distance>
+			<Far2Distance>320</Far2Distance>
+			<Far1Scale>350</Far1Scale>
+			<Far2Scale>1500</Far2Scale>
+			<Far3Distance>10000</Far3Distance>
+			<Far3Color>
+				<X>0.11</X>
+				<Y>0.10</Y>
+				<Z>0.08</Z>
+				<W>1.0</W>
+			</Far3Color>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Stone</DamagedMaterial>
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_01_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_02_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_03_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_04_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_04_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>4</FoliageDensity>
+			<FoliageScale>
+				<X>1.4</X>
+				<Y>2.5</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.3</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_KelpCanopy12 (HopelessBiosphere): same rock and cards, the giant-kelp band 12-14 m for the 3D kelp canopy -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_KelpCanopy12</SubtypeId>
+			</Id>
+			<MaterialTypeName>Rock</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>5</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\EarthStone_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>2.000</InitialScale> <!-- KelpRock tile 4.0 m = InitialScale x 2 m -->
+			<ScaleMultiplier>8</ScaleMultiplier>
+			<Far1Distance>70</Far1Distance>
+			<Far2Distance>320</Far2Distance>
+			<Far1Scale>350</Far1Scale>
+			<Far2Scale>1500</Far2Scale>
+			<Far3Distance>10000</Far3Distance>
+			<Far3Color>
+				<X>0.11</X>
+				<Y>0.10</Y>
+				<Z>0.08</Z>
+				<W>1.0</W>
+			</Far3Color>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Stone</DamagedMaterial>
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_01_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_02_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_03_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_04_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_04_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>4</FoliageDensity>
+			<FoliageScale>
+				<X>1.4</X>
+				<Y>2.5</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.3</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_KelpCanopy14 (HopelessBiosphere): same rock and cards, the giant-kelp band 14-16 m for the 3D kelp canopy -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_KelpCanopy14</SubtypeId>
+			</Id>
+			<MaterialTypeName>Rock</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>5</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\EarthStone_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>2.000</InitialScale> <!-- KelpRock tile 4.0 m = InitialScale x 2 m -->
+			<ScaleMultiplier>8</ScaleMultiplier>
+			<Far1Distance>70</Far1Distance>
+			<Far2Distance>320</Far2Distance>
+			<Far1Scale>350</Far1Scale>
+			<Far2Scale>1500</Far2Scale>
+			<Far3Distance>10000</Far3Distance>
+			<Far3Color>
+				<X>0.11</X>
+				<Y>0.10</Y>
+				<Z>0.08</Z>
+				<W>1.0</W>
+			</Far3Color>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Stone</DamagedMaterial>
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_01_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_02_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_03_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_04_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_04_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>4</FoliageDensity>
+			<FoliageScale>
+				<X>1.4</X>
+				<Y>2.5</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.3</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_KelpCanopy16 (HopelessBiosphere): same rock and cards, the giant-kelp band 16-18 m for the 3D kelp canopy -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_KelpCanopy16</SubtypeId>
+			</Id>
+			<MaterialTypeName>Rock</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>5</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\EarthStone_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>2.000</InitialScale> <!-- KelpRock tile 4.0 m = InitialScale x 2 m -->
+			<ScaleMultiplier>8</ScaleMultiplier>
+			<Far1Distance>70</Far1Distance>
+			<Far2Distance>320</Far2Distance>
+			<Far1Scale>350</Far1Scale>
+			<Far2Scale>1500</Far2Scale>
+			<Far3Distance>10000</Far3Distance>
+			<Far3Color>
+				<X>0.11</X>
+				<Y>0.10</Y>
+				<Z>0.08</Z>
+				<W>1.0</W>
+			</Far3Color>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Stone</DamagedMaterial>
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_01_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_02_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_03_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_04_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_04_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>4</FoliageDensity>
+			<FoliageScale>
+				<X>1.4</X>
+				<Y>2.5</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.3</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_KelpCanopy18 (HopelessBiosphere): same rock and cards, the giant-kelp band 18-20 m for the 3D kelp canopy -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_KelpCanopy18</SubtypeId>
+			</Id>
+			<MaterialTypeName>Rock</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>5</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\EarthStone_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>2.000</InitialScale> <!-- KelpRock tile 4.0 m = InitialScale x 2 m -->
+			<ScaleMultiplier>8</ScaleMultiplier>
+			<Far1Distance>70</Far1Distance>
+			<Far2Distance>320</Far2Distance>
+			<Far1Scale>350</Far1Scale>
+			<Far2Scale>1500</Far2Scale>
+			<Far3Distance>10000</Far3Distance>
+			<Far3Color>
+				<X>0.11</X>
+				<Y>0.10</Y>
+				<Z>0.08</Z>
+				<W>1.0</W>
+			</Far3Color>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Stone</DamagedMaterial>
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_01_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_02_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_03_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_04_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_04_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>4</FoliageDensity>
+			<FoliageScale>
+				<X>1.4</X>
+				<Y>2.5</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.3</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_KelpCanopy20 (HopelessBiosphere): same rock and cards, the giant-kelp band 20-22 m for the 3D kelp canopy -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_KelpCanopy20</SubtypeId>
+			</Id>
+			<MaterialTypeName>Rock</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>5</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\EarthStone_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>2.000</InitialScale> <!-- KelpRock tile 4.0 m = InitialScale x 2 m -->
+			<ScaleMultiplier>8</ScaleMultiplier>
+			<Far1Distance>70</Far1Distance>
+			<Far2Distance>320</Far2Distance>
+			<Far1Scale>350</Far1Scale>
+			<Far2Scale>1500</Far2Scale>
+			<Far3Distance>10000</Far3Distance>
+			<Far3Color>
+				<X>0.11</X>
+				<Y>0.10</Y>
+				<Z>0.08</Z>
+				<W>1.0</W>
+			</Far3Color>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Stone</DamagedMaterial>
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_01_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_02_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_03_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_04_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_04_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>4</FoliageDensity>
+			<FoliageScale>
+				<X>1.4</X>
+				<Y>2.5</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.3</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_KelpCanopy22 (HopelessBiosphere): same rock and cards, the giant-kelp band 22-24 m for the 3D kelp canopy -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_KelpCanopy22</SubtypeId>
+			</Id>
+			<MaterialTypeName>Rock</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>5</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\EarthStone_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>2.000</InitialScale> <!-- KelpRock tile 4.0 m = InitialScale x 2 m -->
+			<ScaleMultiplier>8</ScaleMultiplier>
+			<Far1Distance>70</Far1Distance>
+			<Far2Distance>320</Far2Distance>
+			<Far1Scale>350</Far1Scale>
+			<Far2Scale>1500</Far2Scale>
+			<Far3Distance>10000</Far3Distance>
+			<Far3Color>
+				<X>0.11</X>
+				<Y>0.10</Y>
+				<Z>0.08</Z>
+				<W>1.0</W>
+			</Far3Color>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Stone</DamagedMaterial>
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_01_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_02_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_03_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_04_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_04_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>4</FoliageDensity>
+			<FoliageScale>
+				<X>1.4</X>
+				<Y>2.5</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.3</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_KelpCanopy24 (HopelessBiosphere): same rock and cards, the giant-kelp band 24-26 m for the 3D kelp canopy -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_KelpCanopy24</SubtypeId>
+			</Id>
+			<MaterialTypeName>Rock</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>5</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\EarthStone_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>2.000</InitialScale> <!-- KelpRock tile 4.0 m = InitialScale x 2 m -->
+			<ScaleMultiplier>8</ScaleMultiplier>
+			<Far1Distance>70</Far1Distance>
+			<Far2Distance>320</Far2Distance>
+			<Far1Scale>350</Far1Scale>
+			<Far2Scale>1500</Far2Scale>
+			<Far3Distance>10000</Far3Distance>
+			<Far3Color>
+				<X>0.11</X>
+				<Y>0.10</Y>
+				<Z>0.08</Z>
+				<W>1.0</W>
+			</Far3Color>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Stone</DamagedMaterial>
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_01_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_02_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_03_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_04_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_04_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>4</FoliageDensity>
+			<FoliageScale>
+				<X>1.4</X>
+				<Y>2.5</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.3</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_KelpCanopy26 (HopelessBiosphere): same rock and cards, the giant-kelp band 26-28 m for the 3D kelp canopy -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_KelpCanopy26</SubtypeId>
+			</Id>
+			<MaterialTypeName>Rock</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>5</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\EarthStone_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>2.000</InitialScale> <!-- KelpRock tile 4.0 m = InitialScale x 2 m -->
+			<ScaleMultiplier>8</ScaleMultiplier>
+			<Far1Distance>70</Far1Distance>
+			<Far2Distance>320</Far2Distance>
+			<Far1Scale>350</Far1Scale>
+			<Far2Scale>1500</Far2Scale>
+			<Far3Distance>10000</Far3Distance>
+			<Far3Color>
+				<X>0.11</X>
+				<Y>0.10</Y>
+				<Z>0.08</Z>
+				<W>1.0</W>
+			</Far3Color>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Stone</DamagedMaterial>
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_01_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_02_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_03_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_04_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_04_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>4</FoliageDensity>
+			<FoliageScale>
+				<X>1.4</X>
+				<Y>2.5</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.3</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_KelpCanopy28 (HopelessBiosphere): same rock and cards, the giant-kelp band 28-30 m for the 3D kelp canopy -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_KelpCanopy28</SubtypeId>
+			</Id>
+			<MaterialTypeName>Rock</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>5</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\EarthStone_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\KelpRock_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>2.000</InitialScale> <!-- KelpRock tile 4.0 m = InitialScale x 2 m -->
+			<ScaleMultiplier>8</ScaleMultiplier>
+			<Far1Distance>70</Far1Distance>
+			<Far2Distance>320</Far2Distance>
+			<Far1Scale>350</Far1Scale>
+			<Far2Scale>1500</Far2Scale>
+			<Far3Distance>10000</Far3Distance>
+			<Far3Color>
+				<X>0.11</X>
+				<Y>0.10</Y>
+				<Z>0.08</Z>
+				<W>1.0</W>
+			</Far3Color>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Stone</DamagedMaterial>
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_01_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_02_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_03_cm.dds</Color>
+				<Color>{FOLDER}\Textures\Seabed\Kelp_04_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Textures\Seabed\Kelp_04_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>4</FoliageDensity>
+			<FoliageScale>
+				<X>1.4</X>
+				<Y>2.5</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.3</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_SubtidalRock (HopelessBiosphere, v0.21): sea floor rock: rock outside the kelp depths, cliffs, rock too warm or cold for kelp (scan Rock062, ambientCG CC0) -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_SubtidalRock</SubtypeId>
+			</Id>
+			<MaterialTypeName>Rock</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>5</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\EarthStone_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\CircRock_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\CircRock_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\CircRock_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\CircRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\CircRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\CircRock_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\CircRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\CircRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\CircRock_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>2.000</InitialScale> <!-- CircRock tile 4.0 m = InitialScale x 2 m -->
+			<ScaleMultiplier>4</ScaleMultiplier>
+			<Far1Distance>22</Far1Distance>
+			<Far2Distance>500</Far2Distance>
+			<Far1Scale>100</Far1Scale>
+			<Far2Scale>1000</Far2Scale>
+
+			<Friction>0.85</Friction>
+			<Restitution>0.3</Restitution>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Stone</DamagedMaterial>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_LakeRock (HopelessBiosphere, v0.21): steep lake sides: boulders with lake-bed silt in the gaps (scan Rocks007, ambientCG CC0) -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_LakeRock</SubtypeId>
+			</Id>
+			<MaterialTypeName>Rock</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>5</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>Textures\Voxels\EarthStone_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{FOLDER}\Mod\Textures\Voxels\LakeRock_ForAxisXZ_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{FOLDER}\Mod\Textures\Voxels\LakeRock_ForAxisXZ_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{FOLDER}\Mod\Textures\Voxels\LakeRock_ForAxisXZ_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{FOLDER}\Mod\Textures\Voxels\LakeRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{FOLDER}\Mod\Textures\Voxels\LakeRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{FOLDER}\Mod\Textures\Voxels\LakeRock_ForAxisXZ_Far_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{FOLDER}\Mod\Textures\Voxels\LakeRock_ForAxisXZ_Far_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{FOLDER}\Mod\Textures\Voxels\LakeRock_ForAxisXZ_Far_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{FOLDER}\Mod\Textures\Voxels\LakeRock_ForAxisXZ_Far_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>2.000</InitialScale> <!-- LakeRock tile 4.0 m = InitialScale x 2 m -->
+			<ScaleMultiplier>4</ScaleMultiplier>
+			<Far1Distance>22</Far1Distance>
+			<Far2Distance>500</Far2Distance>
+			<Far1Scale>100</Far1Scale>
+			<Far2Scale>1000</Far2Scale>
+
+			<Friction>0.85</Friction>
+			<Restitution>0.3</Restitution>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<SpawnsFromMeteorites>false</SpawnsFromMeteorites>
+			<DamagedMaterial>Stone</DamagedMaterial>
+		</VoxelMaterial>
+	<!-- LAND BEGIN: written by tools/gen_land_materials.py; do not edit by hand -->
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_SavannaLong (HopelessBiosphere): copy of Keen's Grass_old; long-grass savanna under the trees: red oat grass 6 of 14 cards (the dominant long grass), spear 2, pitscented 2, Echinochloa, thready and yellow thatching, guinea grass 1 each --> <!-- Grass_old -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_SavannaLong</SubtypeId>
+			</Id>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<MaterialTypeName>GrassDry</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>{CONTENT}\Textures\Voxels\Grass_old_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{CONTENT}\Textures\Voxels\Grass_old_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{CONTENT}\Textures\Voxels\Grass_old_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{CONTENT}\Textures\Voxels\Grass_old_Far1_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{CONTENT}\Textures\Voxels\Grass_old_Far1_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{CONTENT}\Textures\Voxels\Grass_old_Far2_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{CONTENT}\Textures\Voxels\Grass_old_Far2_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar2>
+
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SavannaLong_01_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SavannaLong_02_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SavannaLong_03_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SavannaLong_04_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SavannaLong_05_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SavannaLong_06_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SavannaLong_07_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SavannaLong_08_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SavannaLong_09_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SavannaLong_10_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SavannaLong_11_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SavannaLong_12_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SavannaLong_13_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SavannaLong_14_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SavannaLong_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SavannaLong_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SavannaLong_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SavannaLong_04_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SavannaLong_05_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SavannaLong_06_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SavannaLong_07_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SavannaLong_08_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SavannaLong_09_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SavannaLong_10_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SavannaLong_11_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SavannaLong_12_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SavannaLong_13_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SavannaLong_14_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>3</FoliageDensity>
+			<FoliageScale>
+				<X>1.4</X>
+				<Y>2.5</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.20</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+
+			<ExtDetailScale>0.001</ExtDetailScale>
+			<Far1Distance>22</Far1Distance>
+			<Far2Distance>500</Far2Distance>
+			<Far1Scale>200</Far1Scale>
+			<Far2Scale>1000</Far2Scale>
+			<Far3Distance>5000</Far3Distance>
+			<Far3Color>
+				<X>0.29</X>
+				<Y>0.17</Y>
+				<Z>0.03</Z>
+				<W>1.0</W>
+			</Far3Color>
+
+			<DamagedMaterial>Soil</DamagedMaterial>
+			<BareVariant>Grass_old bare</BareVariant>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_SavannaShort (HopelessBiosphere): copy of Keen's Grass_old; short-grass plain (no trees): Bermuda, Sporobolus ioclados, Digitaria ternata, Harpachne, Andropogon greenwayi, Aristida, green and dry --> <!-- Grass_old -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_SavannaShort</SubtypeId>
+			</Id>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<MaterialTypeName>GrassDry</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>{CONTENT}\Textures\Voxels\Grass_old_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{CONTENT}\Textures\Voxels\Grass_old_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{CONTENT}\Textures\Voxels\Grass_old_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{CONTENT}\Textures\Voxels\Grass_old_Far1_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{CONTENT}\Textures\Voxels\Grass_old_Far1_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{CONTENT}\Textures\Voxels\Grass_old_Far2_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{CONTENT}\Textures\Voxels\Grass_old_Far2_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar2>
+
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SavannaShort_01_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SavannaShort_02_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SavannaShort_03_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SavannaShort_04_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SavannaShort_05_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SavannaShort_06_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SavannaShort_07_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SavannaShort_08_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SavannaShort_09_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SavannaShort_10_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SavannaShort_11_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SavannaShort_12_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SavannaShort_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SavannaShort_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SavannaShort_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SavannaShort_04_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SavannaShort_05_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SavannaShort_06_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SavannaShort_07_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SavannaShort_08_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SavannaShort_09_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SavannaShort_10_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SavannaShort_11_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SavannaShort_12_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>5</FoliageDensity>
+			<FoliageScale>
+				<X>1.2</X>
+				<Y>1.0</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.20</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+
+			<ExtDetailScale>0.001</ExtDetailScale>
+			<Far1Distance>22</Far1Distance>
+			<Far2Distance>500</Far2Distance>
+			<Far1Scale>200</Far1Scale>
+			<Far2Scale>1000</Far2Scale>
+			<Far3Distance>5000</Far3Distance>
+			<Far3Color>
+				<X>0.29</X>
+				<Y>0.17</Y>
+				<Z>0.03</Z>
+				<W>1.0</W>
+			</Far3Color>
+
+			<DamagedMaterial>Soil</DamagedMaterial>
+			<BareVariant>Grass_old bare</BareVariant>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_BorealFloor (HopelessBiosphere): copy of Keen's Woods_grass; boreal forest floor (moss) under the trees: horsetail 3 of 8 cards, cloudberry 3, bluejoint 1, cotton-grass 1 --> <!-- Woods_grass -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_BorealFloor</SubtypeId>
+			</Id>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<MaterialTypeName>GrassDry</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>{CONTENT}\Textures\Voxels\Woods_grass_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{CONTENT}\Textures\Voxels\Woods_grass_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{CONTENT}\Textures\Voxels\Woods_grass_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{CONTENT}\Textures\Voxels\Woods_grass_Far1_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{CONTENT}\Textures\Voxels\Woods_grass_Far1_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{CONTENT}\Textures\Voxels\Woods_grass_Far2_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{CONTENT}\Textures\Voxels\Woods_grass_Far2_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar2>
+
+			<SimpleTilingSetup>
+				<ExtDetailScale>0.005</ExtDetailScale>
+				<InitialScale>2</InitialScale>
+				<ScaleMultiplier>4</ScaleMultiplier>
+				<InitialDistance>4</InitialDistance>
+				<Far1Distance>100</Far1Distance>
+				<Far1Scale>150</Far1Scale>
+				<Far2Distance>300</Far2Distance>
+				<Far2Scale>1200</Far2Scale>
+				<Far3Distance>25000</Far3Distance>
+			</SimpleTilingSetup>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>2</InitialScale>
+			<ScaleMultiplier>7</ScaleMultiplier>
+			<InitialDistance>4</InitialDistance>
+			<Far1Distance>100</Far1Distance>
+			<Far1Scale>150</Far1Scale>
+			<Far2Distance>300</Far2Distance>
+			<Far2Scale>1200</Far2Scale>
+			<Far3Distance>25000</Far3Distance>
+			<Far3Color>
+				<X>0.07</X>
+				<Y>0.07</Y>
+				<Z>0</Z>
+				<W>1.0</W>
+			</Far3Color>
+
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\BorealFloor_01_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\BorealFloor_02_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\BorealFloor_03_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\BorealFloor_04_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\BorealFloor_05_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\BorealFloor_06_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\BorealFloor_07_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\BorealFloor_08_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\BorealFloor_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\BorealFloor_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\BorealFloor_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\BorealFloor_04_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\BorealFloor_05_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\BorealFloor_06_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\BorealFloor_07_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\BorealFloor_08_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>3</FoliageDensity>
+			<FoliageScale>
+				<X>1.0</X>
+				<Y>1.5</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.20</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+
+			<DamagedMaterial>Soil</DamagedMaterial>
+			<BareVariant>Woods_grass bare</BareVariant>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_BorealMeadow (HopelessBiosphere): copy of Keen's Grass; boreal openings and wet meadows: bluejoint 4 of 8 cards (green and cured), cotton-grass 2, horsetail 1, cloudberry 1 --> <!-- Grass -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_BorealMeadow</SubtypeId>
+			</Id>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<MaterialTypeName>Grass</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>{CONTENT}\Textures\Voxels\Grass_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{CONTENT}\Textures\Voxels\Grass_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{CONTENT}\Textures\Voxels\Grass_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{CONTENT}\Textures\Voxels\Green_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{CONTENT}\Textures\Voxels\EarthGreenGrass_Far1_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{CONTENT}\Textures\Voxels\EarthGreenGrass_Far1_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{CONTENT}\Textures\Voxels\EarthGreenGrass_Far2_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{CONTENT}\Textures\Voxels\EarthGreenGrass_Far2_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar2>
+
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\BorealMeadow_01_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\BorealMeadow_02_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\BorealMeadow_03_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\BorealMeadow_04_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\BorealMeadow_05_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\BorealMeadow_06_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\BorealMeadow_07_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\BorealMeadow_08_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\BorealMeadow_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\BorealMeadow_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\BorealMeadow_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\BorealMeadow_04_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\BorealMeadow_05_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\BorealMeadow_06_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\BorealMeadow_07_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\BorealMeadow_08_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>5</FoliageDensity>
+			<FoliageScale>
+				<X>1.0</X>
+				<Y>1.5</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.20</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+
+			<SimpleTilingSetup>
+				<ExtDetailScale>0.005</ExtDetailScale>
+				<Far1Distance>30</Far1Distance>
+				<Far2Distance>400</Far2Distance>
+				<Far1Scale>200</Far1Scale>
+				<Far2Scale>1400</Far2Scale>
+				<Far3Distance>25000</Far3Distance>
+			</SimpleTilingSetup>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<DistanceMultiplier>1.1</DistanceMultiplier>
+			<Far1Distance>30</Far1Distance>
+			<Far2Distance>400</Far2Distance>
+			<Far1Scale>70</Far1Scale>
+			<Far2Scale>1000</Far2Scale>
+			<TilingScale>24</TilingScale>
+			<Far3Distance>25000</Far3Distance>
+			<Far3Color>
+				<X>0.015</X>
+				<Y>0.03</Y>
+				<Z>0</Z>
+				<W>1.0</W>
+			</Far3Color>
+
+			<DamagedMaterial>Soil</DamagedMaterial>
+			<BareVariant>Grass bare</BareVariant>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_DeciduousFloor (HopelessBiosphere): copy of Keen's Woods_grass; deciduous leaf litter (NETN: understory mean 41 %): ferns 6 of 8 cards (sensitive 3, wood 2, Christmas 1; NETN ferns ~15 % cover), Pennsylvania sedge 2 (Carex 4.2 %) --> <!-- Woods_grass -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_DeciduousFloor</SubtypeId>
+			</Id>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<MaterialTypeName>GrassDry</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>{CONTENT}\Textures\Voxels\Woods_grass_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{CONTENT}\Textures\Voxels\Woods_grass_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{CONTENT}\Textures\Voxels\Woods_grass_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{CONTENT}\Textures\Voxels\Woods_grass_Far1_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{CONTENT}\Textures\Voxels\Woods_grass_Far1_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{CONTENT}\Textures\Voxels\Woods_grass_Far2_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{CONTENT}\Textures\Voxels\Woods_grass_Far2_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar2>
+
+			<SimpleTilingSetup>
+				<ExtDetailScale>0.005</ExtDetailScale>
+				<InitialScale>2</InitialScale>
+				<ScaleMultiplier>4</ScaleMultiplier>
+				<InitialDistance>4</InitialDistance>
+				<Far1Distance>100</Far1Distance>
+				<Far1Scale>150</Far1Scale>
+				<Far2Distance>300</Far2Distance>
+				<Far2Scale>1200</Far2Scale>
+				<Far3Distance>25000</Far3Distance>
+			</SimpleTilingSetup>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>2</InitialScale>
+			<ScaleMultiplier>7</ScaleMultiplier>
+			<InitialDistance>4</InitialDistance>
+			<Far1Distance>100</Far1Distance>
+			<Far1Scale>150</Far1Scale>
+			<Far2Distance>300</Far2Distance>
+			<Far2Scale>1200</Far2Scale>
+			<Far3Distance>25000</Far3Distance>
+			<Far3Color>
+				<X>0.07</X>
+				<Y>0.07</Y>
+				<Z>0</Z>
+				<W>1.0</W>
+			</Far3Color>
+
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DeciduousFloor_01_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DeciduousFloor_02_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DeciduousFloor_03_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DeciduousFloor_04_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DeciduousFloor_05_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DeciduousFloor_06_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DeciduousFloor_07_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DeciduousFloor_08_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DeciduousFloor_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DeciduousFloor_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DeciduousFloor_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DeciduousFloor_04_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DeciduousFloor_05_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DeciduousFloor_06_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DeciduousFloor_07_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DeciduousFloor_08_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>2</FoliageDensity>
+			<FoliageScale>
+				<X>1.0</X>
+				<Y>1.0</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.20</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+
+			<DamagedMaterial>Soil</DamagedMaterial>
+			<BareVariant>Woods_grass bare</BareVariant>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_TropicalFloor (HopelessBiosphere): copy of Keen's Woods_grass; rain forest litter (Luquillo: 70 % ground without plants): palm seedlings 3 of 6 cards, Danaea-type ferns 3 (GAME CHOICE) --> <!-- Woods_grass -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_TropicalFloor</SubtypeId>
+			</Id>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<MaterialTypeName>GrassDry</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>{CONTENT}\Textures\Voxels\Woods_grass_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{CONTENT}\Textures\Voxels\Woods_grass_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{CONTENT}\Textures\Voxels\Woods_grass_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{CONTENT}\Textures\Voxels\Woods_grass_Far1_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{CONTENT}\Textures\Voxels\Woods_grass_Far1_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{CONTENT}\Textures\Voxels\Woods_grass_Far2_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{CONTENT}\Textures\Voxels\Woods_grass_Far2_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar2>
+
+			<SimpleTilingSetup>
+				<ExtDetailScale>0.005</ExtDetailScale>
+				<InitialScale>2</InitialScale>
+				<ScaleMultiplier>4</ScaleMultiplier>
+				<InitialDistance>4</InitialDistance>
+				<Far1Distance>100</Far1Distance>
+				<Far1Scale>150</Far1Scale>
+				<Far2Distance>300</Far2Distance>
+				<Far2Scale>1200</Far2Scale>
+				<Far3Distance>25000</Far3Distance>
+			</SimpleTilingSetup>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>2</InitialScale>
+			<ScaleMultiplier>7</ScaleMultiplier>
+			<InitialDistance>4</InitialDistance>
+			<Far1Distance>100</Far1Distance>
+			<Far1Scale>150</Far1Scale>
+			<Far2Distance>300</Far2Distance>
+			<Far2Scale>1200</Far2Scale>
+			<Far3Distance>25000</Far3Distance>
+			<Far3Color>
+				<X>0.07</X>
+				<Y>0.07</Y>
+				<Z>0</Z>
+				<W>1.0</W>
+			</Far3Color>
+
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TropicalFloor_01_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TropicalFloor_02_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TropicalFloor_03_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TropicalFloor_04_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TropicalFloor_05_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TropicalFloor_06_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TropicalFloor_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TropicalFloor_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TropicalFloor_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TropicalFloor_04_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TropicalFloor_05_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TropicalFloor_06_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>2</FoliageDensity>
+			<FoliageScale>
+				<X>1.0</X>
+				<Y>1.4</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.20</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+
+			<DamagedMaterial>Soil</DamagedMaterial>
+			<BareVariant>Woods_grass bare</BareVariant>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_TundraShrub (HopelessBiosphere): copy of Keen's Woods_grass bare; moist shrub-tussock tundra (NPS ARCN mean cover: bog blueberry 5.8, Labrador tea 4.3, lingonberry 3.7, horsetail 2.7, cottongrass 2.5 + tussocks 8 %, Bigelow's sedge 2.2, crowberry 1.6, cloudberry 1.2): cottongrass 2 of 10 cards (green, cured), sedge 2, blueberry, Labrador tea, lingonberry, horsetail, crowberry, cloudberry 1 each; density 4 (moss 43 %, bare 4 %) --> <!-- Woods_grass bare -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_TundraShrub</SubtypeId>
+			</Id>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<MaterialTypeName>GrassDry</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>{CONTENT}\Textures\Voxels\Woods_grass_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{CONTENT}\Textures\Voxels\Woods_grass_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{CONTENT}\Textures\Voxels\Woods_grass_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{CONTENT}\Textures\Voxels\Woods_grass_Far1_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{CONTENT}\Textures\Voxels\Woods_grass_Far1_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{CONTENT}\Textures\Voxels\Woods_grass_Far2_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{CONTENT}\Textures\Voxels\Woods_grass_Far2_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar2>
+
+			<SimpleTilingSetup>
+				<ExtDetailScale>0.005</ExtDetailScale>
+				<InitialScale>2</InitialScale>
+				<ScaleMultiplier>4</ScaleMultiplier>
+				<InitialDistance>4</InitialDistance>
+				<Far1Distance>100</Far1Distance>
+				<Far1Scale>150</Far1Scale>
+				<Far2Distance>300</Far2Distance>
+				<Far2Scale>1200</Far2Scale>
+				<Far3Distance>25000</Far3Distance>
+			</SimpleTilingSetup>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>2</InitialScale>
+			<ScaleMultiplier>7</ScaleMultiplier>
+			<InitialDistance>4</InitialDistance>
+			<Far1Distance>100</Far1Distance>
+			<Far1Scale>150</Far1Scale>
+			<Far2Distance>300</Far2Distance>
+			<Far2Scale>1200</Far2Scale>
+			<Far3Distance>25000</Far3Distance>
+			<Far3Color>
+				<X>0.07</X>
+				<Y>0.07</Y>
+				<Z>0</Z>
+				<W>1.0</W>
+			</Far3Color>
+
+			<DamagedMaterial>Soil</DamagedMaterial>
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TundraShrub_01_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TundraShrub_02_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TundraShrub_03_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TundraShrub_04_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TundraShrub_05_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TundraShrub_06_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TundraShrub_07_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TundraShrub_08_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TundraShrub_09_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TundraShrub_10_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TundraShrub_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TundraShrub_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TundraShrub_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TundraShrub_04_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TundraShrub_05_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TundraShrub_06_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TundraShrub_07_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TundraShrub_08_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TundraShrub_09_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TundraShrub_10_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>4</FoliageDensity>
+			<FoliageScale>
+				<X>1.4</X>
+				<Y>0.7</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.20</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_TundraHeath (HopelessBiosphere): copy of Keen's Grass_old bare; dry dwarf-shrub heath (NPS ARCN mean cover: mountain avens 17.8, white heather 3.5, bog blueberry 2.9, crowberry 2.1, net-leaf willow 1.8, lingonberry 1.6; lichen 19 %): avens 2 of 8 cards, heather, blueberry, crowberry, net-leaf willow, lingonberry, reindeer lichen 1 each; density 3 (bare 18 %) --> <!-- Grass_old bare -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_TundraHeath</SubtypeId>
+			</Id>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<MaterialTypeName>GrassDry</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>{CONTENT}\Textures\Voxels\Grass_old_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{CONTENT}\Textures\Voxels\Grass_old_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{CONTENT}\Textures\Voxels\Grass_old_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{CONTENT}\Textures\Voxels\Grass_old_Far1_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{CONTENT}\Textures\Voxels\Grass_old_Far1_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{CONTENT}\Textures\Voxels\Grass_old_Far2_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{CONTENT}\Textures\Voxels\Grass_old_Far2_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<Far1Distance>22</Far1Distance>
+			<Far2Distance>500</Far2Distance>
+			<Far1Scale>200</Far1Scale>
+			<Far2Scale>1000</Far2Scale>
+			<Far3Distance>5000</Far3Distance>
+			<Far3Color>
+				<X>0.29</X>
+				<Y>0.17</Y>
+				<Z>0.03</Z>
+				<W>1.0</W>
+			</Far3Color>
+
+			<DamagedMaterial>Soil</DamagedMaterial>
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TundraHeath_01_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TundraHeath_02_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TundraHeath_03_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TundraHeath_04_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TundraHeath_05_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TundraHeath_06_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TundraHeath_07_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TundraHeath_08_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TundraHeath_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TundraHeath_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TundraHeath_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TundraHeath_04_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TundraHeath_05_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TundraHeath_06_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TundraHeath_07_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TundraHeath_08_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>3</FoliageDensity>
+			<FoliageScale>
+				<X>1.3</X>
+				<Y>0.4</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.20</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_SageSteppe (HopelessBiosphere): copy of Keen's Grass_old bare; sagebrush steppe (NPS DINO mean cover: Sandberg bluegrass + muttongrass 4.2, cheatgrass 3.5, needle-and-thread 2.7, bluebunch wheatgrass 1.6, balsamroot 0.5, Indian ricegrass 0.4): bluegrass 2 of 8 cards (green, cured), cheatgrass 2 (green, cured), wheatgrass 2 (green, cured), needle-and-thread, ricegrass 1 each, + black sagebrush and a small big sagebrush (sagebrush is 21 % of the measured cover; the item-spot limit leaves it rare near the eye: GAME CHOICE); balsamroot is a shrub item (its card hid the floor); density 2 (bare 28 %: GAME CHOICE) --> <!-- Grass_old bare -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_SageSteppe</SubtypeId>
+			</Id>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<MaterialTypeName>GrassDry</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>{CONTENT}\Textures\Voxels\Grass_old_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{CONTENT}\Textures\Voxels\Grass_old_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{CONTENT}\Textures\Voxels\Grass_old_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{CONTENT}\Textures\Voxels\Grass_old_Far1_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{CONTENT}\Textures\Voxels\Grass_old_Far1_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{CONTENT}\Textures\Voxels\Grass_old_Far2_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{CONTENT}\Textures\Voxels\Grass_old_Far2_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar2>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<Far1Distance>22</Far1Distance>
+			<Far2Distance>500</Far2Distance>
+			<Far1Scale>200</Far1Scale>
+			<Far2Scale>1000</Far2Scale>
+			<Far3Distance>5000</Far3Distance>
+			<Far3Color>
+				<X>0.29</X>
+				<Y>0.17</Y>
+				<Z>0.03</Z>
+				<W>1.0</W>
+			</Far3Color>
+
+			<DamagedMaterial>Soil</DamagedMaterial>
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SageSteppe_01_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SageSteppe_02_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SageSteppe_03_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SageSteppe_04_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SageSteppe_05_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SageSteppe_06_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SageSteppe_07_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SageSteppe_08_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SageSteppe_09_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SageSteppe_10_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SageSteppe_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SageSteppe_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SageSteppe_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SageSteppe_04_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SageSteppe_05_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SageSteppe_06_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SageSteppe_07_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SageSteppe_08_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SageSteppe_09_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SageSteppe_10_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>2</FoliageDensity>
+			<FoliageScale>
+				<X>2.4</X>
+				<Y>1.0</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.20</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_SaltDesert (HopelessBiosphere): copy of Keen's DustyRocks3; salt desert (NPS DINO mean cover: cheatgrass 9.6, needle-and-thread 1.0, Indian ricegrass 0.9, bluegrass 1.3): cheatgrass 3 of 6 cards (2 cured), ricegrass, needle-and-thread (cured), bluegrass (cured); density 1 (bare 47 %) --> <!-- DustyRocks3 -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_SaltDesert</SubtypeId>
+			</Id>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<MaterialTypeName>Soil</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>3</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>{CONTENT}\Textures\Voxels\Pertam\DustyRocks_v03_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{CONTENT}\Textures\Voxels\Pertam\DustyRocks_v03_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{CONTENT}\Textures\Voxels\Pertam\DustyRocks_v03_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{CONTENT}\Textures\Voxels\Pertam\DustyRocks_v03_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{CONTENT}\Textures\Voxels\Pertam\DustyRocks_v03_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{CONTENT}\Textures\Voxels\Pertam\DustyRocks_v03_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{CONTENT}\Textures\Voxels\Pertam\DustyRocks_v03_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{CONTENT}\Textures\Voxels\Pertam\DustyRocks_v03_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{CONTENT}\Textures\Voxels\Pertam\DustyRocks_v03_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{CONTENT}\Textures\Voxels\Pertam\DustyRocks_v03_add.dds</ExtXZnYFar2>
+
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SaltDesert_01_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SaltDesert_02_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SaltDesert_03_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SaltDesert_04_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SaltDesert_05_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\SaltDesert_06_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SaltDesert_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SaltDesert_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SaltDesert_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SaltDesert_04_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SaltDesert_05_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\SaltDesert_06_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>1</FoliageDensity>
+			<FoliageScale>
+				<X>1.0</X>
+				<Y>1.0</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.20</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+
+			<SimpleTilingSetup>
+				<InitialScale>4</InitialScale>
+				<ScaleMultiplier>16</ScaleMultiplier>
+				<InitialDistance>20</InitialDistance>
+				<ExtDetailScale>0.005</ExtDetailScale>
+				<Far1Distance>60</Far1Distance>
+				<Far2Distance>200</Far2Distance>
+				<Far1Scale>64</Far1Scale>
+				<Far2Scale>300</Far2Scale>
+				<Far3Distance>50000</Far3Distance>
+			</SimpleTilingSetup>
+
+			<InitialScale>6</InitialScale>
+			<ScaleMultiplier>6</ScaleMultiplier>
+			<InitialDistance>20</InitialDistance>
+			<DistanceMultiplier>2</DistanceMultiplier>
+			<TilingScale>20</TilingScale>
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<Far1Distance>40</Far1Distance>
+			<Far2Distance>500</Far2Distance>
+			<Far1Scale>64</Far1Scale>
+			<Far2Scale>700</Far2Scale>
+			<Far3Distance>50000</Far3Distance>
+			<Far3Color>
+				<X>0.458</X>
+				<Y>0.235</Y>
+				<Z>0.117</Z>
+				<W>1.0</W>
+			</Far3Color>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_PrairieUpland (HopelessBiosphere): copy of Keen's Grass_02; mixed-grass upland (NPS WICA mean cover: little bluestem 11.6, threadleaf sedge 5.8, big bluestem 4.3, needle-and-thread 4.0, sideoats 2.6, scurfpea 2.2, blue grama 1.8): little bluestem 2 of 8 cards (green, copper-cured), sedge, big bluestem, needle-and-thread, sideoats, blue grama, scurfpea 1 each; density 5 (sod: bare 8 %) --> <!-- Grass_02 -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_PrairieUpland</SubtypeId>
+			</Id>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<MaterialTypeName>Grass</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>{CONTENT}\Textures\Voxels\Grass_02_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{CONTENT}\Textures\Voxels\Grass_02_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{CONTENT}\Textures\Voxels\Grass_02_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{CONTENT}\Textures\Voxels\Grass_02_add.dds</ExtXZnY>
+
+			<ExtDetailScale>0.0005</ExtDetailScale>
+
+			<DamagedMaterial>Soil</DamagedMaterial>
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\PrairieUpland_01_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\PrairieUpland_02_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\PrairieUpland_03_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\PrairieUpland_04_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\PrairieUpland_05_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\PrairieUpland_06_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\PrairieUpland_07_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\PrairieUpland_08_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\PrairieUpland_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\PrairieUpland_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\PrairieUpland_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\PrairieUpland_04_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\PrairieUpland_05_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\PrairieUpland_06_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\PrairieUpland_07_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\PrairieUpland_08_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>5</FoliageDensity>
+			<FoliageScale>
+				<X>1.0</X>
+				<Y>2.0</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.20</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_PrairieSwale (HopelessBiosphere): copy of Keen's Grass_02; swales and flats (NPS WICA mean cover: Kentucky bluegrass 9.6, western wheatgrass 7.9, scurfpea 5.6, green needlegrass 5.5, little bluestem 3.4, Louisiana sagewort 2.7): bluegrass 2 of 8 cards, wheatgrass 2, green needlegrass, scurfpea, sagewort, little bluestem 1 each; density 5 (bare 5 %) --> <!-- Grass_02 -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_PrairieSwale</SubtypeId>
+			</Id>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<MaterialTypeName>Grass</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>{CONTENT}\Textures\Voxels\Grass_02_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{CONTENT}\Textures\Voxels\Grass_02_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{CONTENT}\Textures\Voxels\Grass_02_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{CONTENT}\Textures\Voxels\Grass_02_add.dds</ExtXZnY>
+
+			<ExtDetailScale>0.0005</ExtDetailScale>
+
+			<DamagedMaterial>Soil</DamagedMaterial>
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\PrairieSwale_01_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\PrairieSwale_02_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\PrairieSwale_03_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\PrairieSwale_04_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\PrairieSwale_05_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\PrairieSwale_06_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\PrairieSwale_07_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\PrairieSwale_08_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\PrairieSwale_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\PrairieSwale_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\PrairieSwale_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\PrairieSwale_04_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\PrairieSwale_05_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\PrairieSwale_06_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\PrairieSwale_07_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\PrairieSwale_08_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>5</FoliageDensity>
+			<FoliageScale>
+				<X>1.0</X>
+				<Y>1.2</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.20</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_DesertScrub (HopelessBiosphere): copy of Keen's DustyRocks; creosote-bursage scrub (JOTR plot cover: big galleta 0.43, red brome 0.40, desert needlegrass 0.10): galleta 3 of 8 cards (green, cured), red brome 3, needlegrass 2; density 1 (bare ground between shrubs: GAME CHOICE); globemallow is a shrub item only (v0.49.0: its card hid the floor) --> <!-- DustyRocks -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_DesertScrub</SubtypeId>
+			</Id>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<MaterialTypeName>Soil</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>{CONTENT}\Textures\Voxels\Pertam\DustyRocks_v01_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{CONTENT}\Textures\Voxels\Pertam\DustyRocks_v01_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{CONTENT}\Textures\Voxels\Pertam\DustyRocks_v01_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{CONTENT}\Textures\Voxels\Pertam\DustyRocks_v01_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{CONTENT}\Textures\Voxels\Pertam\DustyRocks_v01_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{CONTENT}\Textures\Voxels\Pertam\DustyRocks_v01_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{CONTENT}\Textures\Voxels\Pertam\DustyRocks_v01_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{CONTENT}\Textures\Voxels\Pertam\DustyRocks_v01_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{CONTENT}\Textures\Voxels\Pertam\DustyRocks_v01_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{CONTENT}\Textures\Voxels\Pertam\DustyRocks_v01_add.dds</ExtXZnYFar2>
+
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DesertScrub_01_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DesertScrub_02_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DesertScrub_03_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DesertScrub_04_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DesertScrub_05_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DesertScrub_06_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DesertScrub_07_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DesertScrub_08_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DesertScrub_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DesertScrub_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DesertScrub_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DesertScrub_04_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DesertScrub_05_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DesertScrub_06_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DesertScrub_07_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DesertScrub_08_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>1</FoliageDensity>
+			<FoliageScale>
+				<X>1.0</X>
+				<Y>1.0</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.20</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+
+			<SimpleTilingSetup>
+				<InitialScale>4</InitialScale>
+				<ScaleMultiplier>16</ScaleMultiplier>
+				<InitialDistance>20</InitialDistance>
+				<ExtDetailScale>0.005</ExtDetailScale>
+				<Far1Distance>60</Far1Distance>
+				<Far2Distance>200</Far2Distance>
+				<Far1Scale>64</Far1Scale>
+				<Far2Scale>200</Far2Scale>
+				<Far3Distance>50000</Far3Distance>
+			</SimpleTilingSetup>
+
+			<InitialScale>6</InitialScale>
+			<ScaleMultiplier>6</ScaleMultiplier>
+			<InitialDistance>20</InitialDistance>
+			<DistanceMultiplier>2</DistanceMultiplier>
+			<TilingScale>20</TilingScale>
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<Far1Distance>40</Far1Distance>
+			<Far2Distance>500</Far2Distance>
+			<Far1Scale>64</Far1Scale>
+			<Far2Scale>500</Far2Scale>
+			<Far3Distance>50000</Far3Distance>
+			<Far3Color>
+				<X>0.46</X>
+				<Y>0.254</Y>
+				<Z>0.125</Z>
+				<W>1.0</W>
+			</Far3Color>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_DesertWash (HopelessBiosphere): copy of Keen's PertamSand; sandy washes: big galleta 2 of 6 cards, red brome 2, desert palafox 2 (the K=5 food forb of sandy washes; GAME CHOICE) --> <!-- PertamSand -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_DesertWash</SubtypeId>
+			</Id>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<MaterialTypeName>Sand</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>{CONTENT}\Textures\Voxels\Pertam\PertamSand_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{CONTENT}\Textures\Voxels\Pertam\PertamSand_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{CONTENT}\Textures\Voxels\Pertam\PertamSand_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{CONTENT}\Textures\Voxels\Pertam\PertamSand_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{CONTENT}\Textures\Voxels\Pertam\PertamSand_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{CONTENT}\Textures\Voxels\Pertam\PertamSand_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{CONTENT}\Textures\Voxels\Pertam\PertamSand_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{CONTENT}\Textures\Voxels\Pertam\PertamSand_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{CONTENT}\Textures\Voxels\Pertam\PertamSand_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{CONTENT}\Textures\Voxels\Pertam\PertamSand_add.dds</ExtXZnYFar2>
+
+
+			<SimpleTilingSetup>
+				<InitialScale>4</InitialScale>
+				<ScaleMultiplier>8</ScaleMultiplier>
+				<InitialDistance>4</InitialDistance>
+				<ExtDetailScale>0.005</ExtDetailScale>
+				<Far1Distance>22</Far1Distance>
+				<Far2Distance>500</Far2Distance>
+				<Far1Scale>60</Far1Scale>
+				<Far2Scale>200</Far2Scale>
+				<Far3Distance>50000</Far3Distance>
+			</SimpleTilingSetup>
+
+			<InitialScale>2</InitialScale>
+			<ScaleMultiplier>4</ScaleMultiplier>
+			<InitialDistance>20</InitialDistance>
+			<DistanceMultiplier>2</DistanceMultiplier>
+			<TilingScale>20</TilingScale>
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<Far1Distance>50</Far1Distance>
+			<Far2Distance>500</Far2Distance>
+			<Far1Scale>60</Far1Scale>
+			<Far2Scale>200</Far2Scale>
+			<Far3Distance>50000</Far3Distance>
+			<Far3Color>
+				<X>0.447</X>
+				<Y>0.243</Y>
+				<Z>0.109</Z>
+				<W>1.0</W>
+			</Far3Color>
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DesertWash_01_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DesertWash_02_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DesertWash_03_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DesertWash_04_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DesertWash_05_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DesertWash_06_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DesertWash_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DesertWash_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DesertWash_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DesertWash_04_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DesertWash_05_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DesertWash_06_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>1</FoliageDensity>
+			<FoliageScale>
+				<X>1.0</X>
+				<Y>1.0</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.20</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_ChaparralFloor (HopelessBiosphere): copy of Keen's Grass_old; chaparral shrub stands (SAMO plots: sand 14 %, small rocks 10 %, litter 10 % under the shrubs): melic 2 of 6 cards, ripgut brome 2, wild oat 2 (GAME CHOICE, sparse; yucca is a shrub item, not a card) --> <!-- Grass_old -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_ChaparralFloor</SubtypeId>
+			</Id>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<MaterialTypeName>GrassDry</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>{CONTENT}\Textures\Voxels\Grass_old_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{CONTENT}\Textures\Voxels\Grass_old_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{CONTENT}\Textures\Voxels\Grass_old_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{CONTENT}\Textures\Voxels\Grass_old_Far1_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{CONTENT}\Textures\Voxels\Grass_old_Far1_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{CONTENT}\Textures\Voxels\Grass_old_Far2_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{CONTENT}\Textures\Voxels\Grass_old_Far2_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar2>
+
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\ChaparralFloor_01_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\ChaparralFloor_02_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\ChaparralFloor_03_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\ChaparralFloor_04_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\ChaparralFloor_05_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\ChaparralFloor_06_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\ChaparralFloor_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\ChaparralFloor_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\ChaparralFloor_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\ChaparralFloor_04_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\ChaparralFloor_05_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\ChaparralFloor_06_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>1</FoliageDensity>
+			<FoliageScale>
+				<X>1.2</X>
+				<Y>1.0</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.20</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+
+			<ExtDetailScale>0.001</ExtDetailScale>
+			<Far1Distance>22</Far1Distance>
+			<Far2Distance>500</Far2Distance>
+			<Far1Scale>200</Far1Scale>
+			<Far2Scale>1000</Far2Scale>
+			<Far3Distance>5000</Far3Distance>
+			<Far3Color>
+				<X>0.29</X>
+				<Y>0.17</Y>
+				<Z>0.03</Z>
+				<W>1.0</W>
+			</Far3Color>
+
+			<DamagedMaterial>Soil</DamagedMaterial>
+			<BareVariant>Grass_old bare</BareVariant>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_ChaparralGrass (HopelessBiosphere): copy of Keen's Grass_old; chaparral annual-grass openings: ripgut brome 3 of 8 cards (SAMO Bromus 0.43), wild oat 2 (Avena 0.13), melic 2 (0.30), black mustard 1 (Brassica+Hirschfeldia 0.12) --> <!-- Grass_old -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_ChaparralGrass</SubtypeId>
+			</Id>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<MaterialTypeName>GrassDry</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>{CONTENT}\Textures\Voxels\Grass_old_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{CONTENT}\Textures\Voxels\Grass_old_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{CONTENT}\Textures\Voxels\Grass_old_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{CONTENT}\Textures\Voxels\Grass_old_Far1_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{CONTENT}\Textures\Voxels\Grass_old_Far1_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{CONTENT}\Textures\Voxels\Grass_old_Far2_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{CONTENT}\Textures\Voxels\Grass_old_Far2_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar2>
+
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\ChaparralGrass_01_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\ChaparralGrass_02_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\ChaparralGrass_03_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\ChaparralGrass_04_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\ChaparralGrass_05_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\ChaparralGrass_06_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\ChaparralGrass_07_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\ChaparralGrass_08_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\ChaparralGrass_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\ChaparralGrass_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\ChaparralGrass_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\ChaparralGrass_04_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\ChaparralGrass_05_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\ChaparralGrass_06_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\ChaparralGrass_07_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\ChaparralGrass_08_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>5</FoliageDensity>
+			<FoliageScale>
+				<X>1.2</X>
+				<Y>1.2</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.20</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+
+			<ExtDetailScale>0.001</ExtDetailScale>
+			<Far1Distance>22</Far1Distance>
+			<Far2Distance>500</Far2Distance>
+			<Far1Scale>200</Far1Scale>
+			<Far2Scale>1000</Far2Scale>
+			<Far3Distance>5000</Far3Distance>
+			<Far3Color>
+				<X>0.29</X>
+				<Y>0.17</Y>
+				<Z>0.03</Z>
+				<W>1.0</W>
+			</Far3Color>
+
+			<DamagedMaterial>Soil</DamagedMaterial>
+			<BareVariant>Grass_old bare</BareVariant>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_TemperateFloor (HopelessBiosphere): copy of Keen's Woods_grass; temperate rain forest moss floor (EV12 moss 7-22 %, litter): oxalis 2 of 6 cards, deer fern 1, sword fern 1, kinnikinnick 2 (WA DNR PISI/OXOR constancy: oxalis, deer fern, sword fern 100 %; kinnikinnick GAME CHOICE) --> <!-- Woods_grass -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_TemperateFloor</SubtypeId>
+			</Id>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<MaterialTypeName>GrassDry</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>{CONTENT}\Textures\Voxels\Woods_grass_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{CONTENT}\Textures\Voxels\Woods_grass_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{CONTENT}\Textures\Voxels\Woods_grass_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{CONTENT}\Textures\Voxels\Woods_grass_Far1_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{CONTENT}\Textures\Voxels\Woods_grass_Far1_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{CONTENT}\Textures\Voxels\Woods_grass_Far2_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{CONTENT}\Textures\Voxels\Woods_grass_Far2_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar2>
+
+			<SimpleTilingSetup>
+				<ExtDetailScale>0.005</ExtDetailScale>
+				<InitialScale>2</InitialScale>
+				<ScaleMultiplier>4</ScaleMultiplier>
+				<InitialDistance>4</InitialDistance>
+				<Far1Distance>100</Far1Distance>
+				<Far1Scale>150</Far1Scale>
+				<Far2Distance>300</Far2Distance>
+				<Far2Scale>1200</Far2Scale>
+				<Far3Distance>25000</Far3Distance>
+			</SimpleTilingSetup>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<InitialScale>2</InitialScale>
+			<ScaleMultiplier>7</ScaleMultiplier>
+			<InitialDistance>4</InitialDistance>
+			<Far1Distance>100</Far1Distance>
+			<Far1Scale>150</Far1Scale>
+			<Far2Distance>300</Far2Distance>
+			<Far2Scale>1200</Far2Scale>
+			<Far3Distance>25000</Far3Distance>
+			<Far3Color>
+				<X>0.07</X>
+				<Y>0.07</Y>
+				<Z>0</Z>
+				<W>1.0</W>
+			</Far3Color>
+
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TemperateFloor_01_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TemperateFloor_02_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TemperateFloor_03_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TemperateFloor_04_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TemperateFloor_05_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TemperateFloor_06_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TemperateFloor_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TemperateFloor_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TemperateFloor_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TemperateFloor_04_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TemperateFloor_05_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TemperateFloor_06_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>2</FoliageDensity>
+			<FoliageScale>
+				<X>1.6</X>
+				<Y>1.4</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.20</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+
+			<DamagedMaterial>Soil</DamagedMaterial>
+			<BareVariant>Woods_grass bare</BareVariant>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_TemperateHerb (HopelessBiosphere): copy of Keen's Grass; temperate rain forest fern layer (EV12 herbs/ferns 20-54 %): sword fern 3 of 8 cards, deer fern 2, oxalis 2, woodrush 1 (PISI/OXOR constancy 100/100/100/88 %) --> <!-- Grass -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_TemperateHerb</SubtypeId>
+			</Id>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<MaterialTypeName>Grass</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>{CONTENT}\Textures\Voxels\Grass_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{CONTENT}\Textures\Voxels\Grass_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{CONTENT}\Textures\Voxels\Grass_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{CONTENT}\Textures\Voxels\Green_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{CONTENT}\Textures\Voxels\EarthGreenGrass_Far1_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{CONTENT}\Textures\Voxels\EarthGreenGrass_Far1_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{CONTENT}\Textures\Voxels\EarthGreenGrass_Far2_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{CONTENT}\Textures\Voxels\EarthGreenGrass_Far2_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar2>
+
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TemperateHerb_01_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TemperateHerb_02_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TemperateHerb_03_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TemperateHerb_04_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TemperateHerb_05_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TemperateHerb_06_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TemperateHerb_07_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TemperateHerb_08_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TemperateHerb_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TemperateHerb_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TemperateHerb_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TemperateHerb_04_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TemperateHerb_05_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TemperateHerb_06_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TemperateHerb_07_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TemperateHerb_08_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>5</FoliageDensity>
+			<FoliageScale>
+				<X>1.6</X>
+				<Y>1.4</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.20</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+
+			<SimpleTilingSetup>
+				<ExtDetailScale>0.005</ExtDetailScale>
+				<Far1Distance>30</Far1Distance>
+				<Far2Distance>400</Far2Distance>
+				<Far1Scale>200</Far1Scale>
+				<Far2Scale>1400</Far2Scale>
+				<Far3Distance>25000</Far3Distance>
+			</SimpleTilingSetup>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<DistanceMultiplier>1.1</DistanceMultiplier>
+			<Far1Distance>30</Far1Distance>
+			<Far2Distance>400</Far2Distance>
+			<Far1Scale>70</Far1Scale>
+			<Far2Scale>1000</Far2Scale>
+			<TilingScale>24</TilingScale>
+			<Far3Distance>25000</Far3Distance>
+			<Far3Color>
+				<X>0.015</X>
+				<Y>0.03</Y>
+				<Z>0</Z>
+				<W>1.0</W>
+			</Far3Color>
+
+			<DamagedMaterial>Soil</DamagedMaterial>
+			<BareVariant>Grass bare</BareVariant>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_TropicalHerb (HopelessBiosphere): copy of Keen's Grass; rain forest herb patches (Luquillo herbaceous cover 20 %): palm seedlings and ferns, dense (GAME CHOICE) --> <!-- Grass -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_TropicalHerb</SubtypeId>
+			</Id>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<MaterialTypeName>Grass</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>{CONTENT}\Textures\Voxels\Grass_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{CONTENT}\Textures\Voxels\Grass_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{CONTENT}\Textures\Voxels\Grass_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{CONTENT}\Textures\Voxels\Green_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{CONTENT}\Textures\Voxels\EarthGreenGrass_Far1_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{CONTENT}\Textures\Voxels\EarthGreenGrass_Far1_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{CONTENT}\Textures\Voxels\EarthGreenGrass_Far2_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{CONTENT}\Textures\Voxels\EarthGreenGrass_Far2_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar2>
+
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TropicalHerb_01_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TropicalHerb_02_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TropicalHerb_03_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TropicalHerb_04_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TropicalHerb_05_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\TropicalHerb_06_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TropicalHerb_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TropicalHerb_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TropicalHerb_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TropicalHerb_04_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TropicalHerb_05_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\TropicalHerb_06_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>5</FoliageDensity>
+			<FoliageScale>
+				<X>1.0</X>
+				<Y>1.4</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.20</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+
+			<SimpleTilingSetup>
+				<ExtDetailScale>0.005</ExtDetailScale>
+				<Far1Distance>30</Far1Distance>
+				<Far2Distance>400</Far2Distance>
+				<Far1Scale>200</Far1Scale>
+				<Far2Scale>1400</Far2Scale>
+				<Far3Distance>25000</Far3Distance>
+			</SimpleTilingSetup>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<DistanceMultiplier>1.1</DistanceMultiplier>
+			<Far1Distance>30</Far1Distance>
+			<Far2Distance>400</Far2Distance>
+			<Far1Scale>70</Far1Scale>
+			<Far2Scale>1000</Far2Scale>
+			<TilingScale>24</TilingScale>
+			<Far3Distance>25000</Far3Distance>
+			<Far3Color>
+				<X>0.015</X>
+				<Y>0.03</Y>
+				<Z>0</Z>
+				<W>1.0</W>
+			</Far3Color>
+
+			<DamagedMaterial>Soil</DamagedMaterial>
+			<BareVariant>Grass bare</BareVariant>
+		</VoxelMaterial>
+		<VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition"> <!-- HS_DeciduousHerb (HopelessBiosphere): copy of Keen's Grass; deciduous herb layer and gaps: sensitive and wood fern, Pennsylvania sedge, Virginia wildrye (green and cured), buttercup, dandelion, curly dock (the food forbs: GAME CHOICE share, rare under canopy in NETN) --> <!-- Grass -->
+			<Id>
+				<TypeId>VoxelMaterialDefinition</TypeId>
+				<SubtypeId>HS_DeciduousHerb</SubtypeId>
+			</Id>
+			<SpawnsInAsteroids>false</SpawnsInAsteroids>
+			<MaterialTypeName>Grass</MaterialTypeName>
+			<MinedOre>Stone</MinedOre>
+			<MinedOreRatio>1</MinedOreRatio>
+			<CanBeHarvested>true</CanBeHarvested>
+			<IsRare>false</IsRare>
+
+			<VoxelHandPreview>{CONTENT}\Textures\Voxels\Grass_Thumbnail.dds</VoxelHandPreview>
+			<ColorMetalXZnY>{CONTENT}\Textures\Voxels\Grass_cm.dds</ColorMetalXZnY>
+			<NormalGlossXZnY>{CONTENT}\Textures\Voxels\Grass_ng.dds</NormalGlossXZnY>
+			<ExtXZnY>{CONTENT}\Textures\Voxels\Green_add.dds</ExtXZnY>
+
+			<ColorMetalXZnYFar1>{CONTENT}\Textures\Voxels\EarthGreenGrass_Far1_cm.dds</ColorMetalXZnYFar1>
+			<NormalGlossXZnYFar1>{CONTENT}\Textures\Voxels\EarthGreenGrass_Far1_ng.dds</NormalGlossXZnYFar1>
+			<ExtXZnYFar1>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar1>
+
+			<ColorMetalXZnYFar2>{CONTENT}\Textures\Voxels\EarthGreenGrass_Far2_cm.dds</ColorMetalXZnYFar2>
+			<NormalGlossXZnYFar2>{CONTENT}\Textures\Voxels\EarthGreenGrass_Far2_ng.dds</NormalGlossXZnYFar2>
+			<ExtXZnYFar2>{CONTENT}\Textures\Voxels\Dummy_add.dds</ExtXZnYFar2>
+
+			<FoliageColorTextureArray>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DeciduousHerb_01_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DeciduousHerb_02_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DeciduousHerb_03_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DeciduousHerb_04_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DeciduousHerb_05_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DeciduousHerb_06_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DeciduousHerb_07_cm.dds</Color>
+				<Color>{FOLDER}\Mod\Textures\Land\Cards\DeciduousHerb_08_cm.dds</Color>
+			</FoliageColorTextureArray>
+			<FoliageNormalTextureArray>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DeciduousHerb_01_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DeciduousHerb_02_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DeciduousHerb_03_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DeciduousHerb_04_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DeciduousHerb_05_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DeciduousHerb_06_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DeciduousHerb_07_ng.dds</Normal>
+				<Normal>{FOLDER}\Mod\Textures\Land\Cards\DeciduousHerb_08_ng.dds</Normal>
+			</FoliageNormalTextureArray>
+			<FoliageDensity>5</FoliageDensity>
+			<FoliageScale>
+				<X>1.0</X>
+				<Y>1.2</Y>
+			</FoliageScale>
+			<FoliageRandomRescaleMult>0.20</FoliageRandomRescaleMult>
+			<FoliageType>0</FoliageType>
+
+			<SimpleTilingSetup>
+				<ExtDetailScale>0.005</ExtDetailScale>
+				<Far1Distance>30</Far1Distance>
+				<Far2Distance>400</Far2Distance>
+				<Far1Scale>200</Far1Scale>
+				<Far2Scale>1400</Far2Scale>
+				<Far3Distance>25000</Far3Distance>
+			</SimpleTilingSetup>
+
+			<ExtDetailScale>0.005</ExtDetailScale>
+			<DistanceMultiplier>1.1</DistanceMultiplier>
+			<Far1Distance>30</Far1Distance>
+			<Far2Distance>400</Far2Distance>
+			<Far1Scale>70</Far1Scale>
+			<Far2Scale>1000</Far2Scale>
+			<TilingScale>24</TilingScale>
+			<Far3Distance>25000</Far3Distance>
+			<Far3Color>
+				<X>0.015</X>
+				<Y>0.03</Y>
+				<Z>0</Z>
+				<W>1.0</W>
+			</Far3Color>
+
+			<DamagedMaterial>Soil</DamagedMaterial>
+			<BareVariant>Grass bare</BareVariant>
+		</VoxelMaterial>
+<!-- LAND END -->
+	</VoxelMaterials>
+</Definitions>

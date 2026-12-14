@@ -1,0 +1,12 @@
+HOPELESS LIFE PROBE -- a diagnostic. NOT a product.
+
+Deliberately NOT watermarked and deliberately not credited: it must never be
+mistaken for a Hopeless Engineering release. It ships no blocks, no definitions
+and no textures. It writes one text file to its own local storage and does
+nothing else.
+
+It exists to answer two questions once:
+  * in what order does Space Engineers call a mod's callbacks
+  * at which tick does each piece of state actually become safe to read
+
+Delete it when those are answered and recorded.

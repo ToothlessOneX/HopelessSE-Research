@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HopelessGate's own sounds, synthesised from scratch by gate/make_assets.py: 16-bit PCM mono WAV, 44.1 kHz.
+     Entry layout copied from the base game's Audio_shipSounds.sbc (ShipSmallStart / ShipSmallRunSlow). -->
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Sounds>
+    <Sound>
+      <Id><TypeId>MyObjectBuilder_AudioDefinition</TypeId><SubtypeId>HopelessGate_Lock</SubtypeId></Id>
+      <Category>SHIP</Category>
+      <MaxDistance>150</MaxDistance>
+      <Volume>0.8</Volume>
+      <Waves>
+        <Wave Type="D3"><Start>Audio\HopelessGate\lock.wav</Start></Wave>
+      </Waves>
+    </Sound>
+    <Sound>
+      <Id><TypeId>MyObjectBuilder_AudioDefinition</TypeId><SubtypeId>HopelessGate_Open</SubtypeId></Id>
+      <Category>SHIP</Category>
+      <MaxDistance>300</MaxDistance>
+      <Volume>0.9</Volume>
+      <Waves>
+        <Wave Type="D3"><Start>Audio\HopelessGate\open.wav</Start></Wave>
+      </Waves>
+    </Sound>
+    <Sound>
+      <Id><TypeId>MyObjectBuilder_AudioDefinition</TypeId><SubtypeId>HopelessGate_Hum</SubtypeId></Id>
+      <Category>SHIP</Category>
+      <MaxDistance>120</MaxDistance>
+      <Volume>0.45</Volume>
+      <Loopable>true</Loopable>
+      <Waves>
+        <Wave Type="D3"><Loop>Audio\HopelessGate\hum.wav</Loop></Wave>
+      </Waves>
+    </Sound>
+    <Sound>
+      <Id><TypeId>MyObjectBuilder_AudioDefinition</TypeId><SubtypeId>HopelessGate_Close</SubtypeId></Id>
+      <Category>SHIP</Category>
+      <MaxDistance>300</MaxDistance>
+      <Volume>0.85</Volume>
+      <Waves>
+        <Wave Type="D3"><Start>Audio\HopelessGate\close.wav</Start></Wave>
+      </Waves>
+    </Sound>
+    <Sound>
+      <Id><TypeId>MyObjectBuilder_AudioDefinition</TypeId><SubtypeId>HopelessGate_Cross</SubtypeId></Id>
+      <Category>SHIP</Category>
+      <MaxDistance>120</MaxDistance>
+      <Volume>0.8</Volume>
+      <Waves>
+        <Wave Type="D3"><Start>Audio\HopelessGate\cross.wav</Start></Wave>
+      </Waves>
+    </Sound>
+  </Sounds>
+</Definitions>

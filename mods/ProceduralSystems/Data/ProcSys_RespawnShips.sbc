@@ -1,0 +1,135 @@
+<?xml version="1.0"?>
+<!--
+  Drop pods that work on EVERY planet.
+
+  WHY THIS FILE EXISTS
+  ====================
+  The respawn screen lists a planet only if at least one respawn-ship
+  definition survives a filter that Space Engineers runs per planet, in
+  SpaceEngineers.Game.World.MySpaceRespawnComponent.GetRespawnShips(planet):
+
+    1. If planet.HasAtmosphere AND planet.Generator.Atmosphere.Density >= 0.95
+         -> keep every ship with UseForPlanetsWithAtmosphere,
+            whose MinimalAirDensity <= that density
+       Otherwise
+         -> keep every ship with UseForPlanetsWithoutAtmosphere
+    2. Then drop any ship whose PlanetTypes list is non-null and does NOT
+       contain this planet's generator SubtypeName.
+    3. Then drop any ship that has a SpawnPosition (those are space starts).
+
+  If nothing survives, MyGuiScreenMedicals gets a null MyPlanetInfo for that
+  planet and the planet is filtered out of the respawn list entirely. No error
+  is logged. The planet simply is not offered.
+
+  Step 2 is what removes this mod's worlds. Keen's own comment in
+  Content/Data/RespawnShips.sbc says it plainly:
+
+      <PlanetType>Mars</PlanetType>   A whitelist of planet subtypes this pod
+                                      can be used for. All planets are
+                                      available if not included in the
+                                      definition.
+
+  Stock's own pods leave PlanetTypes out, so they are fine. Popular pod mods do
+  not. "IND - Industrial Respawn Pods", for one, ships nine pods, and eight of
+  them are whitelisted to exactly one stock subtype each - EarthLike, Mars,
+  Alien, Pertam, Triton, Moon, Europa, Titan. Install it and every planet that
+  is not one of those eight loses every pod it had: this mod's fifteen
+  archetypes, and any planet from any other planet mod.
+
+  The two definitions below carry NO PlanetTypes element, so they are eligible
+  everywhere, forever, including on planets from mods that do not exist yet.
+
+  WHAT THIS DOES NOT NEED
+  =======================
+  It needs no script and no periodic re-check. The list is rebuilt from
+  MyPlanets.GetPlanets() every time the screen is opened - see
+  MyGuiScreenMedicals.RefreshRespawnPointsRequest - and planets spawned at
+  runtime register themselves through MyPlanet.OnAddedToScene. A planet this
+  mod creates is visible to the respawn system the moment it enters the scene.
+
+  DISTANCE IS NOT A FACTOR EITHER. There is no origin proximity test anywhere
+  in that path. The only spatial check is in AddPlanetSpawns, which requires
+  the planet AABB to sit inside the world boundary - and with WorldSizeKm = 0
+  that boundary is +/- double.MaxValue. A planet 40,000 km out is as eligible
+  as one at the origin.
+
+  TWO PODS, NOT ONE
+  =================
+  A single definition with both atmosphere flags set would be simpler and
+  wrong. Deploy altitude is the reason. A lander dropped from 1,500 m needs air
+  to slow it; on an airless world that is a crash, not a landing. So this
+  mirrors how stock splits RespawnRover and RespawnMoonRover: same prefab, two
+  altitudes, one for each branch of the test above.
+
+  THE ICON PATH IS OURS, AND HAS TO BE
+  ====================================
+  These two used to point <Icon> at
+
+      Textures\GUI\Icons\RespawnShips\RespawnRover.png
+
+  which looks like a reference to the game's own file and is not one. Space
+  Engineers resolves a definition's Icon against THE MOD'S folder only. It
+  found nothing, nulled the icon, and wrote a MOD_ERROR naming this mod into
+  every server owner's log, twice, once per pod. Reported by a subscriber who
+  reasonably concluded the mod was broken on servers.
+
+  So the two images beside this file are ours, drawn by art/respawn_icon.py.
+  Do not point either Icon back at a Content path: nothing under the game's
+  own Content directory is reachable from here.
+
+  MinimalAirDensity is 0 rather than stock's 0.9. It cannot make a pod eligible
+  where it should not be - branch 1 has already established the density is at
+  least 0.95 by the time this is read - it only removes a second, redundant
+  floor that would otherwise have to be kept in step with it.
+-->
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <RespawnShips>
+
+    <Ship> <!-- Any world with breathable-density air -->
+      <Id>
+        <TypeId>RespawnShipDefinition</TypeId>
+        <SubtypeId>ProcSys_Lander</SubtypeId>
+      </Id>
+      <DisplayName>DisplayName_PlanetaryLander</DisplayName>
+      <Icon>Textures\GUI\Icons\RespawnShips\ProcSys_Lander.png</Icon>
+      <CooldownSeconds>900</CooldownSeconds>
+      <Prefab>RespawnRover</Prefab>
+
+      <UseForSpace>false</UseForSpace>
+      <UseForPlanetsWithAtmosphere>true</UseForPlanetsWithAtmosphere>
+      <UseForPlanetsWithoutAtmosphere>false</UseForPlanetsWithoutAtmosphere>
+
+      <MinimalAirDensity>0</MinimalAirDensity>
+      <PlanetDeployAltitude>1500</PlanetDeployAltitude>
+
+      <InitialLinearVelocity x="0" y="-95" z="0" />
+      <InitialAngularVelocity x="0" y="0.4" z="0" />
+
+      <!-- NO PlanetTypes. That omission is the entire point of this file. -->
+
+      <HelpTextLocalizationId>Description_RespawnRover</HelpTextLocalizationId>
+    </Ship>
+
+    <Ship> <!-- Any airless or thin-air world -->
+      <Id>
+        <TypeId>RespawnShipDefinition</TypeId>
+        <SubtypeId>ProcSys_LanderVacuum</SubtypeId>
+      </Id>
+      <DisplayName>DisplayName_PlanetaryLander</DisplayName>
+      <Icon>Textures\GUI\Icons\RespawnShips\ProcSys_LanderVacuum.png</Icon>
+      <CooldownSeconds>900</CooldownSeconds>
+      <Prefab>RespawnRover</Prefab>
+
+      <UseForSpace>false</UseForSpace>
+      <UseForPlanetsWithAtmosphere>false</UseForPlanetsWithAtmosphere>
+      <UseForPlanetsWithoutAtmosphere>true</UseForPlanetsWithoutAtmosphere>
+
+      <!-- 15 m, matching stock RespawnMoonRover. There is nothing to slow a
+           fall here, so the pod is placed rather than dropped. -->
+      <PlanetDeployAltitude>15</PlanetDeployAltitude>
+
+      <HelpTextLocalizationId>Description_RespawnRover</HelpTextLocalizationId>
+    </Ship>
+
+  </RespawnShips>
+</Definitions>

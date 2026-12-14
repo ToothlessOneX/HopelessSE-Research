@@ -1,0 +1,113 @@
+{
+ "species": "Hyena",
+ "sources": [
+  "iDigBio / Arctos specimen measurements (Crocuta crocuta, n 2)",
+  "SANBI Red List: Crocuta crocuta",
+  "Wikimedia Commons: Spotted Hyena (Crocuta crocuta) walking to the waterhole.jpg (Bernard Dupont, CC BY-SA 2.0)",
+  "Heglund & Taylor 1988",
+  "Alexander & Jayes 1983"
+ ],
+ "ik_miss_mm": {
+  "walk": 0.0,
+  "run": 17.4,
+  "idle": 0.0
+ },
+ "lods": [
+  {
+   "clip": "Hyena",
+   "code": 52,
+   "seconds": 0.7372073822750395,
+   "lod_chain": "Models\\HS_Crowd_Hyena_LOD1:25,Models\\HS_Crowd_Hyena_LOD2:36",
+   "models": [
+    {
+     "model": "HS_Crowd_Hyena_LOD1",
+     "verts": 979,
+     "tris": 1199,
+     "readback_worst": 0.000329
+    },
+    {
+     "model": "HS_Crowd_Hyena_LOD2",
+     "verts": 411,
+     "tris": 350,
+     "readback_worst": 0.000297
+    },
+    {
+     "model": "HS_Crowd_Hyena",
+     "verts": 2754,
+     "tris": 4000,
+     "readback_worst": 0.000334
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0253,
+    "2": 0.0464
+   }
+  },
+  {
+   "clip": "HyenaRun",
+   "code": 53,
+   "seconds": 0.400440862880452,
+   "lod_chain": "Models\\HS_Crowd_HyenaRun_LOD1:25,Models\\HS_Crowd_HyenaRun_LOD2:50",
+   "models": [
+    {
+     "model": "HS_Crowd_HyenaRun_LOD1",
+     "verts": 979,
+     "tris": 1199,
+     "readback_worst": 0.000329
+    },
+    {
+     "model": "HS_Crowd_HyenaRun_LOD2",
+     "verts": 411,
+     "tris": 350,
+     "readback_worst": 0.000297
+    },
+    {
+     "model": "HS_Crowd_HyenaRun",
+     "verts": 2754,
+     "tris": 4000,
+     "readback_worst": 0.000334
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0318,
+    "2": 0.0642
+   }
+  },
+  {
+   "clip": "HyenaIdle",
+   "code": 54,
+   "seconds": 6.0,
+   "lod_chain": "Models\\HS_Crowd_HyenaIdle_LOD1:25,Models\\HS_Crowd_HyenaIdle_LOD2:33",
+   "models": [
+    {
+     "model": "HS_Crowd_HyenaIdle_LOD1",
+     "verts": 979,
+     "tris": 1199,
+     "readback_worst": 0.000329
+    },
+    {
+     "model": "HS_Crowd_HyenaIdle_LOD2",
+     "verts": 411,
+     "tris": 350,
+     "readback_worst": 0.000297
+    },
+    {
+     "model": "HS_Crowd_HyenaIdle",
+     "verts": 2754,
+     "tris": 4000,
+     "readback_worst": 0.000334
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0249,
+    "2": 0.0425
+   }
+  }
+ ],
+ "vat": {
+  "vat_width": 7406,
+  "vat_rows": 2400,
+  "vat_mb": 142.2,
+  "blocks": 170
+ }
+}

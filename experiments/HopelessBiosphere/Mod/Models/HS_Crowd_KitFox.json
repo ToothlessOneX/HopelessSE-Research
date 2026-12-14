@@ -1,0 +1,113 @@
+{
+ "species": "KitFox",
+ "sources": [
+  "iDigBio / Arctos specimen measurements (Vulpes macrotis)",
+  "Wikimedia Commons: Vulpes macrotis mutica full figure.jpg (CDFG, public domain)",
+  "tools/animals/arctic_fox.py (shape, gait)",
+  "Heglund & Taylor 1988",
+  "Alexander & Jayes 1983"
+ ],
+ "ik_miss_mm": {
+  "walk": 0.0,
+  "run": 0.0,
+  "idle": 0.0
+ },
+ "lods": [
+  {
+   "clip": "KitFox",
+   "code": 61,
+   "seconds": 0.5749133764939985,
+   "lod_chain": "Models\\HS_Crowd_KitFox_LOD1:15,Models\\HS_Crowd_KitFox_LOD2:20",
+   "models": [
+    {
+     "model": "HS_Crowd_KitFox_LOD1",
+     "verts": 809,
+     "tris": 900,
+     "readback_worst": 0.00014
+    },
+    {
+     "model": "HS_Crowd_KitFox_LOD2",
+     "verts": 317,
+     "tris": 260,
+     "readback_worst": 0.000122
+    },
+    {
+     "model": "HS_Crowd_KitFox",
+     "verts": 2226,
+     "tris": 3000,
+     "readback_worst": 0.000165
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0165,
+    "2": 0.0256
+   }
+  },
+  {
+   "clip": "KitFoxRun",
+   "code": 62,
+   "seconds": 0.25094451595030004,
+   "lod_chain": "Models\\HS_Crowd_KitFoxRun_LOD1:15,Models\\HS_Crowd_KitFoxRun_LOD2:29",
+   "models": [
+    {
+     "model": "HS_Crowd_KitFoxRun_LOD1",
+     "verts": 809,
+     "tris": 900,
+     "readback_worst": 0.00014
+    },
+    {
+     "model": "HS_Crowd_KitFoxRun_LOD2",
+     "verts": 317,
+     "tris": 260,
+     "readback_worst": 0.000122
+    },
+    {
+     "model": "HS_Crowd_KitFoxRun",
+     "verts": 2226,
+     "tris": 3000,
+     "readback_worst": 0.000165
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0166,
+    "2": 0.0373
+   }
+  },
+  {
+   "clip": "KitFoxIdle",
+   "code": 63,
+   "seconds": 6.0,
+   "lod_chain": "Models\\HS_Crowd_KitFoxIdle_LOD1:15,Models\\HS_Crowd_KitFoxIdle_LOD2:19",
+   "models": [
+    {
+     "model": "HS_Crowd_KitFoxIdle_LOD1",
+     "verts": 809,
+     "tris": 900,
+     "readback_worst": 0.00014
+    },
+    {
+     "model": "HS_Crowd_KitFoxIdle_LOD2",
+     "verts": 317,
+     "tris": 260,
+     "readback_worst": 0.000122
+    },
+    {
+     "model": "HS_Crowd_KitFoxIdle",
+     "verts": 2226,
+     "tris": 3000,
+     "readback_worst": 0.000165
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0136,
+    "2": 0.0235
+   }
+  }
+ ],
+ "vat": {
+  "vat_width": 7406,
+  "vat_rows": 2700,
+  "vat_mb": 160.0,
+  "blocks": 197
+ }
+}

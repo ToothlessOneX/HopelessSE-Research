@@ -1,0 +1,37 @@
+HOPELESS ENCOUNTERS v0.51.1
+Fixed: NPCs attacking players at neutral standing.
+
+This mod starts every player at 0 standing with its own factions, and two
+separate things treated 0 as hostile.
+
+THE PEOPLE
+  Each armed role has a standing at or below which it treats you as an
+  enemy: the wardens at -400, an enforcer at -200, a station guard at
+  -300, a soldier at -100, everybody else at -500. The mercenary's was
+  ZERO - and zero is where every player starts - so every mercenary on a
+  syndicate station opened fire on a customer who had done nothing.
+
+  That threshold is now -100, and standing of zero or better can no
+  longer make you a target at all, whatever a role's threshold says.
+
+THE TURRETS
+  Several of the game's own prefabs carry TargetNeutrals TRUE on their
+  turrets - C30_Military_Escort has three - because Keen spawns those
+  hulls as hostiles. Spawned here they belong to factions you can trade
+  with, and they were opening fire on players at neutral standing.
+
+  Every ship this mod spawns now has its turrets set to fire on ENEMIES
+  ONLY as it arrives, and the log says how many were changed.
+
+  Ships already flying in a world that loaded an older build are swept
+  once on the first tick, so the fix reaches them as well.
+
+  New setting: NpcTargetNeutrals (false). True leaves the prefab's own
+  setting alone.
+
+STILL HOSTILE AT NEUTRAL STANDING, ON PURPOSE
+  Pirates. SPRT is hostile to everything in the game's own faction data.
+  A warrant. Heat is something you did; the wardens come at any standing.
+
+ALSO
+  New load-time probe: turrets.neutrals.

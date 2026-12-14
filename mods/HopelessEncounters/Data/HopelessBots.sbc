@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  HOPELESS ENCOUNTERS - this mod's own personnel agents
+  ===========================================================================
+
+  ADDITIONS, NEVER OVERRIDES. Every subtype below is new, so vanilla
+  Astronaut, Female_Astronaut, Wolf and the spiders are untouched and every
+  other mod that spawns them keeps working. Overriding the vanilla astronaut
+  would have been easier and would have broken the wolves, the economy NPCs
+  and anything else that uses one.
+
+  WHY THESE ARE ANIMAL BOTS WITH HUMAN MODELS
+
+  Because it is the only kind a mod can spawn. The single bot-spawning call
+  available to a mod, MyVisualScriptLogicProvider.SpawnBot, hardcodes
+  MyObjectBuilder_AnimalBot when it resolves the definition, and the lookup
+  is a strict dictionary hit. Humanoid bots are unreachable - including the
+  vanilla Astronaut, which no mod can spawn either.
+
+  The previous version of this file declared these as HumanoidBot. It was
+  the correct type and the definitions loaded perfectly. Not one of them
+  ever produced a person, because nothing could spawn them, and the mod
+  reported staffed stations for four versions on the strength of it.
+
+  So: animal bot, human model, wolf behaviour vocabulary.
+
+  WHAT THE TYPE CHANGE FIXES BEYOND SPAWNING AT ALL
+
+    Invulnerable       vanilla astronauts are INVULNERABLE, which silently
+                       defeats every mechanic that needs staff to be
+                       killable. Ours are not.
+
+    Attack             the wolf actions class has an attack and the humanoid
+                       one does not, so guards can finally fight.
+
+    JoinSpawnerFaction staff take the faction of whatever spawned them, and
+                       UseFactionColor paints them in its colours.
+
+  WHAT IT COSTS
+
+    No sitting in cockpits, no greeting players, no working at consoles.
+    Those are astronaut actions and there is no animal equivalent.
+
+  NAV VALUES are the ASTRONAUT's, not the wolf's, because the model is
+  human sized. They snap to navmesh cell sizes; inventing new ones is how
+  you get bots that cannot path at all on console.
+
+  NO Icon ELEMENT, on purpose. Vanilla points its icon at a game texture
+  path, and copying that line into a mod makes the game resolve it against
+  THIS MOD's folder - eight MOD_ERROR lines about a texture we never
+  shipped. The icon only appears in the admin spawn menu.
+
+  NO WildlifeCategory, also on purpose. That is what marks a bot as
+  wildlife for the environment spawning system, and these are staff.
+-->
+<Definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <Bots>
+
+        <!-- HopelessKeeper: minds a fixed post -->
+        <Bot xsi:type="MyObjectBuilder_AnimalBotDefinition">
+            <Id>
+                <TypeId>MyObjectBuilder_AnimalBot</TypeId>
+                <SubtypeId>HopelessKeeper</SubtypeId>
+            </Id>
+            <DisplayName>DisplayName_Astronaut</DisplayName>
+            <BotModel>HopelessStaff</BotModel>
+            <BotBehaviorTree Subtype="HopelessKeeperBehavior" />
+            <!-- Wolf selects MyWolfActions, which is the vocabulary these
+                 trees are written against. Any other value leaves the tree
+                 calling actions the bot does not have, and it fails silently. -->
+            <BehaviorType>Wolf</BehaviorType>
+            <TargetType>Wolf</TargetType>
+            <Public>true</Public>
+            <AvailableInSurvival>false</AvailableInSurvival>
+            <!-- Staff you can actually lose. -->
+            <Invulnerable>false</Invulnerable>
+            <RemoveAfterDeath>true</RemoveAfterDeath>
+            <RemoveTimeMs>60000</RemoveTimeMs>
+            <AttackLength>1000</AttackLength>
+            <AttackRadius>0.5</AttackRadius>
+            <CharacterDamage>0</CharacterDamage>
+            <GridDamage>0</GridDamage>
+            <TargetGrids>false</TargetGrids>
+            <TargetCharacters>false</TargetCharacters>
+            <AttackSound>ArcBotWolfAttack</AttackSound>
+            <AgentHeight>1.6</AgentHeight>
+            <AgentRadius>0.32</AgentRadius>
+            <AgentMaxClimb>0.6</AgentMaxClimb>
+            <AgentMaxSlope>66</AgentMaxSlope>
+            <PathArrivalRadius>0.08</PathArrivalRadius>
+            <CanOpenDoors>true</CanOpenDoors>
+            <DoorOpenDistance>2.5</DoorOpenDistance>
+            <UseFactionColor>true</UseFactionColor>
+            <JoinSpawnerFaction>true</JoinSpawnerFaction>
+            <DisableBroadcasting>true</DisableBroadcasting>
+            <IgnoredByAITargeting>true</IgnoredByAITargeting>
+            <SteeringBehaviors>
+                <SteeringBehavior xsi:type="MyObjectBuilder_BotCharacterAvoidanceSteering">
+                    <Weight>0.8</Weight>
+                    <AvoidSameFactionOnly>false</AvoidSameFactionOnly>
+                    <DetectionRadius>3.0</DetectionRadius>
+                </SteeringBehavior>
+            </SteeringBehaviors>
+        </Bot>
+
+        <!-- HopelessKeeperF: minds a fixed post -->
+        <Bot xsi:type="MyObjectBuilder_AnimalBotDefinition">
+            <Id>
+                <TypeId>MyObjectBuilder_AnimalBot</TypeId>
+                <SubtypeId>HopelessKeeperF</SubtypeId>
+            </Id>
+            <DisplayName>DisplayName_Astronaut</DisplayName>
+            <BotModel>HopelessStaffF</BotModel>
+            <BotBehaviorTree Subtype="HopelessKeeperBehavior" />
+            <!-- Wolf selects MyWolfActions, which is the vocabulary these
+                 trees are written against. Any other value leaves the tree
+                 calling actions the bot does not have, and it fails silently. -->
+            <BehaviorType>Wolf</BehaviorType>
+            <TargetType>Wolf</TargetType>
+            <Public>true</Public>
+            <AvailableInSurvival>false</AvailableInSurvival>
+            <!-- Staff you can actually lose. -->
+            <Invulnerable>false</Invulnerable>
+            <RemoveAfterDeath>true</RemoveAfterDeath>
+            <RemoveTimeMs>60000</RemoveTimeMs>
+            <AttackLength>1000</AttackLength>
+            <AttackRadius>0.5</AttackRadius>
+            <CharacterDamage>0</CharacterDamage>
+            <GridDamage>0</GridDamage>
+            <TargetGrids>false</TargetGrids>
+            <TargetCharacters>false</TargetCharacters>
+            <AttackSound>ArcBotWolfAttack</AttackSound>
+            <AgentHeight>1.6</AgentHeight>
+            <AgentRadius>0.32</AgentRadius>
+            <AgentMaxClimb>0.6</AgentMaxClimb>
+            <AgentMaxSlope>66</AgentMaxSlope>
+            <PathArrivalRadius>0.08</PathArrivalRadius>
+            <CanOpenDoors>true</CanOpenDoors>
+            <DoorOpenDistance>2.5</DoorOpenDistance>
+            <UseFactionColor>true</UseFactionColor>
+            <JoinSpawnerFaction>true</JoinSpawnerFaction>
+            <DisableBroadcasting>true</DisableBroadcasting>
+            <IgnoredByAITargeting>true</IgnoredByAITargeting>
+            <SteeringBehaviors>
+                <SteeringBehavior xsi:type="MyObjectBuilder_BotCharacterAvoidanceSteering">
+                    <Weight>0.8</Weight>
+                    <AvoidSameFactionOnly>false</AvoidSameFactionOnly>
+                    <DetectionRadius>3.0</DetectionRadius>
+                </SteeringBehavior>
+            </SteeringBehaviors>
+        </Bot>
+
+        <!-- HopelessWorker: walks the site -->
+        <Bot xsi:type="MyObjectBuilder_AnimalBotDefinition">
+            <Id>
+                <TypeId>MyObjectBuilder_AnimalBot</TypeId>
+                <SubtypeId>HopelessWorker</SubtypeId>
+            </Id>
+            <DisplayName>DisplayName_Astronaut</DisplayName>
+            <BotModel>HopelessStaff</BotModel>
+            <BotBehaviorTree Subtype="HopelessWorkerBehavior" />
+            <!-- Wolf selects MyWolfActions, which is the vocabulary these
+                 trees are written against. Any other value leaves the tree
+                 calling actions the bot does not have, and it fails silently. -->
+            <BehaviorType>Wolf</BehaviorType>
+            <TargetType>Wolf</TargetType>
+            <Public>true</Public>
+            <AvailableInSurvival>false</AvailableInSurvival>
+            <!-- Staff you can actually lose. -->
+            <Invulnerable>false</Invulnerable>
+            <RemoveAfterDeath>true</RemoveAfterDeath>
+            <RemoveTimeMs>60000</RemoveTimeMs>
+            <AttackLength>1000</AttackLength>
+            <AttackRadius>0.5</AttackRadius>
+            <CharacterDamage>0</CharacterDamage>
+            <GridDamage>0</GridDamage>
+            <TargetGrids>false</TargetGrids>
+            <TargetCharacters>false</TargetCharacters>
+            <AttackSound>ArcBotWolfAttack</AttackSound>
+            <AgentHeight>1.6</AgentHeight>
+            <AgentRadius>0.32</AgentRadius>
+            <AgentMaxClimb>0.6</AgentMaxClimb>
+            <AgentMaxSlope>66</AgentMaxSlope>
+            <PathArrivalRadius>0.08</PathArrivalRadius>
+            <CanOpenDoors>true</CanOpenDoors>
+            <DoorOpenDistance>2.5</DoorOpenDistance>
+            <UseFactionColor>true</UseFactionColor>
+            <JoinSpawnerFaction>true</JoinSpawnerFaction>
+            <DisableBroadcasting>true</DisableBroadcasting>
+            <IgnoredByAITargeting>true</IgnoredByAITargeting>
+            <SteeringBehaviors>
+                <SteeringBehavior xsi:type="MyObjectBuilder_BotCharacterAvoidanceSteering">
+                    <Weight>0.8</Weight>
+                    <AvoidSameFactionOnly>false</AvoidSameFactionOnly>
+                    <DetectionRadius>3.0</DetectionRadius>
+                </SteeringBehavior>
+            </SteeringBehaviors>
+        </Bot>
+
+        <!-- HopelessWorkerF: walks the site -->
+        <Bot xsi:type="MyObjectBuilder_AnimalBotDefinition">
+            <Id>
+                <TypeId>MyObjectBuilder_AnimalBot</TypeId>
+                <SubtypeId>HopelessWorkerF</SubtypeId>
+            </Id>
+            <DisplayName>DisplayName_Astronaut</DisplayName>
+            <BotModel>HopelessStaffF</BotModel>
+            <BotBehaviorTree Subtype="HopelessWorkerBehavior" />
+            <!-- Wolf selects MyWolfActions, which is the vocabulary these
+                 trees are written against. Any other value leaves the tree
+                 calling actions the bot does not have, and it fails silently. -->
+            <BehaviorType>Wolf</BehaviorType>
+            <TargetType>Wolf</TargetType>
+            <Public>true</Public>
+            <AvailableInSurvival>false</AvailableInSurvival>
+            <!-- Staff you can actually lose. -->
+            <Invulnerable>false</Invulnerable>
+            <RemoveAfterDeath>true</RemoveAfterDeath>
+            <RemoveTimeMs>60000</RemoveTimeMs>
+            <AttackLength>1000</AttackLength>
+            <AttackRadius>0.5</AttackRadius>
+            <CharacterDamage>0</CharacterDamage>
+            <GridDamage>0</GridDamage>
+            <TargetGrids>false</TargetGrids>
+            <TargetCharacters>false</TargetCharacters>
+            <AttackSound>ArcBotWolfAttack</AttackSound>
+            <AgentHeight>1.6</AgentHeight>
+            <AgentRadius>0.32</AgentRadius>
+            <AgentMaxClimb>0.6</AgentMaxClimb>
+            <AgentMaxSlope>66</AgentMaxSlope>
+            <PathArrivalRadius>0.08</PathArrivalRadius>
+            <CanOpenDoors>true</CanOpenDoors>
+            <DoorOpenDistance>2.5</DoorOpenDistance>
+            <UseFactionColor>true</UseFactionColor>
+            <JoinSpawnerFaction>true</JoinSpawnerFaction>
+            <DisableBroadcasting>true</DisableBroadcasting>
+            <IgnoredByAITargeting>true</IgnoredByAITargeting>
+            <SteeringBehaviors>
+                <SteeringBehavior xsi:type="MyObjectBuilder_BotCharacterAvoidanceSteering">
+                    <Weight>0.8</Weight>
+                    <AvoidSameFactionOnly>false</AvoidSameFactionOnly>
+                    <DetectionRadius>3.0</DetectionRadius>
+                </SteeringBehavior>
+            </SteeringBehaviors>
+        </Bot>
+
+        <!-- HopelessGuard: patrols and fights -->
+        <Bot xsi:type="MyObjectBuilder_AnimalBotDefinition">
+            <Id>
+                <TypeId>MyObjectBuilder_AnimalBot</TypeId>
+                <SubtypeId>HopelessGuard</SubtypeId>
+            </Id>
+            <DisplayName>DisplayName_Astronaut</DisplayName>
+            <BotModel>HopelessStaff</BotModel>
+            <BotBehaviorTree Subtype="HopelessGuardBehavior" />
+            <!-- Wolf selects MyWolfActions, which is the vocabulary these
+                 trees are written against. Any other value leaves the tree
+                 calling actions the bot does not have, and it fails silently. -->
+            <BehaviorType>Wolf</BehaviorType>
+            <TargetType>Wolf</TargetType>
+            <Public>true</Public>
+            <AvailableInSurvival>false</AvailableInSurvival>
+            <!-- Staff you can actually lose. -->
+            <Invulnerable>false</Invulnerable>
+            <RemoveAfterDeath>true</RemoveAfterDeath>
+            <RemoveTimeMs>60000</RemoveTimeMs>
+            <AttackLength>1000</AttackLength>
+            <AttackRadius>0.9</AttackRadius>
+            <CharacterDamage>12</CharacterDamage>
+            <GridDamage>0</GridDamage>
+            <TargetGrids>false</TargetGrids>
+            <TargetCharacters>true</TargetCharacters>
+            <AttackSound>ArcBotWolfAttack</AttackSound>
+            <AgentHeight>1.6</AgentHeight>
+            <AgentRadius>0.32</AgentRadius>
+            <AgentMaxClimb>0.6</AgentMaxClimb>
+            <AgentMaxSlope>66</AgentMaxSlope>
+            <PathArrivalRadius>0.08</PathArrivalRadius>
+            <CanOpenDoors>true</CanOpenDoors>
+            <DoorOpenDistance>2.5</DoorOpenDistance>
+            <UseFactionColor>true</UseFactionColor>
+            <JoinSpawnerFaction>true</JoinSpawnerFaction>
+            <DisableBroadcasting>true</DisableBroadcasting>
+            <IgnoredByAITargeting>false</IgnoredByAITargeting>
+            <SteeringBehaviors>
+                <SteeringBehavior xsi:type="MyObjectBuilder_BotCharacterAvoidanceSteering">
+                    <Weight>0.8</Weight>
+                    <AvoidSameFactionOnly>false</AvoidSameFactionOnly>
+                    <DetectionRadius>3.0</DetectionRadius>
+                </SteeringBehavior>
+            </SteeringBehaviors>
+        </Bot>
+
+        <!-- HopelessGuardF: patrols and fights -->
+        <Bot xsi:type="MyObjectBuilder_AnimalBotDefinition">
+            <Id>
+                <TypeId>MyObjectBuilder_AnimalBot</TypeId>
+                <SubtypeId>HopelessGuardF</SubtypeId>
+            </Id>
+            <DisplayName>DisplayName_Astronaut</DisplayName>
+            <BotModel>HopelessStaffF</BotModel>
+            <BotBehaviorTree Subtype="HopelessGuardBehavior" />
+            <!-- Wolf selects MyWolfActions, which is the vocabulary these
+                 trees are written against. Any other value leaves the tree
+                 calling actions the bot does not have, and it fails silently. -->
+            <BehaviorType>Wolf</BehaviorType>
+            <TargetType>Wolf</TargetType>
+            <Public>true</Public>
+            <AvailableInSurvival>false</AvailableInSurvival>
+            <!-- Staff you can actually lose. -->
+            <Invulnerable>false</Invulnerable>
+            <RemoveAfterDeath>true</RemoveAfterDeath>
+            <RemoveTimeMs>60000</RemoveTimeMs>
+            <AttackLength>1000</AttackLength>
+            <AttackRadius>0.9</AttackRadius>
+            <CharacterDamage>12</CharacterDamage>
+            <GridDamage>0</GridDamage>
+            <TargetGrids>false</TargetGrids>
+            <TargetCharacters>true</TargetCharacters>
+            <AttackSound>ArcBotWolfAttack</AttackSound>
+            <AgentHeight>1.6</AgentHeight>
+            <AgentRadius>0.32</AgentRadius>
+            <AgentMaxClimb>0.6</AgentMaxClimb>
+            <AgentMaxSlope>66</AgentMaxSlope>
+            <PathArrivalRadius>0.08</PathArrivalRadius>
+            <CanOpenDoors>true</CanOpenDoors>
+            <DoorOpenDistance>2.5</DoorOpenDistance>
+            <UseFactionColor>true</UseFactionColor>
+            <JoinSpawnerFaction>true</JoinSpawnerFaction>
+            <DisableBroadcasting>true</DisableBroadcasting>
+            <IgnoredByAITargeting>false</IgnoredByAITargeting>
+            <SteeringBehaviors>
+                <SteeringBehavior xsi:type="MyObjectBuilder_BotCharacterAvoidanceSteering">
+                    <Weight>0.8</Weight>
+                    <AvoidSameFactionOnly>false</AvoidSameFactionOnly>
+                    <DetectionRadius>3.0</DetectionRadius>
+                </SteeringBehavior>
+            </SteeringBehaviors>
+        </Bot>
+
+        <!-- HopelessPilot: stays with the ship -->
+        <Bot xsi:type="MyObjectBuilder_AnimalBotDefinition">
+            <Id>
+                <TypeId>MyObjectBuilder_AnimalBot</TypeId>
+                <SubtypeId>HopelessPilot</SubtypeId>
+            </Id>
+            <DisplayName>DisplayName_Astronaut</DisplayName>
+            <BotModel>HopelessStaff</BotModel>
+            <BotBehaviorTree Subtype="HopelessPilotBehavior" />
+            <!-- Wolf selects MyWolfActions, which is the vocabulary these
+                 trees are written against. Any other value leaves the tree
+                 calling actions the bot does not have, and it fails silently. -->
+            <BehaviorType>Wolf</BehaviorType>
+            <TargetType>Wolf</TargetType>
+            <Public>true</Public>
+            <AvailableInSurvival>false</AvailableInSurvival>
+            <!-- Staff you can actually lose. -->
+            <Invulnerable>false</Invulnerable>
+            <RemoveAfterDeath>true</RemoveAfterDeath>
+            <RemoveTimeMs>60000</RemoveTimeMs>
+            <AttackLength>1000</AttackLength>
+            <AttackRadius>0.5</AttackRadius>
+            <CharacterDamage>0</CharacterDamage>
+            <GridDamage>0</GridDamage>
+            <TargetGrids>false</TargetGrids>
+            <TargetCharacters>false</TargetCharacters>
+            <AttackSound>ArcBotWolfAttack</AttackSound>
+            <AgentHeight>1.6</AgentHeight>
+            <AgentRadius>0.32</AgentRadius>
+            <AgentMaxClimb>0.6</AgentMaxClimb>
+            <AgentMaxSlope>66</AgentMaxSlope>
+            <PathArrivalRadius>0.08</PathArrivalRadius>
+            <CanOpenDoors>true</CanOpenDoors>
+            <DoorOpenDistance>2.5</DoorOpenDistance>
+            <UseFactionColor>true</UseFactionColor>
+            <JoinSpawnerFaction>true</JoinSpawnerFaction>
+            <DisableBroadcasting>true</DisableBroadcasting>
+            <IgnoredByAITargeting>true</IgnoredByAITargeting>
+            <SteeringBehaviors>
+                <SteeringBehavior xsi:type="MyObjectBuilder_BotCharacterAvoidanceSteering">
+                    <Weight>0.8</Weight>
+                    <AvoidSameFactionOnly>false</AvoidSameFactionOnly>
+                    <DetectionRadius>3.0</DetectionRadius>
+                </SteeringBehavior>
+            </SteeringBehaviors>
+        </Bot>
+
+        <!-- HopelessPilotF: stays with the ship -->
+        <Bot xsi:type="MyObjectBuilder_AnimalBotDefinition">
+            <Id>
+                <TypeId>MyObjectBuilder_AnimalBot</TypeId>
+                <SubtypeId>HopelessPilotF</SubtypeId>
+            </Id>
+            <DisplayName>DisplayName_Astronaut</DisplayName>
+            <BotModel>HopelessStaffF</BotModel>
+            <BotBehaviorTree Subtype="HopelessPilotBehavior" />
+            <!-- Wolf selects MyWolfActions, which is the vocabulary these
+                 trees are written against. Any other value leaves the tree
+                 calling actions the bot does not have, and it fails silently. -->
+            <BehaviorType>Wolf</BehaviorType>
+            <TargetType>Wolf</TargetType>
+            <Public>true</Public>
+            <AvailableInSurvival>false</AvailableInSurvival>
+            <!-- Staff you can actually lose. -->
+            <Invulnerable>false</Invulnerable>
+            <RemoveAfterDeath>true</RemoveAfterDeath>
+            <RemoveTimeMs>60000</RemoveTimeMs>
+            <AttackLength>1000</AttackLength>
+            <AttackRadius>0.5</AttackRadius>
+            <CharacterDamage>0</CharacterDamage>
+            <GridDamage>0</GridDamage>
+            <TargetGrids>false</TargetGrids>
+            <TargetCharacters>false</TargetCharacters>
+            <AttackSound>ArcBotWolfAttack</AttackSound>
+            <AgentHeight>1.6</AgentHeight>
+            <AgentRadius>0.32</AgentRadius>
+            <AgentMaxClimb>0.6</AgentMaxClimb>
+            <AgentMaxSlope>66</AgentMaxSlope>
+            <PathArrivalRadius>0.08</PathArrivalRadius>
+            <CanOpenDoors>true</CanOpenDoors>
+            <DoorOpenDistance>2.5</DoorOpenDistance>
+            <UseFactionColor>true</UseFactionColor>
+            <JoinSpawnerFaction>true</JoinSpawnerFaction>
+            <DisableBroadcasting>true</DisableBroadcasting>
+            <IgnoredByAITargeting>true</IgnoredByAITargeting>
+            <SteeringBehaviors>
+                <SteeringBehavior xsi:type="MyObjectBuilder_BotCharacterAvoidanceSteering">
+                    <Weight>0.8</Weight>
+                    <AvoidSameFactionOnly>false</AvoidSameFactionOnly>
+                    <DetectionRadius>3.0</DetectionRadius>
+                </SteeringBehavior>
+            </SteeringBehaviors>
+        </Bot>
+
+    </Bots>
+</Definitions>

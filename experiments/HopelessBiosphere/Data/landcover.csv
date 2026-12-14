@@ -1,0 +1,69 @@
+mix,material,weight,patch_m,source
+# Ground covers of each land biome (v0.41.0, 2026-11-02). Only the game's own Earth-like voxel materials (Content\Data\VoxelMaterials_planetary.sbc).
+# Trees and bushes come from the game's EarthLike EnvironmentItems rules, which go by voxel material (measured 2026-11-02 in PlanetGeneratorDefinitions.sbc):
+#   trees + bushes where the planet's forest map has forest: Woods_grass, Grass, Grass_old, Rocks_grass, Sand_02 (and Snow, which we never set)
+#   bushes only: Soil.   No trees, no bushes: Grass_02, "Grass_old bare", "Woods_grass bare", "Grass bare", PertamSand, DustyRocks, DustyRocks2, DustyRocks3, CrackedSoil, DesertRocks
+# So a biome with no trees (tundra, grassland, desert) uses only materials from the last list; a forest keeps the tree materials.
+# weight = share of the biome's ground (GAME CHOICE where the source gives no number); patch_m = the size of one patch of a material.
+# Textures looked at side by side 2026-11-02 (scratchpad voxtex_sheet.png); Alien/Mars/Moon materials left out (not Earth).
+#
+# 0 tundra: moss 42-49 %, lichen 25 %, sedge tussocks 44 %, bare frost boils 26 % on dry ridges, 1-2 m boils 2-4 m apart (BW25, FTT, ADST, PK08). No trees.
+tundra,HS_TundraShrub,50,8,v0.52.0 ours: moist low-shrub / tussock tundra (NPS ARCN: 317 plots, moss 43 %, low shrub 35 %, tussock 8 %)
+tundra,HS_TundraHeath,30,6,v0.52.0 ours: dry dwarf-shrub heath (NPS ARCN: 203 plots, dwarf shrub 46 %, lichen 19 %, bare 18 %)
+tundra,Soil,20,3,frost boils / bare ground (ADST 26 %; PK08 1-2 m); bushes = dwarf shrubs
+# 1 boreal forest: feather moss 57 % of non-vascular cover (FIA-AK17); black spruce floor at BOREAS NSA-OBS, Manitoba (10 m map, 1.3 x 1.3 km):
+#   feather moss 31 %, feather/Sphagnum 45 %, Sphagnum 14 %, brown moss 10 % of the area - moss everywhere; lichen on dry jack pine sites
+#   (ORNL DAAC BOREAS DSP-09). Spruce-fir at Acadia (NETN, 917 visits): a quarter of 1 m2 quadrats over half understory, rock 2.8 %.
+boreal,HS_BorealFloor,70,12,moss carpet (BOREAS NSA-OBS moss on all classes; FIA-AK17 57 %); v0.44.0 ours: Woods_grass ground + horsetail/cloudberry cards and our boreal trees
+boreal,HS_BorealMeadow,15,8,understory over half the quadrat (NETN ACAD 25 % of quadrats; less under black spruce: GAME CHOICE 15); v0.44.0 ours: Grass ground + bluejoint/cotton-grass cards; shrub thickets
+boreal,Grass_old,10,14,lichen on dry jack pine ground (BOREAS DSP-09; share GAME CHOICE)
+boreal,Rocks_grass,5,16,rock and lichen (NETN ACAD 2.8 + 2.5 %)
+# 2 temperate seasonal (deciduous) forest: NETN 2006-2026, 7 deciduous parks, 879 visits of 8 1 m2 quadrats: litter ~89 %, moss 3.5 %, rock 1.5 %,
+#   bare soil 2.4 %, wood 2.0 %; 37 % of quadrats over half understory. Litter has no texture: Woods_grass (brown floor with moss), which keeps the trees.
+deciduous,HS_DeciduousFloor,55,10,leaf litter with moss (NETN litter ~89 %, moss 3.5 %); v0.45.0 ours: Woods_grass ground + fern/sedge cards and our NETN trees
+deciduous,HS_DeciduousHerb,37,6,understory over half the quadrat (NETN 37 % of quadrats); v0.45.0 ours: Grass ground + fern/sedge/wildrye/forb cards
+deciduous,Soil,6,3,bare soil and logs (NETN 2.4 + 2.0 %); bushes only
+deciduous,Rocks_grass,2,6,rock (NETN 1.5 %)
+# 3 temperate rain forest: litter 75-92 %, moss 7-22 %, logs 6-11 %, herbs/ferns 20-54 % (EV12)
+#   v0.47.0: our own grounds with cards of our ferns, oxalis, woodrush and kinnikinnick (WA DNR Olympic PISI/OXOR understory) and our NCCN trees.
+#   Split GAME CHOICE: herb/fern layer 37 % (the EV12 20-54 % midpoint), the rest moss-litter floor and fine litter.
+temperate_rain,HS_TemperateFloor,45,12,moss and litter (EV12 moss 7-22 %); v0.47.0 ours: Woods_grass ground + sparse oxalis/deer fern/sword fern cards and our NCCN trees
+temperate_rain,HS_TemperateHerb,37,12,herb/fern layer (EV12 20-54 %); v0.47.0 ours: Grass ground + dense sword fern/deer fern/oxalis/woodrush cards
+temperate_rain,Soil,18,8,fine litter and logs (EV12 litter 75-92 %, logs 6-11 %); bushes only
+# 4 tropical rain forest: Luquillo, Puerto Rico, TRACE plots before hurricanes Irma/Maria: herbaceous cover 20 %, ground without plants 70 %
+#   (Reed et al. 2020, PubMed 32884666). The ground without plants is litter and soil; their split is a GAME CHOICE (no litter texture: Woods_grass keeps the trees).
+tropical_rain,HS_TropicalFloor,60,10,litter floor (Luquillo ground without plants 70 %; split GAME CHOICE); v0.46.0 ours: Woods_grass ground + palm-seedling/fern cards and our BCI trees and palms
+tropical_rain,HS_TropicalHerb,20,6,herbaceous cover (Luquillo 20 %); v0.46.0 ours: Grass ground + dense palm-seedling/fern cards
+tropical_rain,Soil,20,4,bare red soil and litter (split GAME CHOICE); bushes only
+# 5 savanna: grass tufts 7 % basal, tree canopy 24 %, shrubs 8 % (SC01, Kruger); bare ground NOT FOUND
+#   v0.43.0: our own ground materials with grass cards baked from our 3D grasses (Serengeti food-web set) and our trees/shrubs as items.
+#   The Serengeti has long-grass savanna with trees and treeless short-grass plains; the split here is GAME CHOICE (the old 45/30 kept).
+savanna,HS_SavannaLong,45,20,long grass where trees stand (Themeda/Hyparrhenia/Hyperthelia/Panicum/Echinochloa/Heteropogon/Bothriochloa)
+savanna,HS_SavannaShort,30,20,short-grass plain/no trees (Sporobolus/Digitaria/Harpachne/Andropogon greenwayi/Cynodon/Aristida)
+savanna,Soil,15,6,bare ground between tufts; bushes = shrubs (SC01 8 %)
+savanna,DustyRocks3,10,10,GAME CHOICE dusty bare ground
+# 6 subtropical desert: pavement 80-98 % on pavement sites, bare 15-25 % creosote hills, bare patches >2 m (ESD R030XD002CA, R030XB140CA, R042BB014NM)
+#   v0.49.0: our own desert scrub (creosote-bursage bajadas, Joshua tree and yucca stands) on HS_DesertScrub and desert washes (palo verde, desert
+#   willow, mesquite, smoke tree) on HS_DesertWash: the measured JOTR plot mix. They take the old wind-sand and gravel shares (split GAME CHOICE).
+desert,HS_DesertScrub,40,14,creosote-bursage scrub (JOTR VMI plots); v0.49.0 ours: DustyRocks ground + galleta/brome/needlegrass/globemallow cards, our shrubs, Joshua trees, yuccas
+desert,HS_DesertWash,10,18,sandy washes; v0.49.0 ours: PertamSand ground + galleta/brome/palafox cards and our wash trees (palo verde, desert willow, mesquite, smoke tree)
+desert,DustyRocks2,30,14,desert pavement (ESD R030XD002CA 80-98 %)
+desert,PertamSand,10,24,GAME CHOICE wind sand
+desert,CrackedSoil,5,16,GAME CHOICE dry lake/wash floor
+desert,DesertRocks,5,14,GAME CHOICE rock
+# 7 temperate grassland: bare ground <=3 % normal, 10-20 % in drought; litter 15-30 % (ESD R067BY008CO; USGS18 0-2.3 % rested)
+grassland,HS_PrairieUpland,50,16,v0.50.0 ours: mixed-grass upland (NPS WICA: 20 of 38 prairie plots; little bluestem / needle-and-thread / threadleaf sedge); no trees
+grassland,HS_PrairieSwale,45,16,v0.50.0 ours: swales and flats (NPS WICA: 18 of 38 plots; Kentucky bluegrass / western wheatgrass); no trees
+grassland,Soil,5,4,bare patches (WICA bare soil 4.7-8.3 %; ESD R067BY008CO <=3 %); bushes
+# 9 cold desert (the dry end of Whittaker's "temperate grassland/desert", under 30 cm/yr: GAME CHOICE limit): bare ground 42-43 % Intermountain (NRI18), crust up to 45 % (AIM19)
+cold_desert,HS_SageSteppe,60,12,v0.51.0 ours: sagebrush steppe (NPS DINO: 190 of 229 shrub-steppe plots; bare 28 %, litter 51 %); rare Utah juniper
+cold_desert,HS_SaltDesert,15,12,v0.51.0 ours: salt desert (NPS DINO: 39 plots, greasewood / shadscale; bare 47 %)
+cold_desert,DustyRocks3,15,10,bare ground (NRI18 42-43 %)
+cold_desert,CrackedSoil,10,16,GAME CHOICE playa
+# 8 woodland/shrubland (chaparral, pinyon-juniper): shrub cover 27-45 % (WO), crust 40-60 %, litter 12-20 %, bare 2-50 %, rock up to 50 % (ESD R036XC302UT, R035XY321UT)
+#   v0.48.0: our own chaparral: the shrub stands on HS_ChaparralFloor (litter, sand and stones under the shrubs: SAMO plots sand 14 %, small rocks 10 %,
+#   litter 10 %) and annual-grass openings on HS_ChaparralGrass (oats, bromes, melic, mustard); the measured SAMO shrub mix. Split GAME CHOICE; rock rows kept.
+shrubland,HS_ChaparralFloor,50,12,shrub stands: litter, sand and stones (SAMO VMI plots); v0.48.0 ours: Grass_old ground + sparse grass/yucca cards and our SAMO chaparral shrubs
+shrubland,HS_ChaparralGrass,20,14,annual-grass openings (SAMO: Bromus, Avena, Melica, Brassica); v0.48.0 ours: Grass_old ground + oat/brome/melic/mustard cards, few shrubs
+shrubland,DustyRocks,20,10,bare stony ground (ESD R035XY321UT)
+shrubland,Rocks_grass,10,16,rock (ESD R035XY321UT up to 50 %)

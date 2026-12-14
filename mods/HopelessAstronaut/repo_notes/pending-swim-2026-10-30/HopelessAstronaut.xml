@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PluginData xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="GitHubPlugin">
+  <FriendlyName>Hopeless Astronaut</FriendlyName>
+  <Hidden>false</Hidden>
+  <Tooltip>Swim animations for the Hopeless Astronaut body, driven by Hopeless Water and Hydro.</Tooltip>
+  <Author>David Mulkey (Hopeless)</Author>
+  <Description>Sends the Hopeless Astronaut body its swim animations: tread water, stroke, rise and dive in Hopeless Water's and Hopeless Hydro's water, and stand up again when you leave it. Needs the Hopeless Astronaut mod and either water plugin.</Description>
+  <SourceDirectories>
+    <Directory>src</Directory>
+  </SourceDirectories>
+  <Runtimes>CLR;Mono</Runtimes>
+  <Platforms>Windows;Linux;Proton</Platforms>
+</PluginData>

@@ -1,0 +1,32 @@
+{
+ "bake_error_m_between_frames": {
+  "15": 0.0416,
+  "30": 0.0058,
+  "60": 0.0015
+ },
+ "bake_error_m_at_frame": 0.0,
+ "paw_bones": [
+  "Wolf_R__FrontLeg_Digit01",
+  "Wolf_L_FrontLeg_Digit01",
+  "Wolf_L_Leg_Digit01",
+  "Wolf_R_Leg_Digit01"
+ ],
+ "paw_speeds": [
+  0.614,
+  0.606,
+  0.724,
+  0.729
+ ],
+ "walk_speed_m_s": 0.669,
+ "forward": "-Z",
+ "clip_s": 1.0,
+ "frames": 30,
+ "verts": 7406,
+ "tris": 11496,
+ "N": 1000,
+ "draw_calls_animals": 1,
+ "instance_update_ms_mean": 0.479,
+ "draw_ms_mean_software_gl": 1082.1,
+ "vertices_per_frame": 7406000,
+ "gl_renderer": "llvmpipe (LLVM 20.1.2, 256 bits)"
+}

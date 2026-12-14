@@ -1,0 +1,113 @@
+{
+ "species": "MuleDeer",
+ "sources": [
+  "iDigBio / Arctos specimen measurements (Odocoileus hemionus)",
+  "Wikimedia Commons: mule deer doe (Hustvedt, CC BY-SA 3.0)",
+  "tools/animals/roosevelt_elk.py (shape, gait)",
+  "Heglund & Taylor 1988",
+  "Alexander & Jayes 1983"
+ ],
+ "ik_miss_mm": {
+  "walk": 0.0,
+  "run": 29.2,
+  "idle": 0.0
+ },
+ "lods": [
+  {
+   "clip": "MuleDeer",
+   "code": 58,
+   "seconds": 0.8339241700534502,
+   "lod_chain": "Models\\HS_Crowd_MuleDeer_LOD1:35,Models\\HS_Crowd_MuleDeer_LOD2:62",
+   "models": [
+    {
+     "model": "HS_Crowd_MuleDeer_LOD1",
+     "verts": 971,
+     "tris": 1200,
+     "readback_worst": 0.000463
+    },
+    {
+     "model": "HS_Crowd_MuleDeer_LOD2",
+     "verts": 353,
+     "tris": 350,
+     "readback_worst": 0.000299
+    },
+    {
+     "model": "HS_Crowd_MuleDeer",
+     "verts": 2776,
+     "tris": 4000,
+     "readback_worst": 0.000463
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0179,
+    "2": 0.0803
+   }
+  },
+  {
+   "clip": "MuleDeerRun",
+   "code": 59,
+   "seconds": 0.41332113981293994,
+   "lod_chain": "Models\\HS_Crowd_MuleDeerRun_LOD1:35,Models\\HS_Crowd_MuleDeerRun_LOD2:78",
+   "models": [
+    {
+     "model": "HS_Crowd_MuleDeerRun_LOD1",
+     "verts": 971,
+     "tris": 1200,
+     "readback_worst": 0.000463
+    },
+    {
+     "model": "HS_Crowd_MuleDeerRun_LOD2",
+     "verts": 353,
+     "tris": 350,
+     "readback_worst": 0.000299
+    },
+    {
+     "model": "HS_Crowd_MuleDeerRun",
+     "verts": 2776,
+     "tris": 4000,
+     "readback_worst": 0.000463
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.023,
+    "2": 0.1007
+   }
+  },
+  {
+   "clip": "MuleDeerIdle",
+   "code": 60,
+   "seconds": 6.0,
+   "lod_chain": "Models\\HS_Crowd_MuleDeerIdle_LOD1:35,Models\\HS_Crowd_MuleDeerIdle_LOD2:48",
+   "models": [
+    {
+     "model": "HS_Crowd_MuleDeerIdle_LOD1",
+     "verts": 971,
+     "tris": 1200,
+     "readback_worst": 0.000463
+    },
+    {
+     "model": "HS_Crowd_MuleDeerIdle_LOD2",
+     "verts": 353,
+     "tris": 350,
+     "readback_worst": 0.000299
+    },
+    {
+     "model": "HS_Crowd_MuleDeerIdle",
+     "verts": 2776,
+     "tris": 4000,
+     "readback_worst": 0.000463
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0156,
+    "2": 0.0622
+   }
+  }
+ ],
+ "vat": {
+  "vat_width": 7406,
+  "vat_rows": 3120,
+  "vat_mb": 184.9,
+  "blocks": 242
+ }
+}

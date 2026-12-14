@@ -1,0 +1,118 @@
+[h1]HOPELESS ENCOUNTERS[/h1]
+[b]PUBLIC BETA.[/b] Not finished, published so it can be tested. It works, it self-tests on load, and it will change. Use a save you are willing to lose.
+
+[b]Discord: https://discord.gg/e6dnBMQmpR[/b]
+
+[b]Steam comments are closed - bug reports and questions go to Discord.[/b] Bring these and it gets fixed faster:
+
+[list]
+[*][b]A bug.[/b] The output of [b]/hope selftest[/b], what you were doing, and your SpaceEngineers log.
+[*][b]A crash or a mod conflict.[/b] Which other mods are loaded - the log names them.
+[*][b]A question[/b] about a command, a setting, or how something works.
+[*][b]A request[/b] - rules, prefabs, factions, settings you wish existed.
+[*][b]Running a server[/b] and wanting this working alongside a pack.
+[/list]
+
+The frontier is not empty. It has convoys with owners, stations with prices, police with a threshold, and a syndicate that buys whatever you took off somebody else.
+
+[hr][/hr]
+[h2]WHAT IT ADDS[/h2]
+
+[b]75 encounter rules.[/b] Convoys, patrols, derelicts, colonies, pirate camps and warden fleet actions, placed against where you are and what you have found. Thirty-six of them are linked by story flags: clear a pirate relay and the reprisal turns up later.
+
+[b]Your own shop.[/b] One command turns the grid you are on into a trading post.
+
+[b]Readouts on any LCD.[/b] Name a text panel [hope market] and it shows prices; [hope rigs] is a mining readout, [hope record] a wanted poster. A [jobs] board and a [rig] panel add buttons.
+
+[b]Fleet command.[/b] Charter an encounter from a faction that likes you, command a ship you built, or rent one off another player. Move, hold, escort, patrol - with HUD markers and a console.
+
+[b]Planetary traffic.[/b] Freight, survey drones, warden patrols, smugglers and raiders fly overhead on held altitudes, from 110 m up to 2800 m, climbing over ridges rather than into them.
+
+[b]An economy with reasons behind it.[/b] 89 goods, every price derived from the refinery yields and assembler recipes the game itself ships.
+
+[b]Hopecoin.[/b] A currency you mine. Register a grid as a rig and its real power draw earns a share of each issuance. The reward halves on schedule, supply is capped at 105,000, and every transaction lands in a hash-chained ledger.
+
+[b]Crime that follows you home.[/b] Attacking a freighter is just an attack. Grinding its hull, emptying its hold, carrying the goods while hot and fencing them are four separate offences that stack. Cross the threshold and Wardens come.
+
+[b]And a way back.[/b] Haul cargo, raid their rivals, buy a licence, or pay a fine. Standing moves your prices and whether a station serves you at all.
+
+[hr][/hr]
+[h2]THE FOUR FACTIONS[/h2]
+
+[b]HTCU - Consolidated Haulage.[/b] Moves other people's cargo for a percentage. Owns the outposts, runs the convoys, remembers who robbed them.
+[b]HMGD - Deeprock Mining Guild.[/b] Digs, refines and sells. Tolerant of most things, wholly intolerant of people who take ore without paying.
+[b]HWDN - Warden Contracts.[/b] Enforcement on retainer, paid by whoever owns things.
+[b]HSYN - Frontier Syndicate.[/b] Buys anything, asks nothing, pays less than it is worth. The last door open once the others close.
+
+[hr][/hr]
+[h2]GETTING STARTED[/h2]
+
+[olist]
+[*]Enable [b]Experimental mode[/b] in game options - scripted mods need it.
+[*]Tick this mod in the world's mod list and load in.
+[*]Type [b]/hope manual[/b] in chat. The whole mod on a screen, in sixteen short pages. No file to open, no wiki to find.
+[*]Type [b]/hope hopecoin[/b] for a guided start to earning your first coins.
+[*]Type [b]/hope help[/b] for the rest. 86 commands, 59 open to every player.
+[/olist]
+
+Singleplayer, listen server and dedicated server.
+
+[hr][/hr]
+[h2]USEFUL COMMANDS[/h2]
+
+[list]
+[*][b]/hope manual[/b] - the in-game manual, on a readable screen
+[*][b]/hope market[/b] | [b]buy[/b] | [b]sell[/b] - trade with the station you are at
+[*][b]/hope rig[/b] - register the grid you are on as a mining rig
+[*][b]/hope record[/b] - your rap sheet, hot goods and standing
+[*][b]/hope jobs[/b] - honest work on offer
+[*][b]/hope shop[/b] - open your grid as a shop
+[*][b]/hope fleet[/b] - what you command, and what is for hire
+[/list]
+
+[hr][/hr]
+[h2]COMPATIBILITY[/h2]
+
+[b]No dependencies. None.[/b] Every prefab it spawns is vanilla, verified before release.
+
+[b]It notices other mods rather than needing them.[/b] Any tradeable item a mod adds is discovered on load and priced from its own recipe, so [b]Better Stone[/b] ores are worth what refines out of them. Vanilla+ and WeaponCore worlds work. [b]Aerodynamic Physics[/b] gets a dedicated flight model, [b]Rich HUD Master[/b] a terminal page for every readout.
+
+[b]Modular Encounters Systems[/b] is talked to through its own mod API: with MES installed this mod stands down on pack content, leaves MES's stations alone and honours its blacklist.
+
+[b]Other encounter mods[/b] run alongside it; this one only tracks grids it spawned.
+
+[hr][/hr]
+[h2]CONFIGURATION[/h2]
+
+[b]If a new feature misbehaves, switch it off and reload.[/b] Fleet/Enabled stops the keeper, the consoles and the plots; Panels/Enabled stops the block readouts. Nothing else is affected either way.
+
+Everything is in [b]HopelessEncounters.xml[/b] in the world's storage folder. Every rule, prefab, price, altitude, faction and cooldown is editable. Old configs migrate forward and say what changed.
+
+[hr][/hr]
+[h2]RECENT BUILDS - now v0.51.1[/h2]
+
+[list]
+[*][b]Fixed: NPCs shooting you at neutral standing.[/b] A mercenary's threshold was 0 - the standing you start on - and some vanilla hulls ship with turrets set to fire on neutrals. Zero or better is no longer a target; pirates and warrants still are.
+[*][b]Fixed: crowds of engineers.[/b] A station could not tell the crew it had just spawned from a player, so it hired another every thirty seconds and worlds filled up. Hiring is now capped and surplus crew are cleared away.
+[*][b]Fixed: wardens crashing mid-fight.[/b] Their hulls carry Keen's own AI, which chased NPC targets and fought this mod's altitude hold until they fell. While the mod flies a hull, its AI Flight block is now off; turrets still fight.
+[*][b]NEW: shopfronts.[/b] Name an LCD [b][hope sign][/b] and your shop has a front - its name, its goods, the prices, whether each is cheap or dear here, and a line of your own words, over the game's own icon for what you sell.
+[*][b]NEW: /hope deals.[/b] A price is only a bargain next to a price elsewhere. This reads every station and open player shop at once, pairs the cheapest place to buy each good against the dearest to sell it, and sorts by margin.
+[/list]
+
+[hr][/hr]
+[h2]THIS IS A BETA, AND HERE IS WHAT THAT MEANS[/h2]
+
+An earlier version of this page promised features that were not finished, and the listing was pulled. This one claims only what is in the build. What has NOT had a long play session:
+
+[list]
+[*][b]Fleet command, the command ship, the panels and the MES link have had no live play session.[/b] They pass 69 test suites and compile against the game's own assemblies, which is not being played.
+[*]The crime loop and NPC gunfire are both new. They pass their tests, but have had far more automated testing than human testing.
+[*]Airborne encounters are held up by the mod re-applying their velocity. Remove or disable the mod and anything it was flying comes down.
+[/list]
+
+[b]On load the mod runs its own API self-test and logs the result - SelfTest: 84/84 passed.[/b] If something is broken, [b]/hope selftest[/b] will name it. Please paste that output with any bug report - it turns "it does not work" into a fix.
+
+Bug reports go to Discord - see the top of this page. Save compatibility is maintained; back yours up anyway.
+
+[hr][/hr]
+[i]Requires Experimental mode. No other mods required.[/i]

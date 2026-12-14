@@ -1,0 +1,18 @@
+SCAN planet seed 1 made in 575092 ms; fine tiles: 1296 land tiles of 4.4 km at 31 m (1608 sea tiles kept), built in 559442 ms; cache 83.7 MB
+SCAN 934537 land points every 128 m (15311 km2) in 36 s
+SCAN FAULTS: steps over 6 m in 2 m: 644 (0.04 per km2); spikes over 20 m: 529 (0.03 per km2)
+SCAN SLOPES (16 m): over 35 deg 0.6 %, over 50 deg 0.19 %
+SCAN SLOPE plan 0-300 m: 287877 points, median 8.2 deg, mean 10.1, 90% 18.7
+SCAN SLOPE 300-800: 617065 points, median 2.4 deg, mean 4.9, 90% 11.9
+SCAN SLOPE 800-1300: 25035 points, median 16.9 deg, mean 17.5, 90% 26.3
+SCAN SLOPE 1300-1800: 4471 points, median 18.3 deg, mean 18.2, 90% 24.1
+SCAN SLOPE 1800-2500: 89 points, median 17.1 deg, mean 17.2, 90% 23.4
+SCAN FAULT STEP 242.2 m in 2 m, SPIKE +123.0 m at dir:-0.297614,0.172010,-0.939063 (ground 612.7, kind 0, plan 437)
+SCAN FAULT STEP 198.0 m in 2 m, SPIKE -50.7 m at dir:-0.254826,-0.041207,0.966108 (ground 193.3, kind 0, plan 216)
+SCAN FAULT STEP 154.1 m in 2 m, SPIKE +57.9 m at dir:0.545050,0.787706,0.287124 (ground 434.5, kind 0, plan 257)
+SCAN FAULT STEP 144.3 m in 2 m, SPIKE -71.6 m at dir:-0.380411,0.096408,-0.919779 (ground 365.2, kind 0, plan 407)
+SCAN FAULT STEP 136.4 m in 2 m, SPIKE +100.6 m at dir:-0.327350,0.174208,-0.928705 (ground 505.5, kind 0, plan 378)
+SCAN FAULT STEP 124.4 m in 2 m, SPIKE -45.6 m at dir:-0.479955,-0.786786,0.388087 (ground 408.9, kind 0, plan 451)
+SCAN FAULT STEP 122.4 m in 2 m, SPIKE +62.3 m at dir:0.506135,0.814013,0.284974 (ground 431.2, kind 0, plan 339)
+
+[exited with code 0]

@@ -1,0 +1,777 @@
+<?xml version="1.0"?>
+<!--
+    WaterConfig.xml  -  seas for the archetypes that were built with one
+
+    ================================================================
+     THIS FILE CREATES NO DEPENDENCY. IT IS INERT WITHOUT WATER MOD.
+    ================================================================
+
+    Water Mod (workshop 2200451495) finds this file by scanning every mod in
+    the world for it. WaterConfigComponent.LoadConfigFiles:
+
+        foreach (var mod in MyAPIGateway.Session.Mods)
+            if (MyAPIGateway.Utilities.FileExistsInModLocation("Data\\WaterConfig.xml", mod))
+                reader = MyAPIGateway.Utilities.ReadFileInModLocation(...);
+
+    No pointer file, no registration, no API call, no <DependencyIds>. A
+    player without Water Mod has an unread XML file sitting in a mod folder,
+    which costs them nothing. metadata.mod is unchanged and nobody is
+    force-subscribed. Same shape as ProcSys_RSSProxySkins.sbc.
+
+    Space Engineers itself never parses this file: it only reads *.sbc out of
+    Data/, and this is .xml. It cannot collide with a definition.
+
+    No XML encoding declaration, matching Water Mod's own file. The document
+    is read to a string and handed to SerializeFromXML, so a declared encoding
+    describes bytes that no longer exist by the time it is parsed. Jormun's
+    config declares utf-16 over utf-8 bytes and gets away with it; there is no
+    reason to copy that.
+
+    ================================================================
+     WHY THE WATER APPEARS AT ALL, WHICH IS NOT OBVIOUS
+    ================================================================
+
+    A WaterSettings block in a mod config does NOT flood every matching planet.
+    WaterModComponent.MyEntities_OnEntityAdd is the only automatic path and it
+    is guarded:
+
+        if (MyAPIGateway.Session.IsServer && _saveLoaded)
+            ... if (WaterData.PlanetConfigs.TryGetValue(planet.Generator.Id, out cfg)
+                    && cfg.WaterSettings != null) AddWater(planet, cfg.WaterSettings);
+
+    _saveLoaded is set in BeforeStart. Planets ALREADY IN A SAVE are added
+    before that and are skipped - they only get water from Water Mod's own
+    saved variable. So a config like this one does nothing for a hand-built
+    world, and everything for a world whose planets are spawned at runtime
+    after the session starts.
+
+    That is exactly what this mod does. Our planets go through OnEntityAdd
+    with _saveLoaded already true, so they are flooded on the spawn that
+    creates them, and Water Mod then serialises the result into the save so it
+    persists across reloads. If planet spawning is ever moved earlier than
+    BeforeStart, THE WATER SILENTLY STOPS APPEARING and this comment is the
+    only warning anybody will get.
+
+    It is also server-only. Clients receive the water over Water Mod's own
+    sync, not from this file.
+
+    ================================================================
+     THE RADIUS NUMBERS. READ THIS BEFORE CHANGING ONE.
+    ================================================================
+
+    <Radius> IS NOT METRES AND IS NOT A FRACTION OF PLANET RADIUS.
+    WaterComponent.cs:84:
+
+        Radius = Planet.MinimumRadius * Settings.Radius;
+
+    and MinimumRadius = R * (1 + HillParams.Min). So it is a ratio against the
+    MINIMUM VOXEL RADIUS, and the conversion from the fraction-of-radius
+    figures this mod already keeps is
+
+        Radius = WaterRadiusFraction / (1 + HillMin)
+
+    R cancels, so ONE NUMBER SERVES EVERY PLANET SIZE. That is why a 19 km
+    moon and a 120 km world can share a line here. Do not try to scale it.
+
+    Every water value below is derived from PlanetGeometry.WaterRadiusFraction,
+    which is what /procsys water reports as the DESIGNED sea level. The two
+    must agree or a subscriber gets one sea from the mod and a different
+    number from the command that claims to describe it. regress/Water.cs reads
+    both this file and that table and fails if they drift apart, and it reads
+    HillParams straight out of ProcSys_PlanetGenerators.sbc so a change to the
+    definition cannot silently move the shoreline either.
+
+    The levels were checked against the SHIPPED heightmaps by
+    newworlds/water_level.py, which builds an area-weighted height histogram
+    (cube faces need the (1+u^2+v^2)^-1.5 solid-angle weight or the corners
+    are over-counted) and finds the band where the flattened sea floor gives
+    way to land. Continental's level sits 41 m below the top of that band on a
+    60 km world, Archipelago's 6 m. Both flood about 54 percent of the
+    surface, which is what the archetypes were drawn for.
+
+    ================================================================
+     EVERY MaterialId HERE IS "Water", INCLUDING THE LAVA. ON PURPOSE.
+    ================================================================
+
+    THIS IS THE MOST COUNTER-INTUITIVE THING IN THE FILE. A mod CANNOT bind a
+    water to a material it defines in its own config. WaterSettings.MaterialId
+    resolves the material in its SETTER:
+
+        set {
+            if (_material != value) {
+                _material = value;
+                if ((MaterialId != null && !WaterData.MaterialConfigs.TryGetValue(MaterialId, out Material))
+                    || Material == null)
+                    Material = new MaterialConfig();      // silent fallback
+            }
+        }
+
+    and that setter runs during SerializeFromXML, which parses THE WHOLE
+    DOCUMENT before LoadConfig registers a single MaterialConfig out of it. So
+    at the moment a PlanetConfig in this file asks for "ProcSysMethane", this
+    file's own MaterialConfigs do not exist yet, the lookup fails, and the
+    water silently gets a DEFAULT MaterialConfig. Nothing re-resolves it
+    afterwards: WaterSettings.Init() is never called again, and the API
+    exposes no setter for the material. Reordering the file does not help,
+    because the whole document is deserialised in one call.
+
+    Naming Water Mod's own "Lava" is worse, not better. Whether it binds
+    depends on whether Water Mod's own config was read BEFORE ours, which is
+    the world's arbitrary mod order. It would work for some players and not
+    others, and the failure would be invisible - lava at a third of its
+    density with nothing in the log.
+
+    "Water" is the one name that is SAFE EITHER WAY: Water Mod's Water and a
+    default MaterialConfig have the same Density (1024) and the same Viscosity
+    (0.05), so the density every planet here gets is 1024 no matter what order
+    the mods loaded in. Deterministic, which is the point.
+
+    THE PHYSICS IS THEN CARRIED BY <Buoyancy>, WHICH IS NOT A FUDGE.
+    WaterPhysicsComponentGrid.cs:756:
+
+        BuoyancyForce = -_gravity * Material.Density * _displacement * Settings.Buoyancy
+
+    Density and Buoyancy only ever appear as a product, so a material of
+    529 kg/m3 at Buoyancy 1 and a material of 1024 kg/m3 at Buoyancy 0.517
+    are the same force to the last bit. Buoyancy is in WaterSettings, which
+    this file CAN set. So:
+
+        Buoyancy = intended density / 1024
+
+    and the intended densities are researched, not invented. See each entry.
+
+    WHAT IS GENUINELY LOST, so nobody wastes an afternoon looking for it:
+      Viscosity        WaterPhysicsComponentGrid.cs:842 damps vertical
+                       velocity by Material.Viscosity * (Density/1000) with no
+                       per-water multiplier anywhere. Methane should be five
+                       times runnier than water and lava ten thousand times
+                       thicker; both behave like water. Not reachable.
+      Reflectivity, Fresnel, the fog densities, InitialSunIntensity
+                       all MaterialConfig-side. The lava hides its loss - it
+                       is Transparent="false", so nothing under it is drawn
+                       anyway - and the methane loses some of its darkness
+                       under the surface.
+      Drag and pressure
+                       both scale on Material.Density alone, so both are
+                       water-like. Volcanic compensates with CrushDamage.
+
+    The two MaterialConfigs at the bottom of this file ARE STILL SHIPPED and
+    are not dead weight. LoadConfig registers them into
+    WaterData.MaterialConfigs like any other, so /wmaterial ProcSysLava works
+    for a player who wants the full thing on a water they are standing next
+    to, and if Water Mod ever re-resolves materials after load the entries are
+    already there to be picked up. They are documentation of the real numbers
+    either way.
+
+    ================================================================
+     WHICH WORLDS ARE HERE, AND WHICH ARE DELIBERATELY NOT
+    ================================================================
+
+    Continental, Archipelago and Methane are the three archetypes whose
+    terrain functions FLATTEN EVERYTHING BELOW A THRESHOLD to make a sea
+    floor - gen_planet_maps.py compresses h<0 by 0.30, by 0.55, and h<-0.02 by
+    0.12 respectively. They were built around a shoreline and they get one.
+
+    Volcanic gets lava rather than water, low enough that it pools in the
+    deepest ground and every shield volcano stands clear of it.
+
+    TUNDRA AND QUAGI ARE NOT HERE AND THAT IS NOT AN OVERSIGHT. Both carry a
+    "Lake areas" material group, which is tempting, but those groups place ice
+    by SLOPE at any height (Height Min="0.0" Max="1.0") - they mark flat
+    ground, not a water line. Neither terrain function has a flattening
+    threshold: tundra() punches 40 independent basins at 40 different depths,
+    and Quagi's shipped maps put 54 percent of the surface in a single
+    quantised band at h=0.35 with a third of the world already below it. There
+    is no one level that floods either world sensibly, so they keep the
+    measured, opt-in /procsys water path instead of a shipped guess.
+
+    The rest of the archetypes have no sea in their terrain at all.
+
+    ================================================================
+     TEXTURES ARE WATER MOD'S OWN. WE SHIP NONE.
+    ================================================================
+
+    Every <Texture> below names a TransparentMaterial that Water Mod itself
+    defines in its Data/TransparentMaterials.sbc: JWater, JWaterDark, JLava.
+    Jormun's config names "JormunWater", which works only because Jormun ships
+    that material. We ship no textures, so we may only name Water Mod's, and a
+    typo here is not an error - WaterConfigComponent silently substitutes
+    "JWater" for an EMPTY string, but a wrong non-empty name renders as
+    nothing. regress/Water.cs checks the names against a fixed list.
+-->
+<WaterConfig xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<PlanetConfigs>
+
+		<!--
+			CONTINENTAL  -  ordinary water, ordinary ocean.
+
+			WaterRadiusFraction 0.99132, HillMin -0.03
+			  0.99132 / 0.97 = 1.02198          floods 53.8% of the surface
+
+			Buoyancy 1: seawater is 1024 kg/m3 and so is the material this
+			binds to. Nothing to correct.
+		-->
+		<PlanetConfig TypeId="MyObjectBuilder_PlanetGeneratorDefinition" SubtypeId="ProcSys_Continental">
+			<WaterSettings>
+				<Radius>1.02198</Radius>
+				<WaveHeight>0.6</WaveHeight>
+				<WaveSpeed>0.04</WaveSpeed>
+				<WaveScale>3</WaveScale>
+				<Buoyancy>1</Buoyancy>
+				<EnableFish>true</EnableFish>
+				<EnableSeagulls>true</EnableSeagulls>
+				<Texture>
+					<String>JWater</String>
+				</Texture>
+				<Transparent>true</Transparent>
+				<Lit>true</Lit>
+				<FogColor>
+					<X>0.05</X>
+					<Y>0.18</Y>
+					<Z>0.25</Z>
+				</FogColor>
+				<CollectionRate>1</CollectionRate>
+				<TideHeight>2</TideHeight>
+				<TideSpeed>0.05</TideSpeed>
+				<EnableFoam>true</EnableFoam>
+				<CrushDamage>0.5</CrushDamage>
+				<PlayerDrag>true</PlayerDrag>
+				<CurrentSpeed>0.5</CurrentSpeed>
+				<CurrentScale>0.005</CurrentScale>
+				<Volumetric>false</Volumetric>
+				<MaterialId>Water</MaterialId>
+			</WaterSettings>
+			<ColorIntensity>3</ColorIntensity>
+			<Specularity>8</Specularity>
+			<SpecularIntensity>2</SpecularIntensity>
+			<AmbientColorIntensity>0.1</AmbientColorIntensity>
+			<DistantRadiusOffset>0.01</DistantRadiusOffset>
+			<DistantRadiusScaler>1</DistantRadiusScaler>
+			<DistantSoftnessOffset>0.06</DistantSoftnessOffset>
+			<DistantSoftnessScaler>2</DistantSoftnessScaler>
+			<DistantSoftnessMultiplier>10</DistantSoftnessMultiplier>
+		</PlanetConfig>
+
+		<!--
+			TECTONIC  -  seawater ocean & continental shelves over 12-plate ETOPO5 terrain.
+
+			WaterRadiusFraction 1.06660, HillMin -0.045
+			  1.06660 / 0.955 = 1.11686         matching SEA = 0.62 on ETOPO5 hypsometry
+		-->
+		<PlanetConfig TypeId="MyObjectBuilder_PlanetGeneratorDefinition" SubtypeId="ProcSys_Tectonic">
+			<WaterSettings>
+				<Radius>1.11686</Radius>
+				<WaveHeight>0.6</WaveHeight>
+				<WaveSpeed>0.04</WaveSpeed>
+				<WaveScale>3</WaveScale>
+				<Buoyancy>1</Buoyancy>
+				<EnableFish>true</EnableFish>
+				<EnableSeagulls>true</EnableSeagulls>
+				<Texture>
+					<String>JWater</String>
+				</Texture>
+				<Transparent>true</Transparent>
+				<Lit>true</Lit>
+				<FogColor>
+					<X>0.05</X>
+					<Y>0.18</Y>
+					<Z>0.25</Z>
+				</FogColor>
+				<CollectionRate>1</CollectionRate>
+				<TideHeight>2</TideHeight>
+				<TideSpeed>0.05</TideSpeed>
+				<EnableFoam>true</EnableFoam>
+				<CrushDamage>0.5</CrushDamage>
+				<PlayerDrag>true</PlayerDrag>
+				<CurrentSpeed>0.5</CurrentSpeed>
+				<CurrentScale>0.005</CurrentScale>
+				<Volumetric>false</Volumetric>
+				<MaterialId>Water</MaterialId>
+			</WaterSettings>
+			<ColorIntensity>3</ColorIntensity>
+			<Specularity>8</Specularity>
+			<SpecularIntensity>2</SpecularIntensity>
+			<AmbientColorIntensity>0.1</AmbientColorIntensity>
+			<DistantRadiusOffset>0.01</DistantRadiusOffset>
+			<DistantRadiusScaler>1</DistantRadiusScaler>
+			<DistantSoftnessOffset>0.06</DistantSoftnessOffset>
+			<DistantSoftnessScaler>2</DistantSoftnessScaler>
+			<DistantSoftnessMultiplier>10</DistantSoftnessMultiplier>
+		</PlanetConfig>
+
+		<!--
+			ARCHIPELAGO  -  the same water over a shallower, broken world.
+
+			WaterRadiusFraction 0.99106, HillMin -0.02
+			  0.99106 / 0.98 = 1.01129          floods 56.1% of the surface
+
+			Its total relief is the shallowest of the four (0.10 against
+			Continental's 0.15), so identical waves read as rougher water
+			relative to the land. Waves are pulled back a little and the
+			current raised: island chains with real channels between them.
+		-->
+		<PlanetConfig TypeId="MyObjectBuilder_PlanetGeneratorDefinition" SubtypeId="ProcSys_Archipelago">
+			<WaterSettings>
+				<Radius>1.01129</Radius>
+				<WaveHeight>0.45</WaveHeight>
+				<WaveSpeed>0.05</WaveSpeed>
+				<WaveScale>2.5</WaveScale>
+				<Buoyancy>1</Buoyancy>
+				<EnableFish>true</EnableFish>
+				<EnableSeagulls>true</EnableSeagulls>
+				<Texture>
+					<String>JWater</String>
+				</Texture>
+				<Transparent>true</Transparent>
+				<Lit>true</Lit>
+				<FogColor>
+					<X>0.04</X>
+					<Y>0.20</Y>
+					<Z>0.26</Z>
+				</FogColor>
+				<CollectionRate>1</CollectionRate>
+				<TideHeight>3</TideHeight>
+				<TideSpeed>0.05</TideSpeed>
+				<EnableFoam>true</EnableFoam>
+				<CrushDamage>0.5</CrushDamage>
+				<PlayerDrag>true</PlayerDrag>
+				<CurrentSpeed>0.7</CurrentSpeed>
+				<CurrentScale>0.006</CurrentScale>
+				<Volumetric>false</Volumetric>
+				<MaterialId>Water</MaterialId>
+			</WaterSettings>
+			<ColorIntensity>3</ColorIntensity>
+			<Specularity>6</Specularity>
+			<SpecularIntensity>2</SpecularIntensity>
+			<AmbientColorIntensity>0.1</AmbientColorIntensity>
+			<DistantRadiusOffset>0.01</DistantRadiusOffset>
+			<DistantRadiusScaler>1</DistantRadiusScaler>
+			<DistantSoftnessOffset>0.06</DistantSoftnessOffset>
+			<DistantSoftnessScaler>2</DistantSoftnessScaler>
+			<DistantSoftnessMultiplier>10</DistantSoftnessMultiplier>
+		</PlanetConfig>
+
+		<!--
+			METHANE  -  a Titan sea, and not water with a brown filter on it.
+
+			WaterRadiusFraction 0.98600, HillMin -0.02
+			  0.98600 / 0.98 = 1.00612          floods 26.6% of the surface
+
+			THIS LEVEL IS NOW MEASURED, WHICH IT NEVER USED TO BE. The old one
+			was 0.98734, and the comment here said plainly that it was a design
+			choice rather than a measurement: methane() flattened h below -0.02
+			and then added 0.05-amplitude noise ON TOP, which smeared the step
+			out of the heightmap entirely, so water_level.py had no coastline to
+			find and reported the world as unverifiable.
+
+			The rebuilt methane() adds its fine roughness BEFORE the flattening,
+			so the flattening compresses that too and the sea floor is genuinely
+			flat. water_level.py now finds a transition band of 0.05725 to
+			0.12325 in normalised height, at 4.9 times the density of ordinary
+			land. The level sits at h = 0.1200, inside that band and just under
+			its top, which is where the terrain's own coastline is - the same
+			rule Continental and Archipelago are held to.
+
+			IT FLOODS MORE THAN IT USED TO, 26.6 percent against 16.0, and that
+			is the terrain's doing rather than a taste decision: the seas are
+			polar now, and two polar caps are simply a bigger share of a sphere
+			than scattered lowland was. Titan's own liquid covers about 1
+			percent of it, so this errs generous in the same direction it always
+			did, and for the same reason - a world advertised as having methane
+			seas should have seas somebody can find.
+
+			The sea floor is drawn for this: the "Methane sea" material group
+			lays AlienIce on flat ground below h=0.08, well under the surface
+			at h=0.147, with MarsRocks on the slopes it meets at the shore.
+
+			Buoyancy 0.517  -  THE ONE NUMBER THAT MAKES IT METHANE.
+			  A Titan sea is not pure methane. Mastrogiuseppe's 2014 Cassini
+			  altimetry bathymetry of Ligeia Mare and Le Gall's 2016
+			  thermal-emission work put it at methane-dominated with ethane and
+			  dissolved nitrogen, around 71 / 12 / 17 by mole. Taking
+			  saturated-liquid molar volumes at 92 K from the NIST-backed
+			  equations of state (CoolProp: CH4 35.67, C2H6 46.28, N2 38.14
+			  cm3/mol) and mixing ideally gives 19.76 g/mol over 37.36 cm3/mol,
+			  so 529 kg/m3. PURE METHANE WOULD BE 450 - the dissolved nitrogen
+			  is what makes it heavy.
+
+			  529 / 1024 = 0.5166. A hull that floats on water sits far lower
+			  in this, which is correct and is the interesting part: barely
+			  half the lift.
+
+			Surface behaviour, from Cassini:
+
+			  WaveHeight 0.05
+			    The bistatic radar experiments put RMS roughness across the
+			    main bodies of Ligeia, Kraken and Punga at 0 to 3.3 mm - a
+			    mirror. Coastal straits reached 3.6 to 5.2 mm. There is no
+			    swell to model, so the sea is set as close to glass as the
+			    field allows rather than given the default chop.
+
+			  WaveScale 6, WaveSpeed 0.03
+			    What little motion there is runs long and slow. Gravity here is
+			    0.85 g and methane's surface tension is 0.0168 N/m against
+			    water's 0.072, so the dispersion relation puts the waves at
+			    long wavelength and low speed.
+
+			  EnableFish false, EnableSeagulls false, EnableFoam false
+			    Nothing lives in it and there is no surf to whiten.
+
+			  FogColor 0.08 / 0.05 / 0.02
+			    Dark amber. Titan's seas are optically very dark and what light
+			    reaches them has already been reddened by the haze.
+
+			  TideHeight 1
+			    Titan's tides are raised by Saturn and reach about ten metres.
+			    This world orbits a star with no such primary, so the tide is
+			    kept small; it is not zero because the archetype is often
+			    generated as a moon.
+
+			  CrushDamage 0.5
+			    Unchanged from water. The hazard here is temperature and the
+			    suit models that, not this mod.
+		-->
+		<PlanetConfig TypeId="MyObjectBuilder_PlanetGeneratorDefinition" SubtypeId="ProcSys_Methane">
+			<WaterSettings>
+				<Radius>1.00612</Radius>
+				<WaveHeight>0.05</WaveHeight>
+				<WaveSpeed>0.03</WaveSpeed>
+				<WaveScale>6</WaveScale>
+				<Buoyancy>0.517</Buoyancy>
+				<EnableFish>false</EnableFish>
+				<EnableSeagulls>false</EnableSeagulls>
+				<Texture>
+					<String>ProcSysMethane</String>
+				</Texture>
+				<Transparent>true</Transparent>
+				<Lit>true</Lit>
+				<FogColor>
+					<X>0.08</X>
+					<Y>0.05</Y>
+					<Z>0.02</Z>
+				</FogColor>
+				<CollectionRate>1</CollectionRate>
+				<TideHeight>1</TideHeight>
+				<TideSpeed>0.03</TideSpeed>
+				<EnableFoam>false</EnableFoam>
+				<CrushDamage>0.5</CrushDamage>
+				<PlayerDrag>true</PlayerDrag>
+				<CurrentSpeed>0.2</CurrentSpeed>
+				<CurrentScale>0.004</CurrentScale>
+				<Volumetric>false</Volumetric>
+				<MaterialId>Water</MaterialId>
+			</WaterSettings>
+			<!--
+				Titan receives about 1 percent of Earth's sunlight and the haze
+				takes most of what arrives, so the sea is lit far more by
+				ambient scatter than by a specular sun. ColorIntensity and the
+				two specular figures are down accordingly and
+				AmbientColorIntensity is up: a flat, dim, faintly glossy
+				surface rather than a bright one. Specularity is RAISED, which
+				narrows the highlight - a dead-calm liquid throws a small hard
+				glint, which is exactly what Cassini VIMS caught off Jingpo
+				Lacus.
+			-->
+			<ColorIntensity>1.2</ColorIntensity>
+			<Specularity>14</Specularity>
+			<SpecularIntensity>1.2</SpecularIntensity>
+			<AmbientColorIntensity>0.45</AmbientColorIntensity>
+			<DistantRadiusOffset>0.005</DistantRadiusOffset>
+			<DistantRadiusScaler>1</DistantRadiusScaler>
+			<DistantSoftnessOffset>0.06</DistantSoftnessOffset>
+			<DistantSoftnessScaler>2</DistantSoftnessScaler>
+			<DistantSoftnessMultiplier>10</DistantSoftnessMultiplier>
+		</PlanetConfig>
+
+		<!--
+			VOLCANIC  -  lava in the low ground, not a magma ocean.
+
+			h = 0.08, HillMin -0.03, HillMax 0.16
+			  fraction = 1 - 0.03 + 0.19 * 0.08 = 0.98520
+			  0.98520 / 0.97 = 1.01567           floods 6.8% of the surface
+
+			THE LEVEL IS A CHOICE AND NOT A MEASUREMENT, and unlike Methane it
+			could not have been anything else: volcanic() is plains noise plus
+			fourteen shield cones with no flattening threshold anywhere in it,
+			so the height distribution is a smooth hump centred at h=0.16 with
+			no shoreline in it at all. A level at the hump would be a global
+			magma ocean covering half the world and drowning the volcanoes that
+			are the point of the archetype. 6.8 percent puts lava in the
+			deepest basins and inter-shield lows, bright from orbit, with every
+			cone standing well clear.
+
+			Buoyancy 2.539
+			  Fluid density of terrestrial tholeiitic basalt MELT is 2600 kg/m3
+			  (LPI, Kring, "Magma Viscosity and Lava Flow Velocity, Earth and
+			  Moon"). The SOLID is 2800-3000 and lunar melt is 2950; the melt
+			  figure is the relevant one because this is a lava lake, not a
+			  cooled flow. Water Mod's own "Lava" material uses 3100, which is
+			  solid rock.
+			  2600 / 1024 = 2.5391. Two and a half times water, so anything
+			  that floats on it floats high and rides badly.
+
+			Lit is FALSE, deliberately. WaterRenderComponent.cs:370-371 uses it
+			as the switch between sun-lit and self-lit:
+
+			    float sunDot = Settings.Lit ? Dot(quadNormal, SunDirection) : 1;
+			    colorIntensity = Settings.Lit ? max(sunDot, Ambient) * Color
+			                                  : Color;
+
+			With Lit false the surface renders at full ColorIntensity
+			regardless of sun angle, which is what makes lava glow on the night
+			side instead of going black. Transparent is false for the same
+			reason - you cannot see down into it.
+
+			CrushDamage 15 against water's 0.5. It still scales with pressure
+			(WaterPhysicsComponentCharacter.cs:108), so it only bites once
+			something is properly under. DAMAGE AT THE SURFACE IS NOT SOMETHING
+			THIS FILE CAN EXPRESS - at zero depth the pressure term is zero and
+			a player standing on lava takes nothing. That is handled by our own
+			script, not here.
+		-->
+		<PlanetConfig TypeId="MyObjectBuilder_PlanetGeneratorDefinition" SubtypeId="ProcSys_Volcanic">
+			<WaterSettings>
+				<Radius>1.01567</Radius>
+				<WaveHeight>0.15</WaveHeight>
+				<WaveSpeed>0.02</WaveSpeed>
+				<WaveScale>8</WaveScale>
+				<Buoyancy>2.539</Buoyancy>
+				<EnableFish>false</EnableFish>
+				<EnableSeagulls>false</EnableSeagulls>
+				<Texture>
+					<String>JLava</String>
+				</Texture>
+				<Transparent>false</Transparent>
+				<Lit>false</Lit>
+				<FogColor>
+					<X>0.35</X>
+					<Y>0.06</Y>
+					<Z>0.01</Z>
+				</FogColor>
+				<CollectionRate>1</CollectionRate>
+				<TideHeight>0.5</TideHeight>
+				<TideSpeed>0.02</TideSpeed>
+				<EnableFoam>false</EnableFoam>
+				<CrushDamage>15</CrushDamage>
+				<PlayerDrag>true</PlayerDrag>
+				<CurrentSpeed>0.1</CurrentSpeed>
+				<CurrentScale>0.004</CurrentScale>
+				<Volumetric>false</Volumetric>
+				<MaterialId>Water</MaterialId>
+			</WaterSettings>
+			<ColorIntensity>6</ColorIntensity>
+			<Specularity>2</Specularity>
+			<SpecularIntensity>0.4</SpecularIntensity>
+			<AmbientColorIntensity>1</AmbientColorIntensity>
+			<DistantRadiusOffset>0.005</DistantRadiusOffset>
+			<DistantRadiusScaler>1</DistantRadiusScaler>
+			<DistantSoftnessOffset>0.06</DistantSoftnessOffset>
+			<DistantSoftnessScaler>2</DistantSoftnessScaler>
+			<DistantSoftnessMultiplier>10</DistantSoftnessMultiplier>
+		</PlanetConfig>
+
+		<!--
+			CINDER  -  lava in the pit floors, and nowhere else.
+
+			Asked for by a subscriber who noticed the volcanic pits on Cinder
+			were dry while Volcanic's were not. Cinder is a Moon-inherited
+			airless world, so this is not a sea: it is the 3 percent of the
+			surface that sits lowest, which on this terrain is the pit floors.
+
+			HillParams Min -0.06, Max 0.12, so span 0.18.
+
+			  fraction = 1 + HillMin + h * span = 0.94 + 0.03722 * 0.18 = 0.94670
+			  Radius   = fraction / (1 + HillMin) = 0.94670 / 0.94 = 1.00713
+
+			MEASURED, NOT CHOSEN. Against the shipped heightmaps (25,165,824
+			texels) h = 0.03722 floods 3.329 percent of the surface. 3 percent
+			exactly would be 1.00674; the difference is a third of a percent of
+			surface and the round number is not worth the false precision.
+
+			Buoyancy 2.539  -  2600 kg/m3 basaltic lava over Water Mod's 1024,
+			the same figure Volcanic uses, for the same reason: Density and
+			Buoyancy only ever appear as a product.
+
+			MaterialId Water is deliberate and is NOT a bug - see the header.
+			A mod cannot bind a water to a material it declares in this file,
+			because the whole document is deserialised before any of it is
+			registered. Volcanic carries the same line.
+		-->
+		<PlanetConfig TypeId="MyObjectBuilder_PlanetGeneratorDefinition" SubtypeId="ProcSys_Cinder">
+			<WaterSettings>
+				<Radius>1.00713</Radius>
+				<WaveHeight>0.08</WaveHeight>
+				<WaveSpeed>0.015</WaveSpeed>
+				<WaveScale>6</WaveScale>
+				<Buoyancy>2.539</Buoyancy>
+				<EnableFish>false</EnableFish>
+				<EnableSeagulls>false</EnableSeagulls>
+				<Texture>
+					<String>JLava</String>
+				</Texture>
+				<Transparent>false</Transparent>
+				<Lit>false</Lit>
+				<FogColor>
+					<X>0.35</X>
+					<Y>0.06</Y>
+					<Z>0.01</Z>
+				</FogColor>
+				<CollectionRate>1</CollectionRate>
+				<TideHeight>0.2</TideHeight>
+				<TideSpeed>0.015</TideSpeed>
+				<EnableFoam>false</EnableFoam>
+				<CrushDamage>15</CrushDamage>
+				<PlayerDrag>true</PlayerDrag>
+				<CurrentSpeed>0.05</CurrentSpeed>
+				<CurrentScale>0.004</CurrentScale>
+				<Volumetric>false</Volumetric>
+				<MaterialId>Water</MaterialId>
+			</WaterSettings>
+			<ColorIntensity>6</ColorIntensity>
+			<Specularity>2</Specularity>
+			<SpecularIntensity>0.4</SpecularIntensity>
+			<AmbientColorIntensity>1</AmbientColorIntensity>
+			<DistantRadiusOffset>0.005</DistantRadiusOffset>
+			<DistantRadiusScaler>1</DistantRadiusScaler>
+			<DistantSoftnessOffset>0.06</DistantSoftnessOffset>
+			<DistantSoftnessScaler>2</DistantSoftnessScaler>
+			<DistantSoftnessMultiplier>10</DistantSoftnessMultiplier>
+		</PlanetConfig>
+
+	</PlanetConfigs>
+
+	<!--
+		NOTHING ABOVE REFERENCES THESE. Read the MaterialId section in the
+		header before assuming that is a bug: a water cannot bind to a material
+		declared in the same file, because the whole document is deserialised
+		before any of it is registered. These are shipped because LoadConfig
+		DOES register them, which makes them available to /wmaterial and to any
+		future version of Water Mod that resolves materials after load - and
+		because they are where the real numbers are written down.
+	-->
+	<MaterialConfigs>
+
+		<!--
+			ProcSysMethane  -  a Titan sea liquid, from the measurements.
+
+			Density 529
+			  The Ligeia Mare mixture at 92 K. Derivation is in the Methane
+			  planet entry above.
+
+			Viscosity 0.01
+			  THE FIELD IS NOT IN Pa s. Water Mod's own water is 0.05 while
+			  real water is 1.0e-3 Pa s, and the value is clamped to 1 and used
+			  as a damping coefficient on vertical velocity
+			  (WaterPhysicsComponentGrid.cs:842). So the only defensible way to
+			  set it is by ratio: liquid methane at 92 K is 1.97e-4 Pa s
+			  against water's 1.00e-3, a factor of 0.197, and 0.05 * 0.197 is
+			  0.01. Methane really is five times runnier than water.
+
+			Reflectivity 0.95, Fresnel 3, UnderwaterReflectivity 0.05
+			  A surface with millimetre roughness is a mirror, and Cassini VIMS
+			  caught the specular glint off Jingpo Lacus doing exactly that.
+			  Above water's 0.925 for the smoothness; the raised Fresnel
+			  exponent concentrates it into grazing angles, which is how a
+			  dead-calm liquid looks. Almost nothing comes back from underneath.
+
+			MinFogDensity 0.12, FogDensityDepth 0.0025
+			  Twice water's. Titan's seas are optically dark and visibility
+			  under the surface should die quickly, even though radar reached
+			  the 160 m floor of Ligeia.
+
+			InitialSunIntensity 1
+			  Saturn is at 9.5 AU, so Titan gets about 1 percent of Earth's
+			  sunlight before the haze takes its share. Water Mod's default
+			  is 8.
+
+			CollectedItem Ice, CollectedAmount 10
+			  Ice is the right answer in both directions. A methane sea is a
+			  hydrocarbon and therefore a HYDROGEN source, and Ice is the only
+			  ore Space Engineers refines into hydrogen. There is no methane
+			  item to collect and inventing one would need a definition, which
+			  would need a dependency.
+
+			DrawBubbles true
+			  Not decoration. Dissolved nitrogen coming out of solution as the
+			  seas warm is the leading explanation for Cassini's transient
+			  "magic islands" in Ligeia Mare.
+		-->
+		<MaterialConfig SubtypeId="ProcSysMethane">
+			<Density>529</Density>
+			<Viscosity>0.01</Viscosity>
+			<DrawSplashes>true</DrawSplashes>
+			<DrawBubbles>true</DrawBubbles>
+			<DrawWakes>true</DrawWakes>
+			<CollectedItem>Ice</CollectedItem>
+			<CollectedAmount>10</CollectedAmount>
+			<MaxSurfaceFluctuation>0.2</MaxSurfaceFluctuation>
+			<SurfaceFluctuationAngleSpeed>0.5</SurfaceFluctuationAngleSpeed>
+			<SurfaceFluctuationSpeed>0.2</SurfaceFluctuationSpeed>
+			<Reflectivity>0.95</Reflectivity>
+			<UnderwaterReflectivity>0.05</UnderwaterReflectivity>
+			<Fresnel>3</Fresnel>
+			<MinFogDensity>0.12</MinFogDensity>
+			<FogDensityDepth>0.0025</FogDensityDepth>
+			<FogDensityDepthScalar>100</FogDensityDepthScalar>
+			<InitialSunIntensity>1</InitialSunIntensity>
+		</MaterialConfig>
+
+		<!--
+			ProcSysLava  -  basaltic melt, and deliberately not Water Mod's
+			"Lava", whose density is 3100 (SOLID basalt) and whose viscosity is
+			0.1, only twice water. Both are wrong in the same direction: they
+			make lava behave like a slightly heavy liquid.
+
+			Density 2600
+			  Fluid density of terrestrial tholeiitic basalt melt. Derivation
+			  is in the Volcanic planet entry above.
+
+			Viscosity 1  -  THE CEILING, AND THAT IS THE HONEST ANSWER.
+			  Basalt at 1400-1500 K is 10 to 100 Pa s (LPI, Kring), against
+			  water's 1.0e-3. That is a factor of ten thousand to a hundred
+			  thousand. Scaling from Water Mod's 0.05 for water gives 500 at
+			  the low end. MaterialConfig.Init clamps Viscosity to 1
+			  (Math.Min(Viscosity, 1f)), so 1 is not a guess and not a round
+			  number - it is as thick as the field can express, and even that
+			  understates it by more than two orders of magnitude.
+
+			Reflectivity 0.05, UnderwaterReflectivity 0
+			  Lava is a dull emitter with a chilling crust. It does not mirror
+			  the sky. The glow comes from ColorIntensity with Lit false, not
+			  from reflection.
+
+			MinFogDensity 0.9, FogDensityDepth 0.05
+			  Opaque. Under the surface you see nothing, immediately.
+
+			InitialSunIntensity 12
+			  Above water's 8 because the liquid is its own light source.
+
+			CollectedItem Stone, CollectedAmount 4
+			  Cooled melt is rock, and it is not an ore body.
+
+			DrawSplashes and DrawBubbles false
+			  Both draw white water effects. A splash of lava rendered as white
+			  foam is worse than no splash.
+		-->
+		<MaterialConfig SubtypeId="ProcSysLava">
+			<Density>2600</Density>
+			<Viscosity>1</Viscosity>
+			<DrawSplashes>false</DrawSplashes>
+			<DrawBubbles>false</DrawBubbles>
+			<DrawWakes>false</DrawWakes>
+			<CollectedItem>Stone</CollectedItem>
+			<CollectedAmount>4</CollectedAmount>
+			<MaxSurfaceFluctuation>0.5</MaxSurfaceFluctuation>
+			<SurfaceFluctuationAngleSpeed>0.4</SurfaceFluctuationAngleSpeed>
+			<SurfaceFluctuationSpeed>0.15</SurfaceFluctuationSpeed>
+			<Reflectivity>0.05</Reflectivity>
+			<UnderwaterReflectivity>0</UnderwaterReflectivity>
+			<Fresnel>1</Fresnel>
+			<MinFogDensity>0.9</MinFogDensity>
+			<FogDensityDepth>0.05</FogDensityDepth>
+			<FogDensityDepthScalar>100</FogDensityDepthScalar>
+			<InitialSunIntensity>12</InitialSunIntensity>
+		</MaterialConfig>
+
+	</MaterialConfigs>
+</WaterConfig>

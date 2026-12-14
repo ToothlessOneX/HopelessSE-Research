@@ -1,0 +1,94 @@
+{
+  "_why": "Uses OUR authored clips instead of the freefall placeholder. DO NOT apply until swim_forward.mwm and swim_idle.mwm exist, or the controller will reference a model that is not there.",
+  "_apply": "python tools/mkcontroller.py build --base \"<SDK>/AnimationControllers/AC_Astronaut.sbc\" --subtype Hopeless_Astronaut --patch movement-patch.json --patch swim-patch-v2.json --out Data/AnimationControllers/AC_Hopeless.sbc; python tools/protect_swim_states.py Data/AnimationControllers/AC_Hopeless.sbc Data/AnimationControllers/AC_Hopeless.sbc",
+  "states": [
+    {
+      "stateMachine": "SMBody",
+      "name": "Swim",
+      "model": "Models\\Characters\\Animations\\Hopeless\\swim_forward.mwm",
+      "clip": "AnimStack::HopelessSwimFwd",
+      "loop": true,
+      "speed": 1
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "SwimIdle",
+      "model": "Models\\Characters\\Animations\\Hopeless\\swim_idle.mwm",
+      "clip": "AnimStack::HopelessSwimIdle",
+      "loop": true,
+      "speed": 1
+    }
+  ],
+  "transitions": [
+    {
+      "stateMachine": "SMBody",
+      "name": "swim_start",
+      "from": "Any",
+      "to": "SwimIdle",
+      "timeInSec": 0.35,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "swim_move",
+      "from": "SwimIdle",
+      "to": "Swim",
+      "timeInSec": 0.25,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "swim_hold",
+      "from": "Swim",
+      "to": "SwimIdle",
+      "timeInSec": 0.3,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "swim_stop",
+      "from": "Swim",
+      "to": "Idle",
+      "timeInSec": 0.35,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "swim_stop",
+      "from": "SwimIdle",
+      "to": "Idle",
+      "timeInSec": 0.35,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "swim_stop",
+      "from": "HopSwimUp",
+      "to": "Idle",
+      "timeInSec": 0.35,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "swim_stop",
+      "from": "HopSwimDown",
+      "to": "Idle",
+      "timeInSec": 0.35,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    }
+  ]
+}

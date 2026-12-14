@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MyObjectBuilder_ModInfo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <SteamIDOwner>0</SteamIDOwner>
+  <WorkshopId>0</WorkshopId>
+  <Description>HopelessFlora - additive voxel plant construction test bed. By David Mulkey (Hopeless Engineering). Copyright (c) 2026 David Mulkey, Hopeless Engineering. All rights reserved.</Description>
+</MyObjectBuilder_ModInfo>

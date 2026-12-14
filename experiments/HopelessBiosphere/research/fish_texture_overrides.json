@@ -1,0 +1,1090 @@
+{
+ "Acipenser fulvescens": {
+  "cand": 0,
+  "rect": [
+   0.06,
+   0.18,
+   0.62,
+   0.55
+  ],
+  "flip": false,
+  "mode": "band",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Alopias vulpinus": {
+  "cand": 0,
+  "rect": [
+   0.25,
+   0.55,
+   0.97,
+   0.92
+  ],
+  "flip": true,
+  "mode": "band",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Anchoa mitchilli": {
+  "cand": 1,
+  "rect": [
+   0.06,
+   0.18,
+   0.97,
+   0.58
+  ],
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Anguilla rostrata": {
+  "cand": 1,
+  "rect": null,
+  "flip": false,
+  "mode": "band",
+  "why": "QA 2026-11-01: photo cut-out failed twice; outline drawn by eye on a 10 % grid, colour per height band",
+  "poly": [
+   [
+    0.12,
+    0.28
+   ],
+   [
+    0.3,
+    0.36
+   ],
+   [
+    0.5,
+    0.47
+   ],
+   [
+    0.7,
+    0.57
+   ],
+   [
+    0.85,
+    0.62
+   ],
+   [
+    0.85,
+    0.69
+   ],
+   [
+    0.7,
+    0.65
+   ],
+   [
+    0.5,
+    0.55
+   ],
+   [
+    0.3,
+    0.44
+   ],
+   [
+    0.12,
+    0.34
+   ]
+  ]
+ },
+ "Anoplopoma fimbria": {
+  "cand": 0,
+  "rect": null,
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Carassius carassius": {
+  "cand": 2,
+  "rect": [
+   0.12,
+   0.15,
+   0.94,
+   0.78
+  ],
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Carcharhinus longimanus": {
+  "cand": 2,
+  "rect": [
+   0.02,
+   0.15,
+   0.82,
+   0.86
+  ],
+  "flip": true,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Cetorhinus maximus": {
+  "cand": 0,
+  "rect": null,
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Chromis cyanea": {
+  "cand": 1,
+  "rect": [
+   0.06,
+   0.04,
+   0.8,
+   0.43
+  ],
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Cyclothone braueri": {
+  "cand": 0,
+  "rect": [
+   0.08,
+   0.18,
+   1.0,
+   0.78
+  ],
+  "flip": true,
+  "mode": "band",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Dissostichus mawsoni": {
+  "cand": 1,
+  "rect": null,
+  "flip": false,
+  "mode": "band",
+  "why": "QA 2026-11-01: photo cut-out failed twice; outline drawn by eye on a 10 % grid, colour per height band",
+  "poly": [
+   [
+    0.03,
+    0.45
+   ],
+   [
+    0.1,
+    0.25
+   ],
+   [
+    0.3,
+    0.15
+   ],
+   [
+    0.55,
+    0.12
+   ],
+   [
+    0.8,
+    0.18
+   ],
+   [
+    0.92,
+    0.3
+   ],
+   [
+    0.92,
+    0.5
+   ],
+   [
+    0.75,
+    0.62
+   ],
+   [
+    0.5,
+    0.7
+   ],
+   [
+    0.25,
+    0.68
+   ],
+   [
+    0.1,
+    0.6
+   ]
+  ]
+ },
+ "Embiotoca lateralis": {
+  "cand": 0,
+  "rect": [
+   0.04,
+   0.08,
+   0.96,
+   0.78
+  ],
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Engraulis mordax": {
+  "cand": 0,
+  "rect": [
+   0.02,
+   0.22,
+   0.98,
+   0.62
+  ],
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Fistularia commersonii": {
+  "cand": 1,
+  "rect": null,
+  "flip": false,
+  "mode": "band",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Gadus macrocephalus": {
+  "cand": 1,
+  "rect": null,
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Gibbonsia elegans": {
+  "cand": 1,
+  "rect": [
+   0.1,
+   0.25,
+   0.92,
+   0.8
+  ],
+  "flip": true,
+  "mode": "band",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid; photo cut-out found nothing (fish matches the weed), outline drawn by eye",
+  "poly": [
+   [
+    0.12,
+    0.62
+   ],
+   [
+    0.2,
+    0.45
+   ],
+   [
+    0.3,
+    0.36
+   ],
+   [
+    0.45,
+    0.31
+   ],
+   [
+    0.6,
+    0.27
+   ],
+   [
+    0.75,
+    0.26
+   ],
+   [
+    0.82,
+    0.3
+   ],
+   [
+    0.88,
+    0.38
+   ],
+   [
+    0.83,
+    0.45
+   ],
+   [
+    0.7,
+    0.48
+   ],
+   [
+    0.55,
+    0.5
+   ],
+   [
+    0.4,
+    0.55
+   ],
+   [
+    0.28,
+    0.62
+   ],
+   [
+    0.18,
+    0.75
+   ],
+   [
+    0.12,
+    0.85
+   ],
+   [
+    0.08,
+    0.83
+   ]
+  ]
+ },
+ "Gymnothorax funebris": {
+  "cand": 0,
+  "rect": [
+   0.06,
+   0.18,
+   1.0,
+   0.88
+  ],
+  "flip": false,
+  "mode": "band",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Haemulon flavolineatum": {
+  "cand": 1,
+  "rect": [
+   0.26,
+   0.18,
+   0.86,
+   0.72
+  ],
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Halichoeres garnoti": {
+  "cand": 2,
+  "rect": [
+   0.1,
+   0.22,
+   0.9,
+   0.58
+  ],
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Hippocampus erectus": {
+  "cand": 1,
+  "rect": null,
+  "flip": false,
+  "mode": "band",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Makaira nigricans": {
+  "cand": 2,
+  "rect": null,
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Mola mola": {
+  "cand": 0,
+  "rect": [
+   0.08,
+   0.12,
+   0.78,
+   0.88
+  ],
+  "flip": false,
+  "mode": "band",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Myliobatis californica": {
+  "cand": 0,
+  "rect": null,
+  "flip": false,
+  "mode": "band",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Pagothenia borchgrevinki": {
+  "cand": 0,
+  "rect": [
+   0.02,
+   0.38,
+   0.97,
+   0.78
+  ],
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Pollachius pollachius": {
+  "cand": 1,
+  "rect": [
+   0.03,
+   0.04,
+   0.97,
+   0.88
+  ],
+  "flip": true,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Pomacanthus paru": {
+  "cand": 0,
+  "rect": [
+   0.1,
+   0.03,
+   0.88,
+   0.97
+  ],
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Sebastes mystinus": {
+  "cand": 1,
+  "rect": [
+   0.02,
+   0.13,
+   0.97,
+   0.82
+  ],
+  "flip": true,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Sebastes caurinus": {
+  "cand": 0,
+  "rect": null,
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Silurus glanis": {
+  "cand": 1,
+  "rect": null,
+  "flip": false,
+  "mode": "band",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Stomias boa": {
+  "cand": 1,
+  "rect": [
+   0.16,
+   0.03,
+   0.87,
+   0.27
+  ],
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Syngnathus fuscus": {
+  "cand": 0,
+  "rect": [
+   0.0,
+   0.0,
+   1.0,
+   0.8
+  ],
+  "flip": false,
+  "mode": "band",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Thymallus thymallus": {
+  "cand": 0,
+  "rect": [
+   0.11,
+   0.22,
+   0.95,
+   0.72
+  ],
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Triakis semifasciata": {
+  "cand": 2,
+  "rect": null,
+  "flip": false,
+  "mode": "band",
+  "why": "QA 2026-11-01: photo cut-out failed twice; outline drawn by eye on a 10 % grid, colour per height band",
+  "poly": [
+   [
+    0.05,
+    0.5
+   ],
+   [
+    0.2,
+    0.58
+   ],
+   [
+    0.35,
+    0.63
+   ],
+   [
+    0.5,
+    0.63
+   ],
+   [
+    0.65,
+    0.63
+   ],
+   [
+    0.8,
+    0.6599999999999999
+   ],
+   [
+    0.95,
+    0.7
+   ],
+   [
+    0.92,
+    0.75
+   ],
+   [
+    0.8,
+    0.76
+   ],
+   [
+    0.65,
+    0.76
+   ],
+   [
+    0.5,
+    0.74
+   ],
+   [
+    0.35,
+    0.7
+   ],
+   [
+    0.2,
+    0.64
+   ],
+   [
+    0.06,
+    0.5599999999999999
+   ]
+  ]
+ },
+ "Abramis brama": {
+  "cand": 2,
+  "rect": [
+   0.03,
+   0.13,
+   0.88,
+   0.82
+  ],
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Acanthurus coeruleus": {
+  "cand": 0,
+  "rect": [
+   0.08,
+   0.18,
+   0.98,
+   0.82
+  ],
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Aetobatus narinari": {
+  "cand": 0,
+  "rect": [
+   0.0,
+   0.0,
+   0.52,
+   1.0
+  ],
+  "flip": false,
+  "mode": "band",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Alloclinus holderi": {
+  "cand": 0,
+  "rect": [
+   0.04,
+   0.13,
+   0.97,
+   0.72
+  ],
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Anguilla anguilla": {
+  "cand": 1,
+  "rect": [
+   0.08,
+   0.28,
+   1.0,
+   0.68
+  ],
+  "flip": false,
+  "mode": "band",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Chaetodon striatus": {
+  "cand": 2,
+  "rect": [
+   0.18,
+   0.03,
+   0.88,
+   0.93
+  ],
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Chromis punctipinnis": {
+  "cand": 1,
+  "rect": [
+   0.13,
+   0.13,
+   0.92,
+   0.87
+  ],
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Conger conger": {
+  "cand": 0,
+  "rect": [
+   0.0,
+   0.0,
+   1.0,
+   0.82
+  ],
+  "flip": false,
+  "mode": "band",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Cyclopterus lumpus": {
+  "cand": 2,
+  "rect": null,
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Diodon holocanthus": {
+  "cand": 0,
+  "rect": null,
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Esox masquinongy": {
+  "cand": 0,
+  "rect": null,
+  "flip": false,
+  "mode": "band",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Gramma loreto": {
+  "cand": 2,
+  "rect": [
+   0.06,
+   0.13,
+   0.87,
+   0.92
+  ],
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Gymnothorax javanicus": {
+  "cand": 0,
+  "rect": null,
+  "flip": false,
+  "mode": "band",
+  "why": "QA 2026-11-01: photo cut-out failed twice; outline drawn by eye on a 10 % grid, colour per height band",
+  "poly": [
+   [
+    0.03,
+    0.13
+   ],
+   [
+    0.2,
+    0.05
+   ],
+   [
+    0.5,
+    0.05
+   ],
+   [
+    0.75,
+    0.12
+   ],
+   [
+    0.92,
+    0.3
+   ],
+   [
+    0.97,
+    0.55
+   ],
+   [
+    0.9,
+    0.8
+   ],
+   [
+    0.7,
+    0.95
+   ],
+   [
+    0.3,
+    0.98
+   ],
+   [
+    0.03,
+    0.98
+   ],
+   [
+    0.03,
+    0.87
+   ],
+   [
+    0.3,
+    0.86
+   ],
+   [
+    0.6,
+    0.82
+   ],
+   [
+    0.78,
+    0.65
+   ],
+   [
+    0.8,
+    0.45
+   ],
+   [
+    0.7,
+    0.3
+   ],
+   [
+    0.5,
+    0.22
+   ],
+   [
+    0.25,
+    0.24
+   ],
+   [
+    0.05,
+    0.27
+   ]
+  ]
+ },
+ "Halichoeres semicinctus": {
+  "cand": 0,
+  "rect": [
+   0.13,
+   0.22,
+   0.92,
+   0.68
+  ],
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Heniochus acuminatus": {
+  "cand": 0,
+  "rect": [
+   0.0,
+   0.08,
+   0.72,
+   0.95
+  ],
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Hippocampus hippocampus": {
+  "cand": 0,
+  "rect": [
+   0.13,
+   0.03,
+   0.77,
+   1.0
+  ],
+  "flip": false,
+  "mode": "band",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Holacanthus ciliaris": {
+  "cand": 2,
+  "rect": null,
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Hypanus sabinus": {
+  "cand": 0,
+  "rect": null,
+  "flip": false,
+  "mode": "band",
+  "why": "QA 2026-11-01: photo cut-out failed twice; outline drawn by eye on a 10 % grid, colour per height band",
+  "poly": [
+   [
+    0.28,
+    0.2
+   ],
+   [
+    0.45,
+    0.13
+   ],
+   [
+    0.6,
+    0.18
+   ],
+   [
+    0.64,
+    0.35
+   ],
+   [
+    0.58,
+    0.48
+   ],
+   [
+    0.45,
+    0.52
+   ],
+   [
+    0.32,
+    0.48
+   ],
+   [
+    0.27,
+    0.32
+   ]
+  ]
+ },
+ "Lampris guttatus": {
+  "cand": 0,
+  "rect": [
+   0.08,
+   0.03,
+   0.87,
+   0.97
+  ],
+  "flip": true,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Lophius piscatorius": {
+  "cand": 1,
+  "rect": null,
+  "flip": false,
+  "mode": "band",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Lutjanus kasmira": {
+  "cand": 0,
+  "rect": null,
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Myoxocephalus scorpius": {
+  "cand": 1,
+  "rect": [
+   0.03,
+   0.22,
+   0.97,
+   0.88
+  ],
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Oncorhynchus nerka": {
+  "cand": 0,
+  "rect": [
+   0.03,
+   0.48,
+   0.94,
+   0.92
+  ],
+  "flip": true,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Perca fluviatilis": {
+  "cand": 2,
+  "rect": [
+   0.06,
+   0.18,
+   0.92,
+   0.78
+  ],
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Pomoxis nigromaculatus": {
+  "cand": 0,
+  "rect": [
+   0.03,
+   0.0,
+   0.97,
+   0.77
+  ],
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Rhincodon typus": {
+  "cand": 1,
+  "rect": [
+   0.0,
+   0.08,
+   0.95,
+   0.62
+  ],
+  "flip": false,
+  "mode": "band",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Salmo salar": {
+  "cand": 1,
+  "rect": null,
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Tinca tinca": {
+  "cand": 1,
+  "rect": [
+   0.03,
+   0.08,
+   0.92,
+   0.87
+  ],
+  "flip": true,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Zanclus cornutus": {
+  "cand": 1,
+  "rect": [
+   0.35,
+   0.12,
+   0.92,
+   0.88
+  ],
+  "flip": true,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Stegastes partitus": {
+  "cand": 1,
+  "rect": [
+   0.08,
+   0.13,
+   0.92,
+   0.77
+  ],
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: auto pick failed (by eye); rect = crop around the one fish, by eye from a 10 % grid"
+ },
+ "Damalichthys vacca": {
+  "cand": 0,
+  "rect": null,
+  "flip": false,
+  "mode": "grid",
+  "why": "QA 2026-11-01: dark fish on dark reef, the cut-out finds nothing; outline drawn by eye on a 10 % grid",
+  "poly": [
+   [
+    0.07,
+    0.27
+   ],
+   [
+    0.15,
+    0.17
+   ],
+   [
+    0.3,
+    0.15
+   ],
+   [
+    0.5,
+    0.18
+   ],
+   [
+    0.65,
+    0.27
+   ],
+   [
+    0.78,
+    0.45
+   ],
+   [
+    0.97,
+    0.38
+   ],
+   [
+    0.9,
+    0.6
+   ],
+   [
+    0.85,
+    0.72
+   ],
+   [
+    0.8,
+    0.65
+   ],
+   [
+    0.65,
+    0.72
+   ],
+   [
+    0.45,
+    0.76
+   ],
+   [
+    0.3,
+    0.68
+   ],
+   [
+    0.18,
+    0.55
+   ],
+   [
+    0.1,
+    0.4
+   ]
+  ]
+ },
+ "Malacoctenus triangulatus": {
+  "cand": 1,
+  "rect": [
+   0.05,
+   0.4,
+   1.0,
+   0.9
+  ],
+  "flip": false,
+  "mode": "grid",
+  "why": "no drawing: the model outline and the colour both come from this photo (Matri_u1); its clear tail fin is not seen by the cut-out"
+ },
+ "Diaphus theta": {
+  "mode": "borrow",
+  "from": "Myctophum punctatum",
+  "flip": false,
+  "rect": null,
+  "cand": 0,
+  "why": "no colour photo on FishBase; GAME CHOICE: measured colours of a fellow lanternfish (Myctophidae) until a photo is supplied"
+ },
+ "Stenobrachius leucopsarus": {
+  "mode": "borrow",
+  "from": "Myctophum punctatum",
+  "flip": false,
+  "rect": null,
+  "cand": 0,
+  "why": "no colour photo on FishBase; GAME CHOICE: measured colours of a fellow lanternfish (Myctophidae) until a photo is supplied"
+ },
+ "Atherinops affinis": {
+  "mode": "borrow",
+  "from": "Atherinopsis californiensis",
+  "flip": false,
+  "rect": null,
+  "cand": 0,
+  "why": "no colour photo on FishBase; GAME CHOICE: measured colours of a fellow silverside (Atherinopsidae) until a photo is supplied"
+ },
+ "Bathypterois grallator": {
+  "mode": "borrow",
+  "from": "Synodus intermedius",
+  "flip": false,
+  "rect": null,
+  "cand": 0,
+  "why": "no colour photo on FishBase; GAME CHOICE: measured colours of a fellow Aulopiformes; the real fish is darker until a photo is supplied"
+ }
+}

@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <!--
+    THE ONLY SURFACE TEXTURE THIS MOD SHIPS, AND WHY IT HAS TO.
+
+    Water Mod's sea colour IS the texture. Every billboard colour in
+    WaterRenderComponent is white - WaterData.WhiteColor is Vector4(1,1,1,1),
+    WaterShallowColor is Vector4(1,1,1,0.94), so all they carry is alpha - and
+    FogColor applies under the surface, not to it. WaterSettings has no tint
+    field at all; ColorIntensity, Specularity and AmbientColorIntensity live on
+    PlanetConfig and scale brightness, not hue.
+
+    Water Mod ships twenty-two TransparentMaterials and every water-shaped one
+    of them is blue or cyan. Measured means: JWater (50.7, 105.1, 124.3),
+    JWaterDark (40.5, 87.1, 107.9), JWaterOld (27.6, 50.9, 61.2), JWaterFull
+    (41.0, 56.0, 74.0), JWaterLight (101.6, 204.1, 224.8). The only warm ones
+    are lava, cheese and beans. Methane used JWaterDark, which is why the
+    methane sea was blue.
+
+    So this mod defines its own. The texture is generated from scratch by
+    newworlds/make_methane_texture.py, which is in the repository and not in
+    the mod - run it and the file below is reproduced exactly. NOTHING OF WATER
+    MOD'S IS COPIED. What is matched deliberately is the FORMAT, because a
+    texture Space Engineers will not load renders as nothing with no error:
+    1024x1024, DXT5, one mip level, opaque alpha - the same shape of file the
+    engine is already loading from that mod.
+
+    THIS IS HARMLESS WITHOUT WATER MOD. A TransparentMaterialDefinition that
+    nothing references costs a definition entry and no more, so this file does
+    not make Water Mod a dependency of anything. metadata.mod still carries an
+    empty <Dependencies />.
+
+    The field values are Space Engineers' own schema, set to what a flat liquid
+    surface needs: no misting, no depth-ignore, and a low reflectivity, since
+    liquid methane has a lower refractive index than water and reads duller.
+  -->
+  <TransparentMaterials>
+    <TransparentMaterial>
+      <Id>
+        <TypeId>TransparentMaterialDefinition</TypeId>
+        <SubtypeId>ProcSysMethane</SubtypeId>
+      </Id>
+      <AlphaMistingEnable>false</AlphaMistingEnable>
+      <AlphaSaturation>1</AlphaSaturation>
+      <CanBeAffectedByOtherLights>false</CanBeAffectedByOtherLights>
+      <IgnoreDepth>false</IgnoreDepth>
+      <SoftParticleDistanceScale>5</SoftParticleDistanceScale>
+      <Texture>Textures\Water\ProcSysMethane.dds</Texture>
+      <IsFlareOccluder>true</IsFlareOccluder>
+      <UseAtlas>false</UseAtlas>
+      <Reflectivity>0.08</Reflectivity>
+    </TransparentMaterial>
+  </TransparentMaterials>
+</Definitions>

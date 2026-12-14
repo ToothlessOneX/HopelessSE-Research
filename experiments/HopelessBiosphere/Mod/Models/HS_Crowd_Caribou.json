@@ -1,0 +1,113 @@
+{
+ "species": "Caribou",
+ "sources": [
+  "ADW Rangifer tarandus",
+  "Arctic journal 63486 (Beverly herd cows)",
+  "Wikimedia Commons: Caribou (48750748221).jpg (USFWS, public domain)",
+  "Heglund & Taylor 1988",
+  "Alexander & Jayes 1983"
+ ],
+ "ik_miss_mm": {
+  "walk": 0.0,
+  "run": 53.6,
+  "idle": 0.0
+ },
+ "lods": [
+  {
+   "clip": "Caribou",
+   "code": 22,
+   "seconds": 1.0704558863945335,
+   "lod_chain": "Models\\HS_Crowd_Caribou_LOD1:34,Models\\HS_Crowd_Caribou_LOD2:49",
+   "models": [
+    {
+     "model": "HS_Crowd_Caribou_LOD1",
+     "verts": 1061,
+     "tris": 1198,
+     "readback_worst": 0.000519
+    },
+    {
+     "model": "HS_Crowd_Caribou_LOD2",
+     "verts": 419,
+     "tris": 348,
+     "readback_worst": 0.000495
+    },
+    {
+     "model": "HS_Crowd_Caribou",
+     "verts": 3010,
+     "tris": 4000,
+     "readback_worst": 0.000528
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0432,
+    "2": 0.0623
+   }
+  },
+  {
+   "clip": "CaribouRun",
+   "code": 23,
+   "seconds": 0.45123085436795696,
+   "lod_chain": "Models\\HS_Crowd_CaribouRun_LOD1:35,Models\\HS_Crowd_CaribouRun_LOD2:57",
+   "models": [
+    {
+     "model": "HS_Crowd_CaribouRun_LOD1",
+     "verts": 1061,
+     "tris": 1198,
+     "readback_worst": 0.000519
+    },
+    {
+     "model": "HS_Crowd_CaribouRun_LOD2",
+     "verts": 419,
+     "tris": 348,
+     "readback_worst": 0.000495
+    },
+    {
+     "model": "HS_Crowd_CaribouRun",
+     "verts": 3010,
+     "tris": 4000,
+     "readback_worst": 0.000528
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0449,
+    "2": 0.0733
+   }
+  },
+  {
+   "clip": "CaribouIdle",
+   "code": 24,
+   "seconds": 6.0,
+   "lod_chain": "Models\\HS_Crowd_CaribouIdle_LOD1:34,Models\\HS_Crowd_CaribouIdle_LOD2:47",
+   "models": [
+    {
+     "model": "HS_Crowd_CaribouIdle_LOD1",
+     "verts": 1061,
+     "tris": 1198,
+     "readback_worst": 0.000519
+    },
+    {
+     "model": "HS_Crowd_CaribouIdle_LOD2",
+     "verts": 419,
+     "tris": 348,
+     "readback_worst": 0.000495
+    },
+    {
+     "model": "HS_Crowd_CaribouIdle",
+     "verts": 3010,
+     "tris": 4000,
+     "readback_worst": 0.000528
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0433,
+    "2": 0.0598
+   }
+  }
+ ],
+ "vat": {
+  "vat_width": 7406,
+  "vat_rows": 1500,
+  "vat_mb": 88.9,
+  "blocks": 80
+ }
+}

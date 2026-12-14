@@ -1,0 +1,62 @@
+{
+ "hip_height_m": 0.998,
+ "wolf_hip_m": 0.684,
+ "froude": 0.0667,
+ "speed_m_s": 0.808,
+ "stride_m": 0.954,
+ "cycle_s": 1.18,
+ "duty_fore": 0.76,
+ "duty_hind": 0.847,
+ "diagonality": 25,
+ "keys": 60,
+ "checks": {
+  "LH": {
+   "duty_measured": 0.85,
+   "stance_slip_mm_per_key": 0.0,
+   "lift_m": 0.079,
+   "lowest_y": 0.1067,
+   "fore_aft_m": 0.806,
+   "foot_target_error_mm_max": 0.0
+  },
+  "LF": {
+   "duty_measured": 0.767,
+   "stance_slip_mm_per_key": 0.0,
+   "lift_m": 0.1,
+   "lowest_y": 0.1359,
+   "fore_aft_m": 0.723,
+   "foot_target_error_mm_max": 0.0
+  },
+  "RH": {
+   "duty_measured": 0.85,
+   "stance_slip_mm_per_key": 0.0,
+   "lift_m": 0.079,
+   "lowest_y": 0.1067,
+   "fore_aft_m": 0.806,
+   "foot_target_error_mm_max": 0.0
+  },
+  "RF": {
+   "duty_measured": 0.767,
+   "stance_slip_mm_per_key": 0.0,
+   "lift_m": 0.1,
+   "lowest_y": 0.1359,
+   "fore_aft_m": 0.723,
+   "foot_target_error_mm_max": 0.0
+  }
+ },
+ "keys_out_of_reach": {
+  "LF": 2,
+  "RF": 2
+ },
+ "skinned_lowest_y_m": [
+  -0.0197,
+  -0.0003,
+  -0.0003,
+  -0.0003,
+  -0.0003,
+  -0.0197,
+  -0.0003,
+  -0.0003,
+  -0.0003,
+  -0.0003
+ ]
+}

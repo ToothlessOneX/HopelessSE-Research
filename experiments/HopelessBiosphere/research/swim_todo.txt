@@ -1,0 +1,91 @@
+Pseudanthias squamipinnis (Anthiadidae) [order-level guess: subcarangiform]
+Sparisoma viride (Scaridae) [order-level guess: subcarangiform]
+Scarus coeruleus (Scaridae) [order-level guess: subcarangiform]
+Scarus vetula (Scaridae) [order-level guess: subcarangiform]
+Chlorurus sordidus (Scaridae) [order-level guess: subcarangiform]
+Bolbometopon muricatum (Scaridae) [order-level guess: subcarangiform]
+Acanthurus coeruleus (Acanthuridae) [order-level guess: balistiform]
+Acanthurus triostegus (Acanthuridae) [order-level guess: balistiform]
+Paracanthurus hepatus (Acanthuridae) [order-level guess: balistiform]
+Zebrasoma flavescens (Acanthuridae) [order-level guess: balistiform]
+Naso lituratus (Acanthuridae) [order-level guess: balistiform]
+Pomacanthus imperator (Pomacanthidae) [order-level guess: balistiform]
+Pomacanthus paru (Pomacanthidae) [order-level guess: balistiform]
+Holacanthus ciliaris (Pomacanthidae) [order-level guess: balistiform]
+Centropyge loricula (Pomacanthidae) [order-level guess: balistiform]
+Zanclus cornutus (Zanclidae) [order-level guess: balistiform]
+Haemulon flavolineatum (Haemulidae) [order-level guess: subcarangiform]
+Haemulon sciurus (Haemulidae) [order-level guess: subcarangiform]
+Pterois volitans (Scorpaenidae) [order-level guess: balistiform]
+Scorpaena plumieri (Scorpaenidae) [order-level guess: balistiform]
+Synodus intermedius (Synodontidae) [order-level guess: Bathypteroiform]
+Ostorhinchus aureus (Apogonidae)
+Pempheris schomburgkii (Pempheridae)
+Myripristis jacobus (Holocentridae)
+Holocentrus adscensionis (Holocentridae)
+Gramma loreto (Grammatidae) [order-level guess: labriform]
+Opistognathus aurifrons (Opistognathidae) [order-level guess: labriform]
+Malacoctenus triangulatus (Labrisomidae)
+Paralabrax clathratus (Serranidae) [order-level guess: subcarangiform]
+Paralabrax nebulifer (Serranidae) [order-level guess: subcarangiform]
+Stereolepis gigas (Stereolepididae)
+Scorpaenichthys marmoratus (Jordaniidae)
+Ophiodon elongatus (Hexagrammidae)
+Hexagrammos decagrammus (Hexagrammidae)
+Girella nigricans (Girellidae) [order-level guess: labriform]
+Medialuna californiensis (Scorpididae) [order-level guess: labriform]
+Hermosilla azurea (Kyphosidae) [order-level guess: labriform]
+Atherinops affinis (Atherinopsidae)
+Atherinopsis californiensis (Atherinopsidae)
+Heterodontus francisci (Heterodontidae)
+Alloclinus holderi (Labrisomidae)
+Gibbonsia elegans (Clinidae)
+Latridopsis ciliaris (Latridae) [order-level guess: labriform]
+Odax pullus (Odacidae) [order-level guess: subcarangiform]
+Orthopristis chrysoptera (Haemulidae) [order-level guess: subcarangiform]
+Fundulus heteroclitus (Fundulidae)
+Fundulus majalis (Fundulidae)
+Menidia menidia (Atherinopsidae)
+Opsanus tau (Batrachoididae)
+Centropristis striata (Serranidae) [order-level guess: subcarangiform]
+Elops saurus (Elopidae)
+Megalops atlanticus (Megalopidae)
+Albula vulpes (Albulidae)
+Rachycentron canadum (Rachycentridae) [order-level guess: carangiform]
+Exocoetus volitans (Exocoetidae)
+Cheilopogon heterurus (Exocoetidae)
+Belone belone (Belonidae)
+Tylosurus crocodilus (Belonidae)
+Lampris guttatus (Lampridae) [order-level guess: amiiform]
+Alopias vulpinus (Alopiidae) [order-level guess: thunniform]
+Rhincodon typus (Rhincodontidae) [order-level guess: carangiform]
+Cyclothone braueri (Gonostomatidae)
+Argyropelecus aculeatus (Sternoptychidae)
+Chauliodus sloani (Stomiidae)
+Stomias boa (Stomiidae)
+Melanocetus johnsonii (Melanocetidae)
+Anoplogaster cornuta (Anoplogastridae)
+Hoplostethus atlanticus (Trachichthyidae)
+Beryx splendens (Berycidae)
+Anoplopoma fimbria (Anoplopomatidae)
+Lophius piscatorius (Lophiidae)
+Chimaera monstrosa (Chimaeridae)
+Hydrolagus colliei (Chimaeridae)
+Hexanchus griseus (Hexanchidae)
+Somniosus microcephalus (Somniosidae) [order-level guess: anguilliform]
+Etmopterus spinax (Etmopteridae) [order-level guess: anguilliform]
+Myxine glutinosa (Myxinidae)
+Mallotus villosus (Osmeridae)
+Ammodytes hexapterus (Ammodytidae)
+Anarhichas lupus (Anarhichadidae)
+Cyclopterus lumpus (Cyclopteridae)
+Myoxocephalus scorpius (Cottidae)
+Champsocephalus gunnari (Channichthyidae) [order-level guess: labriform]
+Tinca tinca (Tincidae) [order-level guess: subcarangiform]
+Silurus glanis (Siluridae) [order-level guess: anguilliform]
+Catostomus commersonii (Catostomidae) [order-level guess: subcarangiform]
+Acipenser fulvescens (Acipenseridae)
+Lepisosteus osseus (Lepisosteidae)
+Dorosoma cepedianum (Dorosomatidae) [order-level guess: carangiform]
+Gambusia affinis (Poeciliidae)
+Cottus bairdii (Cottidae)

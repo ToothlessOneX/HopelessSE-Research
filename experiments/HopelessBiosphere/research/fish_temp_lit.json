@@ -1,0 +1,907 @@
+{
+  "Mycteroperca bonaci": {
+    "pref_c": [
+      20.9,
+      31.1
+    ],
+    "pref_kind": "field (sea temperature range at survey sites; occurrence, not a preferendum)",
+    "ctmax_c": null,
+    "opt_growth_c": null,
+    "thermal_guild": null,
+    "sources": [
+      {
+        "value": "pref_c 20.9-31.1 'Sea Temperature Range'",
+        "cite": "Reef Life Survey. Mycteroperca bonaci species page (RLS survey data)",
+        "url": "https://reeflifesurvey.com/species/mycteroperca-bonaci/"
+      }
+    ],
+    "note": "Weak value: occurrence temperature range, not a lab or field preferendum. Searched: black grouper preferred temperature / thermal tolerance; none found."
+  },
+  "Alloclinus holderi": {
+    "pref_c": null,
+    "pref_kind": null,
+    "ctmax_c": null,
+    "opt_growth_c": null,
+    "thermal_guild": null,
+    "sources": [],
+    "note": "No published preferred temperature, CTmax or optimum growth found. Searched: 'Alloclinus holderi temperature', Reef Life Survey (page not reachable), FishBase/GBIF/plazi results (no temperature data)."
+  },
+  "Odax pullus": {
+    "pref_c": null,
+    "pref_kind": null,
+    "ctmax_c": null,
+    "opt_growth_c": null,
+    "thermal_guild": null,
+    "sources": [],
+    "note": "No published value found. Reef Life Survey page lists Sea Temperature Range as N/A. Searched: 'Odax pullus temperature', butterfish thermal physiology; NZ MPI stock reports have no temperature preference."
+  },
+  "Bairdiella chrysoura": {
+    "pref_c": null,
+    "pref_kind": null,
+    "ctmax_c": null,
+    "opt_growth_c": null,
+    "thermal_guild": null,
+    "sources": [],
+    "note": "No published preferred temperature, CTmax or optimum found. Searched: silver perch temperature preference / CTmax / lethal temperature; Moyano et al. 2017 CTmax table lists only B. icistia; St. Johns River hypoxia thesis has no thermal metric."
+  },
+  "Pimephales promelas": {
+    "pref_c": [
+      21,
+      29
+    ],
+    "pref_kind": "field/compiled preferred range",
+    "ctmax_c": [
+      28.6,
+      40.4
+    ],
+    "opt_growth_c": [
+      25.5,
+      26
+    ],
+    "thermal_guild": "warm",
+    "sources": [
+      {
+        "value": "pref 21-29 C; thermal regime warmwater",
+        "cite": "Eakins, R.J. 2026. Ontario Freshwater Fishes Life History Database (v5.0; updated 2026-09-25). Habitat Preference / Thermal Regime fields (compiled from >210 sources incl. Hasnain et al. 2010 and Wismer & Christie 1987). Guild bounds: cold <19, cool 19-25, warm >25 C (summer).",
+        "url": "https://www.ontariofishes.ca/fish_detail.php?FID=68"
+      },
+      {
+        "value": "FTP 28.5 and 29 (Coutant 1977); OGT 25.5 and 26 (Jobling 1981); CTmax 28.6-40.4; UILT 28.2-33.2",
+        "cite": "Mackey, T.E., Hasler, C.T. & Enders, E.C. 2019. Summary of temperature metrics for aquatic invasive fish species in the Prairie region. Can. Tech. Rep. Fish. Aquat. Sci. 3308 (Table 2 / Table A2)",
+        "url": "https://waves-vagues.dfo-mpo.gc.ca/Library/40789214.pdf"
+      }
+    ]
+  },
+  "Notemigonus crysoleucas": {
+    "pref_c": [
+      17,
+      24
+    ],
+    "pref_kind": "field/compiled preferred range",
+    "ctmax_c": null,
+    "opt_growth_c": null,
+    "thermal_guild": "cool",
+    "sources": [
+      {
+        "value": "pref 17-24 C; thermal regime coolwater",
+        "cite": "Eakins, R.J. 2026. Ontario Freshwater Fishes Life History Database (v5.0; updated 2026-09-25). Habitat Preference / Thermal Regime fields (compiled from >210 sources incl. Hasnain et al. 2010 and Wismer & Christie 1987). Guild bounds: cold <19, cool 19-25, warm >25 C (summer).",
+        "url": "https://www.ontariofishes.ca/fish_detail.php?FID=58"
+      }
+    ],
+    "note": "No CTmax/OGT fetched; Mackey et al. 2019 does not cover this species."
+  },
+  "Notropis hudsonius": {
+    "pref_c": [
+      13,
+      22
+    ],
+    "pref_kind": "field/compiled preferred range",
+    "ctmax_c": 32.8,
+    "opt_growth_c": 27.3,
+    "thermal_guild": "cool",
+    "sources": [
+      {
+        "value": "pref 13-22 C; thermal regime coolwater (listed as Hudsonius hudsonius)",
+        "cite": "Eakins, R.J. 2026. Ontario Freshwater Fishes Life History Database (v5.0; updated 2026-09-25). Habitat Preference / Thermal Regime fields (compiled from >210 sources incl. Hasnain et al. 2010 and Wismer & Christie 1987). Guild bounds: cold <19, cool 19-25, warm >25 C (summer).",
+        "url": "https://www.ontariofishes.ca/fish_detail.php?FID=45"
+      },
+      {
+        "value": "FTP 14 (Coutant 1977a), 17-20 (Crowder et al. 1981); OGT 27.3 (Kellogg & Gift 1983); CTmax 32.8; UILT 30.6-31.1",
+        "cite": "Mackey, T.E., Hasler, C.T. & Enders, E.C. 2019. Summary of temperature metrics for aquatic invasive fish species in the Prairie region. Can. Tech. Rep. Fish. Aquat. Sci. 3308 (Table 2 / Table A2)",
+        "url": "https://waves-vagues.dfo-mpo.gc.ca/Library/40789214.pdf"
+      }
+    ],
+    "note": "Valid name now Hudsonius hudsonius."
+  },
+  "Rhinichthys atratulus": {
+    "pref_c": [
+      19,
+      25
+    ],
+    "pref_kind": "field/compiled preferred range",
+    "ctmax_c": null,
+    "opt_growth_c": null,
+    "thermal_guild": "cool",
+    "sources": [
+      {
+        "value": "pref 19-25 C; thermal regime coolwater",
+        "cite": "Eakins, R.J. 2026. Ontario Freshwater Fishes Life History Database (v5.0; updated 2026-09-25). Habitat Preference / Thermal Regime fields (compiled from >210 sources incl. Hasnain et al. 2010 and Wismer & Christie 1987). Guild bounds: cold <19, cool 19-25, warm >25 C (summer).",
+        "url": "https://www.ontariofishes.ca/fish_detail.php?FID=69"
+      }
+    ]
+  },
+  "Semotilus atromaculatus": {
+    "pref_c": 20.8,
+    "pref_kind": "compiled preferred temperature (single value)",
+    "ctmax_c": null,
+    "opt_growth_c": null,
+    "thermal_guild": "cool",
+    "sources": [
+      {
+        "value": "pref 20.8 C; thermal regime coolwater",
+        "cite": "Eakins, R.J. 2026. Ontario Freshwater Fishes Life History Database (v5.0; updated 2026-09-25). Habitat Preference / Thermal Regime fields (compiled from >210 sources incl. Hasnain et al. 2010 and Wismer & Christie 1987). Guild bounds: cold <19, cool 19-25, warm >25 C (summer).",
+        "url": "https://www.ontariofishes.ca/fish_detail.php?FID=73"
+      }
+    ]
+  },
+  "Lepomis macrochirus": {
+    "pref_c": [
+      27.4,
+      32
+    ],
+    "pref_kind": "final preferendum (lab, compiled)",
+    "ctmax_c": [
+      38.3,
+      41.5
+    ],
+    "opt_growth_c": [
+      24,
+      31
+    ],
+    "thermal_guild": "warm",
+    "sources": [
+      {
+        "value": "FTP 27.4 and 32 (Coutant 1977), 31 (Cravens 1982); OGT 30-31 (McCauley & Casselman 1980), 24-27 (Brown 1974); CTmax 38.3-41.5; UILT 31-34",
+        "cite": "Mackey, T.E., Hasler, C.T. & Enders, E.C. 2019. Summary of temperature metrics for aquatic invasive fish species in the Prairie region. Can. Tech. Rep. Fish. Aquat. Sci. 3308 (Table 2 / Table A2)",
+        "url": "https://waves-vagues.dfo-mpo.gc.ca/Library/40789214.pdf"
+      }
+    ],
+    "note": "Ontario database page for bluegill (FID 127) could not be fetched; guild 'warm' follows the FTP >25 C rule of the same Ontario guild bounds."
+  },
+  "Lepomis gibbosus": {
+    "pref_c": [
+      22,
+      30
+    ],
+    "pref_kind": "field/compiled preferred range",
+    "ctmax_c": [
+      30.1,
+      37.5
+    ],
+    "opt_growth_c": 25,
+    "thermal_guild": "warm",
+    "sources": [
+      {
+        "value": "pref 22-30 C; thermal regime warmwater",
+        "cite": "Eakins, R.J. 2026. Ontario Freshwater Fishes Life History Database (v5.0; updated 2026-09-25). Habitat Preference / Thermal Regime fields (compiled from >210 sources incl. Hasnain et al. 2010 and Wismer & Christie 1987). Guild bounds: cold <19, cool 19-25, warm >25 C (summer).",
+        "url": "https://www.ontariofishes.ca/fish_detail.php?FID=124"
+      },
+      {
+        "value": "FTP 24.2, 27.7 (Coutant 1977a), 28.5, 31.7 (Talmage & Coutant 1979), 22.9-30.3 (Evans 1977); OGT 25 (Hasnain 2012); CTmax 30.1-37.5",
+        "cite": "Mackey, T.E., Hasler, C.T. & Enders, E.C. 2019. Summary of temperature metrics for aquatic invasive fish species in the Prairie region. Can. Tech. Rep. Fish. Aquat. Sci. 3308 (Table 2 / Table A2)",
+        "url": "https://waves-vagues.dfo-mpo.gc.ca/Library/40789214.pdf"
+      }
+    ]
+  },
+  "Pomoxis nigromaculatus": {
+    "pref_c": [
+      21,
+      25
+    ],
+    "pref_kind": "field/compiled preferred range",
+    "ctmax_c": 34.9,
+    "opt_growth_c": [
+      22,
+      25
+    ],
+    "thermal_guild": "cool",
+    "sources": [
+      {
+        "value": "pref 21-25 C; thermal regime coolwater",
+        "cite": "Eakins, R.J. 2026. Ontario Freshwater Fishes Life History Database (v5.0; updated 2026-09-25). Habitat Preference / Thermal Regime fields (compiled from >210 sources incl. Hasnain et al. 2010 and Wismer & Christie 1987). Guild bounds: cold <19, cool 19-25, warm >25 C (summer).",
+        "url": "https://www.ontariofishes.ca/fish_detail.php?FID=132"
+      },
+      {
+        "value": "FTP 20.5-24 (Coutant 1977), 24.6 (Reutter & Herdendorf 1976); OGT 22-25 (Brown 1974); CTmax 34.9",
+        "cite": "Mackey, T.E., Hasler, C.T. & Enders, E.C. 2019. Summary of temperature metrics for aquatic invasive fish species in the Prairie region. Can. Tech. Rep. Fish. Aquat. Sci. 3308 (Table 2 / Table A2)",
+        "url": "https://waves-vagues.dfo-mpo.gc.ca/Library/40789214.pdf"
+      }
+    ]
+  },
+  "Perca flavescens": {
+    "pref_c": [
+      18,
+      24
+    ],
+    "pref_kind": "field/compiled preferred range",
+    "ctmax_c": 35,
+    "opt_growth_c": [
+      22.5,
+      30
+    ],
+    "thermal_guild": "cool",
+    "sources": [
+      {
+        "value": "pref 18-24 C; thermal regime coolwater",
+        "cite": "Eakins, R.J. 2026. Ontario Freshwater Fishes Life History Database (v5.0; updated 2026-09-25). Habitat Preference / Thermal Regime fields (compiled from >210 sources incl. Hasnain et al. 2010 and Wismer & Christie 1987). Guild bounds: cold <19, cool 19-25, warm >25 C (summer).",
+        "url": "https://www.ontariofishes.ca/fish_detail.php?FID=149"
+      },
+      {
+        "value": "OGT 22.5 (McCauley & Casselman 1980), 23 (Smagula & Adelman 1982), 26-30 (Kitchell et al. 1977); FTP 21 (Coutant 1977); CTmax 35",
+        "cite": "Mackey, T.E., Hasler, C.T. & Enders, E.C. 2019. Summary of temperature metrics for aquatic invasive fish species in the Prairie region. Can. Tech. Rep. Fish. Aquat. Sci. 3308 (Table 2 / Table A2)",
+        "url": "https://waves-vagues.dfo-mpo.gc.ca/Library/40789214.pdf"
+      }
+    ]
+  },
+  "Perca fluviatilis": {
+    "pref_c": [
+      16,
+      27
+    ],
+    "pref_kind": "PROXY: optimum range (no true preferendum found) - adult optimum",
+    "ctmax_c": 33,
+    "opt_growth_c": [
+      8,
+      27
+    ],
+    "thermal_guild": null,
+    "sources": [
+      {
+        "value": "adult optimum 16-27, juvenile 10-25; upper limit 33 adult / 32 juvenile",
+        "cite": "Souchon, Y. & Tissot, L. 2012. Synthesis of thermal tolerances of the common freshwater fish species in large Western Europe rivers. Knowl. Manag. Aquat. Ecosyst. 405: 03. doi:10.1051/kmae/2012008 (Table III, adult stage)",
+        "url": "https://www.kmae-journal.org/articles/kmae/pdf/2012/02/kmae120015.pdf"
+      },
+      {
+        "value": "optimum range 8-27; upper critical 23-36 (as printed, overlaps optimum)",
+        "cite": "Elliott, J.M. 1981. Some aspects of thermal stress on freshwater teleosts. In: Pickering, A.D. (ed.) Stress and Fish, Academic Press, pp. 209-245. Table I (optimum range / upper critical range)",
+        "url": "https://www.waterboards.ca.gov/water_issues/programs/tmdl/records/region_1/2003/ref1693.pdf"
+      }
+    ],
+    "note": "Searched for European perch final preferendum (Christensen et al. 2020 J Fish Biol size-dependent Tpref; page not reachable)."
+  },
+  "Sander vitreus": {
+    "pref_c": [
+      19,
+      23
+    ],
+    "pref_kind": "field/compiled preferred range",
+    "ctmax_c": [
+      31,
+      33
+    ],
+    "opt_growth_c": [
+      19,
+      26
+    ],
+    "thermal_guild": "cool",
+    "sources": [
+      {
+        "value": "pref 19-23 C; thermal regime coolwater",
+        "cite": "Eakins, R.J. 2026. Ontario Freshwater Fishes Life History Database (v5.0; updated 2026-09-25). Habitat Preference / Thermal Regime fields (compiled from >210 sources incl. Hasnain et al. 2010 and Wismer & Christie 1987). Guild bounds: cold <19, cool 19-25, warm >25 C (summer).",
+        "url": "https://www.ontariofishes.ca/fish_detail.php?FID=156"
+      },
+      {
+        "value": "FTP 20-23 (Ferguson 1958), 20.6-23.2 (Coutant 1977); OGT 20-26 (McMahon et al. 1984), 19-25 (Hokanson & Koenst 1986), 20 (Colby et al. 1979); UILT 31-33 (used for ctmax_c)",
+        "cite": "Mackey, T.E., Hasler, C.T. & Enders, E.C. 2019. Summary of temperature metrics for aquatic invasive fish species in the Prairie region. Can. Tech. Rep. Fish. Aquat. Sci. 3308 (Table 2 / Table A2)",
+        "url": "https://waves-vagues.dfo-mpo.gc.ca/Library/40789214.pdf"
+      }
+    ],
+    "note": "ctmax_c holds the UILT range; Mackey's printed CTmax for walleye (23.4) looked wrong and was not used."
+  },
+  "Sander lucioperca": {
+    "pref_c": [
+      27,
+      30
+    ],
+    "pref_kind": "PROXY: optimum range (no true preferendum found) - juvenile/adult optimum",
+    "ctmax_c": 35.4,
+    "opt_growth_c": [
+      12,
+      30
+    ],
+    "thermal_guild": null,
+    "sources": [
+      {
+        "value": "optimum 27-30 (juvenile, adult set equal); upper limit 34 juv / 35 adult; adult CTmax 35.4 (Willemsen 1977)",
+        "cite": "Souchon, Y. & Tissot, L. 2012. Synthesis of thermal tolerances of the common freshwater fish species in large Western Europe rivers. Knowl. Manag. Aquat. Ecosyst. 405: 03. doi:10.1051/kmae/2012008 (Table III, adult stage)",
+        "url": "https://www.kmae-journal.org/articles/kmae/pdf/2012/02/kmae120015.pdf"
+      },
+      {
+        "value": "optimum range 12-30; upper critical 32-37",
+        "cite": "Elliott, J.M. 1981. Some aspects of thermal stress on freshwater teleosts. In: Pickering, A.D. (ed.) Stress and Fish, Academic Press, pp. 209-245. Table I (optimum range / upper critical range)",
+        "url": "https://www.waterboards.ca.gov/water_issues/programs/tmdl/records/region_1/2003/ref1693.pdf"
+      },
+      {
+        "value": "max aerobic scope at 18.8 C; adult optimum (80% of max scope) 10.4-26.9 C",
+        "cite": "Frisk, M., Skov, P.V. & Steffensen, J.F. 2012. Thermal optimum for pikeperch (Sander lucioperca) and the use of ventilation frequency as a predictor of metabolic rate. Aquaculture 324-325: 151-157. doi:10.1016/j.aquaculture.2011.10.024",
+        "url": "https://orbit.dtu.dk/en/publications/thermal-optimum-for-pikeperch-sander-lucioperca-and-the-use-of-ve/"
+      }
+    ]
+  },
+  "Micropterus salmoides": {
+    "pref_c": [
+      26,
+      30
+    ],
+    "pref_kind": "field/compiled preferred range",
+    "ctmax_c": [
+      33.6,
+      41.8
+    ],
+    "opt_growth_c": [
+      18,
+      25
+    ],
+    "thermal_guild": "warm",
+    "sources": [
+      {
+        "value": "pref 26-30 C; thermal regime warmwater (page lists Micropterus nigricans)",
+        "cite": "Eakins, R.J. 2026. Ontario Freshwater Fishes Life History Database (v5.0; updated 2026-09-25). Habitat Preference / Thermal Regime fields (compiled from >210 sources incl. Hasnain et al. 2010 and Wismer & Christie 1987). Guild bounds: cold <19, cool 19-25, warm >25 C (summer).",
+        "url": "https://www.ontariofishes.ca/fish_detail.php?FID=130"
+      },
+      {
+        "value": "FTP 27-32 (Talmage & Coutant 1979); OGT 18-25 (Niimi & Beamish 1974); CTmax 33.6-41.8; UILT 28.9-36.4",
+        "cite": "Mackey, T.E., Hasler, C.T. & Enders, E.C. 2019. Summary of temperature metrics for aquatic invasive fish species in the Prairie region. Can. Tech. Rep. Fish. Aquat. Sci. 3308 (Table 2 / Table A2)",
+        "url": "https://waves-vagues.dfo-mpo.gc.ca/Library/40789214.pdf"
+      }
+    ],
+    "note": "Northern populations now often split as Micropterus nigricans."
+  },
+  "Micropterus dolomieu": {
+    "pref_c": [
+      20,
+      27
+    ],
+    "pref_kind": "field/compiled preferred range",
+    "ctmax_c": 36.3,
+    "opt_growth_c": [
+      25,
+      27
+    ],
+    "thermal_guild": "cool",
+    "sources": [
+      {
+        "value": "pref 20-27 C; thermal regime coolwater",
+        "cite": "Eakins, R.J. 2026. Ontario Freshwater Fishes Life History Database (v5.0; updated 2026-09-25). Habitat Preference / Thermal Regime fields (compiled from >210 sources incl. Hasnain et al. 2010 and Wismer & Christie 1987). Guild bounds: cold <19, cool 19-25, warm >25 C (summer).",
+        "url": "https://www.ontariofishes.ca/fish_detail.php?FID=129"
+      },
+      {
+        "value": "OGT 25-27 (McCauley & Casselman 1980), 26.6 (Cherry et al. 1977); FTP 12-31.3 (Coutant 1977); CTmax 36.3; UILT 35-37",
+        "cite": "Mackey, T.E., Hasler, C.T. & Enders, E.C. 2019. Summary of temperature metrics for aquatic invasive fish species in the Prairie region. Can. Tech. Rep. Fish. Aquat. Sci. 3308 (Table 2 / Table A2)",
+        "url": "https://waves-vagues.dfo-mpo.gc.ca/Library/40789214.pdf"
+      }
+    ]
+  },
+  "Esox lucius": {
+    "pref_c": [
+      17,
+      24
+    ],
+    "pref_kind": "field/compiled preferred range",
+    "ctmax_c": 33.3,
+    "opt_growth_c": [
+      19,
+      21
+    ],
+    "thermal_guild": "cool",
+    "sources": [
+      {
+        "value": "pref 17-24 C; thermal regime coolwater",
+        "cite": "Eakins, R.J. 2026. Ontario Freshwater Fishes Life History Database (v5.0; updated 2026-09-25). Habitat Preference / Thermal Regime fields (compiled from >210 sources incl. Hasnain et al. 2010 and Wismer & Christie 1987). Guild bounds: cold <19, cool 19-25, warm >25 C (summer).",
+        "url": "https://www.ontariofishes.ca/fish_detail.php?FID=86"
+      },
+      {
+        "value": "FTP 19-20 (Casselman 1978); OGT 20.9 (Casselman 1978), 19-21 (McCauley & Casselman 1980); CTmax 33.3; UILT 29.4-33",
+        "cite": "Mackey, T.E., Hasler, C.T. & Enders, E.C. 2019. Summary of temperature metrics for aquatic invasive fish species in the Prairie region. Can. Tech. Rep. Fish. Aquat. Sci. 3308 (Table 2 / Table A2)",
+        "url": "https://waves-vagues.dfo-mpo.gc.ca/Library/40789214.pdf"
+      },
+      {
+        "value": "adult optimum 10-24, upper limit 31 (adult)",
+        "cite": "Souchon, Y. & Tissot, L. 2012. Synthesis of thermal tolerances of the common freshwater fish species in large Western Europe rivers. Knowl. Manag. Aquat. Ecosyst. 405: 03. doi:10.1051/kmae/2012008 (Table III, adult stage)",
+        "url": "https://www.kmae-journal.org/articles/kmae/pdf/2012/02/kmae120015.pdf"
+      }
+    ]
+  },
+  "Esox masquinongy": {
+    "pref_c": [
+      22,
+      26
+    ],
+    "pref_kind": "field/compiled preferred range",
+    "ctmax_c": 32,
+    "opt_growth_c": [
+      24,
+      26.6
+    ],
+    "thermal_guild": "warm",
+    "sources": [
+      {
+        "value": "pref 22-26 C; thermal regime warmwater",
+        "cite": "Eakins, R.J. 2026. Ontario Freshwater Fishes Life History Database (v5.0; updated 2026-09-25). Habitat Preference / Thermal Regime fields (compiled from >210 sources incl. Hasnain et al. 2010 and Wismer & Christie 1987). Guild bounds: cold <19, cool 19-25, warm >25 C (summer).",
+        "url": "https://www.ontariofishes.ca/fish_detail.php?FID=88"
+      },
+      {
+        "value": "FTP >25.5 (Minor & Crossman 1979); OGT 24-26.6 (Jobling 1981); CTmax 32; UILT 29-34",
+        "cite": "Mackey, T.E., Hasler, C.T. & Enders, E.C. 2019. Summary of temperature metrics for aquatic invasive fish species in the Prairie region. Can. Tech. Rep. Fish. Aquat. Sci. 3308 (Table 2 / Table A2)",
+        "url": "https://waves-vagues.dfo-mpo.gc.ca/Library/40789214.pdf"
+      }
+    ]
+  },
+  "Salvelinus namaycush": {
+    "pref_c": [
+      10.1,
+      10.2
+    ],
+    "pref_kind": "final preferendum (lab, age-0)",
+    "ctmax_c": null,
+    "opt_growth_c": 12.5,
+    "thermal_guild": "cold",
+    "sources": [
+      {
+        "value": "final thermal preferendum 10.1-10.2 C; growth highest at about 12.5 C",
+        "cite": "Edsall, T.A. & Cleland, J. 2000. Optimum temperature for growth and preferred temperatures of age-0 lake trout. N. Am. J. Fish. Manage. 20(3): 804-809. doi:10.1577/1548-8675(2000)020<0804:OTFGAP>2.3.CO;2",
+        "url": "https://pubs.usgs.gov/publication/1000915"
+      },
+      {
+        "value": "pref 9-13 C; thermal regime coldwater",
+        "cite": "Eakins, R.J. 2026. Ontario Freshwater Fishes Life History Database (v5.0; updated 2026-09-25). Habitat Preference / Thermal Regime fields (compiled from >210 sources incl. Hasnain et al. 2010 and Wismer & Christie 1987). Guild bounds: cold <19, cool 19-25, warm >25 C (summer).",
+        "url": "https://www.ontariofishes.ca/fish_detail.php?FID=113"
+      }
+    ]
+  },
+  "Coregonus clupeaformis": {
+    "pref_c": [
+      15.6,
+      16.8
+    ],
+    "pref_kind": "final preferendum (lab, juveniles; decreases with size)",
+    "ctmax_c": 26.65,
+    "opt_growth_c": null,
+    "thermal_guild": "cold",
+    "sources": [
+      {
+        "value": "final preferendum 16.8 C (1.9 g fish) to 15.6 C (age-1, 3.9 g)",
+        "cite": "Edsall, T.A. 1999. Preferred temperatures of juvenile lake whitefish. J. Great Lakes Res. 25(3): 583-588. doi:10.1016/S0380-1330(99)70761-6",
+        "url": "https://pubs.usgs.gov/publication/1000485"
+      },
+      {
+        "value": "ultimate upper lethal temperature (UUILT) 26.65 C, young-of-year",
+        "cite": "Edsall, T.A. & Rottiers, D.V. 1976. Temperature tolerance of young-of-the-year lake whitefish, Coregonus clupeaformis. J. Fish. Res. Board Can. 33(1): 177-180. doi:10.1139/f76-021",
+        "url": "https://pubs.usgs.gov/publication/1000170"
+      },
+      {
+        "value": "pref 8-14 C (adult habitat); thermal regime coldwater",
+        "cite": "Eakins, R.J. 2026. Ontario Freshwater Fishes Life History Database (v5.0; updated 2026-09-25). Habitat Preference / Thermal Regime fields (compiled from >210 sources incl. Hasnain et al. 2010 and Wismer & Christie 1987). Guild bounds: cold <19, cool 19-25, warm >25 C (summer).",
+        "url": "https://www.ontariofishes.ca/fish_detail.php?FID=93"
+      }
+    ],
+    "note": "Adults use colder water (8-14 C per Ontario database) than the juvenile lab preferendum."
+  },
+  "Thymallus thymallus": {
+    "pref_c": [
+      4,
+      18
+    ],
+    "pref_kind": "PROXY: optimum range (no true preferendum found)",
+    "ctmax_c": [
+      18,
+      24
+    ],
+    "opt_growth_c": [
+      4,
+      18
+    ],
+    "thermal_guild": "cold",
+    "sources": [
+      {
+        "value": "optimum range 4-18; upper critical 18-24 (column position inferred)",
+        "cite": "Elliott, J.M. 1981. Some aspects of thermal stress on freshwater teleosts. In: Pickering, A.D. (ed.) Stress and Fish, Academic Press, pp. 209-245. Table I (optimum range / upper critical range)",
+        "url": "https://www.waterboards.ca.gov/water_issues/programs/tmdl/records/region_1/2003/ref1693.pdf"
+      }
+    ],
+    "note": "Guild 'cold' follows the <19 C summer bound used for the Ontario guilds, applied to Elliott's optimum."
+  },
+  "Cyprinus carpio": {
+    "pref_c": [
+      27,
+      32
+    ],
+    "pref_kind": "field/compiled preferred range",
+    "ctmax_c": [
+      38,
+      41
+    ],
+    "opt_growth_c": [
+      20,
+      32
+    ],
+    "thermal_guild": "warm",
+    "sources": [
+      {
+        "value": "pref 27-32 C; thermal regime warmwater",
+        "cite": "Eakins, R.J. 2026. Ontario Freshwater Fishes Life History Database (v5.0; updated 2026-09-25). Habitat Preference / Thermal Regime fields (compiled from >210 sources incl. Hasnain et al. 2010 and Wismer & Christie 1987). Guild bounds: cold <19, cool 19-25, warm >25 C (summer).",
+        "url": "https://www.ontariofishes.ca/fish_detail.php?FID=33"
+      },
+      {
+        "value": "FTP 29.7 (Reutter & Herdendorf 1976), 29 and OGT 30-32 (Jobling 1981), 31.5-32 (Lechleitner 1992), 29-31 (Golovanov 2013); CTmax 38-41; UILT 31-41.9",
+        "cite": "Mackey, T.E., Hasler, C.T. & Enders, E.C. 2019. Summary of temperature metrics for aquatic invasive fish species in the Prairie region. Can. Tech. Rep. Fish. Aquat. Sci. 3308 (Table 2 / Table A2)",
+        "url": "https://waves-vagues.dfo-mpo.gc.ca/Library/40789214.pdf"
+      },
+      {
+        "value": "optimum 15-32, upper critical 30-41",
+        "cite": "Elliott, J.M. 1981. Some aspects of thermal stress on freshwater teleosts. In: Pickering, A.D. (ed.) Stress and Fish, Academic Press, pp. 209-245. Table I (optimum range / upper critical range)",
+        "url": "https://www.waterboards.ca.gov/water_issues/programs/tmdl/records/region_1/2003/ref1693.pdf"
+      }
+    ]
+  },
+  "Carassius carassius": {
+    "pref_c": 27,
+    "pref_kind": "PROXY: optimum range (no true preferendum found) (c. 27)",
+    "ctmax_c": [
+      35,
+      38
+    ],
+    "opt_growth_c": 27,
+    "thermal_guild": null,
+    "sources": [
+      {
+        "value": "optimum c.27; upper critical 35-38",
+        "cite": "Elliott, J.M. 1981. Some aspects of thermal stress on freshwater teleosts. In: Pickering, A.D. (ed.) Stress and Fish, Academic Press, pp. 209-245. Table I (optimum range / upper critical range)",
+        "url": "https://www.waterboards.ca.gov/water_issues/programs/tmdl/records/region_1/2003/ref1693.pdf"
+      }
+    ]
+  },
+  "Tinca tinca": {
+    "pref_c": [
+      28,
+      34
+    ],
+    "pref_kind": "field/compiled preferred range",
+    "ctmax_c": 37,
+    "opt_growth_c": [
+      20,
+      26
+    ],
+    "thermal_guild": "warm",
+    "sources": [
+      {
+        "value": "pref 28-34 C; thermal regime warmwater (introduced population)",
+        "cite": "Eakins, R.J. 2026. Ontario Freshwater Fishes Life History Database (v5.0; updated 2026-09-25). Habitat Preference / Thermal Regime fields (compiled from >210 sources incl. Hasnain et al. 2010 and Wismer & Christie 1987). Guild bounds: cold <19, cool 19-25, warm >25 C (summer).",
+        "url": "https://www.ontariofishes.ca/fish_detail.php?FID=35"
+      },
+      {
+        "value": "optimum range 20-26; upper critical 26-39",
+        "cite": "Elliott, J.M. 1981. Some aspects of thermal stress on freshwater teleosts. In: Pickering, A.D. (ed.) Stress and Fish, Academic Press, pp. 209-245. Table I (optimum range / upper critical range)",
+        "url": "https://www.waterboards.ca.gov/water_issues/programs/tmdl/records/region_1/2003/ref1693.pdf"
+      },
+      {
+        "value": "FTP 15-23.5, 20-24, 20-27 (Cudmore & Mandrak 2011); OGT 12-30 (Schofield et al. 2005); CTmax 37",
+        "cite": "Mackey, T.E., Hasler, C.T. & Enders, E.C. 2019. Summary of temperature metrics for aquatic invasive fish species in the Prairie region. Can. Tech. Rep. Fish. Aquat. Sci. 3308 (Table 2 / Table A2)",
+        "url": "https://waves-vagues.dfo-mpo.gc.ca/Library/40789214.pdf"
+      }
+    ]
+  },
+  "Rutilus rutilus": {
+    "pref_c": [
+      12,
+      25
+    ],
+    "pref_kind": "PROXY: optimum range (no true preferendum found) - adult optimum",
+    "ctmax_c": 31,
+    "opt_growth_c": [
+      8,
+      25
+    ],
+    "thermal_guild": null,
+    "sources": [
+      {
+        "value": "adult optimum 12-25, juvenile 7-21; upper limit 31 adult / 30 juvenile",
+        "cite": "Souchon, Y. & Tissot, L. 2012. Synthesis of thermal tolerances of the common freshwater fish species in large Western Europe rivers. Knowl. Manag. Aquat. Ecosyst. 405: 03. doi:10.1051/kmae/2012008 (Table III, adult stage)",
+        "url": "https://www.kmae-journal.org/articles/kmae/pdf/2012/02/kmae120015.pdf"
+      },
+      {
+        "value": "optimum range 8-25; upper critical 25-38",
+        "cite": "Elliott, J.M. 1981. Some aspects of thermal stress on freshwater teleosts. In: Pickering, A.D. (ed.) Stress and Fish, Academic Press, pp. 209-245. Table I (optimum range / upper critical range)",
+        "url": "https://www.waterboards.ca.gov/water_issues/programs/tmdl/records/region_1/2003/ref1693.pdf"
+      }
+    ]
+  },
+  "Abramis brama": {
+    "pref_c": [
+      10,
+      26
+    ],
+    "pref_kind": "PROXY: optimum range (no true preferendum found) - adult optimum",
+    "ctmax_c": 35,
+    "opt_growth_c": [
+      8,
+      28
+    ],
+    "thermal_guild": null,
+    "sources": [
+      {
+        "value": "adult optimum 10-26; adult upper limit 35",
+        "cite": "Souchon, Y. & Tissot, L. 2012. Synthesis of thermal tolerances of the common freshwater fish species in large Western Europe rivers. Knowl. Manag. Aquat. Ecosyst. 405: 03. doi:10.1051/kmae/2012008 (Table III, adult stage)",
+        "url": "https://www.kmae-journal.org/articles/kmae/pdf/2012/02/kmae120015.pdf"
+      },
+      {
+        "value": "optimum range 8-28; upper critical 28-36",
+        "cite": "Elliott, J.M. 1981. Some aspects of thermal stress on freshwater teleosts. In: Pickering, A.D. (ed.) Stress and Fish, Academic Press, pp. 209-245. Table I (optimum range / upper critical range)",
+        "url": "https://www.waterboards.ca.gov/water_issues/programs/tmdl/records/region_1/2003/ref1693.pdf"
+      }
+    ]
+  },
+  "Scardinius erythrophthalmus": {
+    "pref_c": [
+      14,
+      28
+    ],
+    "pref_kind": "PROXY: optimum range (no true preferendum found)",
+    "ctmax_c": [
+      29,
+      38
+    ],
+    "opt_growth_c": [
+      14,
+      28
+    ],
+    "thermal_guild": "cool",
+    "sources": [
+      {
+        "value": "optimum range 14-28; upper critical 29-38",
+        "cite": "Elliott, J.M. 1981. Some aspects of thermal stress on freshwater teleosts. In: Pickering, A.D. (ed.) Stress and Fish, Academic Press, pp. 209-245. Table I (optimum range / upper critical range)",
+        "url": "https://www.waterboards.ca.gov/water_issues/programs/tmdl/records/region_1/2003/ref1693.pdf"
+      },
+      {
+        "value": "OGT 14-28 (Lehtonen 1996); CTmax 29-38",
+        "cite": "Mackey, T.E., Hasler, C.T. & Enders, E.C. 2019. Summary of temperature metrics for aquatic invasive fish species in the Prairie region. Can. Tech. Rep. Fish. Aquat. Sci. 3308 (Table 2 / Table A2)",
+        "url": "https://waves-vagues.dfo-mpo.gc.ca/Library/40789214.pdf"
+      },
+      {
+        "value": "thermal regime coolwater; no preferred temperature printed",
+        "cite": "Eakins, R.J. 2026. Ontario Freshwater Fishes Life History Database (v5.0; updated 2026-09-25). Habitat Preference / Thermal Regime fields (compiled from >210 sources incl. Hasnain et al. 2010 and Wismer & Christie 1987). Guild bounds: cold <19, cool 19-25, warm >25 C (summer).",
+        "url": "https://www.ontariofishes.ca/fish_detail.php?FID=72"
+      }
+    ]
+  },
+  "Ameiurus nebulosus": {
+    "pref_c": [
+      25,
+      31
+    ],
+    "pref_kind": "field/compiled preferred range",
+    "ctmax_c": null,
+    "opt_growth_c": 32,
+    "thermal_guild": "warm",
+    "sources": [
+      {
+        "value": "pref 25-31 C; thermal regime warmwater",
+        "cite": "Eakins, R.J. 2026. Ontario Freshwater Fishes Life History Database (v5.0; updated 2026-09-25). Habitat Preference / Thermal Regime fields (compiled from >210 sources incl. Hasnain et al. 2010 and Wismer & Christie 1987). Guild bounds: cold <19, cool 19-25, warm >25 C (summer).",
+        "url": "https://www.ontariofishes.ca/fish_detail.php?FID=77"
+      },
+      {
+        "value": "FTP 11.9-31 (Coutant 1977), 28.2-29.9 (Richards & Ibara 1978); OGT 32 (Jobling 1981)",
+        "cite": "Mackey, T.E., Hasler, C.T. & Enders, E.C. 2019. Summary of temperature metrics for aquatic invasive fish species in the Prairie region. Can. Tech. Rep. Fish. Aquat. Sci. 3308 (Table 2 / Table A2)",
+        "url": "https://waves-vagues.dfo-mpo.gc.ca/Library/40789214.pdf"
+      }
+    ],
+    "note": "Mackey Table 2 CTmax/UILT rows for bullhead and channel catfish are merged, so no CTmax was taken."
+  },
+  "Ictalurus punctatus": {
+    "pref_c": [
+      25,
+      31
+    ],
+    "pref_kind": "field/compiled preferred range",
+    "ctmax_c": null,
+    "opt_growth_c": [
+      28,
+      30
+    ],
+    "thermal_guild": "warm",
+    "sources": [
+      {
+        "value": "pref 25-31 C; thermal regime warmwater",
+        "cite": "Eakins, R.J. 2026. Ontario Freshwater Fishes Life History Database (v5.0; updated 2026-09-25). Habitat Preference / Thermal Regime fields (compiled from >210 sources incl. Hasnain et al. 2010 and Wismer & Christie 1987). Guild bounds: cold <19, cool 19-25, warm >25 C (summer).",
+        "url": "https://www.ontariofishes.ca/fish_detail.php?FID=78"
+      },
+      {
+        "value": "OGT 28-30 (Jobling 1981); FTP values 25.2-30.5 (Spotila et al. 1979; column alignment unclear)",
+        "cite": "Mackey, T.E., Hasler, C.T. & Enders, E.C. 2019. Summary of temperature metrics for aquatic invasive fish species in the Prairie region. Can. Tech. Rep. Fish. Aquat. Sci. 3308 (Table 2 / Table A2)",
+        "url": "https://waves-vagues.dfo-mpo.gc.ca/Library/40789214.pdf"
+      }
+    ]
+  },
+  "Pylodictis olivaris": {
+    "pref_c": [
+      31.5,
+      33.5
+    ],
+    "pref_kind": "field/compiled preferred range",
+    "ctmax_c": null,
+    "opt_growth_c": null,
+    "thermal_guild": "warm",
+    "sources": [
+      {
+        "value": "pref 31.5-33.5 C; thermal regime warmwater",
+        "cite": "Eakins, R.J. 2026. Ontario Freshwater Fishes Life History Database (v5.0; updated 2026-09-25). Habitat Preference / Thermal Regime fields (compiled from >210 sources incl. Hasnain et al. 2010 and Wismer & Christie 1987). Guild bounds: cold <19, cool 19-25, warm >25 C (summer).",
+        "url": "https://www.ontariofishes.ca/fish_detail.php?FID=84"
+      }
+    ]
+  },
+  "Silurus glanis": {
+    "pref_c": [
+      12,
+      28
+    ],
+    "pref_kind": "PROXY: optimum range (no true preferendum found) - adult optimum",
+    "ctmax_c": 32,
+    "opt_growth_c": null,
+    "thermal_guild": null,
+    "sources": [
+      {
+        "value": "adult optimum 12-28; adult upper limit 32 (IULT-based)",
+        "cite": "Souchon, Y. & Tissot, L. 2012. Synthesis of thermal tolerances of the common freshwater fish species in large Western Europe rivers. Knowl. Manag. Aquat. Ecosyst. 405: 03. doi:10.1051/kmae/2012008 (Table III, adult stage)",
+        "url": "https://www.kmae-journal.org/articles/kmae/pdf/2012/02/kmae120015.pdf"
+      }
+    ],
+    "note": "Not in Elliott 1981 Table I."
+  },
+  "Catostomus commersonii": {
+    "pref_c": [
+      17,
+      24
+    ],
+    "pref_kind": "field/compiled preferred range",
+    "ctmax_c": null,
+    "opt_growth_c": null,
+    "thermal_guild": "cool",
+    "sources": [
+      {
+        "value": "pref 17-24 C; thermal regime coolwater",
+        "cite": "Eakins, R.J. 2026. Ontario Freshwater Fishes Life History Database (v5.0; updated 2026-09-25). Habitat Preference / Thermal Regime fields (compiled from >210 sources incl. Hasnain et al. 2010 and Wismer & Christie 1987). Guild bounds: cold <19, cool 19-25, warm >25 C (summer).",
+        "url": "https://www.ontariofishes.ca/fish_detail.php?FID=19"
+      }
+    ]
+  },
+  "Lota lota": {
+    "pref_c": [
+      11.4,
+      14.2
+    ],
+    "pref_kind": "final preferendum (lab; 11.4 small, 14.2 large burbot)",
+    "ctmax_c": null,
+    "opt_growth_c": null,
+    "thermal_guild": "cold",
+    "sources": [
+      {
+        "value": "final temperature preferendum 11.4 C (10-20 cm) and 14.2 C (20-30 cm); CTmax given only as regressions on acclimation temp (small: 0.3254*AT+25.11; large: 0.3688*AT+24.30)",
+        "cite": "Hofmann, N. & Fischer, P. 2002. Temperature preferences and critical thermal limits of burbot: implications for habitat selection and ontogenetic habitat shift. Trans. Am. Fish. Soc. 131: 1164-1172. doi:10.1577/1548-8659(2002)131<1164:TPACTL>2.0.CO;2",
+        "url": "https://informahealthcare.com/doi/abs/10.1577/1548-8659%282002%29131%3C1164%3ATPACTL%3E2.0.CO%3B2"
+      },
+      {
+        "value": "pref 7-18 C; thermal regime coldwater",
+        "cite": "Eakins, R.J. 2026. Ontario Freshwater Fishes Life History Database (v5.0; updated 2026-09-25). Habitat Preference / Thermal Regime fields (compiled from >210 sources incl. Hasnain et al. 2010 and Wismer & Christie 1987). Guild bounds: cold <19, cool 19-25, warm >25 C (summer).",
+        "url": "https://www.ontariofishes.ca/fish_detail.php?FID=116"
+      }
+    ]
+  },
+  "Acipenser fulvescens": {
+    "pref_c": [
+      15,
+      17
+    ],
+    "pref_kind": "field/compiled preferred range",
+    "ctmax_c": null,
+    "opt_growth_c": null,
+    "thermal_guild": "cool",
+    "sources": [
+      {
+        "value": "pref 15-17 C; thermal regime coolwater",
+        "cite": "Eakins, R.J. 2026. Ontario Freshwater Fishes Life History Database (v5.0; updated 2026-09-25). Habitat Preference / Thermal Regime fields (compiled from >210 sources incl. Hasnain et al. 2010 and Wismer & Christie 1987). Guild bounds: cold <19, cool 19-25, warm >25 C (summer).",
+        "url": "https://www.ontariofishes.ca/fish_detail.php?FID=7"
+      }
+    ]
+  },
+  "Lepisosteus osseus": {
+    "pref_c": [
+      25.3,
+      33.1
+    ],
+    "pref_kind": "field/compiled preferred range",
+    "ctmax_c": null,
+    "opt_growth_c": 26.4,
+    "thermal_guild": "warm",
+    "sources": [
+      {
+        "value": "pref 25.3-33.1 C; thermal regime warmwater",
+        "cite": "Eakins, R.J. 2026. Ontario Freshwater Fishes Life History Database (v5.0; updated 2026-09-25). Habitat Preference / Thermal Regime fields (compiled from >210 sources incl. Hasnain et al. 2010 and Wismer & Christie 1987). Guild bounds: cold <19, cool 19-25, warm >25 C (summer).",
+        "url": "https://www.ontariofishes.ca/fish_detail.php?FID=9"
+      },
+      {
+        "value": "optimum growth 26.4 C (lab; Scott & Crossman 1973)",
+        "cite": "Wismer, D.A. & Christie, A.E. 1987. Temperature relationships of Great Lakes fishes: a data compilation. GLFC Spec. Pub. 87-3 (partial copy, EPA docket AR-196)",
+        "url": "https://yosemite.epa.gov/oa/EAB_Web_Docket.nsf/Attachments By ParentFilingId/CA2563CFD9DABCD98525861C0041599C/$FILE/46_AR-196%20(Wismer%20and%20Christie).pdf"
+      }
+    ]
+  },
+  "Amia calva": {
+    "pref_c": [
+      28,
+      32
+    ],
+    "pref_kind": "field/compiled preferred range",
+    "ctmax_c": 37,
+    "opt_growth_c": null,
+    "thermal_guild": "warm",
+    "sources": [
+      {
+        "value": "pref 28-32 C; thermal regime warmwater (page is for Emerald Bowfin, Amia ocellicauda)",
+        "cite": "Eakins, R.J. 2026. Ontario Freshwater Fishes Life History Database (v5.0; updated 2026-09-25). Habitat Preference / Thermal Regime fields (compiled from >210 sources incl. Hasnain et al. 2010 and Wismer & Christie 1987). Guild bounds: cold <19, cool 19-25, warm >25 C (summer).",
+        "url": "https://ontariofishes.ca/fish_detail.php?FID=10"
+      },
+      {
+        "value": "FTP 30.5 (Houston 1982), 30.3 (Hasnain 2012); CTmax 37",
+        "cite": "Mackey, T.E., Hasler, C.T. & Enders, E.C. 2019. Summary of temperature metrics for aquatic invasive fish species in the Prairie region. Can. Tech. Rep. Fish. Aquat. Sci. 3308 (Table 2 / Table A2)",
+        "url": "https://waves-vagues.dfo-mpo.gc.ca/Library/40789214.pdf"
+      }
+    ],
+    "note": "Ontario/northern bowfin were split off as Amia ocellicauda (2022); values come from those populations."
+  },
+  "Gambusia affinis": {
+    "pref_c": 27,
+    "pref_kind": "lab selected temperature (gradient, after 1 month; 28-29 at first)",
+    "ctmax_c": null,
+    "opt_growth_c": null,
+    "thermal_guild": null,
+    "sources": [
+      {
+        "value": "selected temperature about 27 C after one month in gradient (initially 28-29 C), fish acclimated to 20 C; males chose cooler water than females",
+        "cite": "Bacon, E.J. Jr. 1967. Temperature selection and heat resistance of the mosquito fish, Gambusia affinis. Proc. Annu. Conf. Southeast. Assoc. Game Fish Comm. 21: 411-416",
+        "url": "https://seafwa.org/journal/1967/temperature-selection-and-heat-resistance-mosquito-fish-gambusia-affinis"
+      }
+    ],
+    "note": "Not an Ontario species; no guild assigned. CTmax not found in the abstract."
+  },
+  "Cottus bairdii": {
+    "pref_c": [
+      13,
+      18
+    ],
+    "pref_kind": "field/compiled preferred range",
+    "ctmax_c": null,
+    "opt_growth_c": null,
+    "thermal_guild": "cool",
+    "sources": [
+      {
+        "value": "pref 13-18 C; thermal regime coolwater",
+        "cite": "Eakins, R.J. 2026. Ontario Freshwater Fishes Life History Database (v5.0; updated 2026-09-25). Habitat Preference / Thermal Regime fields (compiled from >210 sources incl. Hasnain et al. 2010 and Wismer & Christie 1987). Guild bounds: cold <19, cool 19-25, warm >25 C (summer).",
+        "url": "https://www.ontariofishes.ca/fish_detail.php?FID=133"
+      }
+    ]
+  },
+  "Etheostoma caeruleum": {
+    "pref_c": 19.8,
+    "pref_kind": "compiled preferred temperature (single value)",
+    "ctmax_c": null,
+    "opt_growth_c": null,
+    "thermal_guild": "cool",
+    "sources": [
+      {
+        "value": "pref 19.8 C; thermal regime coolwater",
+        "cite": "Eakins, R.J. 2026. Ontario Freshwater Fishes Life History Database (v5.0; updated 2026-09-25). Habitat Preference / Thermal Regime fields (compiled from >210 sources incl. Hasnain et al. 2010 and Wismer & Christie 1987). Guild bounds: cold <19, cool 19-25, warm >25 C (summer).",
+        "url": "https://ontariofishes.ca/fish_detail.php?FID=142"
+      }
+    ]
+  }
+}

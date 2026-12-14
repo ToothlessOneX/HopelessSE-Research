@@ -1,0 +1,8 @@
+#!/bin/sh
+# Build HopelessCosmos against the game's own assemblies and the .NET Framework 4.8 reference API (as Biosphere's build).  sh build.sh [outdir]
+G=${G:?set G to the game Bin64 folder (copy)}; A=${A:-/usr/lib/mono/4.8-api}; O=${1:-out}; mkdir -p $O
+cd "$(dirname "$0")"
+L=${L:-../asteroidlab}; BIO=${BIO:-../../biosphere}   # the generator (one source with AsteroidLab) and Biosphere Core, compiled in unchanged
+mcs -nologo -optimize+ -nostdlib -noconfig -target:library -out:$O/HopelessCosmos.dll -r:$A/mscorlib.dll -r:$A/System.dll -r:$A/System.Core.dll -r:$A/System.Xml.dll -r:$A/Facades/netstandard.dll -r:$A/Facades/System.Runtime.dll -r:$G/0Harmony.dll -r:$G/Sandbox.Game.dll -r:$G/VRage.Game.dll -r:$G/VRage.dll -r:$G/VRage.Library.dll -r:$G/VRage.Math.dll -r:$G/VRage.Render.dll -r:$G/Sandbox.Common.dll -r:$G/Sandbox.Graphics.dll -r:$G/SharpDX.dll -r:$G/SharpDX.Direct3D11.dll -r:$G/SharpDX.D3DCompiler.dll -r:$G/SharpDX.DXGI.dll -r:$G/HavokWrapper.dll -r:$G/VRage.NativeWrapper.dll -r:$A/Facades/System.IO.dll -unsafe -r:$A/System.Drawing.dll -define:COSMOS_PLUGIN -langversion:7.2 -resource:assets/SunDisc.hsun,HopelessSun.assets.SunDisc.hsun -resource:$BIO/Data/landcover.csv,HopelessCosmos.assets.landcover.csv src/*.cs src/Sun/*.cs src/World/*.cs \
+  $L/PlanetPlan.cs $L/PlanClimate.cs $L/PlanRivers.cs $L/CosmosGround.cs $L/CosmosVoxels.cs $L/CosmosBounds.cs $L/TerrainTiles.cs $L/CosmosControl.cs $L/CosmosIcebergs.cs $L/TerrainRefine.cs $L/CosmosManifest.cs $L/CosmosHydro.cs $L/CosmosCaves.cs $L/CosmosCommon.cs $L/PlanetMaterials.cs $L/CosmosOre.cs $L/GroundSdf.cs $L/GroundBricks.cs $L/GuardCore.cs $L/GroundMesh.cs $BIO/Core/LandCover.cs $BIO/Core/WhittakerTable.cs $BIO/Core/SeabedPlan.cs || exit 1
+sha256sum $O/HopelessCosmos.dll

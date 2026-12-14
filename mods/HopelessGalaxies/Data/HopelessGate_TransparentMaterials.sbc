@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HopelessGate's own billboard materials: the liquid surface, its ripple, the five frames of the surface
+     pouring in from the rim (Form0-4), and the amber lamp slot (Glow). The textures are made from scratch by gate/make_assets.py (kept with
+     the source, not in the mod): 512 x 512 DXT5, one mip level, the same shape of file ProceduralSystems v2's
+     methane material shipped as. Nothing here is copied from any other mod or from the show that inspired it.
+     Field set copied from the base game's WhiteDot entry; only the ids and textures differ. -->
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <TransparentMaterials>
+    <TransparentMaterial>
+      <Id><TypeId>TransparentMaterialDefinition</TypeId><SubtypeId>HopelessGate_Surface</SubtypeId></Id>
+      <AlphaMistingEnable>false</AlphaMistingEnable><AlphaSaturation>0</AlphaSaturation>
+      <CanBeAffectedByOtherLights>false</CanBeAffectedByOtherLights><IgnoreDepth>false</IgnoreDepth>
+      <SoftParticleDistanceScale>1</SoftParticleDistanceScale>
+      <Texture>Textures\HopelessGate\HopelessGate_Surface.dds</Texture><UseAtlas>false</UseAtlas>
+    </TransparentMaterial>
+    <TransparentMaterial>
+      <Id><TypeId>TransparentMaterialDefinition</TypeId><SubtypeId>HopelessGate_Ripple</SubtypeId></Id>
+      <AlphaMistingEnable>false</AlphaMistingEnable><AlphaSaturation>0</AlphaSaturation>
+      <CanBeAffectedByOtherLights>false</CanBeAffectedByOtherLights><IgnoreDepth>false</IgnoreDepth>
+      <SoftParticleDistanceScale>1</SoftParticleDistanceScale>
+      <Texture>Textures\HopelessGate\HopelessGate_Ripple.dds</Texture><UseAtlas>false</UseAtlas>
+    </TransparentMaterial>
+    <TransparentMaterial>
+      <Id><TypeId>TransparentMaterialDefinition</TypeId><SubtypeId>HopelessGate_Form0</SubtypeId></Id>
+      <AlphaMistingEnable>false</AlphaMistingEnable><AlphaSaturation>0</AlphaSaturation>
+      <CanBeAffectedByOtherLights>false</CanBeAffectedByOtherLights><IgnoreDepth>false</IgnoreDepth>
+      <SoftParticleDistanceScale>1</SoftParticleDistanceScale>
+      <Texture>Textures\HopelessGate\HopelessGate_Form0.dds</Texture><UseAtlas>false</UseAtlas>
+    </TransparentMaterial>
+    <TransparentMaterial>
+      <Id><TypeId>TransparentMaterialDefinition</TypeId><SubtypeId>HopelessGate_Form1</SubtypeId></Id>
+      <AlphaMistingEnable>false</AlphaMistingEnable><AlphaSaturation>0</AlphaSaturation>
+      <CanBeAffectedByOtherLights>false</CanBeAffectedByOtherLights><IgnoreDepth>false</IgnoreDepth>
+      <SoftParticleDistanceScale>1</SoftParticleDistanceScale>
+      <Texture>Textures\HopelessGate\HopelessGate_Form1.dds</Texture><UseAtlas>false</UseAtlas>
+    </TransparentMaterial>
+    <TransparentMaterial>
+      <Id><TypeId>TransparentMaterialDefinition</TypeId><SubtypeId>HopelessGate_Form2</SubtypeId></Id>
+      <AlphaMistingEnable>false</AlphaMistingEnable><AlphaSaturation>0</AlphaSaturation>
+      <CanBeAffectedByOtherLights>false</CanBeAffectedByOtherLights><IgnoreDepth>false</IgnoreDepth>
+      <SoftParticleDistanceScale>1</SoftParticleDistanceScale>
+      <Texture>Textures\HopelessGate\HopelessGate_Form2.dds</Texture><UseAtlas>false</UseAtlas>
+    </TransparentMaterial>
+    <TransparentMaterial>
+      <Id><TypeId>TransparentMaterialDefinition</TypeId><SubtypeId>HopelessGate_Form3</SubtypeId></Id>
+      <AlphaMistingEnable>false</AlphaMistingEnable><AlphaSaturation>0</AlphaSaturation>
+      <CanBeAffectedByOtherLights>false</CanBeAffectedByOtherLights><IgnoreDepth>false</IgnoreDepth>
+      <SoftParticleDistanceScale>1</SoftParticleDistanceScale>
+      <Texture>Textures\HopelessGate\HopelessGate_Form3.dds</Texture><UseAtlas>false</UseAtlas>
+    </TransparentMaterial>
+    <TransparentMaterial>
+      <Id><TypeId>TransparentMaterialDefinition</TypeId><SubtypeId>HopelessGate_Form4</SubtypeId></Id>
+      <AlphaMistingEnable>false</AlphaMistingEnable><AlphaSaturation>0</AlphaSaturation>
+      <CanBeAffectedByOtherLights>false</CanBeAffectedByOtherLights><IgnoreDepth>false</IgnoreDepth>
+      <SoftParticleDistanceScale>1</SoftParticleDistanceScale>
+      <Texture>Textures\HopelessGate\HopelessGate_Form4.dds</Texture><UseAtlas>false</UseAtlas>
+    </TransparentMaterial>
+    <TransparentMaterial>
+      <Id><TypeId>TransparentMaterialDefinition</TypeId><SubtypeId>HopelessGate_Glow</SubtypeId></Id>
+      <AlphaMistingEnable>false</AlphaMistingEnable><AlphaSaturation>0</AlphaSaturation>
+      <CanBeAffectedByOtherLights>false</CanBeAffectedByOtherLights><IgnoreDepth>false</IgnoreDepth>
+      <SoftParticleDistanceScale>1</SoftParticleDistanceScale>
+      <Texture>Textures\HopelessGate\HopelessGate_Glow.dds</Texture><UseAtlas>false</UseAtlas>
+    </TransparentMaterial>
+  </TransparentMaterials>
+</Definitions>

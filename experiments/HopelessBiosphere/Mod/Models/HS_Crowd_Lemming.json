@@ -1,0 +1,113 @@
+{
+ "species": "Lemming",
+ "sources": [
+  "iDigBio / Arctos specimen measurements (Lemmus trimucronatus)",
+  "Wikimedia Commons: Norway lemming, NHM London (John Cummings, CC BY-SA 3.0)",
+  "Wikimedia Commons: Lemmus trimucronatus 28785694.jpg (oncidium_fan, CC BY-SA 4.0)",
+  "Heglund & Taylor 1988",
+  "Alexander & Jayes 1983"
+ ],
+ "ik_miss_mm": {
+  "walk": 0.0,
+  "run": 12.5,
+  "idle": 0.0
+ },
+ "lods": [
+  {
+   "clip": "Lemming",
+   "code": 28,
+   "seconds": 0.11559590290803294,
+   "lod_chain": "Models\\HS_Crowd_Lemming_LOD1:4,Models\\HS_Crowd_Lemming_LOD2:6",
+   "models": [
+    {
+     "model": "HS_Crowd_Lemming_LOD1",
+     "verts": 421,
+     "tris": 449,
+     "readback_worst": 3e-05
+    },
+    {
+     "model": "HS_Crowd_Lemming_LOD2",
+     "verts": 174,
+     "tris": 138,
+     "readback_worst": 3.1e-05
+    },
+    {
+     "model": "HS_Crowd_Lemming",
+     "verts": 1097,
+     "tris": 1499,
+     "readback_worst": 3.1e-05
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0041,
+    "2": 0.0077
+   }
+  },
+  {
+   "clip": "LemmingRun",
+   "code": 29,
+   "seconds": 0.14136128517536758,
+   "lod_chain": "Models\\HS_Crowd_LemmingRun_LOD1:4,Models\\HS_Crowd_LemmingRun_LOD2:8",
+   "models": [
+    {
+     "model": "HS_Crowd_LemmingRun_LOD1",
+     "verts": 421,
+     "tris": 449,
+     "readback_worst": 3e-05
+    },
+    {
+     "model": "HS_Crowd_LemmingRun_LOD2",
+     "verts": 174,
+     "tris": 138,
+     "readback_worst": 3.1e-05
+    },
+    {
+     "model": "HS_Crowd_LemmingRun",
+     "verts": 1097,
+     "tris": 1499,
+     "readback_worst": 3.1e-05
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0047,
+    "2": 0.0093
+   }
+  },
+  {
+   "clip": "LemmingIdle",
+   "code": 30,
+   "seconds": 6.0,
+   "lod_chain": "Models\\HS_Crowd_LemmingIdle_LOD1:4,Models\\HS_Crowd_LemmingIdle_LOD2:4",
+   "models": [
+    {
+     "model": "HS_Crowd_LemmingIdle_LOD1",
+     "verts": 421,
+     "tris": 449,
+     "readback_worst": 3e-05
+    },
+    {
+     "model": "HS_Crowd_LemmingIdle_LOD2",
+     "verts": 174,
+     "tris": 138,
+     "readback_worst": 3.1e-05
+    },
+    {
+     "model": "HS_Crowd_LemmingIdle",
+     "verts": 1097,
+     "tris": 1499,
+     "readback_worst": 3.1e-05
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0037,
+    "2": 0.0051
+   }
+  }
+ ],
+ "vat": {
+  "vat_width": 7406,
+  "vat_rows": 1620,
+  "vat_mb": 96.0,
+  "blocks": 98
+ }
+}

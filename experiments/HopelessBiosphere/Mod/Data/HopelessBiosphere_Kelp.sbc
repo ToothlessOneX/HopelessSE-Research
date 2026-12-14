@@ -1,0 +1,586 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- HopelessBiosphere kelp (David Mulkey, Hopeless Engineering). Loaded by the plugin as its own mod folder.
+     Item class -> model collection (same subtype) -> models. The plugin maps each kelp depth band's voxel material to its class:
+     HS_KelpReef -> HS_KelpShallow (low Laminaria canopy, 2-4 m), HS_KelpReefMid -> HS_KelpMid (giant kelp 4-6 m), HS_KelpCanopy06..28 -> HS_KelpBand06..28 (giant kelp to the surface, a band per 2 m), HS_KelpReefDeep -> HS_KelpDeep (kelp park); HS_Seagrass -> HS_SeagrassBed (3D eelgrass patches); HS_SeabedSand -> HS_ShellBeds (cockle shells); HS_LakeBed -> HS_LakePlants (tape grass, waterweed, pondweed); HS_SaltMarsh -> HS_MarshHigh (short cordgrass), HS_SaltMarshLow -> HS_MarshLow (tall cordgrass); HS_IceShore -> HS_IceBoulders (boulders); HS_CoralReef -> HS_CoralColonies (crest), HS_CoralReefMid -> HS_CoralColoniesMid (table canopy), HS_CoralReefDeep -> HS_CoralColoniesDeep (no canopy). Kelp and coral models are patches ~20 m across (one per game item spot), added beside the single plants and colonies (half the spots each).
+     The deep kelp park also holds urchin rocks and boulders. -->
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_SeagrassPatch</SubtypeId></Id>
+        <Model>Models\HS_SeagrassPatch.mwm</Model> <!-- eelgrass patch, leaves to 1 m -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_SeagrassMeadow</SubtypeId></Id>
+        <Model>Models\HS_SeagrassMeadow.mwm</Model> <!-- eelgrass patch, leaves to 1 m -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_TapeGrassBed</SubtypeId></Id>
+        <Model>Models\HS_TapeGrassBed.mwm</Model> <!-- tape grass (Vallisneria americana) bed, leaves 0.4-1.4 m -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_TapeGrassPatch</SubtypeId></Id>
+        <Model>Models\HS_TapeGrassPatch.mwm</Model> <!-- tape grass patch -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_WaterweedMat</SubtypeId></Id>
+        <Model>Models\HS_WaterweedMat.mwm</Model> <!-- waterweed (Elodea canadensis) mat, 0.2-0.4 m -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_Pondweed</SubtypeId></Id>
+        <Model>Models\HS_Pondweed.mwm</Model> <!-- white-stem pondweed (Potamogeton praelongus) stand, 0.5-1.4 m -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelCollectionDefinition">
+        <Id><TypeId>PhysicalModelCollectionDefinition</TypeId><SubtypeId>HS_LakePlants</SubtypeId></Id>
+        <Items>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_TapeGrassBed" Weight="0.3"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_TapeGrassPatch" Weight="0.2"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_WaterweedMat" Weight="0.3"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_Pondweed" Weight="0.2"/>
+        </Items>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_CordgrassShort</SubtypeId></Id>
+        <Model>Models\HS_CordgrassShort.mwm</Model> <!-- smooth cordgrass (Spartina alterniflora) short form, 0.3-0.6 m -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_CordgrassTall</SubtypeId></Id>
+        <Model>Models\HS_CordgrassTall.mwm</Model> <!-- smooth cordgrass tall form, 1.0-1.6 m, some seed spikes -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelCollectionDefinition">
+        <Id><TypeId>PhysicalModelCollectionDefinition</TypeId><SubtypeId>HS_MarshHigh</SubtypeId></Id>
+        <Items>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_CordgrassShort" Weight="1"/>
+        </Items>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelCollectionDefinition">
+        <Id><TypeId>PhysicalModelCollectionDefinition</TypeId><SubtypeId>HS_MarshLow</SubtypeId></Id>
+        <Items>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_CordgrassTall" Weight="0.7"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_CordgrassShort" Weight="0.3"/>
+        </Items>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_IceBoulderGroup</SubtypeId></Id>
+        <Model>Models\HS_IceBoulderGroup.mwm</Model> <!-- 2-5 bare granite boulders 0.4-1.6 m, wet-dark base -->
+        <PhysicalMaterial>Rock</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_IceErratic</SubtypeId></Id>
+        <Model>Models\HS_IceErratic.mwm</Model> <!-- one big boulder ~4 m across, 1.7 m high, with small ones -->
+        <PhysicalMaterial>Rock</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelCollectionDefinition">
+        <Id><TypeId>PhysicalModelCollectionDefinition</TypeId><SubtypeId>HS_IceBoulders</SubtypeId></Id>
+        <Items>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_IceBoulderGroup" Weight="0.8"/> <!-- ice-pushed boulders on the flat (photos) -->
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_IceErratic" Weight="0.2"/> <!-- a single big erratic, ~3-4 m -->
+        </Items>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelCollectionDefinition">
+        <Id><TypeId>PhysicalModelCollectionDefinition</TypeId><SubtypeId>HS_SeagrassBed</SubtypeId></Id>
+        <Items>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_SeagrassPatch" Weight="0.5"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_SeagrassMeadow" Weight="0.5"/>
+        </Items>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_UrchinRock</SubtypeId></Id>
+        <Model>Models\HS_UrchinRock.mwm</Model> <!-- purple urchins on coralline-crusted reef rock -->
+        <PhysicalMaterial>Rock</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_Boulders</SubtypeId></Id>
+        <Model>Models\HS_Boulders.mwm</Model> <!-- reef boulders -->
+        <PhysicalMaterial>Rock</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_ShellBed</SubtypeId></Id>
+        <Model>Models\HS_ShellBed.mwm</Model> <!-- cockle shells and fragments, dense -->
+        <PhysicalMaterial>Rock</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_ShellScatter</SubtypeId></Id>
+        <Model>Models\HS_ShellScatter.mwm</Model> <!-- cockle shells, sparse -->
+        <PhysicalMaterial>Rock</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelCollectionDefinition">
+        <Id><TypeId>PhysicalModelCollectionDefinition</TypeId><SubtypeId>HS_ShellBeds</SubtypeId></Id>
+        <Items>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_ShellBed" Weight="0.5"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_ShellScatter" Weight="0.5"/>
+        </Items>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_KelpShort</SubtypeId></Id>
+        <Model>Models\HS_KelpShort.mwm</Model> <!-- about 3 m -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_KelpMid</SubtypeId></Id>
+        <Model>Models\HS_KelpMid.mwm</Model> <!-- about 6 m -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_KelpTall</SubtypeId></Id>
+        <Model>Models\HS_KelpTall.mwm</Model> <!-- about 12 m -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_CoralBrain</SubtypeId></Id>
+        <Model>Models\HS_CoralBrain.mwm</Model> <!-- grooved brain coral domes 0.9-1.3 m (published 1-2 m) -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_CoralStaghorn</SubtypeId></Id>
+        <Model>Models\HS_CoralStaghorn.mwm</Model> <!-- staghorn coral thicket, colonies 0.6-1 m -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_CoralTable</SubtypeId></Id>
+        <Model>Models\HS_CoralTable.mwm</Model> <!-- table corals 0.7-1.5 m on a reef mound -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_KelpLowCanopy</SubtypeId></Id>
+        <Model>Models\HS_KelpLowCanopy.mwm</Model> <!-- Laminaria low canopy patch ~20 m across, 2-4 m deep, LODs at 40 and 90 m -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_KelpPark</SubtypeId></Id>
+        <Model>Models\HS_KelpPark.mwm</Model> <!-- thinner Laminaria kelp park below the giant kelp (30-40 m) -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_KelpCanopy04</SubtypeId></Id>
+        <Model>Models\HS_KelpCanopy04.mwm</Model> <!-- giant kelp patch for ground 4-6 m deep: fronds to 3.6 m, a surface canopy, Laminaria under it -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_KelpCanopy06</SubtypeId></Id>
+        <Model>Models\HS_KelpCanopy06.mwm</Model> <!-- giant kelp patch for ground 6-8 m deep: fronds to 5.6 m, a surface canopy, Laminaria under it -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_KelpCanopy08</SubtypeId></Id>
+        <Model>Models\HS_KelpCanopy08.mwm</Model> <!-- giant kelp patch for ground 8-10 m deep: fronds to 7.6 m, a surface canopy, Laminaria under it -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_KelpCanopy10</SubtypeId></Id>
+        <Model>Models\HS_KelpCanopy10.mwm</Model> <!-- giant kelp patch for ground 10-12 m deep: fronds to 9.6 m, a surface canopy, Laminaria under it -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_KelpCanopy12</SubtypeId></Id>
+        <Model>Models\HS_KelpCanopy12.mwm</Model> <!-- giant kelp patch for ground 12-14 m deep: fronds to 11.6 m, a surface canopy, Laminaria under it -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_KelpCanopy14</SubtypeId></Id>
+        <Model>Models\HS_KelpCanopy14.mwm</Model> <!-- giant kelp patch for ground 14-16 m deep: fronds to 13.6 m, a surface canopy, Laminaria under it -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_KelpCanopy16</SubtypeId></Id>
+        <Model>Models\HS_KelpCanopy16.mwm</Model> <!-- giant kelp patch for ground 16-18 m deep: fronds to 15.6 m, a surface canopy, Laminaria under it -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_KelpCanopy18</SubtypeId></Id>
+        <Model>Models\HS_KelpCanopy18.mwm</Model> <!-- giant kelp patch for ground 18-20 m deep: fronds to 17.6 m, a surface canopy, Laminaria under it -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_KelpCanopy20</SubtypeId></Id>
+        <Model>Models\HS_KelpCanopy20.mwm</Model> <!-- giant kelp patch for ground 20-22 m deep: fronds to 19.6 m, a surface canopy, Laminaria under it -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_KelpCanopy22</SubtypeId></Id>
+        <Model>Models\HS_KelpCanopy22.mwm</Model> <!-- giant kelp patch for ground 22-24 m deep: fronds to 21.6 m, a surface canopy, Laminaria under it -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_KelpCanopy24</SubtypeId></Id>
+        <Model>Models\HS_KelpCanopy24.mwm</Model> <!-- giant kelp patch for ground 24-26 m deep: fronds to 23.6 m, a surface canopy, Laminaria under it -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_KelpCanopy26</SubtypeId></Id>
+        <Model>Models\HS_KelpCanopy26.mwm</Model> <!-- giant kelp patch for ground 26-28 m deep: fronds to 25.6 m, a surface canopy, Laminaria under it -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_KelpCanopy28</SubtypeId></Id>
+        <Model>Models\HS_KelpCanopy28.mwm</Model> <!-- giant kelp patch for ground 28-30 m deep: fronds to 27.6 m, a surface canopy, Laminaria under it -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_CoralCrest</SubtypeId></Id>
+        <Model>Models\HS_CoralCrest.mwm</Model> <!-- v0.34.0 reef crest patch (0-6 m): a 5 m reef head of West Hawaii lobe coral >= 20 cm at NOAA NCRMP shallow density, on a reef-rock platform (tools/make_coralpatch.py) -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_CoralSlope</SubtypeId></Id>
+        <Model>Models\HS_CoralSlope.mwm</Model> <!-- v0.34.0 reef slope patch (6-18 m): a 5 m reef head of lobe coral mounds and finger coral thickets >= 20 cm at NCRMP mid-depth density, on a reef-rock platform -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelDefinition">
+        <Id><TypeId>PhysicalModelDefinition</TypeId><SubtypeId>HS_CoralDeep</SubtypeId></Id>
+        <Model>Models\HS_CoralDeep.mwm</Model> <!-- v0.34.0 deep reef patch (18-30 m): a 5 m reef head of lobe and finger coral >= 20 cm at NCRMP deep density, on a reef-rock platform -->
+        <PhysicalMaterial>Wood</PhysicalMaterial>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelCollectionDefinition">
+        <Id><TypeId>PhysicalModelCollectionDefinition</TypeId><SubtypeId>HS_KelpShallow</SubtypeId></Id>
+        <Items>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpLowCanopy" Weight="1"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpShort" Weight="1"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_UrchinRock" Weight="0.2"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_Boulders" Weight="0.15"/>
+        </Items>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelCollectionDefinition">
+        <Id><TypeId>PhysicalModelCollectionDefinition</TypeId><SubtypeId>HS_KelpMid</SubtypeId></Id>
+        <Items>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpCanopy04" Weight="1"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpShort" Weight="1"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_UrchinRock" Weight="0.2"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_Boulders" Weight="0.15"/>
+        </Items>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelCollectionDefinition">
+        <Id><TypeId>PhysicalModelCollectionDefinition</TypeId><SubtypeId>HS_KelpDeep</SubtypeId></Id>
+        <Items>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpPark" Weight="1"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpShort" Weight="0.25"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpMid" Weight="0.35"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpTall" Weight="0.4"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_UrchinRock" Weight="0.2"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_Boulders" Weight="0.15"/>
+        </Items>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelCollectionDefinition">
+        <Id><TypeId>PhysicalModelCollectionDefinition</TypeId><SubtypeId>HS_KelpBand06</SubtypeId></Id>
+        <Items>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpCanopy06" Weight="1"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpShort" Weight="0.4"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_UrchinRock" Weight="0.2"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_Boulders" Weight="0.15"/>
+        </Items>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelCollectionDefinition">
+        <Id><TypeId>PhysicalModelCollectionDefinition</TypeId><SubtypeId>HS_KelpBand08</SubtypeId></Id>
+        <Items>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpCanopy08" Weight="1"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpShort" Weight="0.4"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpMid" Weight="0.6"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_UrchinRock" Weight="0.2"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_Boulders" Weight="0.15"/>
+        </Items>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelCollectionDefinition">
+        <Id><TypeId>PhysicalModelCollectionDefinition</TypeId><SubtypeId>HS_KelpBand10</SubtypeId></Id>
+        <Items>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpCanopy10" Weight="1"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpShort" Weight="0.4"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpMid" Weight="0.6"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_UrchinRock" Weight="0.2"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_Boulders" Weight="0.15"/>
+        </Items>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelCollectionDefinition">
+        <Id><TypeId>PhysicalModelCollectionDefinition</TypeId><SubtypeId>HS_KelpBand12</SubtypeId></Id>
+        <Items>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpCanopy12" Weight="1"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpShort" Weight="0.4"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpMid" Weight="0.6"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_UrchinRock" Weight="0.2"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_Boulders" Weight="0.15"/>
+        </Items>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelCollectionDefinition">
+        <Id><TypeId>PhysicalModelCollectionDefinition</TypeId><SubtypeId>HS_KelpBand14</SubtypeId></Id>
+        <Items>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpCanopy14" Weight="1"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpShort" Weight="0.4"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpMid" Weight="0.6"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_UrchinRock" Weight="0.2"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_Boulders" Weight="0.15"/>
+        </Items>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelCollectionDefinition">
+        <Id><TypeId>PhysicalModelCollectionDefinition</TypeId><SubtypeId>HS_KelpBand16</SubtypeId></Id>
+        <Items>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpCanopy16" Weight="1"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpShort" Weight="0.4"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpMid" Weight="0.6"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpTall" Weight="0.6"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_UrchinRock" Weight="0.2"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_Boulders" Weight="0.15"/>
+        </Items>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelCollectionDefinition">
+        <Id><TypeId>PhysicalModelCollectionDefinition</TypeId><SubtypeId>HS_KelpBand18</SubtypeId></Id>
+        <Items>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpCanopy18" Weight="1"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpShort" Weight="0.4"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpMid" Weight="0.6"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpTall" Weight="0.6"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_UrchinRock" Weight="0.2"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_Boulders" Weight="0.15"/>
+        </Items>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelCollectionDefinition">
+        <Id><TypeId>PhysicalModelCollectionDefinition</TypeId><SubtypeId>HS_KelpBand20</SubtypeId></Id>
+        <Items>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpCanopy20" Weight="1"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpShort" Weight="0.4"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpMid" Weight="0.6"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpTall" Weight="0.6"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_UrchinRock" Weight="0.2"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_Boulders" Weight="0.15"/>
+        </Items>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelCollectionDefinition">
+        <Id><TypeId>PhysicalModelCollectionDefinition</TypeId><SubtypeId>HS_KelpBand22</SubtypeId></Id>
+        <Items>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpCanopy22" Weight="1"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpShort" Weight="0.4"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpMid" Weight="0.6"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpTall" Weight="0.6"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_UrchinRock" Weight="0.2"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_Boulders" Weight="0.15"/>
+        </Items>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelCollectionDefinition">
+        <Id><TypeId>PhysicalModelCollectionDefinition</TypeId><SubtypeId>HS_KelpBand24</SubtypeId></Id>
+        <Items>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpCanopy24" Weight="1"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpShort" Weight="0.4"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpMid" Weight="0.6"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpTall" Weight="0.6"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_UrchinRock" Weight="0.2"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_Boulders" Weight="0.15"/>
+        </Items>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelCollectionDefinition">
+        <Id><TypeId>PhysicalModelCollectionDefinition</TypeId><SubtypeId>HS_KelpBand26</SubtypeId></Id>
+        <Items>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpCanopy26" Weight="1"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpShort" Weight="0.4"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpMid" Weight="0.6"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpTall" Weight="0.6"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_UrchinRock" Weight="0.2"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_Boulders" Weight="0.15"/>
+        </Items>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelCollectionDefinition">
+        <Id><TypeId>PhysicalModelCollectionDefinition</TypeId><SubtypeId>HS_KelpBand28</SubtypeId></Id>
+        <Items>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpCanopy28" Weight="1"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpShort" Weight="0.4"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpMid" Weight="0.6"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_KelpTall" Weight="0.6"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_UrchinRock" Weight="0.2"/>
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_Boulders" Weight="0.15"/>
+        </Items>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelCollectionDefinition">
+        <Id><TypeId>PhysicalModelCollectionDefinition</TypeId><SubtypeId>HS_CoralColonies</SubtypeId></Id>
+        <Items>
+            <!-- v0.31.0: only the West Hawaii patch; brain, staghorn and table coral (Caribbean / Acropora) are not in the NCRMP data -->
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_CoralCrest" Weight="1"/>
+        </Items>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelCollectionDefinition">
+        <Id><TypeId>PhysicalModelCollectionDefinition</TypeId><SubtypeId>HS_CoralColoniesMid</SubtypeId></Id>
+        <Items>
+            <!-- v0.31.0: only the West Hawaii patch; brain, staghorn and table coral (Caribbean / Acropora) are not in the NCRMP data -->
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_CoralSlope" Weight="1"/>
+        </Items>
+    </Definition>
+    <Definition xsi:type="VR.PhysicalModelCollectionDefinition">
+        <Id><TypeId>PhysicalModelCollectionDefinition</TypeId><SubtypeId>HS_CoralColoniesDeep</SubtypeId></Id>
+        <Items>
+            <!-- v0.31.0: only the West Hawaii patch; brain, staghorn and table coral (Caribbean / Acropora) are not in the NCRMP data -->
+            <Item TypeId="PhysicalModelDefinition" SubtypeId="HS_CoralDeep" Weight="1"/>
+        </Items>
+    </Definition>
+    <EnvironmentItemsDefinitions>
+        <Definition>
+            <Id><TypeId>MyObjectBuilder_DestroyableItems</TypeId><SubtypeId>HS_ShellBeds</SubtypeId></Id>
+            <MaxViewDistance>60</MaxViewDistance>
+            <SectorSize>1500</SectorSize>
+            <PhysicalMaterial>Rock</PhysicalMaterial>
+            <ItemSize>3</ItemSize>
+        </Definition>
+        <Definition>
+            <Id><TypeId>MyObjectBuilder_DestroyableItems</TypeId><SubtypeId>HS_SeagrassBed</SubtypeId></Id>
+            <MaxViewDistance>80</MaxViewDistance>
+            <SectorSize>1500</SectorSize>
+            <PhysicalMaterial>Wood</PhysicalMaterial>
+            <ItemSize>4</ItemSize>
+        </Definition>
+        <Definition>
+            <Id><TypeId>MyObjectBuilder_DestroyableItems</TypeId><SubtypeId>HS_KelpShallow</SubtypeId></Id>
+            <MaxViewDistance>150</MaxViewDistance>
+            <SectorSize>1500</SectorSize>
+            <PhysicalMaterial>Wood</PhysicalMaterial>
+            <ItemSize>8</ItemSize>
+        </Definition>
+        <Definition>
+            <Id><TypeId>MyObjectBuilder_DestroyableItems</TypeId><SubtypeId>HS_KelpMid</SubtypeId></Id>
+            <MaxViewDistance>150</MaxViewDistance>
+            <SectorSize>1500</SectorSize>
+            <PhysicalMaterial>Wood</PhysicalMaterial>
+            <ItemSize>8</ItemSize>
+        </Definition>
+        <Definition>
+            <Id><TypeId>MyObjectBuilder_DestroyableItems</TypeId><SubtypeId>HS_KelpDeep</SubtypeId></Id>
+            <MaxViewDistance>150</MaxViewDistance>
+            <SectorSize>1500</SectorSize>
+            <PhysicalMaterial>Wood</PhysicalMaterial>
+            <ItemSize>8</ItemSize>
+        </Definition>
+        <Definition>
+            <Id><TypeId>MyObjectBuilder_DestroyableItems</TypeId><SubtypeId>HS_LakePlants</SubtypeId></Id>
+            <MaxViewDistance>80</MaxViewDistance>
+            <SectorSize>1500</SectorSize>
+            <PhysicalMaterial>Wood</PhysicalMaterial>
+            <ItemSize>4</ItemSize>
+        </Definition>
+        <Definition>
+            <Id><TypeId>MyObjectBuilder_DestroyableItems</TypeId><SubtypeId>HS_MarshHigh</SubtypeId></Id>
+            <MaxViewDistance>100</MaxViewDistance>
+            <SectorSize>1500</SectorSize>
+            <PhysicalMaterial>Wood</PhysicalMaterial>
+            <ItemSize>4</ItemSize>
+        </Definition>
+        <Definition>
+            <Id><TypeId>MyObjectBuilder_DestroyableItems</TypeId><SubtypeId>HS_MarshLow</SubtypeId></Id>
+            <MaxViewDistance>100</MaxViewDistance>
+            <SectorSize>1500</SectorSize>
+            <PhysicalMaterial>Wood</PhysicalMaterial>
+            <ItemSize>4</ItemSize>
+        </Definition>
+        <Definition>
+            <Id><TypeId>MyObjectBuilder_DestroyableItems</TypeId><SubtypeId>HS_IceBoulders</SubtypeId></Id>
+            <MaxViewDistance>150</MaxViewDistance>
+            <SectorSize>1500</SectorSize>
+            <PhysicalMaterial>Rock</PhysicalMaterial>
+            <ItemSize>4</ItemSize>
+        </Definition>
+        <Definition>
+            <Id><TypeId>MyObjectBuilder_DestroyableItems</TypeId><SubtypeId>HS_CoralColonies</SubtypeId></Id>
+            <MaxViewDistance>150</MaxViewDistance>
+            <SectorSize>1500</SectorSize>
+            <PhysicalMaterial>Rock</PhysicalMaterial>
+            <ItemSize>4</ItemSize>
+        </Definition>
+        <Definition>
+            <Id><TypeId>MyObjectBuilder_DestroyableItems</TypeId><SubtypeId>HS_CoralColoniesMid</SubtypeId></Id>
+            <MaxViewDistance>150</MaxViewDistance>
+            <SectorSize>1500</SectorSize>
+            <PhysicalMaterial>Wood</PhysicalMaterial>
+            <ItemSize>8</ItemSize>
+        </Definition>
+        <Definition>
+            <Id><TypeId>MyObjectBuilder_DestroyableItems</TypeId><SubtypeId>HS_CoralColoniesDeep</SubtypeId></Id>
+            <MaxViewDistance>150</MaxViewDistance>
+            <SectorSize>1500</SectorSize>
+            <PhysicalMaterial>Wood</PhysicalMaterial>
+            <ItemSize>8</ItemSize>
+        </Definition>
+        <Definition>
+            <Id><TypeId>MyObjectBuilder_DestroyableItems</TypeId><SubtypeId>HS_KelpBand06</SubtypeId></Id>
+            <MaxViewDistance>150</MaxViewDistance>
+            <SectorSize>1500</SectorSize>
+            <PhysicalMaterial>Wood</PhysicalMaterial>
+            <ItemSize>8</ItemSize>
+        </Definition>
+        <Definition>
+            <Id><TypeId>MyObjectBuilder_DestroyableItems</TypeId><SubtypeId>HS_KelpBand08</SubtypeId></Id>
+            <MaxViewDistance>150</MaxViewDistance>
+            <SectorSize>1500</SectorSize>
+            <PhysicalMaterial>Wood</PhysicalMaterial>
+            <ItemSize>8</ItemSize>
+        </Definition>
+        <Definition>
+            <Id><TypeId>MyObjectBuilder_DestroyableItems</TypeId><SubtypeId>HS_KelpBand10</SubtypeId></Id>
+            <MaxViewDistance>150</MaxViewDistance>
+            <SectorSize>1500</SectorSize>
+            <PhysicalMaterial>Wood</PhysicalMaterial>
+            <ItemSize>8</ItemSize>
+        </Definition>
+        <Definition>
+            <Id><TypeId>MyObjectBuilder_DestroyableItems</TypeId><SubtypeId>HS_KelpBand12</SubtypeId></Id>
+            <MaxViewDistance>150</MaxViewDistance>
+            <SectorSize>1500</SectorSize>
+            <PhysicalMaterial>Wood</PhysicalMaterial>
+            <ItemSize>8</ItemSize>
+        </Definition>
+        <Definition>
+            <Id><TypeId>MyObjectBuilder_DestroyableItems</TypeId><SubtypeId>HS_KelpBand14</SubtypeId></Id>
+            <MaxViewDistance>150</MaxViewDistance>
+            <SectorSize>1500</SectorSize>
+            <PhysicalMaterial>Wood</PhysicalMaterial>
+            <ItemSize>8</ItemSize>
+        </Definition>
+        <Definition>
+            <Id><TypeId>MyObjectBuilder_DestroyableItems</TypeId><SubtypeId>HS_KelpBand16</SubtypeId></Id>
+            <MaxViewDistance>150</MaxViewDistance>
+            <SectorSize>1500</SectorSize>
+            <PhysicalMaterial>Wood</PhysicalMaterial>
+            <ItemSize>8</ItemSize>
+        </Definition>
+        <Definition>
+            <Id><TypeId>MyObjectBuilder_DestroyableItems</TypeId><SubtypeId>HS_KelpBand18</SubtypeId></Id>
+            <MaxViewDistance>150</MaxViewDistance>
+            <SectorSize>1500</SectorSize>
+            <PhysicalMaterial>Wood</PhysicalMaterial>
+            <ItemSize>8</ItemSize>
+        </Definition>
+        <Definition>
+            <Id><TypeId>MyObjectBuilder_DestroyableItems</TypeId><SubtypeId>HS_KelpBand20</SubtypeId></Id>
+            <MaxViewDistance>150</MaxViewDistance>
+            <SectorSize>1500</SectorSize>
+            <PhysicalMaterial>Wood</PhysicalMaterial>
+            <ItemSize>8</ItemSize>
+        </Definition>
+        <Definition>
+            <Id><TypeId>MyObjectBuilder_DestroyableItems</TypeId><SubtypeId>HS_KelpBand22</SubtypeId></Id>
+            <MaxViewDistance>150</MaxViewDistance>
+            <SectorSize>1500</SectorSize>
+            <PhysicalMaterial>Wood</PhysicalMaterial>
+            <ItemSize>8</ItemSize>
+        </Definition>
+        <Definition>
+            <Id><TypeId>MyObjectBuilder_DestroyableItems</TypeId><SubtypeId>HS_KelpBand24</SubtypeId></Id>
+            <MaxViewDistance>150</MaxViewDistance>
+            <SectorSize>1500</SectorSize>
+            <PhysicalMaterial>Wood</PhysicalMaterial>
+            <ItemSize>8</ItemSize>
+        </Definition>
+        <Definition>
+            <Id><TypeId>MyObjectBuilder_DestroyableItems</TypeId><SubtypeId>HS_KelpBand26</SubtypeId></Id>
+            <MaxViewDistance>150</MaxViewDistance>
+            <SectorSize>1500</SectorSize>
+            <PhysicalMaterial>Wood</PhysicalMaterial>
+            <ItemSize>8</ItemSize>
+        </Definition>
+        <Definition>
+            <Id><TypeId>MyObjectBuilder_DestroyableItems</TypeId><SubtypeId>HS_KelpBand28</SubtypeId></Id>
+            <MaxViewDistance>150</MaxViewDistance>
+            <SectorSize>1500</SectorSize>
+            <PhysicalMaterial>Wood</PhysicalMaterial>
+            <ItemSize>8</ItemSize>
+        </Definition>
+    </EnvironmentItemsDefinitions>
+</Definitions>

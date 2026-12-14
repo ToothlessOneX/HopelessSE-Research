@@ -1,0 +1,94 @@
+# HopelessBiosphere bottom animals (v0.24.0). template,group (food-web pool name, exact),species,model,mass_g (one animal, wet),size_m (largest length),where (rock|soft|any)
+# Source of every row: research/benthos_inventory.json / .md (masses and sizes with references; built 2026-11-02). Count on a square = pool biomass / mass_g.
+# GAME CHOICE rows: Eucidaris/Lytechinus mass from the L. variegatus weight law (no own law); Tripneustes from T. gratilla's law;
+#   open_cold mobile grazers stand in as Asterias rubens; polar crabs stand in as red king crab (group composition not read).
+# Sizes: urchins = test diameter (Paracentrotus: with spines); crabs = carapace width; sea stars = total diameter; shrimps: Crangon total length,
+#   Aristeus carapace length (total length not sourced; size only sets the show radius).
+# Not listed yet: seagrass Gorgonians (only dry mass of a colony), open_cold Nephrops (lives in burrows), all groups with no sourced
+#   individual mass (see the .md).
+reef,Urchins,Echinometra mathaei,urchin_echinometra,50.1,0.047,rock
+reef,Crown of thorns,Acanthaster planci,seastar_cots,1132.8,0.30,rock
+kelp,Asteroids,Pentaceraster cumingi,seastar_pentaceraster,326,0.124,any
+kelp,Eucidaris urchin,Eucidaris galapagensis,urchin_eucidaris,25.1,0.039,rock
+kelp,Pepino sea cucumber,Isostichopus fuscus,seacucumber_isostichopus,333,0.213,rock
+kelp,Tripneustes urchin,Tripneustes depressus,urchin_tripneustes,355,0.097,rock
+kelp,Lytechinus urchin,Lytechinus semituberculatus,urchin_lytechinus,25.1,0.039,rock
+seagrass,Sea urchins,Paracentrotus lividus,urchin_paracentrotus,46.1,0.0725,any
+seagrass,Sea cucumbers,Holothuria tubulosa,seacucumber_holothuria,98.1,0.155,soft
+open_cold,Large crabs,Cancer pagurus,crab_cancer,519,0.15,any
+# v0.36.0 Asterias rubens to density mode: it stood in for the whole 78 g/m2 'mobile grazers' group (40 g each -> 1.95/m2, GAME CHOICE); the
+#   measured count is far lower: Reiss & Kroencke 2004 Table 2, 2 m beam trawl annual means per 500 m2: German Bight 155, Oyster Ground 22,
+#   Dogger Bank not among its dominant species -> (155 + 22) / 1500 m2 = 0.118/m2. The group's other animals (brittle stars etc.) are their own rows.
+open_cold,Epifaunal macrobenthos (mobile grazers),Asterias rubens,seastar_asterias,0,0.12,any,0.118
+open_cold,Shrimp,Crangon crangon,shrimp_crangon,0.393,0.04,soft
+deep,Aristeus antennatus,Aristeus antennatus,shrimp_aristeus,17.2,0.036,soft
+polar,Lobsters  crabs,Paralithodes camtschaticus,crab_kingcrab,2900,0.17,soft
+# v0.25.0 (research/benthos_inventory2.json; GAME CHOICE stand-ins: Scyllarides latus mass for S. astori, Hexaplex nigritus mass for H. princeps,
+#   Palinurus elephas at a landing size for the seagrass Decapods group; lobster sizes = total length, 3.0 x CL (2.5 x CL for Scyllarides), GAME CHOICE)
+kelp,Other urchins,Diadema mexicanum,urchin_diadema,47.4,0.0438,rock
+kelp,Spiny lobsters,Panulirus penicillatus,lobster_panulirus,327,0.225,rock
+kelp,Slipper lobster,Scyllarides astori,lobster_scyllarides,560,0.275,rock
+kelp,Hexaplex gastropod,Hexaplex princeps,snail_hexaplex,192.3,0.086,rock
+seagrass,Bivalves,Pinna nobilis,mussel_pinna,1321,0.275,soft
+seagrass,Decapods,Palinurus elephas,lobster_palinurus,363,0.24,rock
+# v0.26.0 Barents Sea (masses: Jorgensen 2017 IMR report via research/benthos_inventory2; spans GAME CHOICE from photos, no published size found;
+#   which species stands for which food-web group is a GAME CHOICE)
+polar,Other macrobenthos,Gorgonocephalus arcticus,basketstar_gorgonocephalus,213.7,0.35,any
+polar,Epifaunal filter feeders,Heliometra glacialis,featherstar_heliometra,13.4,0.30,any
+# v0.27.0 fixed animals by published field density (8th column, n/m2; research/benthos_sessile.md): mass_g is 0 for these
+#   Antipathes galapagensis: site averages 0.45-1.98 /m2 (Agarwal et al. 2024), midpoint 1.2 (GAME CHOICE); height 0.5 m (GAME CHOICE in 4-140 cm)
+#   Paramuricea clavata: 38 +- 11 /m2 over 6 plots at Port-Cros, ~25 m (Linares et al. 2005, before the mass mortality); height 29.3 cm
+#   Chondrosia reniformis: 4 /m2, large specimens, northern Adriatic (not Port-Cros); size 15 cm (GAME CHOICE)
+#   Geodia barretti: 0.02 /m2, whole Barents video survey average (inside sponge grounds 0.4-5 /m2); 20-30 cm
+kelp,Filter + suspension feeders,Antipathes galapagensis,coral_antipathes,0,0.5,rock,1.2
+seagrass,Gorgonians,Paramuricea clavata,gorgonian_paramuricea,0,0.293,rock,38
+seagrass,Suspensivores,Chondrosia reniformis,sponge_chondrosia,0,0.15,rock,4
+polar,Epifaunal filter feeders,Geodia barretti,sponge_geodia,0,0.25,any,0.02
+# v0.28.0 Kaloko-Honokohau urchins (the reef food web's own site), density mode: Marrack, Beavers, Weijerman & Most 2014, PCSU Tech. Rep. 190,
+#   Table 6, n per 17.5 m2 at Kaloko-10m and Kaloko-Shallow, fall 2006 + summer 2007 (https://core.ac.uk/download/32299175.pdf); mean of the
+#   4 rows / 17.5: Heterocentrotus (4.1+7.0+5.2+5.9)/4 = 5.55 -> 0.317/m2; Tripneustes (5.5+7.8+3.5+7.3)/4 = 6.03 -> 0.344/m2;
+#   Echinothrix sp. (3.7+2.8+3.4+0.9)/4 = 2.70 -> 0.154/m2 (E. diadema is the common one at Puako/Pauoa: 5.71-7.44 vs E. calamaris 0.38-0.48
+#   per 100 m2, DAR 2008 West Hawaii report). Sizes = test diameter: Heterocentrotus > 8 cm (Clark 1971 via Wikipedia), Tripneustes 7.0 cm
+#   (Lewis et al. 2018 PLOS ONE, Maui), Echinothrix 10-20 cm with spines, test a third of it (GAME CHOICE from the photo). GAME CHOICE: Echinometra
+#   stays in mass mode (the group's whole 280 g/m2), so the 3 added kinds add to the group's animals (Marrack counted them beside it).
+reef,Urchins,Heterocentrotus mamillatus,urchin_heterocentrotus,0,0.082,rock,0.317
+reef,Urchins,Tripneustes gratilla,urchin_tripneustesg,0,0.070,rock,0.344
+reef,Urchins,Echinothrix diadema,urchin_echinothrix,0,0.055,rock,0.154
+# v0.29.0 West Hawaii stony corals (reef food web group "Corals", density mode): NOAA PIFSC NCRMP adult colonies >= 5 cm, West Hawaii
+#   2013-2024, 53 site visits, 564.45 m2 (NCEI accession 0298217; research/coral_westhawaii_ncrmp.json). Colonies of a class / 564.45 m2;
+#   size = median length of the class. Size classes are separate kinds (big colonies are rarer and shown further). Pocillopora counts the
+#   'P. meandrina' and 'P. meandrina/verrucosa complex' rows together. Models: tools/make_benthos6.py (each colony a measured length).
+reef,Corals,Porites lobata 5-20 cm,stony_poritesl_s,0,0.10,rock,3.092
+# v0.35.0: the 20-60 / 60+ cm lobe and finger coral kinds are back near the diver at 0.733 x their NCRMP density: the 5 m reef-head patches
+#   (v0.34.0) cover pi x 5^2 x 0.0034 = 26.7 % of the coral ground at full density, so the mean stays the NCRMP density.
+reef,Corals,Porites lobata 20-60 cm,stony_poritesl_m,0,0.28,rock,1.192
+reef,Corals,Porites lobata 60+ cm,stony_poritesl_l,0,0.80,rock,0.122
+reef,Corals,Porites compressa 5-20 cm,stony_poritesc_s,0,0.11,rock,0.937
+reef,Corals,Porites compressa 20-60 cm,stony_poritesc_m,0,0.27,rock,0.395
+reef,Corals,Porites compressa 60+ cm,stony_poritesc_l,0,0.85,rock,0.064
+reef,Corals,Montipora capitata,stony_montipora,0,0.09,rock,0.810
+reef,Corals,Pocillopora meandrina 5-20 cm,stony_pocillopora_s,0,0.09,rock,0.306
+reef,Corals,Pocillopora meandrina 20-60 cm,stony_pocillopora_m,0,0.28,rock,0.163
+# v0.30.0 Western Antarctic Peninsula (polar_s, group "Benthic invertbrates" - the Ecopath model's own spelling), density mode: White 2012,
+#   MSc thesis (UAB), Anvers Island, Table 1: all echinoderms in 45 quadrats of 0.125 m2 (5.625 m2) on hard bottom 2-15 m:
+#   Sterechinus neumayeri 22 -> 3.91/m2, Odontaster validus 32 -> 5.69/m2. Not added yet: Granaster nutrix (61 -> 10.8/m2; no published size
+#   found), Lysasterias perrieri (11), sea cucumbers (19), brittle stars (50, small amphiurids). Sizes: Sterechinus test 2.0 cm (modal size,
+#   Barnes & Brockington 2003); Odontaster 7 cm across (ADW mean 6-8 cm). Models: tools/make_benthos7.py.
+polar_s,Benthic invertbrates,Sterechinus neumayeri,urchin_sterechinus,0,0.020,rock,3.91
+polar_s,Benthic invertbrates,Odontaster validus,seastar_odontaster,0,0.07,rock,5.69
+# v0.32.0 North Sea brittle star (open_cold, density mode): Reiss & Kroencke 2004 ICES J Mar Sci 61:882, Table 2, 2 m beam trawl annual means:
+#   Ophiura albida 6192 per 500 m2 at the German Bight station, not among the dominant species at Oyster Ground / Dogger Bank -> 6192 / 1500 m2
+#   = 4.13/m2 over the 3 stations. Size = span with arms, 9 cm (2/3 of disc 1.5 + 2 x arm 6 cm, Wikipedia; GAME CHOICE). Model: make_benthos8.py.
+open_cold,Epifaunal macrobenthos (mobile grazers),Ophiura albida,ophiura_albida,0,0.09,soft,4.13
+# v0.33.0 yellow gorgonian (seagrass / Port-Cros, density mode): Sini et al. 2015 PLoS ONE 10:e0126253, survey mean 14.9/m2 (50 x 50 cm
+#   quadrats across the Mediterranean; Marseille, nearest to Port-Cros, 24.1 +/- 27); height 15.6 +/- 8.9 cm. Model: make_benthos9.py.
+seagrass,Gorgonians,Eunicella cavolini,gorgonian_eunicella,0,0.156,rock,14.9
+# v0.37.0 deep floor (Deep Western Mediterranean web, soft bottom below 200 m): ROV counts on bathyal mud, Alboran Sea 500-860 m, Grinyo et al.
+#   2020 DSR I 103369, Table 2 totals / 3865 m2 (1904 units of 0.7 x 2.9 m). Models: tools/make_benthos10.py (sizes and photos there).
+deep,Benthic invertebrates  other,Isidella elongata,bamboo_isidella,0,0.36,soft,0.0305
+deep,Benthic invertebrates  other,Arachnanthus oligopodus,anemone_arachnanthus,0,0.10,soft,0.0274
+deep,Benthic invertebrates  other,Hymenodiscus coronata,seastar_hymenodiscus,0,0.25,soft,0.00931
+deep,Benthic invertebrates  other,Mesothuria intestinalis,seacucumber_mesothuria,0,0.20,soft,0.00854
+deep,Benthic invertebrates  other,Kophobelemnon stelliferum,seapen_kophobelemnon,0,0.15,soft,0.00543
+deep,Benthic invertebrates  other,Cerianthus membranaceus,anemone_cerianthus,0,0.27,soft,0.00440
+deep,Benthic invertebrates  other,Funiculina quadrangularis,seapen_funiculina,0,1.00,soft,0.00181

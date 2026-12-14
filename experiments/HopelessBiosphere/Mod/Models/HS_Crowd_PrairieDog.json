@@ -1,0 +1,113 @@
+{
+ "species": "PrairieDog",
+ "sources": [
+  "iDigBio / Arctos specimen measurements (Cynomys ludovicianus)",
+  "Wikimedia Commons: Cynomys ludovicianus standing with catching food.jpg (Kyu3, CC BY-SA 4.0)",
+  "tools/animals/douglas_squirrel.py (shape, gait)",
+  "Heglund & Taylor 1988",
+  "Alexander & Jayes 1983"
+ ],
+ "ik_miss_mm": {
+  "walk": 4.5,
+  "run": 32.3,
+  "idle": 0.0
+ },
+ "lods": [
+  {
+   "clip": "PrairieDog",
+   "code": 70,
+   "seconds": 0.1877038187846645,
+   "lod_chain": "Models\\HS_Crowd_PrairieDog_LOD1:11,Models\\HS_Crowd_PrairieDog_LOD2:20",
+   "models": [
+    {
+     "model": "HS_Crowd_PrairieDog_LOD1",
+     "verts": 439,
+     "tris": 500,
+     "readback_worst": 8.2e-05
+    },
+    {
+     "model": "HS_Crowd_PrairieDog_LOD2",
+     "verts": 202,
+     "tris": 160,
+     "readback_worst": 8e-05
+    },
+    {
+     "model": "HS_Crowd_PrairieDog",
+     "verts": 1281,
+     "tris": 1800,
+     "readback_worst": 8.3e-05
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0141,
+    "2": 0.0256
+   }
+  },
+  {
+   "clip": "PrairieDogRun",
+   "code": 71,
+   "seconds": 0.22182156584580687,
+   "lod_chain": "Models\\HS_Crowd_PrairieDogRun_LOD1:12,Models\\HS_Crowd_PrairieDogRun_LOD2:28",
+   "models": [
+    {
+     "model": "HS_Crowd_PrairieDogRun_LOD1",
+     "verts": 439,
+     "tris": 500,
+     "readback_worst": 8.2e-05
+    },
+    {
+     "model": "HS_Crowd_PrairieDogRun_LOD2",
+     "verts": 202,
+     "tris": 160,
+     "readback_worst": 8e-05
+    },
+    {
+     "model": "HS_Crowd_PrairieDogRun",
+     "verts": 1281,
+     "tris": 1800,
+     "readback_worst": 8.3e-05
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0152,
+    "2": 0.0357
+   }
+  },
+  {
+   "clip": "PrairieDogIdle",
+   "code": 72,
+   "seconds": 6.0,
+   "lod_chain": "Models\\HS_Crowd_PrairieDogIdle_LOD1:6,Models\\HS_Crowd_PrairieDogIdle_LOD2:11",
+   "models": [
+    {
+     "model": "HS_Crowd_PrairieDogIdle_LOD1",
+     "verts": 439,
+     "tris": 500,
+     "readback_worst": 8.2e-05
+    },
+    {
+     "model": "HS_Crowd_PrairieDogIdle_LOD2",
+     "verts": 202,
+     "tris": 160,
+     "readback_worst": 8e-05
+    },
+    {
+     "model": "HS_Crowd_PrairieDogIdle",
+     "verts": 1281,
+     "tris": 1800,
+     "readback_worst": 8.3e-05
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0041,
+    "2": 0.0137
+   }
+  }
+ ],
+ "vat": {
+  "vat_width": 7406,
+  "vat_rows": 3000,
+  "vat_mb": 177.7,
+  "blocks": 224
+ }
+}

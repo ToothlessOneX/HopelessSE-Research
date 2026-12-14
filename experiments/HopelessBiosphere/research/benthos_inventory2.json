@@ -1,0 +1,581 @@
+[
+ {
+  "template": "kelp",
+  "group": "Other urchins",
+  "biomass_g_m2": 4.65,
+  "species": "Diadema mexicanum (congener law: Diadema setosum)",
+  "mass_g": 47.4,
+  "mass_source": "CONGENER PROXY. D. setosum, Buru Is., Indonesia (Biodiversitas, smujo.id): wet weight W = 0.0014 D^2.7596 (g, mm; station A, n=360); station B W = 0.0019 D^2.6967. https://smujo.id/biodiv/article/download/20854/8676/1170123 . Size of D. mexicanum: Alvarado et al. 2016, Aquat. Biol. 24:151-161, mean test diameter 4.38 +/- 1.50 cm (ETP reefs), https://doaj.org/article/6bb4cc5d78f74c7994b321de23391544",
+  "mass_method": "W = 0.0014 * 43.8^2.7596 = 47.4 g (station B law gives 50.7 g). Cross-check: same paper measured mean 72.2 g at mean D 48.0 mm; Iskenderun D. setosum measured mean 84.6 g at 51.8 mm (dergipark 2272542).",
+  "size": {
+   "test_diameter_mm": 43.8,
+   "sd_mm": 15.0,
+   "source": "Alvarado et al. 2016"
+  },
+  "field_density": 0.47,
+  "field_density_source": "Alvarado et al. 2016: 0.47 +/- 0.15 ind/m2 mean across ETP reefs (not Galapagos-specific)",
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): black urchin, very long thin hollow spines (longer than test), sometimes blue/white spots on test",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/File:Diadema_mexicanum_Cortez_sea.jpg"
+  ],
+  "where": "rock",
+  "notes": "Model density 0.098/m2 is 4.8x below the ETP field mean 0.47/m2. Alvarado biomass 0.26 g/m2 is not wet weight (paper not fully read; int-res PDF blocked by permission timeout).",
+  "density_per_m2": 0.0981
+ },
+ {
+  "template": "kelp",
+  "group": "Spiny lobsters",
+  "biomass_g_m2": 3.0,
+  "species": "Panulirus gracilis (law); P. penicillatus also present (Okey 2004)",
+  "mass_g": 327,
+  "mass_source": "Perez-Gonzalez et al. (Lat. Am. J. Aquat. Res. 39(2), 2011; year/volume from search listing), Catch composition of P. gracilis off western Mexico, https://www.redalyc.org/pdf/1750/175019398004.pdf : males TW = 0.0021 CL^2.7689, females TW = 0.0009 CL^3.0038 (g, mm; n=279; 42-92 mm CL, 60-580 g)",
+  "mass_method": "Male law at CL 75 mm = 327 g (female 386 g). CL 75 is inside the published monthly male mean CL 70.2-81.1 mm; published MEASURED monthly male mean weights 317.3-427.7 g (1989-90).",
+  "size": {
+   "carapace_length_mm": 75,
+   "range_mm": [
+    42,
+    92
+   ],
+   "Galapagos_P_penicillatus_Linf_cm": {
+    "male": 16.91,
+    "female": 12.34
+   },
+   "Linf_source": "Hearn & Murillo 2008, Pacific Science 62:191 (abstract via research.usfq.edu.ec)"
+  },
+  "field_density": null,
+  "field_density_source": "none found",
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): P. gracilis green-brown with pale spots; P. penicillatus dark green/brown-black with white-spotted legs; long spiny antennae, no claws",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/File:Panulirus_penicillatus.jpg",
+   "https://commons.wikimedia.org/wiki/Category:Panulirus"
+  ],
+  "where": "rock",
+  "notes": "Mexico mainland population, not Galapagos. No Galapagos length-weight law found.",
+  "density_per_m2": 0.00917
+ },
+ {
+  "template": "kelp",
+  "group": "Slipper lobster",
+  "biomass_g_m2": 4.0,
+  "species": "Scyllarides astori (congener: Scyllarides latus)",
+  "mass_g": 560,
+  "mass_source": "CONGENER PROXY. Romeo et al. 2004 (listed as T. Romeo), Morphometric aspects of Scyllarides latus, Mediterranean Marine Science 5:65-71, https://ejournals.epublishing.ekt.gr/index.php/hcmr-med-mar-sc/article/download/12176/12185",
+  "mass_method": "MEASURED mean total weight: males 560 +/- 186 g (mean CL 109 mm), females 576 +/- 227 g (mean CL 111 mm); W = a CL^b with b 2.93 (M) / 2.98 (F), a only in a figure.",
+  "size": {
+   "S_latus_mean_CL_mm": 110,
+   "S_astori_CLinf_cm": {
+    "male": 17.53,
+    "female": 16.38
+   },
+   "Linf_source": "Hearn 2006, JEMBE 328:87-97 (abstract via research.usfq.edu.ec)"
+  },
+  "field_density": null,
+  "field_density_source": "none found",
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): flat, broad, plate-like carapace; flat shovel-shaped antennae; brown/orange-tan",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Scyllaridae",
+   "https://commons.wikimedia.org/wiki/File:Scyllarides_latus.jpg"
+  ],
+  "where": "rock",
+  "notes": "S. astori reaches larger CL (CLinf 16-17.5 cm) than the S. latus sample, so 560 g is probably low for adults. No S. astori weight found.",
+  "density_per_m2": 0.00714
+ },
+ {
+  "template": "kelp",
+  "group": "Hexaplex gastropod",
+  "biomass_g_m2": 3.6,
+  "species": "Hexaplex princeps (congener: Hexaplex (Muricanthus) nigritus)",
+  "mass_g": 192.3,
+  "mass_source": "CONGENER PROXY. H. nigritus, Gulf of California lagoon, Lat. Am. J. Aquat. Res. 54(1) (lajar.cl vol54-issue1-fulltext-3506): MEASURED mean total snail weight 192.3 +/- 89.1 g at mean shell height 101.4 +/- 13.7 mm. https://lajar.cl/index.php/rlajar/article/view/vol54-issue1-fulltext-3506",
+  "mass_method": "measured mean of congener. H. princeps size: Rev. Biol. Trop. 70 (2022) Guerrero fishery, mean shell length 77-86.4 mm (n=1937), range 32.6-127.6 mm, https://www.scielo.sa.cr/pdf/rbt/v70n1/0034-7744-rbt-70-01-408.pdf . Lower bound: pooled H. trunculus + Bolinus brandaris law W = 0.1607 L^2.787 (g, cm; dergipark 898452) at 8.64 cm gives 65 g (thinner-shelled species).",
+  "size": {
+   "shell_length_mm": 86.4,
+   "range_mm": [
+    32.6,
+    127.6
+   ],
+   "source": "Rev. Biol. Trop. 70:408 (Acapulco)"
+  },
+  "field_density": null,
+  "field_density_source": null,
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): heavy murex shell with rows of frilly hollow spines (varices), white/cream with brown-black bands",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Hexaplex_trunculus"
+  ],
+  "where": "rock",
+  "notes": "Mass range 65-192 g depending on proxy; H. nigritus (same subgenus, heavy shell) chosen. Photo is congener only: no Commons page for H. princeps found.",
+  "density_per_m2": 0.01872
+ },
+ {
+  "template": "kelp",
+  "group": "Anemones",
+  "biomass_g_m2": 79.2,
+  "species": "Aiptasia sp. (named by Okey et al. 2004; anemone barrens, Okey, Shepherd & Martinez 2003)",
+  "mass_g": null,
+  "mass_source": "NOT SOURCED (no Aiptasia individual wet weight found; PMC4834350 behind reCAPTCHA; BCO-DMO dataset 649708 table not reachable)",
+  "mass_method": null,
+  "size": {
+   "oral_disc_mm": [
+    20,
+    25
+   ],
+   "source": "Davies lab 2024 Aiptasia manuscript (lab strain CC7, not Galapagos): https://sites.bu.edu/davieslab/files/2024/11/Aiptasia_Manuscript_2024.pdf"
+  },
+  "field_density": null,
+  "field_density_source": "Okey, Shepherd & Martinez 2003, Noticias de Galapagos 62 (https://core.ac.uk/download/11023163.pdf): continuous carpets over 1.5-10 m depth (cover, not counts)",
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): small brown/tan translucent anemone, long thin tentacles, grows in dense carpets",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/File:Aiptasia_anemone.jpg"
+  ],
+  "where": "rock",
+  "notes": "Okey 2004: 'a single species of anemone (Aiptasia sp.) has replaced previously diverse shallow reef habitats'. Best treated as cover/carpet, not counted individuals, until a mass is found.",
+  "density_per_m2": null
+ },
+ {
+  "template": "kelp",
+  "group": "Chitons",
+  "biomass_g_m2": 2.85,
+  "species": "Chiton goodalli (endemic; also C. sulcatus)",
+  "mass_g": 27.4,
+  "mass_source": "Herrera, Bustamante & Shepherd 2003, The fishery for endemic chitons in the Galapagos Islands, Noticias de Galapagos 62, https://core.ac.uk/download/11023166.pdf : TW = 7E-05 SL^2.948 (g, mm; R2=0.88, n=1372); coefficient printed garbled ('7E-0.5'), read as 7E-05",
+  "mass_method": "TW at mean wild SL 78.9 mm (Santa Cruz, n=981) = 27.4 g. Cross-check with Chiton articulatus law W = 0.00022 L^2.73 (Isla Socorro, ipn.elsevierpure.com) at 78.9 mm = 33.2 g (agrees within 20%).",
+  "size": {
+   "shell_length_mm": 78.9,
+   "sd_mm": 23.1,
+   "lightly_fished_mean_mm": 110.1,
+   "max_mm": 165
+  },
+  "field_density": null,
+  "field_density_source": "Herrera 2003 plots density (Fig. 2) but prints no values; congener C. articulatus 3.7-8.5 ind/m2 (Isla Socorro, Mexico)",
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): oval, flat, 8 overlapping shell plates in a scaly/leathery girdle; dark grey-black to brown",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/File:Chiton_glaucus.JPG"
+  ],
+  "where": "rock",
+  "notes": "Mostly intertidal to shallow subtidal. At Caamano Islet (lightly fished) mean SL 110 mm gives ~75 g by the same law. Photo is genus-level only.",
+  "density_per_m2": 0.10401
+ },
+ {
+  "template": "kelp",
+  "group": "Other sea cucumbers",
+  "biomass_g_m2": 3.55,
+  "species": "not named by Okey 2004; candidate Holothuria kefersteinii (GAME CHOICE)",
+  "mass_g": null,
+  "mass_source": "NOT SOURCED. SeaLifeBase gives H. kefersteinii max length 20 cm, no weight (https://www.sealifebase.ca/summary/152377).",
+  "mass_method": null,
+  "size": {
+   "max_length_cm": 20
+  },
+  "field_density": null,
+  "field_density_source": null,
+  "shape_colour": null,
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Holothuria"
+  ],
+  "where": "any",
+  "notes": "Okey 2004 Table 2 group, no species. Pepino (I. fuscus) 333 g at 21.3 cm is the only Galapagos cucumber weight in Okey 2004.",
+  "density_per_m2": null
+ },
+ {
+  "template": "kelp",
+  "group": "Filter + suspension feeders",
+  "biomass_g_m2": 367,
+  "species": "Megabalanus peninsularis (barnacle); Hipponix sp.; Antipathes spp. (black coral); Pavona spp. (Okey 2004)",
+  "mass_g": null,
+  "mass_source": "NOT SOURCED (no barnacle or black-coral individual wet mass found).",
+  "mass_method": null,
+  "size": {
+   "Megabalanus_basal_diameter_cm": [
+    0.5,
+    5.1
+   ],
+   "source": "Malpelo Is., Rev. Biol. Mar. Oceanogr. 51(2):461-468 (2016), https://rbmo.uv.cl/images/numeros/51-2/512-461.pdf",
+   "Antipathes_height_at_maturity_cm": [
+    67,
+    77
+   ],
+   "Antipathes_source": "Hawaii black coral NDF case study (CITES WG9-CS1), https://cites.org/sites/default/files/ndf_material/WG9-CS1-P.pdf"
+  },
+  "field_density": null,
+  "field_density_source": "Megabalanus 50.3-91.4 ind/m2 (Malpelo, already in inventory 1)",
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): Megabalanus: tall conical pink-purple/white striped barnacle; Antipathes: branching tree/bush, dark skeleton, polyps whitish-brown",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Megabalanus"
+  ],
+  "where": "rock",
+  "notes": "Ricciardi & Bourget 1998 give Cirripedia AFDW/WW 3.9% (median, n~2) - usable only if an AFDW is found. Black coral weight per colony not found.",
+  "density_per_m2": null
+ },
+ {
+  "template": "seagrass",
+  "group": "Bivalves",
+  "biomass_g_m2": 2.8,
+  "species": "Pinna nobilis",
+  "mass_g": 1321,
+  "mass_source": "Maliakos Gulf, Greece, preprint 202308.0033 (Preprints.org, published as Diversity 15(9):948, 2023): W = 0.067 HT^2.572 (g, cm total height; n=100, r2=0.836); mean HT 46.76 +/- 8.37 cm. https://Preprints.org/manuscript/202308.0033/v1",
+  "mass_method": "W at mean HT 46.76 cm = 1321 g. Weight type (whole animal with shell) as given by paper 'W'; paper gives no mean weight.",
+  "size": {
+   "total_height_cm": 46.76,
+   "unburied_length_cm": 27.46,
+   "width_cm": 18.58
+  },
+  "field_density": 0.014,
+  "field_density_source": "0.014-0.08 ind/m2 (inventory 1, Port-Cros)",
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): huge fan/ham-shaped shell standing upright, pointed end buried in sediment; brown with scaly ridges, often overgrown",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Pinna_nobilis",
+   "https://commons.wikimedia.org/wiki/File:Pinna_nobilis_001.jpg"
+  ],
+  "where": "soft",
+  "notes": "Model density 0.0021/m2 is 7-38x below field 0.014-0.08 (group also has other bivalves; Greek animals may differ from Port-Cros). Mass mortality since 2016 still UNVERIFIED in this pass.",
+  "density_per_m2": 0.00212
+ },
+ {
+  "template": "seagrass",
+  "group": "Sea stars",
+  "biomass_g_m2": 0.7,
+  "species": "Marthasterias glacialis (GAME CHOICE vs Echinaster sepositus)",
+  "mass_g": 35.1,
+  "mass_source": "Gianguzza et al. 2015, Thalassas 31:73-82, https://www.um.edu.mt/library/oar/bitstream/123456789/26190/1/Gianguzzaetal.2015.pdf : AL vs TW exponential fit alpha=11.41, beta=0.01 (R2=0.88); mean AL 112.4 +/- 31.9 mm; measured TW range 17.9-483 g (n=45, Ustica)",
+  "mass_method": "LOW CONFIDENCE: TW = 11.41 e^(0.01*112.4) = 35.1 g. beta is printed to 1 significant figure and the linear fit in the same table gives ~0 g at the mean, so the law form is uncertain. No published mean TW.",
+  "size": {
+   "arm_length_mm": 112.4,
+   "range_mm": [
+    55,
+    170
+   ],
+   "total_length_mm": [
+    109,
+    350
+   ]
+  },
+  "field_density": null,
+  "field_density_source": null,
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): 5 long tapering arms with rows of white-tipped spines; green-grey to brown/orange",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/File:Marthasterias_glacialis_Linosa_066.jpg",
+   "https://commons.wikimedia.org/wiki/Category:Echinaster_sepositus"
+  ],
+  "where": "any",
+  "notes": "Echinaster sepositus: only Razali 2017 thesis (Mostaganem, Algeria) abstract: mean weight 67.2 mg, mean size 12.82 mm (measure undefined) - looks like small/juvenile sample; not used. https://e-biblio.univ-mosta.dz/items/a573b173-c548-472e-9cf7-66a2b4dd6190/full",
+  "density_per_m2": 0.01994
+ },
+ {
+  "template": "seagrass",
+  "group": "Gorgonians",
+  "biomass_g_m2": 40.6,
+  "species": "Paramuricea clavata",
+  "mass_g": null,
+  "mass_source": "Wet mass NOT SOURCED. Dry-based values only: AFDW = 15.13 +/- 3.82% of dry weight; coenenchyme 0.0047 g AFDW/cm2; standing stock 22.5 g AFDW/m2 (vliz 345106, Coma et al. on P. clavata production; https://www.vliz.be/imisdocs/publications/345106.pdf). AFDM 18.35 +/- 2.33 mg per cm of branch (Sci. Rep. 2019, s41598-019-49797-4, https://www.nature.com/articles/s41598-019-49797-4.pdf).",
+  "mass_method": "No wet:dry ratio for Gorgonacea/Alcyonacea in Ricciardi & Bourget 1998.",
+  "size": null,
+  "field_density": null,
+  "field_density_source": null,
+  "shape_colour": null,
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Corallium_rubrum"
+  ],
+  "where": "rock",
+  "notes": "Keep inventory-1 dry-mass upper bound. Gogina et al. 2022 ESSD WW/DW database (doi 10.12754/data-2021-0002-01) not reachable (permission timeout). Photo link is NOT P. clavata (Commons category for P. clavata not found by search) - find one before modelling.",
+  "density_per_m2": null
+ },
+ {
+  "template": "seagrass",
+  "group": "Suspensivores",
+  "biomass_g_m2": 24.8,
+  "species": "Halocynthia papillosa, Microcosmus sabatieri (ascidians); sponges",
+  "mass_g": null,
+  "mass_source": "NOT SOURCED as wet mass. H. papillosa mean 0.25 g AFDW (Ribes et al. 1998, MEPS 175:201-213, abstract https://int-res.com/abstracts/meps/v175/p201-213). Ascidiacea DW/WW 6.2% median (no AFDW/WW for ascidians) and Porifera DW/WW 16.2%, AFDW/WW 10.5% (Ricciardi & Bourget 1998).",
+  "mass_method": "AFDW cannot be converted to wet for ascidians with a published ratio found here.",
+  "size": {
+   "Microcosmus_length_cm": [
+    2,
+    16
+   ],
+   "Microcosmus_mode_cm": 10,
+   "source": "CIESM 2004 Astypalaia stock assessment, https://ciesm.org/online/archives/abstracts/pdf/37/CIESM_Congress_2004_Barcelona_article_0477.htm"
+  },
+  "field_density": 7,
+  "field_density_source": "Microcosmus sabatieri 7 +/- 1.87 ind/m2, Astypalaia (Greece), 30-55 m (CIESM 2004)",
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): Halocynthia: bright red-orange barrel with two siphons; Microcosmus: lumpy, encrusted, camouflaged sac",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/File:Ascidia_roja_(Halocynthia_papillosa),_Cabo_de_Palos,_Espa%C3%B1a,_2022-07-17,_DD_15.jpg"
+  ],
+  "where": "rock",
+  "notes": "Shares within the group are not published (inventory 1).",
+  "density_per_m2": null
+ },
+ {
+  "template": "seagrass",
+  "group": "Decapods",
+  "biomass_g_m2": 13.4,
+  "species": "Palinurus elephas (GAME CHOICE representative; group lists Palinuridae, Scyllaridae, Nephropidae, Galatheidae, Paguridae, Caridea)",
+  "mass_g": 363,
+  "mass_source": "FAO MedSudMed species page, Palinurus elephas, https://www.faomedsudmed.org/html/species/Palinurus%20elephas.html : Columbretes Is. males W = 0.0012 CL^2.88, females W = 0.0016 CL^2.83 (CL mm; W unit not stated, g implied by values)",
+  "mass_method": "Male law at CL 80 mm = 363 g (female 389 g). CL 80 mm = Tunisian minimum landing size / ~female maturity 75.6-76.5 mm (same page) - GAME CHOICE length, not a population mean.",
+  "size": {
+   "carapace_length_mm": 80,
+   "range_mm": [
+    40,
+    175
+   ]
+  },
+  "field_density": null,
+  "field_density_source": null,
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): red-brown spiny lobster with pale spots, long antennae, no claws",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Palinurus_elephas"
+  ],
+  "where": "rock",
+  "notes": "Group is mostly small decapods (hermits, galatheids, shrimps) by number; one big lobster per 27 m2 is NOT the whole group. Split is GAME CHOICE.",
+  "density_per_m2": 0.03691
+ },
+ {
+  "template": "seagrass",
+  "group": "Crabs",
+  "biomass_g_m2": 3.6,
+  "species": "Maja crispata (Majidae; habitat incl. Posidonia, Ischia)",
+  "mass_g": null,
+  "mass_source": "NOT SOURCED (Scientia Marina, Ischia study gives CL only: males 1.69-5.03 cm immature, adult females 3.56-6.11 cm; https://scientiamarina.revistas.csic.es/index.php/scientiamarina/article/download/455/467)",
+  "mass_method": null,
+  "size": {
+   "carapace_length_cm": [
+    1.69,
+    6.11
+   ]
+  },
+  "field_density": null,
+  "field_density_source": null,
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): small spider crab, pear-shaped spiny carapace usually covered in algae/sponge decoration",
+  "photos": [],
+  "where": "any",
+  "notes": null,
+  "density_per_m2": null
+ },
+ {
+  "template": "seagrass",
+  "group": "Gastropods",
+  "biomass_g_m2": 17.9,
+  "species": "not resolved; Hexaplex trunculus law available",
+  "mass_g": null,
+  "mass_source": "NOT SOURCED as a mean. Law only: H. trunculus + B. brandaris pooled W = 0.1607 L^2.787 (g, cm; Izmir Bay, n=313; https://dergipark.org.tr/en/download/article-file/898452); no mean length.",
+  "mass_method": null,
+  "size": null,
+  "field_density": null,
+  "field_density_source": null,
+  "shape_colour": null,
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Hexaplex_trunculus"
+  ],
+  "where": "any",
+  "notes": "Posidonia grazers (Gibbula, Jujubinus etc.) are small (Gacia et al. 2009 collected >=15 mm); no weights found.",
+  "density_per_m2": null
+ },
+ {
+  "template": "polar",
+  "group": "Other macrobenthos",
+  "biomass_g_m2": 13.2,
+  "species": "Gorgonocephalus arcticus (basket star) - GAME CHOICE representative",
+  "mass_g": 213.7,
+  "mass_source": "Jorgensen 2017, Vurdering av saarbare bunnhabitater i det nordlige Barentshavet, Rapport fra Havforskningen 19-2017 (IMR), https://core.ac.uk/download/225964809.pdf",
+  "mass_method": "MEASURED mean body weight from trawl catches (northern Barents Sea ecosystem survey): 213.7 g",
+  "size": null,
+  "field_density": null,
+  "field_density_source": null,
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): basket star: central disc with 5 arms branching repeatedly into a coiled tangle; beige/orange-brown",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/File:Northern_basket_star,_Gorgonocephalus_arcticus,_off_Cape_St_Francis,_Newfoundland,_Canada_(21349603975).jpg",
+   "https://commons.wikimedia.org/wiki/File:Gorgonocephalus_arcticus_(YPM_IZ_031097).jpg"
+  ],
+  "where": "any",
+  "notes": "Group is mixed echinoderms/anemones/snow crab; shares not sourced.",
+  "density_per_m2": 0.06177
+ },
+ {
+  "template": "polar",
+  "group": "Epifaunal filter feeders",
+  "biomass_g_m2": 20,
+  "species": "Heliometra glacialis (feather star)",
+  "mass_g": 13.4,
+  "mass_source": "Jorgensen 2017 (IMR report 19-2017), https://core.ac.uk/download/225964809.pdf",
+  "mass_method": "MEASURED mean body weight 13.4 g; report says biomass is underestimated because animals fragment in the trawl",
+  "size": null,
+  "field_density": null,
+  "field_density_source": null,
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): feather star: many long feathery arms on small cup, clings with cirri; red/orange",
+  "photos": [],
+  "where": "any",
+  "notes": "Part of filter-feeder group; split vs sponges is GAME CHOICE.",
+  "density_per_m2": 1.49254
+ },
+ {
+  "template": "polar",
+  "group": "Epifaunal filter feeders",
+  "biomass_g_m2": 20,
+  "species": "Umbellula encrinus (deep sea pen)",
+  "mass_g": 40.3,
+  "mass_source": "Jorgensen 2017 (IMR report 19-2017), https://core.ac.uk/download/225964809.pdf",
+  "mass_method": "MEASURED mean body weight 40.3 g, northern Barents Sea",
+  "size": null,
+  "field_density": null,
+  "field_density_source": null,
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): long thin stalk with a cluster of large polyps at the top",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Umbellula"
+  ],
+  "where": "soft",
+  "notes": null,
+  "density_per_m2": 0.49628
+ },
+ {
+  "template": "polar",
+  "group": "Epifaunal filter feeders",
+  "biomass_g_m2": 20,
+  "species": "Geodia barretti (and other Geodia; sponges dominate SW Barents)",
+  "mass_g": null,
+  "mass_source": "Typical individual wet mass NOT SOURCED. Max: 'up to a weight of c. 38 kg (wet)', up to 80 cm (Cardenas et al., Geodia taxonomy, https://oceanrep.geomar.de/38431/1/Cardenas.pdf).",
+  "mass_method": "Sizes only: most specimens 20-30 cm diameter; volumes 9-210 ml (small) and 150-3500 ml (large) (de Kluijver et al. 2021 Front. Mar. Sci. 7:596251); lab specimens 1-2 dm3 (Kutti et al. 2013, Aquat. Biol. 19:65-73, https://imr.brage.unit.no/imr-xmlui/bitstream/handle/11250/109221/b019p065.pdf?sequence=1). Wet:dry ~4.8 is MY CALCULATION from Kutti's two respiration rates (1.599 per g DW, 0.33 per g WW), not a reported ratio. Porifera DW/WW 16.2% median (Ricciardi & Bourget 1998).",
+  "size": {
+   "diameter_cm": [
+    20,
+    30
+   ],
+   "volume_ml": [
+    150,
+    3500
+   ],
+   "max_cm": 80
+  },
+  "field_density": null,
+  "field_density_source": null,
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): massive rounded/irregular boulder-like sponge, whitish-grey to beige, rough surface with pores",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Geodia"
+  ],
+  "where": "soft",
+  "notes": "Converting volume to mass needs a tissue density not found here.",
+  "density_per_m2": null
+ },
+ {
+  "template": "open_cold",
+  "group": "Sessile epifauna",
+  "biomass_g_m2": 105,
+  "species": "Alcyonium digitatum (dead man's fingers)",
+  "mass_g": null,
+  "mass_source": "Wet mass NOT SOURCED. AFDW law: W(mg AFDW) = 0.397 T^1.987, T = greatest colony dimension mm (n=53, Pas-de-Calais; Migne & Davoult 1993, Cah. Biol. Mar.; https://vliz.be/imisdocs/publications/ocrd/286985.pdf).",
+  "mass_method": "No AFDW/WW ratio for Alcyonacea found (Ricciardi & Bourget 1998 list only Actiniaria AFDW/WW 13.3%).",
+  "size": {
+   "colony_height_mm": [
+    40,
+    250
+   ],
+   "source": "Coral Trait Database trait 506, https://www.coraltraits.org/species/2183/traits/506"
+  },
+  "field_density": null,
+  "field_density_source": null,
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): lobed fleshy finger-like colony, white or orange, furry when polyps extended",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Alcyonium_digitatum"
+  ],
+  "where": "rock",
+  "notes": null,
+  "density_per_m2": null
+ },
+ {
+  "template": "open_cold",
+  "group": "Sessile epifauna",
+  "biomass_g_m2": 105,
+  "species": "Flustra foliacea (hornwrack bryozoan)",
+  "mass_g": 13,
+  "mass_source": "Stebbing 1971, Growth of Flustra foliacea (Bryozoa), Mar. Biol., https://www.vliz.be/imisdocs/publications/ocrd/74785.pdf",
+  "mass_method": "Paper uses one '13 g colony' as a worked example (damp vs dry not clear in summary) - NOT a mean. Measured: damp frond 0.0701 g per cm2 (one side area, n=10), dry 0.0113 g per cm2 -> damp:dry 6.2.",
+  "size": {
+   "colony_height_mm_max": 150
+  },
+  "field_density": null,
+  "field_density_source": null,
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): flat, leaf-like, branching fronds, buff/beige; smells of lemon when fresh",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/File:Flustra_foliacea.jpg",
+   "https://commons.wikimedia.org/wiki/Category:Flustra"
+  ],
+  "where": "any",
+  "notes": "Use per-area frond mass (0.07 g/cm2) times modelled frond area if a colony mass is needed.",
+  "density_per_m2": 8.07692
+ },
+ {
+  "template": "open_cold",
+  "group": "Sessile epifauna",
+  "biomass_g_m2": 105,
+  "species": "Metridium senile (plumose anemone)",
+  "mass_g": null,
+  "mass_source": "NOT SOURCED as typical mass. AmP (add_my_pet) lists ultimate wet weight 396 g citing 'Wiki' only: https://bio.vu.nl/thb/deb/deblab/add_my_pet/entries_web/Metridium_senile/Metridium_senile_res.html",
+  "mass_method": null,
+  "size": null,
+  "field_density": null,
+  "field_density_source": null,
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): tall smooth column, crown of many fine feathery tentacles; white or orange",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Metridium"
+  ],
+  "where": "rock",
+  "notes": "Actiniaria AFDW/WW 13.3% (Ricciardi & Bourget 1998) for converting any AFDW found later.",
+  "density_per_m2": null
+ },
+ {
+  "template": "reef",
+  "group": "Benthic invertebrates",
+  "biomass_g_m2": 42.5,
+  "species": "Holothuria atra (GAME CHOICE representative; composition unknown per Wabnitz 2010)",
+  "mass_g": 38.6,
+  "mass_source": "Karachi, Pakistan rocky shores (dergipark 550632, four Holothuria species): MEASURED mean wet weight 38.6 +/- 21.2 g at mean length 19.1 +/- 5.6 cm (n=30); W = 0.22 L^1.74",
+  "mass_method": "measured mean. Disagreement: Ebert 1978 Enewetak (Pacific Science; https://core.ac.uk/download/5094046.pdf) W = 1950 P^3 and L = 36.35 P give ~283 g at 19.1 cm (my combination of the two published laws); asymptotic max 1352 g.",
+  "size": {
+   "length_cm": 19.1,
+   "Enewetak_max_cm": 32
+  },
+  "field_density": null,
+  "field_density_source": "Bakus 1973 (cited by Ebert 1978): 5-35 ind/m2 at Anayaanii, Enewetak (not Hawaii)",
+  "shape_colour": "UNVERIFIED (general knowledge, not checked against a source in this pass): black sausage-shaped sea cucumber, often dusted with sand in patches",
+  "photos": [
+   "https://commons.wikimedia.org/wiki/Category:Holothuria"
+  ],
+  "where": "any",
+  "notes": "Mass varies 7x between sources (38.6 vs ~283 g at same length). Density from 38.6 g = 1.1/m2; from 283 g = 0.15/m2.",
+  "density_per_m2": 1.10104
+ },
+ {
+  "template": "deep",
+  "group": "Benthic invertebrates crustacea",
+  "biomass_g_m2": 0.26,
+  "species": null,
+  "mass_g": null,
+  "mass_source": "NOT SOURCED. Model = Tecchio et al. 2013, DSR I (Catalan slope 1000-1400 m). Group composition is in the thesis Ch. 6/Appendix 1, but the thesis PDF text (https://diposit.ub.edu/bitstreams/428a2c07-6e32-43ee-a76e-78a10c2c3f7c/download, 96,537 chars) does not contain that chapter.",
+  "mass_method": null,
+  "size": null,
+  "field_density": null,
+  "field_density_source": null,
+  "shape_colour": null,
+  "photos": [],
+  "where": "soft",
+  "notes": "Thesis Ch. 3: total megafauna 1258.8 kg/km2 at 1200 m; decapods 27 spp, molluscs 19 spp.",
+  "density_per_m2": null
+ },
+ {
+  "template": "deep",
+  "group": "Benthic invertebrates other",
+  "biomass_g_m2": 0.63,
+  "species": null,
+  "mass_g": null,
+  "mass_source": "NOT SOURCED. Model = Tecchio et al. 2013, DSR I (Catalan slope 1000-1400 m). Group composition is in the thesis Ch. 6/Appendix 1, but the thesis PDF text (https://diposit.ub.edu/bitstreams/428a2c07-6e32-43ee-a76e-78a10c2c3f7c/download, 96,537 chars) does not contain that chapter.",
+  "mass_method": null,
+  "size": null,
+  "field_density": null,
+  "field_density_source": null,
+  "shape_colour": null,
+  "photos": [],
+  "where": "soft",
+  "notes": "Thesis Ch. 3: total megafauna 1258.8 kg/km2 at 1200 m; decapods 27 spp, molluscs 19 spp.",
+  "density_per_m2": null
+ }
+]

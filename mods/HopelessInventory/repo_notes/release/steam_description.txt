@@ -1,0 +1,77 @@
+[h1]Hopeless Inventory[/h1]
+[b]One block runs your whole inventory.[/b] Build the [b]Inventory Manager[/b] (a rugged laptop, large and small grid) and it sorts your cargo, keeps your assemblers and refineries busy, feeds your reactors, generators and guns, looks after docked ships and shows all of it on its own touch screen.
+
+[b]Every feature is on from the start.[/b] No other mod needed. Single player and multiplayer (the server does the work). Every move uses the game's own conveyor check, so nothing moves where a conveyor could not carry it.
+
+[h2]Sorting[/h2]
+[list]
+[*]Tag cargo boxes in their name: [b][Ore] [Ice] [Ingot] [Component] [Tool] [Ammo] [Bottle] [Misc] [Gravel][/b]
+[*]Items are taken from untagged boxes, connectors, drills, grinders and machine outputs.
+[*]Boxes with the same tag are kept equally full. [b][Lock][/b] = never touched.
+[/list]
+
+[h2]Production[/h2]
+[list]
+[*][b]Quotas[/b]: SteelPlate=1000 and the assemblers keep it in stock. Orders only go in when the ingots are there. The screen tells you what is missing ("Motor: needs 140 Nickel Ingot").
+[*][b]Urgent quotas[/b]: Motor=50! goes first and to the front of the queue.
+[*][b]Projector build list[/b]: the parts your blueprint still needs are made for you. The PLAN page shows the ingots and the [b]ore you still have to mine[/b].
+[*][b]Refineries[/b] get the ore you have the fewest ingots of first.
+[*][b]Disassembly[/b] of surplus above a [Max] amount, in an assembler named [Disassemble].
+[/list]
+
+[h2]Supply[/h2]
+[list]
+[*]Uranium to reactors, ice to O2/H2 generators, ammo to turrets and guns.
+[*]Oxygen and hydrogen bottles refilled and put away.
+[*][b]Ice saver[/b]: generators off while the tanks are full.
+[*][b]Power guard[/b]: refineries and assemblers pause when your batteries run low.
+[*]Gravel and a [Trash] list go out through connectors named [Eject].
+[/list]
+
+[h2]Docked ships[/h2]
+[list]
+[*]Ore, ice and gravel unloaded within seconds when a mining ship docks.
+[*]Ships restocked from a [Load] list, a [b]ship profile[/b] ("Dock [Miner]") or the parts their own projector needs (welder ships).
+[/list]
+
+[h2]For players[/h2]
+[list]
+[*][b]Lockers[/b]: walk up to a box named [Locker] and your inventory is topped up from your own list.
+[*][b]/hinv get 50 steel plate[/b] sends items to the nearest [Pickup] box.
+[*][b]/hinv find steel[/b] outlines every box that has it and adds GPS markers.
+[/list]
+
+[h2]Screens and information[/h2]
+[list]
+[*][b]Touch screen[/b] on the block: aim and click. Page tabs, - / + on every quota.
+[*]8 pages: INVENTORY, QUOTAS, PRODUCTION, LEDGER, PLAN, GRAPH, BASES, STATS. Any LCD named [Inventory] shows them too.
+[*][b]Ledger[/b]: every move and order, what comes in and goes out per hour, how long your uranium and gas last. Saved with the world. /hinv export writes it as a spreadsheet file.
+[*][b]STATS[/b]: how busy each refinery and assembler is, and which one waits most.
+[*][b]GRAPH[/b]: stock over the last hour.
+[*][b]BASES[/b]: your other bases in antenna range.
+[*][b]Alerts[/b]: cargo full, fuel or gas low, quota waiting, conveyor cut, power low, medical room down. On screen, in chat, on [Alert] lights and sound blocks.
+[*][b]Shift report[/b] in chat every hour (/hinv report any time).
+[/list]
+
+[h2]Settings[/h2]
+Everything is in the block's terminal (K menu): an on/off box or slider for each feature, and the quota list. The same settings are in the block's Custom Data.
+
+[h2]Chat commands[/h2]
+[code]
+/hinv                  status
+/hinv find <item>      where is it
+/hinv get <n> <item>   send items to a [Pickup] box
+/hinv conveyors        show blocks cut off from the conveyors
+/hinv report           made, mined and used per hour
+/hinv ledger           last 10 events
+/hinv export           ledger as a CSV file
+[/code]
+
+[h2]Good to know[/h2]
+[list]
+[*]One manager works per construct. A second one shows STANDBY.
+[*]Ships docked by connector are only unloaded and restocked if they are yours or your faction's.
+[*]Power guard and ice saver only switch back on the blocks they switched off. Name a block [NoAuto] to keep the mod away from it.
+[/list]
+
+By David Mulkey - [b]Hopeless Engineering[/b]. Copyright (c) 2026 David Mulkey, Hopeless Engineering. All rights reserved. Please do not reupload.

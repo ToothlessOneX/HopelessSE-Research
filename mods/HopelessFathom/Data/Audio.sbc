@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<Definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Sounds>
+    <Sound>
+      <Id><TypeId>MyObjectBuilder_AudioDefinition</TypeId><SubtypeId>HopelessFathom_Underwater</SubtypeId></Id>
+      <Category>AMB</Category>
+      <MaxDistance>50</MaxDistance>
+      <Volume>1</Volume>
+      <Loopable>true</Loopable>
+      <PreventSynchronization>0</PreventSynchronization>
+      <Waves><Wave Type="D2"><Loop>Audio/Underwater_Ambience.wav</Loop></Wave></Waves>
+    </Sound>
+    <Sound>
+      <Id><TypeId>MyObjectBuilder_AudioDefinition</TypeId><SubtypeId>HopelessFathom_Surface</SubtypeId></Id>
+      <Category>AMB</Category>
+      <MaxDistance>100</MaxDistance>
+      <Volume>1</Volume>
+      <Loopable>true</Loopable>
+      <PreventSynchronization>0</PreventSynchronization>
+      <Waves><Wave Type="D2"><Loop>Audio/Surface_Waves.wav</Loop></Wave></Waves>
+    </Sound>
+    <Sound>
+      <Id><TypeId>MyObjectBuilder_AudioDefinition</TypeId><SubtypeId>HopelessFathom_Bubbles</SubtypeId></Id>
+      <Category>AMB</Category>
+      <MaxDistance>30</MaxDistance>
+      <Volume>1</Volume>
+      <PitchVariation>100</PitchVariation>
+      <Loopable>false</Loopable>
+      <PreventSynchronization>0</PreventSynchronization>
+      <Waves><Wave Type="D3"><Start>Audio/Underwater_Bubbles.wav</Start></Wave></Waves>
+    </Sound>
+    <Sound>
+      <Id><TypeId>MyObjectBuilder_AudioDefinition</TypeId><SubtypeId>HopelessFathom_Splash</SubtypeId></Id>
+      <Category>AMB</Category>
+      <MaxDistance>70</MaxDistance>
+      <Volume>1</Volume>
+      <PitchVariation>100</PitchVariation>
+      <Loopable>false</Loopable>
+      <PreventSynchronization>0</PreventSynchronization>
+      <Waves><Wave Type="D3"><Start>Audio/Water_Entry_Splash.wav</Start></Wave></Waves>
+    </Sound>
+  </Sounds>
+</Definitions>

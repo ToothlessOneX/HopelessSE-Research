@@ -1,0 +1,407 @@
+{
+ "source": "Di Santo et al. 2021, Dryad doi:10.5061/dryad.bg79cnp9x resultsMeansSE.csv (width and depth at 10-90 % of length); body shape class: FishBase morphdat BodyShapeII",
+ "by_species": {
+  "Acipenser brevirostrum": [
+   1.27,
+   0.982,
+   0.915,
+   0.808,
+   0.924
+  ],
+  "Alosa sapidissima": [
+   0.502,
+   0.419,
+   0.355,
+   0.356,
+   0.452
+  ],
+  "Anguilla rostrata": [
+   0.921,
+   0.935,
+   0.771,
+   0.658,
+   0.485
+  ],
+  "Archosargus probatocephalus": [
+   0.561,
+   0.364,
+   0.236,
+   0.165,
+   0.286
+  ],
+  "Branchiostoma lanceolatum": [
+   0.613,
+   0.551,
+   0.624,
+   0.624,
+   0.662
+  ],
+  "Caranx hippos": [
+   0.568,
+   0.464,
+   0.312,
+   0.332,
+   1.356
+  ],
+  "Catostomus commersonii": [
+   0.947,
+   0.776,
+   0.591,
+   0.491,
+   0.51
+  ],
+  "Chaetodipterus faber": [
+   0.501,
+   0.343,
+   0.195,
+   0.12,
+   0.251
+  ],
+  "Chitala ornata": [
+   0.452,
+   0.265,
+   0.204,
+   0.246,
+   0.391
+  ],
+  "Decapterus macarellus": [
+   0.707,
+   0.684,
+   0.579,
+   0.536,
+   0.907
+  ],
+  "Devario aequipinnatus": [
+   0.862,
+   0.59,
+   0.485,
+   0.43,
+   0.424
+  ],
+  "Eptatretus stoutii": [
+   1.07,
+   0.943,
+   0.83,
+   0.706,
+   0.448
+  ],
+  "Esox lucius": [
+   1.212,
+   0.683,
+   0.609,
+   0.431,
+   0.72
+  ],
+  "Haemulon aurolineatum": [
+   0.74,
+   0.538,
+   0.382,
+   0.306,
+   0.306
+  ],
+  "Leiostomus xanthurus": [
+   0.672,
+   0.544,
+   0.339,
+   0.276,
+   0.364
+  ],
+  "Lepisosteus platyrhincus": [
+   1.379,
+   1.065,
+   0.927,
+   0.687,
+   0.551
+  ],
+  "Lepomis macrochirus": [
+   0.672,
+   0.417,
+   0.352,
+   0.323,
+   0.381
+  ],
+  "Lutjanus griseus": [
+   0.747,
+   0.581,
+   0.387,
+   0.289,
+   0.336
+  ],
+  "Megalops cyprinoides": [
+   0.642,
+   0.483,
+   0.354,
+   0.336,
+   0.382
+  ],
+  "Menticirrhus americanus": [
+   0.833,
+   0.759,
+   0.553,
+   0.529,
+   0.454
+  ],
+  "Micropterus dolomieu": [
+   0.82,
+   0.611,
+   0.406,
+   0.368,
+   0.374
+  ],
+  "Micropterus salmoides": [
+   0.909,
+   0.7,
+   0.494,
+   0.387,
+   0.348
+  ],
+  "Mugil cephalus": [
+   1.058,
+   0.876,
+   0.513,
+   0.365,
+   0.373
+  ],
+  "Myxine glutinosa": [
+   0.926,
+   0.911,
+   0.821,
+   0.789,
+   0.494
+  ],
+  "Myxocyprinus asiaticus": [
+   0.855,
+   0.505,
+   0.338,
+   0.238,
+   0.303
+  ],
+  "Noturus insignis": [
+   1.3,
+   1.121,
+   0.659,
+   0.397,
+   0.252
+  ],
+  "Oncorhynchus mykiss": [
+   0.809,
+   0.549,
+   0.399,
+   0.38,
+   0.366
+  ],
+  "Perca flavescens": [
+   0.852,
+   0.706,
+   0.574,
+   0.485,
+   0.565
+  ],
+  "Petromyzon marinus": [
+   1.114,
+   0.871,
+   0.81,
+   0.63,
+   0.6
+  ],
+  "Petromyzon marinus ammocoete": [
+   0.847,
+   0.865,
+   0.753,
+   0.552,
+   0.446
+  ],
+  "Petromyzon marinus transformer": [
+   1.103,
+   0.835,
+   0.797,
+   0.538,
+   0.505
+  ],
+  "Polypterus senegalus": [
+   1.343,
+   1.007,
+   0.768,
+   0.607,
+   0.448
+  ],
+  "Pomatomus saltatrix": [
+   0.689,
+   0.526,
+   0.396,
+   0.385,
+   0.555
+  ],
+  "Protopterus annectens": [
+   1.013,
+   0.777,
+   0.707,
+   0.427,
+   0.384
+  ],
+  "Salmo salar": [
+   0.847,
+   0.629,
+   0.543,
+   0.5,
+   0.544
+  ],
+  "Salmo trutta": [
+   0.851,
+   0.695,
+   0.566,
+   0.457,
+   0.499
+  ],
+  "Salvelinus fontinalis": [
+   0.966,
+   0.773,
+   0.646,
+   0.574,
+   0.56
+  ],
+  "Sander vitreus": [
+   0.947,
+   0.793,
+   0.656,
+   0.519,
+   0.58
+  ],
+  "Sardinella aurita": [
+   0.606,
+   0.628,
+   0.438,
+   0.409,
+   0.425
+  ],
+  "Scomber scombrus": [
+   0.781,
+   0.724,
+   0.65,
+   0.626,
+   0.916
+  ],
+  "Scyliorhinus retifer": [
+   1.704,
+   1.053,
+   0.716,
+   0.892,
+   0.472
+  ],
+  "Sphyrna tiburo": [
+   4.794,
+   1.055,
+   0.6,
+   0.552,
+   0.337
+  ],
+  "Squalus acanthias": [
+   1.633,
+   1.076,
+   0.635,
+   0.894,
+   0.956
+  ],
+  "Synodus foetens": [
+   1.153,
+   1.086,
+   0.95,
+   0.935,
+   1.086
+  ],
+  "Thunnus albacares": [
+   0.86,
+   0.723,
+   0.661,
+   0.585,
+   1.576
+  ],
+  "zebrafish": [
+   0.766,
+   0.567,
+   0.415,
+   0.42,
+   0.409
+  ]
+ },
+ "by_shape": {
+  "angular": {
+   "n": 1,
+   "species": [
+    "Acipenser brevirostrum"
+   ],
+   "wd": [
+    1.27,
+    0.982,
+    0.915,
+    0.808,
+    0.924
+   ]
+  },
+  "circular": {
+   "n": 5,
+   "species": [
+    "Mugil cephalus",
+    "Petromyzon marinus",
+    "Polypterus senegalus",
+    "Protopterus annectens",
+    "Synodus foetens"
+   ],
+   "wd": [
+    1.114,
+    0.876,
+    0.768,
+    0.607,
+    0.448
+   ]
+  },
+  "compressed": {
+   "n": 7,
+   "species": [
+    "Alosa sapidissima",
+    "Megalops cyprinoides",
+    "Oncorhynchus mykiss",
+    "Pomatomus saltatrix",
+    "Sander vitreus",
+    "Sardinella aurita",
+    "Squalus acanthias"
+   ],
+   "wd": [
+    0.689,
+    0.549,
+    0.399,
+    0.385,
+    0.452
+   ]
+  },
+  "oval": {
+   "n": 7,
+   "species": [
+    "Decapterus macarellus",
+    "Lutjanus griseus",
+    "Micropterus salmoides",
+    "Salmo salar",
+    "Salmo trutta",
+    "Scomber scombrus",
+    "Thunnus albacares"
+   ],
+   "wd": [
+    0.847,
+    0.695,
+    0.566,
+    0.5,
+    0.544
+   ]
+  }
+ },
+ "all": {
+  "n": 46,
+  "wd": [
+   0.854,
+   0.703,
+   0.576,
+   0.471,
+   0.453
+  ]
+ }
+}

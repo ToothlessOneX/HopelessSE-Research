@@ -1,0 +1,112 @@
+{
+ "species": "Peccary",
+ "sources": [
+  "Ultimate Ungulate: Pecari tajacu",
+  "Wikimedia Commons: Collared Peccary crossing the road (cropped).jpg (Alan Vernon, CC BY 2.0)",
+  "Heglund & Taylor 1988",
+  "Alexander & Jayes 1983"
+ ],
+ "ik_miss_mm": {
+  "walk": 0.0,
+  "run": 52.6,
+  "idle": 0.0
+ },
+ "lods": [
+  {
+   "clip": "Peccary",
+   "code": 40,
+   "seconds": 0.6285757055906893,
+   "lod_chain": "Models\\HS_Crowd_Peccary_LOD1:20,Models\\HS_Crowd_Peccary_LOD2:30",
+   "models": [
+    {
+     "model": "HS_Crowd_Peccary_LOD1",
+     "verts": 766,
+     "tris": 900,
+     "readback_worst": 0.000239
+    },
+    {
+     "model": "HS_Crowd_Peccary_LOD2",
+     "verts": 317,
+     "tris": 280,
+     "readback_worst": 0.00022
+    },
+    {
+     "model": "HS_Crowd_Peccary",
+     "verts": 2144,
+     "tris": 3000,
+     "readback_worst": 0.000243
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0201,
+    "2": 0.0384
+   }
+  },
+  {
+   "clip": "PeccaryRun",
+   "code": 41,
+   "seconds": 0.3593996991330764,
+   "lod_chain": "Models\\HS_Crowd_PeccaryRun_LOD1:20,Models\\HS_Crowd_PeccaryRun_LOD2:40",
+   "models": [
+    {
+     "model": "HS_Crowd_PeccaryRun_LOD1",
+     "verts": 766,
+     "tris": 900,
+     "readback_worst": 0.000239
+    },
+    {
+     "model": "HS_Crowd_PeccaryRun_LOD2",
+     "verts": 317,
+     "tris": 280,
+     "readback_worst": 0.00022
+    },
+    {
+     "model": "HS_Crowd_PeccaryRun",
+     "verts": 2144,
+     "tris": 3000,
+     "readback_worst": 0.000243
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0258,
+    "2": 0.0515
+   }
+  },
+  {
+   "clip": "PeccaryIdle",
+   "code": 42,
+   "seconds": 6.0,
+   "lod_chain": "Models\\HS_Crowd_PeccaryIdle_LOD1:20,Models\\HS_Crowd_PeccaryIdle_LOD2:22",
+   "models": [
+    {
+     "model": "HS_Crowd_PeccaryIdle_LOD1",
+     "verts": 766,
+     "tris": 900,
+     "readback_worst": 0.000239
+    },
+    {
+     "model": "HS_Crowd_PeccaryIdle_LOD2",
+     "verts": 317,
+     "tris": 280,
+     "readback_worst": 0.00022
+    },
+    {
+     "model": "HS_Crowd_PeccaryIdle",
+     "verts": 2144,
+     "tris": 3000,
+     "readback_worst": 0.000243
+    }
+   ],
+   "lod_error_m": {
+    "1": 0.0204,
+    "2": 0.0285
+   }
+  }
+ ],
+ "vat": {
+  "vat_width": 7406,
+  "vat_rows": 2160,
+  "vat_mb": 128.0,
+  "blocks": 152
+ }
+}

@@ -1,0 +1,647 @@
+HOPELESS ENCOUNTERS - THEMING A SERVER
+==============================================================================
+v0.51.1  -  PUBLIC BETA
+
+  MANUAL.txt explains what the mod does. This file is for the person who
+  wants it to sound like THEIR server: different factions, different
+  names, different ships, different rumours in the mouths of the crew.
+
+  Everything below was round-tripped through the mod's own serializer
+  before it was written down. The XML in here loads. Where something
+  CANNOT be themed, this file says so instead of leaving you to find out.
+
+  Discord:  https://discord.gg/e6dnBMQmpR
+
+
+CONTENTS
+------------------------------------------------------------------------------
+
+    1   BEFORE YOU CHANGE ANYTHING
+    2   THE FACTIONS, AND THE ONE CONSTRAINT
+    3   NAMES - THE GRAMMAR
+    4   THE CHATTER, AND WHAT YOU CANNOT CHANGE
+    5   THE SHIPS
+    6   THE ECONOMY AND THE CURRENCY
+    7   PACING AND PRESSURE
+    8   SWITCHING PARTS OFF
+    9   KEEPING YOUR THEME THROUGH AN UPDATE
+    10  A WORKED THEME, END TO END
+    11  WHEN IT GOES WRONG
+
+
+
+1.  BEFORE YOU CHANGE ANYTHING
+==============================================================================
+
+The whole of your theme lives in one file:
+
+    Saves\<world>\Storage\<HopelessEncounters mod folder>\
+        HopelessEncounters.xml
+
+Run /hope config in game and it will print the path and tell you whether
+the file exists yet. The file is written on first load, so start the world
+once before you go looking for it.
+
+The loop is: stop editing, save the file, run /hope reload. That is an
+admin command and it re-reads the file without restarting the world.
+
+THREE THINGS WORTH KNOWING BEFORE YOU EDIT.
+
+If your XML does not parse, the mod says so in the log and runs on
+defaults WITHOUT OVERWRITING YOUR FILE. Your work is not destroyed by a
+missing angle bracket. Fix the file and reload.
+
+If the mod has to repair something - a value out of range, a rule with no
+prefabs - it writes the repaired config back to disk. That is deliberate,
+because otherwise the repair is redone and re-announced on every load
+while the file stays broken. It does mean a repaired file is no longer
+byte-for-byte what you typed, so keep your own copy somewhere else.
+
+Every value you do not write gets its default. You never have to reproduce
+the whole file: delete what you do not care about and it comes back as the
+shipped value. That is why the fragments below are short.
+
+
+
+2.  THE FACTIONS, AND THE ONE CONSTRAINT
+==============================================================================
+
+Four factions ship. They are in ModFactions, and the Name and Description
+are yours to change:
+
+    <ModFactions>
+      <Faction Tag="HTCU" Name="The Tithe" StartingReputation="0">
+        <Description>Collects what the dead owed.</Description>
+        <Lawful>true</Lawful>
+        <Syndicate>false</Syndicate>
+      </Faction>
+      <Faction Tag="HSYN" Name="The Wake" StartingReputation="0">
+        <Description>Buys what nobody will admit to owning.</Description>
+        <Lawful>false</Lawful>
+        <Syndicate>true</Syndicate>
+      </Faction>
+    </ModFactions>
+
+Lawful means it owns legitimate stations, posts honest work, refuses
+stolen goods and takes the reputation hit when it is robbed. Syndicate
+means it is the one that fences: it buys hot goods, pays under book, and
+thinks better of you for bringing them while every lawful faction thinks
+worse. Exactly one faction should carry Syndicate.
+
+StartingReputation is what a faction thinks of a player it has never met.
+The game's own answer is -1000, which means hostile on sight; the mod sets
+0 instead. Raise it if your server is meant to be friendlier than that.
+
+NOW THE CONSTRAINT, AND IT IS THE ONE THING IN THIS FILE THAT WILL CATCH
+YOU OUT.
+
+The mod picks HOW a station is named from the faction's TAG, not from its
+name, and it does it by looking for letters inside the tag:
+
+    contains WDN            named as a warden post
+    contains MGD            named as a mine
+    the Syndicate faction   named as a back room
+    anything else           named as a station
+
+So if you rename Warden Contracts to "The Vigil" but keep the tag HWDN,
+its outposts still get warden names, which is what you want. If you change
+the TAG to HVIG, every one of its sites falls back to the plain station
+register and your warden naming quietly stops being used.
+
+KEEP THE FOUR TAGS. Change the names, the descriptions and the words in
+the grammar. The tags are wiring, not writing.
+
+
+
+3.  NAMES - THE GRAMMAR
+==============================================================================
+
+Station and site names are generated from a grammar you own. It is a list
+of symbols, each with a list of expansions, and an expansion may reference
+another symbol by wrapping it in hashes.
+
+    <Grammar>
+      <Rule>
+        <Symbol>stationName</Symbol>
+        <Expansions>
+          <string>#stationAdj# #stationNoun#</string>
+          <string>#stationNoun# #ordinal#</string>
+        </Expansions>
+      </Rule>
+      <Rule>
+        <Symbol>stationAdj</Symbol>
+        <Expansions>
+          <string>Rusted</string>
+          <string>Drowned</string>
+          <string>Hollow</string>
+        </Expansions>
+      </Rule>
+    </Grammar>
+
+That gives you names like "Rusted Chapel" and "Vault III".
+
+FIVE SYMBOLS THE MOD ASKS FOR BY NAME. Everything else is yours to invent
+and reference, but these five are the ones the code looks up:
+
+    stationName       any lawful site that is not a mine or a warden post
+    minerName         a site owned by the faction whose tag contains MGD
+    wardenName        a site owned by the faction whose tag contains WDN
+    syndicateName     a site owned by the Syndicate faction
+    rumour            what crew say to you - see section 4
+
+Drop one of those five and the mod tells you on load that nothing will use
+it, and that kind of site simply stops being named. That is allowed; it is
+warned about so it is a decision rather than an accident.
+
+A name is generated once per site and remembered, so a station does not
+rename itself between visits.
+
+IF YOU BREAK IT, IT FAILS QUIETLY AND SAFELY. A grammar that references a
+symbol you never defined is reported in the log on load, naming every
+missing symbol. At run time the mod refuses to use a name that still has a
+# in it, so a player never reads "((stationNam))" off a sign - the site
+just falls back to its rule name. Check the log after every grammar edit;
+the warning names the typo.
+
+Names are capped at 48 characters.
+
+To turn generated names off entirely and go back to rule names, set
+SiteNames to false. Leaving the Grammar section empty does NOT do that -
+an empty grammar is refilled with the shipped one.
+
+
+
+4.  THE CHATTER, AND WHAT YOU CANNOT CHANGE
+==============================================================================
+
+The rumour is the one piece of dialogue you own. Crew at staffed sites say
+them, and they are drawn from the grammar like everything else:
+
+    <Rule>
+      <Symbol>rumour</Symbol>
+      <Expansions>
+        <string>they say #faction# lost a barge over #stationName#</string>
+        <string>the #role# at #stationName# asks no questions</string>
+        <string>#faction# is short of #cargo# and paying for it</string>
+      </Expansions>
+    </Rule>
+    <Rule>
+      <Symbol>faction</Symbol>
+      <Expansions>
+        <string>the Choir</string>
+        <string>the Salvage Rite</string>
+      </Expansions>
+    </Rule>
+
+Note that #faction#, #cargo# and #role# here are just more symbols you
+define. They are not connected to ModFactions - they are flavour words for
+people to gossip about, and naming them after your real factions is a
+choice you make by writing the same words in both places.
+
+A rumour is seeded on the SPEAKER, so one person keeps one line rather
+than saying something different every time you talk to them.
+
+NOW THE HONEST PART.
+
+THE MOD'S OWN NOTIFICATIONS ARE NOT CONFIGURABLE. Every line the mod
+sends you directly - the welcome, the hunt warning, contract progress, a
+fleet reporting in, a faction invitation - is written in the source in
+English. There is no config field for any of it, and pretending otherwise
+would waste your afternoon.
+
+What you CAN do about those lines is control how much of them anybody
+hears, and that is per player rather than per server:
+
+    /hope quiet                  silence all of it, for you
+    /hope quiet <subject>        silence one subject: welcome, fleet,
+                                 contracts, reputation, law, factions
+    /hope quiet status           what you are currently hearing
+
+and server-wide, in the config or from the settings panel:
+
+    Notices="important"     the default: interruptions only
+    Notices="off"           the mod stops talking to everybody
+    Notices="all"           everything, reputation ticks included
+
+Notices is an ATTRIBUTE on the <EncounterConfig> element at the very top
+of the file, not a tag of its own. See section 7.
+
+An LCD named [hope log] shows everything the mod would have said to its
+owner, recorded whether or not it was shown. On a server running a heavy
+theme that is the honest way to have Notices off and lose nothing.
+
+
+
+5.  THE SHIPS
+==============================================================================
+
+A rule is a named thing that can spawn. Pasted into the Rules list, this
+is a complete one - everything not mentioned takes its default:
+
+    <Rule>
+      <Name>SaltPilgrimage</Name>
+      <Prefabs><Prefab Weight="1">Eco_Ship_LightSupplyCraft</Prefab></Prefabs>
+      <Faction>HTCU</Faction>
+      <BeaconName>PILGRIM TRANSIT</BeaconName>
+      <Environment>Space</Environment>
+      <Weight>2</Weight>
+      <CooldownSeconds>1200</CooldownSeconds>
+      <MaxConcurrent>1</MaxConcurrent>
+    </Rule>
+
+BeaconName is the sign a player reads in space, and it is the fastest
+theming win in the whole file. It overrides whatever the prefab shipped
+with. Leave it out to keep the prefab's own name.
+
+Environment is a word - Space, Planet or Any - not a number.
+
+Weight is how often this rule is picked relative to its neighbours.
+CooldownSeconds is how long after one spawns before the same rule may fire
+again. MaxConcurrent caps how many of this rule exist at once.
+
+WHICH HULLS. Prefabs is a weighted list of prefab subtype names, so one
+rule can have a common case and a rare one. /hope prefabs <filter> lists
+the real prefab names in YOUR world, including everything your other mods
+brought, and /hope groups does the same for spawn groups. Use those rather
+than guessing at names.
+
+ADOPTING OTHER MODS' SHIPS. With AutoAdoptModPrefabs on, rules with a
+Discover section pull in matching hulls from whatever packs are installed
+and spawn them as that rule's faction - inside your economy and your law
+like anything else. That is the cheapest way to make a themed server feel
+large: install a pack that suits the theme and let the rules adopt it.
+/hope ships lists what was adopted. Set AutoAdoptModPrefabs false to stop.
+
+A rule with Enabled false stays in the file and never fires, which is
+better than deleting it if you might want it back.
+
+
+
+6.  THE ECONOMY AND THE CURRENCY
+==============================================================================
+
+The currency has a ticker, and it is yours:
+
+    <Currency>
+      <Ticker>SALT</Ticker>
+      <Name>Salt</Name>
+    </Currency>
+
+The Ticker is six characters, upper case, trimmed for you, and it appears
+everywhere money is printed - a large amount of theme for one word. The
+Name is what the currency is called in prose.
+
+Station stock comes from EconomyProfiles - a named profile with a list of
+lines, each an item the station offers or wants. A rule points at one by
+name with EconomyProfile. Goods are priced from the game's own refinery
+and assembler yields rather than from a table somebody typed, which is why
+a mod that adds an item gets a sensible price without you doing anything.
+
+Be aware that NPC station stock is virtual. It is a ledger the mod keeps,
+not containers it fills, so do not expect to fly to a station and find the
+cargo physically sitting in a box.
+
+
+
+7.  PACING AND PRESSURE
+==============================================================================
+
+Theme is not only vocabulary. A grim server and a gentle one can run the
+same rules at different pressure.
+
+SOME OF THESE ARE ATTRIBUTES, NOT TAGS, and writing them as tags is the
+single easiest way to spend an evening wondering why nothing changed. The
+first line of your config carries them:
+
+    <EncounterConfig GraceMinutes="30" HostilesEnabled="true"
+                     Difficulty="normal" Notices="important"
+                     EconomyEnabled="true" AirborneTraffic="true">
+
+    GraceMinutes        quiet at the start of a new save
+    Difficulty          calm, normal or hopeless
+    HostilesEnabled     false stops hunters and patrols entirely
+    Notices             how much the mod says - see section 4
+    EconomyEnabled      false turns off trade and prices
+    AirborneTraffic     false stops anything flying over planets
+
+Everything else in this file IS a tag, including the tick rate and the
+budgets:
+
+    <TickIntervalSeconds>30</TickIntervalSeconds>
+
+THE BUDGETS ARE NOT THE THROTTLE, AND THIS IS THE MOST COMMON WRONG
+GUESS. They cap how many encounters may EXIST, not how fast they arrive.
+Raising the traffic budget from 8 to 100 and changing nothing else was
+measured over four simulated hours: it moved peak live encounters from 21
+to 33, and that was all.
+
+Three things gate arrival, in the order they bite:
+
+  1.  ARRIVAL RATE. The scheduler emits AT MOST ONE spawn per tick, and
+      only after GlobalCooldownSeconds has expired and a SpawnChance roll
+      succeeds. At the shipped 30s tick, 120s cooldown and 0.35 chance
+      that is one spawn about every 5.7 minutes.
+
+  2.  ELIGIBILITY. Of 75 rules, a player in space can ever see 46, and on
+      a fresh save only 21 of those can fire: 13 wait on story flags, 6
+      are response-only (a hunter is sent by the crime system, not by the
+      scheduler) and 6 have a lifetime cap. That is deliberate - the
+      world is meant to open up as it is played.
+
+  3.  PER-RULE COOLDOWN. Every rule has its own CooldownSeconds, 900 by
+      default, and MaxConcurrent, 2 by default. Once the global throttle
+      is out of the way this is what limits a busy world.
+
+Measured over four simulated hours, one player, from a cold start:
+
+    shipped defaults              42 spawns, peak 21 live, first at 3.5 min
+    budgets raised to 100         76 spawns, peak 33 live, first at 3.5 min
+    throttle opened up           199 spawns, peak 82 live, first at 0.0 min
+
+The third row lowered CooldownSeconds to 120 and MaxConcurrent to 6 on
+every rule as well as opening the global throttle. That is the change
+that actually produces a busy sky.
+
+The four budgets still matter as the ceiling, and they are split by KIND
+because a single cap makes everything compete with everything - the
+cheapest, most frequent thing always wins, and a world full of drifting
+cargo has no room left for a fleet action:
+
+    <MaxActiveEncounters>8</MaxActiveEncounters>
+        moving things with a lifetime
+    <MaxPermanentEncounters>24</MaxPermanentEncounters>
+        stations, ruins and wrecks
+    <MaxFleetEncounters>3</MaxFleetEncounters>
+        anything with a large escort
+    <MaxLogisticsEncounters>4</MaxLogisticsEncounters>
+        cargo runs between stations
+
+Raising the permanent budget is what makes a world feel settled. Raising
+traffic is what makes it feel busy. They are separate on purpose.
+
+STATIONS WILL REFUSE A CROWDED SITE, AND YOU CANNOT TURN THAT OFF.
+
+Vanilla economy places faction stations and keeps them a minimum distance
+apart - Station_Distance_MinimalFromOtherStation in the game's own
+SessionComponents_Economy.sbc, 10000 metres as shipped. Other mods that
+place stations work to the same number.
+
+This mod now reads that number and declines any site closer than it to a
+station the game already knows about, whoever put it there. You will see
+it in the log:
+
+    Not seeding on 'Pertam': a station already stands 4200m away and the
+    world asks for 10000m between them. Leaving the site to whoever got
+    there first.
+
+That is not a setting, because a mod that can be configured to build on
+top of another mod's stations is a mod that will be. If you want more
+stations in the sky, raise MaxPermanentEncounters and give them room -
+the refusal only ever fires when something is already there.
+
+TWO PROFILES THAT WORK.
+
+For TESTING, when you want to see things now and do not care that it is
+unplayable. Note GraceMinutes is an attribute on <EncounterConfig>:
+
+    <EncounterConfig GraceMinutes="0" ...>
+    <TickIntervalSeconds>5</TickIntervalSeconds>
+    <GlobalCooldownSeconds>0</GlobalCooldownSeconds>
+    <SpawnChance>1</SpawnChance>
+    <StartupDelaySeconds>10</StartupDelaySeconds>
+    <MaxActiveEncounters>40</MaxActiveEncounters>
+    <MaxPermanentEncounters>80</MaxPermanentEncounters>
+    <MaxFleetEncounters>10</MaxFleetEncounters>
+    <MaxLogisticsEncounters>12</MaxLogisticsEncounters>
+
+Five seconds is the floor; anything lower is clamped back up to it.
+
+BUT FOR TESTING YOU PROBABLY DO NOT WANT ANY OF THAT. Two admin commands
+skip the whole queue and need no config edit and no reload:
+
+    /hope spawn <rule>    force-spawn that rule NOW, ignoring every gate:
+                          cooldowns, budgets, story flags, grace, chance
+    /hope tick            run a scheduler tick immediately
+
+/hope groups and /hope prefabs give you the real names, and /hope diag
+says why anything refused. Edit the config for how the world should FEEL;
+use those two commands to test a specific thing.
+
+For a LIVING WORLD that is still a game, open the throttle part way and
+lower the per-rule cooldowns, which is the half most people miss:
+
+    <TickIntervalSeconds>15</TickIntervalSeconds>
+    <GlobalCooldownSeconds>30</GlobalCooldownSeconds>
+    <SpawnChance>0.8</SpawnChance>
+    <MaxActiveEncounters>18</MaxActiveEncounters>
+    <MaxPermanentEncounters>60</MaxPermanentEncounters>
+
+and on the rules you want to see often, rather than on all 75:
+
+    <CooldownSeconds>240</CooldownSeconds>
+    <MaxConcurrent>4</MaxConcurrent>
+
+A WORD ABOUT COST. Every encounter is real grids with real blocks. The
+numbers above were measured in a harness that spawns nothing, so they
+tell you about the SCHEDULER and nothing about your frame rate. Raise
+the budgets in steps and watch the simulation speed; a world that holds
+82 live encounters is holding a lot of blocks.
+
+
+
+8.  SWITCHING PARTS OFF
+==============================================================================
+
+A theme is as much what you remove. Each of these turns off a whole
+feature without touching anything else:
+
+    EconomyEnabled="false"                       no trade, no prices
+    AirborneTraffic="false"                      nothing flies over planets
+        - both ATTRIBUTES on <EncounterConfig>, see section 7
+
+    <BehaviourEnabled>false</BehaviourEnabled>   crew stop acting
+    <NpcCombatEnabled>false</NpcCombatEnabled>   crew stop shooting
+    <PersonnelWalk>false</PersonnelWalk>         crew stop walking about
+    <GreetNewPlayers>false</GreetNewPlayers>     no welcome message
+    <SiteNames>false</SiteNames>                 sites use rule names
+
+GreetNewPlayers is worth knowing about specifically. It is the one piece
+of the mod that introduces itself, and on a server with its own onboarding
+it is usually the first thing to go.
+
+
+
+9.  KEEPING YOUR THEME THROUGH AN UPDATE
+==============================================================================
+
+The config carries a ConfigVersion. When the mod updates, an older file is
+migrated forward on load and the log says in plain words what changed and
+why. Your edits are not thrown away.
+
+What migration will NOT do is merge new content into lists you have
+rewritten. If a release adds three encounter rules and your Rules list is
+your own, you will not get them; you have a complete list and the mod
+respects it. Read the release notes and paste in what you want.
+
+Practical advice, in order of how much it will save you:
+
+  1.  Keep your config in version control, or at least keep a dated copy
+      outside the world folder. Repairs are written back to the file.
+  2.  Change values in place rather than deleting sections. A field you
+      delete comes back as the shipped default, which may not be what you
+      had.
+  3.  After every update, load the world once and read the log. Config
+      warnings, grammar warnings and the self-test all report there.
+  4.  Run /hope selftest after an update before you let players in.
+
+
+
+10.  A WORKED THEME, END TO END
+==============================================================================
+
+A salt-mining world where the law is a religious order and the fence is a
+funeral trade. Four edits, and every fragment below has been loaded.
+
+FIRST, the names of the people:
+
+    <ModFactions>
+      <Faction Tag="HTCU" Name="The Tithe" StartingReputation="0">
+        <Description>Collects what the dead owed.</Description>
+        <Lawful>true</Lawful><Syndicate>false</Syndicate>
+      </Faction>
+      <Faction Tag="HMGD" Name="Blacklung Cooperative" StartingReputation="0">
+        <Description>Digs, and does not discuss what it finds.</Description>
+        <Lawful>true</Lawful><Syndicate>false</Syndicate>
+      </Faction>
+      <Faction Tag="HWDN" Name="The Vigil" StartingReputation="0">
+        <Description>Keeps the roads, for a price.</Description>
+        <Lawful>true</Lawful><Syndicate>false</Syndicate>
+      </Faction>
+      <Faction Tag="HSYN" Name="The Wake" StartingReputation="0">
+        <Description>Buys what nobody will admit to owning.</Description>
+        <Lawful>false</Lawful><Syndicate>true</Syndicate>
+      </Faction>
+    </ModFactions>
+
+Note the tags are untouched. Only the writing changed.
+
+SECOND, the names of the places:
+
+    <Grammar>
+      <Rule><Symbol>stationName</Symbol><Expansions>
+        <string>#stationAdj# #stationNoun#</string>
+        <string>#stationNoun# #ordinal#</string>
+      </Expansions></Rule>
+      <Rule><Symbol>stationAdj</Symbol><Expansions>
+        <string>Rusted</string><string>Drowned</string>
+        <string>Hollow</string><string>Salt</string>
+      </Expansions></Rule>
+      <Rule><Symbol>stationNoun</Symbol><Expansions>
+        <string>Chapel</string><string>Vault</string>
+        <string>Refuge</string><string>Spire</string>
+      </Expansions></Rule>
+      <Rule><Symbol>ordinal</Symbol><Expansions>
+        <string>II</string><string>III</string><string>VII</string>
+      </Expansions></Rule>
+      <Rule><Symbol>minerName</Symbol><Expansions>
+        <string>#mineAdj# #mineNoun#</string>
+      </Expansions></Rule>
+      <Rule><Symbol>mineAdj</Symbol><Expansions>
+        <string>Blacklung</string><string>Deep</string><string>Bitter</string>
+      </Expansions></Rule>
+      <Rule><Symbol>mineNoun</Symbol><Expansions>
+        <string>Cut</string><string>Descent</string><string>Face</string>
+      </Expansions></Rule>
+      <Rule><Symbol>wardenName</Symbol><Expansions>
+        <string>#wardenAdj# #wardenNoun#</string>
+      </Expansions></Rule>
+      <Rule><Symbol>wardenAdj</Symbol><Expansions>
+        <string>Silent</string><string>Iron</string><string>Last</string>
+      </Expansions></Rule>
+      <Rule><Symbol>wardenNoun</Symbol><Expansions>
+        <string>Vigil</string><string>Bastion</string><string>Gate</string>
+      </Expansions></Rule>
+      <Rule><Symbol>syndicateName</Symbol><Expansions>
+        <string>the #synNoun#</string><string>#synAdj# #synNoun#</string>
+      </Expansions></Rule>
+      <Rule><Symbol>synAdj</Symbol><Expansions>
+        <string>Crooked</string><string>Blind</string>
+      </Expansions></Rule>
+      <Rule><Symbol>synNoun</Symbol><Expansions>
+        <string>Ossuary</string><string>Cellar</string><string>Wake</string>
+      </Expansions></Rule>
+      <Rule><Symbol>rumour</Symbol><Expansions>
+        <string>they say #faction# lost a barge over #stationName#</string>
+        <string>the #role# at #stationName# asks no questions</string>
+        <string>#faction# is short of #cargo# and paying for it</string>
+      </Expansions></Rule>
+      <Rule><Symbol>faction</Symbol><Expansions>
+        <string>the Choir</string><string>the Salvage Rite</string>
+      </Expansions></Rule>
+      <Rule><Symbol>cargo</Symbol><Expansions>
+        <string>a reliquary consignment</string>
+        <string>an ice shipment</string>
+      </Expansions></Rule>
+      <Rule><Symbol>role</Symbol><Expansions>
+        <string>confessor</string><string>quartermaster</string>
+        <string>dealer</string>
+      </Expansions></Rule>
+    </Grammar>
+
+That grammar produces sites called "Rusted Chapel", "Vault III", "Silent
+Vigil", "Blacklung Cut" and "the Ossuary", and lines like "the Salvage
+Rite is short of an ice shipment and paying for it".
+
+THIRD, the money:
+
+    <Currency><Ticker>SALT</Ticker><Name>Salt</Name></Currency>
+
+FOURTH, one rule of your own, appended to the Rules list:
+
+    <Rule>
+      <Name>SaltPilgrimage</Name>
+      <Prefabs><Prefab Weight="1">Eco_Ship_LightSupplyCraft</Prefab></Prefabs>
+      <Faction>HTCU</Faction>
+      <BeaconName>PILGRIM TRANSIT</BeaconName>
+      <Environment>Space</Environment>
+      <Weight>2</Weight>
+      <CooldownSeconds>1200</CooldownSeconds>
+      <MaxConcurrent>1</MaxConcurrent>
+    </Rule>
+
+Save, /hope reload, and read the log.
+
+
+
+11.  WHEN IT GOES WRONG
+==============================================================================
+
+    /hope reload        re-read the file without restarting the world
+    /hope config        where the file is, and whether it exists
+    /hope selftest      probe every game API the mod uses
+    /hope diag          why nothing is spawning: attempts and refusals
+    /hope status        what is live now, and every budget
+    /hope groups        real spawn group names in this world
+    /hope prefabs       real prefab names in this world
+    /hope ships         what was adopted from other mods' packs
+
+NOTHING SPAWNS AFTER MY EDIT. /hope diag first. It lists attempts,
+refusals and the reason for each, which is usually a budget that is full,
+a cooldown that has not expired, or a prefab name that does not exist in
+this world. /hope prefabs <filter> will tell you the real name.
+
+MY STATIONS HAVE RULE NAMES INSTEAD OF MY NAMES. Either SiteNames is
+false, or the grammar is missing the symbol for that kind of site, or the
+expansion still contains a # because it references something undefined.
+All three are reported in the log on load.
+
+MY WARDEN NAMES STOPPED BEING USED. You changed the faction TAG. Section 2
+explains why - put the WDN back.
+
+A PLAYER SAYS THE MOD WILL NOT SHUT UP. /hope quiet status, run by them,
+prints whether their mute actually stored, the server's Notices level, and
+the last few things the mod said to them. That turns a complaint into a
+report you can act on.
+
+Anything this file got wrong is worth telling us about on Discord. The
+workshop comments are closed.

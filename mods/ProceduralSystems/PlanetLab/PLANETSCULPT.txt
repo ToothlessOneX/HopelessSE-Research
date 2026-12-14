@@ -1,0 +1,417 @@
+================================================================================
+ PLANETSCULPT -- THE MANUAL
+================================================================================
+
+
+ Installing it is INSTALL.txt, and it needs nothing PlanetLab does not: python 3
+ and numpy. This is what everything in the window does.
+
+ CONTENTS
+
+    1   What it is, and what it is not
+    2   Five minutes, start to finish
+    3   The mouse
+    4   The tools
+    5   The tips
+    6   The sliders
+    7   Layers, which are the undo
+    8   The sea, and Water Mod
+    9   Opening and saving
+    10  How fast it is, honestly
+    11  What it cannot do
+    12  Troubleshooting
+
+
+================================================================================
+ 1  WHAT IT IS, AND WHAT IT IS NOT
+================================================================================
+
+
+ A Space Engineers planet is six 16-bit greyscale PNGs, one per face of a cube,
+ which the game wraps onto a sphere. PlanetSculpt opens those six files, lets
+ you carve them by hand on a globe you can spin, and writes them back.
+
+ PlanetLab and PlanetSculpt are two ends of one pipeline and neither replaces
+ the other. PlanetLab GROWS a world from a terrain function and a seed.
+ PlanetSculpt CHANGES a world you already have. Generate it in one, shape it in
+ the other, and point PlanetLab's Output at the result.
+
+ THE ONE IDEA IT IS BUILT ON
+
+     A brush never learns which face it is on.
+
+ Every brush here is a function of the ANGLE between a texel and the point you
+ clicked. Nothing in it reads a face index or a distance measured on a face.
+ That is not a detail: it is the reason a stroke can cross a cube edge, or sit
+ on the corner where three faces meet, without leaving a mark.
+
+ The obvious way to write a sculpting brush is from the cursor inwards -- take
+ the face under the mouse, walk outwards in that face's own coordinates -- and
+ it is wrong twice over. Half the brush lands and the other half does not exist.
+ And its radius is not a radius, because a cube face is a projection: the middle
+ of one covers about five times the ground a corner texel does, so a brush of
+ fixed face-distance is a different size depending on where you put it.
+
+ Measured rather than promised: a stroke dragged straight over a cube corner
+ reads 1.00 on a seam ruler, where 1.00 means the join is indistinguishable from
+ ordinary ground. The same stroke from a brush measured on the face reads 11.5.
+
+ A seam is an artistic choice or it is a bug. This tool exists so it can be the
+ first one.
+
+
+================================================================================
+ 2  FIVE MINUTES, START TO FINISH
+================================================================================
+
+
+ 1. Run it.
+    Double-click PlanetSculpt.cmd in this folder. On macOS or Linux,
+    ./planetsculpt.sh, or python3 planetsculpt.py.
+
+ 2. You get a smooth ball.
+    Not an empty window and not a generated world. A featureless sphere at 512
+    per face is the honest starting point for a tool whose subject is what you
+    do to it.
+
+ 3. Or open a world.
+    Open takes a FOLDER containing front.png, back.png, left.png, right.png,
+    up.png and down.png. That is the layout every Procedural Systems planet
+    ships in, under Data\\PlanetDataFiles\\<world>\\, and the layout PlanetLab
+    writes.
+
+ 4. Spin it to where you want to work.
+    Right-drag, or middle-drag. Left-dragging sculpts, so the two can never be
+    confused.
+
+ 5. Pick a tool and a tip, and drag on the globe.
+    Start with raise, a round tip and the strength slider low. A drag lays a dab
+    every quarter of the brush radius, so a stroke does considerably more than a
+    click.
+
+ 6. Add a layer before you try something you might not keep.
+    There is no per-stroke undo. Layers are the undo: a layer can be faded,
+    hidden, cleared or deleted whole, and the world underneath is untouched.
+
+ 7. Save.
+    Save writes the six PNGs back into a folder you choose, plus
+    Data/WaterConfig.xml if the sea level is above zero.
+
+ 8. Put it in the game.
+    Copy the six files over a planet's own maps in its mod folder, or point
+    PlanetLab's Output at the world you sculpted and let it write the whole mod
+    around them. Section 10 of MANUAL.txt has that walk-through.
+
+
+================================================================================
+ 3  THE MOUSE
+================================================================================
+
+
+     Left drag        Sculpts, with whatever tool and tip are selected.
+     Right drag       Spins the globe. Middle drag does the same.
+     Wheel            Makes the brush bigger or smaller.
+
+ The split is deliberate. A tool where the same gesture might rotate the world
+ or might carve it is a tool people are afraid to touch, and there is no
+ pixel-level undo here to rescue a mistake.
+
+ A click outside the globe does nothing at all, rather than landing on the
+ nearest point of the horizon. Clamping would carve a ring around the edge of
+ the world out of every missed click, and you would notice three strokes later.
+
+
+================================================================================
+ 4  THE TOOLS
+================================================================================
+
+
+ Eleven of them, in the order the dropdown lists them. The first four shape the
+ ground directly; the other seven are erosion, and they are seven different
+ processes rather than one setting with seven names.
+
+     raise            Push the ground out along its own normal.
+     lower            Pull it in. The same brush, negative.
+     smooth           Pull each texel towards its true neighbours, across faces.
+     flatten          Pull the footprint towards one height, weighted by area.
+     thermal          Scree. Anything over the angle of repose slides downhill.
+     hydraulic        Rivers. Cuts by flow and slope, deposits where flow slows.
+     aeolian          Wind. Lifts the windward side, drops it in the lee.
+     coastal          Waves. Cuts a notch at sea level and fills the shallows.
+     glacial          Ice. Grinds a V-shaped valley towards a U-shaped floor.
+     karst            Limestone. Sinks pits where water already collects.
+     slump            One landslide. Over the trigger angle, it lets go at once.
+
+ WHAT MAKES THE EROSION BRUSHES DIFFERENT FROM EACH OTHER
+
+ Almost anything will take the tops off steep places and look eroded. A menu of
+ seven buttons that all do that is a menu nobody can choose from, so each of the
+ seven is held to the property that makes it that process, measured against a
+ control that does the opposite thing:
+
+     thermal      conserves what it moves, and lowers the steepest ground
+                  without touching the gentle ground.
+     hydraulic    erodes MORE further down a channel than at its head, which no
+                  local operator does at any setting.
+     aeolian      conserves, and moves the centre of mass of its own change
+                  downwind.
+     coastal      builds a bench at the waterline and nowhere else.
+     glacial      widens a valley. A river narrows one.
+     karst        follows hollows rather than slopes.
+     slump        is a threshold: below its trigger angle it does nothing at
+                  all, and above it the whole face goes at once.
+
+ Two of them also SATURATE at the angle of repose, and that is worth knowing
+ because it is a limit you can feel. Rivers cut faster on a steeper slope and
+ cutting makes the slope steeper; wind moves material up a face and that
+ steepens the face too. Left alone, holding the mouse down on either one runs
+ away. Loose material does not stand steeper than its repose angle anyway --
+ past that it avalanches, which is what thermal and slump are for -- so both
+ brushes stop responding to slope there.
+
+
+================================================================================
+ 5  THE TIPS
+================================================================================
+
+
+ A tip is the SHAPE of the dab. It applies to every tool, erosion included, so
+ you can erode in a chisel stroke or a ring.
+
+     round            The plain one. Weight depends on angle and nothing else.
+     square           A square in the brush's own frame. Square on a cube corner
+                      too.
+     diamond          A square turned 45 degrees. Good for ridges that meet.
+     chisel           Long and narrow. Aspect sets how long. Cuts terraces.
+     ring             An annulus. Crater rims, calderas, impact walls.
+     star             Points radiating out. Erosion fans, splash patterns.
+     crescent         A bitten disc. Barchan dunes, cirques, blowouts.
+     speckle          Value noise inside the disc. Breaks up a stroke's edge.
+
+ There is a ninth tip, `stamp`, which takes an image and presses it into the
+ ground. It is in the engine and reachable from a script; it is not in the
+ dropdown because a stamp with no image to stamp is not a thing you can pick.
+
+ A shaped tip is aimed at the SCREEN, not at the world axes: twist turns it in
+ the frame you are looking at, so it does not spin under the cursor as you
+ rotate the globe. And it is the same shape wherever it lands -- a square is as
+ square on a cube corner as it is in the middle of a face.
+
+
+================================================================================
+ 6  THE SLIDERS
+================================================================================
+
+
+ THE TOOL
+
+     radius
+         0.010 to 0.400, starts at 0.090
+         In radians on the sphere, not pixels. A brush measured in screen pixels
+         would cover more ground near the limb than at the centre.
+
+     hardness
+         0.50 to 6.00, starts at 2.00
+         How fast the weight falls off from the centre. Low is a soft airbrush,
+         high is nearly a cookie cutter.
+
+     strength
+         0.05 to 1.50, starts at 0.50
+         How much one dab does. The erosion brushes also answer to the ground:
+         the same stroke does far more on a steep face than on a flat one, and a
+         drag lays a dab every quarter radius, so a stroke does much more than a
+         click. Start low.
+
+     twist
+         -180 to 180, starts at 0
+         Turns a shaped tip in its own frame. Also the wind direction for the
+         aeolian brush. No effect on a round tip.
+
+     aspect
+         1.00 to 8.00, starts at 1.00
+         How long a shaped tip is against how wide. A chisel at 4 is four times
+         longer than it is thick.
+
+     repose
+         20 to 60, starts at 34
+         The angle loose material stands at, in degrees. Thermal and slump shave
+         the ground back to it; slump lets go at repose + 18.
+
+ Radius is worth reading twice. It is an angle on the sphere, not a number of
+ pixels, so a brush covers the same amount of ground wherever you put it --
+ including near the edge of the globe, where a pixel spans an enormous arc.
+
+ Strength is the one to be careful with. The four shaping tools are scaled so
+ the slider feels like a height; the seven erosion brushes are scaled down
+ further and STILL answer to the ground under them. Measured on one world, one
+ dab of the hydraulic brush at full strength moved forty times what one dab of
+ the coastal brush did, and on a different world the ordering changed. There is
+ no constant that normalises that away, so the honest advice is the one on the
+ slider: start low.
+
+
+================================================================================
+ 7  LAYERS, WHICH ARE THE UNDO
+================================================================================
+
+
+ Every stroke lands on the SELECTED layer, as an offset over the world beneath
+ it. The world beneath is never overwritten.
+
+     Add              A new empty layer on top. Strokes go here from now on.
+     Clear            Empties the selected layer. Everything else is kept.
+     Delete           Removes it entirely. The last layer cannot be deleted;
+                      clear it instead.
+     layer strength   Fades the whole layer without touching what is in it.
+                      -2.00 to 2.00, starts at 1.00. Negative inverts it, so a
+                      range of hills becomes a range of valleys.
+     layer visible    Hides the layer without discarding it.
+
+ This is the idea Mudbox is built on and it is the reason this tool is worth
+ having: the procedural world stays the base, so it can be reseeded, re-eroded
+ or re-tuned underneath hand work that survives it. Sculpting straight into the
+ heightmap would make the generator and the hand pass mutually exclusive.
+
+ BE HONEST WITH YOURSELF ABOUT THIS: there is no per-stroke undo. If you are
+ about to try something you may not keep, add a layer first. That is the whole
+ safety net.
+
+
+================================================================================
+ 8  THE SEA, AND WATER MOD
+================================================================================
+
+
+     sea level
+         0.000 to 1.000, starts at 0.000
+         Normalised height, the same scale PlanetLab uses. Above zero it draws a
+         shoreline, feeds the coastal brush, and writes a Data/WaterConfig.xml
+         on save for Water Mod. It adds no dependency: without Water Mod that
+         file is simply never read.
+
+ The number is a height on the same normalised 0 to 1 scale PlanetLab uses, so
+ the shoreline on the globe is the shoreline in the files and in PlanetLab's own
+ numbers.
+
+ IT ADDS NO DEPENDENCY, and that is a standing rule of this whole project rather
+ than a happy accident. Water Mod finds the config by scanning, so without Water
+ Mod installed the file is simply never read; the game itself only parses *.sbc
+ out of Data/, so it cannot collide with a planet definition either. Nothing is
+ added to metadata.mod.
+
+
+================================================================================
+ 9  OPENING AND SAVING
+================================================================================
+
+
+ Open and Save both take a FOLDER, not a file. The folder holds six heightmaps
+ named for the cube faces:
+
+     front.png  back.png  left.png  right.png  up.png  down.png
+
+ All six must be the same size. PlanetSculpt will say so plainly if one is
+ missing or the wrong size rather than opening something half-formed.
+
+ Save writes those six back, 16-bit, plus Data/WaterConfig.xml when the sea
+ level is above zero. Heights are CLAMPED at the top and bottom of the range,
+ never wrapped: a stroke that pushes a texel past the top would otherwise wrap
+ round to the bottom and the game would mesh a one-texel spike you can stand
+ inside.
+
+ The material maps -- the _mat.png files that say what each texel is made of --
+ are NOT read or written here. PlanetSculpt changes the shape of a world, not
+ what it is made of. Reshape the ground far enough and the materials on it will
+ no longer match; regenerate them with PlanetLab if that matters to you.
+
+
+================================================================================
+ 10  HOW FAST IT IS, HONESTLY
+================================================================================
+
+
+ One dab, aimed at a cube corner, which is the worst case because three faces
+ are involved:
+
+     512 per face       6 ms      comfortable
+     1024 per face     29 ms      fine
+     2048 per face    153 ms      you will feel every stroke
+
+ Those are from one machine, measured rather than guessed, and they will not be
+ exactly yours. The shape of it will be.
+
+ The reason 2048 is slow is a deliberate design decision rather than an
+ oversight. A brush tests every texel of every face it can reach, with no
+ spatial index, because the last spatial index written in this project silently
+ dropped work and the symptom of that in a sculpting tool would be 'the brush
+ sometimes does not reach' -- which a person would report as flakiness and never
+ as a bug. C# absorbs the cost; python does not.
+
+ So: sculpt at 512 or 1024 and this is a real tool. If you need 2048, the
+ Windows build shared in the Discord is the one to use. It is the same engine --
+ the two are held to agreeing with each other texel by texel -- and it is
+ faster.
+
+
+================================================================================
+ 11  WHAT IT CANNOT DO
+================================================================================
+
+
+ It cannot undo a stroke. Layers are the granularity.
+
+ It cannot paint materials or ore. Shape only. PlanetLab writes those.
+
+ It cannot grab and pull the surface sideways, and it has no stencils and no
+ multiresolution. Those are Mudbox features that have not been built.
+
+ It cannot show you the ground as the game will draw it. The globe is relief and
+ slope with an elevation ramp over it, and the red marks ground over 75 degrees
+ -- the angle at which nobody can land. What colour the surface really ends up
+ is decided by the archetype's material tables.
+
+ It does not touch the mod. Opening one of Procedural Systems' own planets and
+ saving somewhere else leaves the shipped world exactly as it was.
+
+
+================================================================================
+ 12  TROUBLESHOOTING
+================================================================================
+
+
+ Nothing happens when I click
+     You may be clicking off the globe, which does nothing on purpose. Or the
+     strength is very low -- the erosion brushes genuinely do nothing on ground
+     that has nothing for them to do, such as thermal erosion on a face already
+     gentler than the repose angle.
+
+ It says it needs numpy
+     py -m pip install numpy, on Windows. INSTALL.txt has the whole thing
+     written out for all three platforms.
+
+ It says it needs tkinter
+     On Windows and macOS, use the installer from python.org rather than the
+     Microsoft Store build. On Linux, tkinter is packaged separately: apt
+     install python3-tk, or dnf install python3-tkinter.
+
+ A stroke made a red patch
+     Red is ground over 75 degrees, which nothing can land on. It is not an
+     error, it is the tool telling you what you built. Lower the strength, or
+     run the smooth or thermal brush over it.
+
+ The globe went strange after an erosion drag
+     Erosion strength is much stronger than it looks, and a drag lays many dabs.
+     Clear the layer and try again at a quarter of the strength.
+
+ It is slow
+     Check the resolution in the corner. See section 10.
+
+
+================================================================================
+ WHERE THE REST OF IT IS WRITTEN DOWN
+================================================================================
+
+
+     INSTALL.txt      Getting python and numpy, on all three platforms.
+     MANUAL.txt       PlanetLab: the twenty archetypes, the shape controls, what
+                      it writes, and how to put a world you made into the game.

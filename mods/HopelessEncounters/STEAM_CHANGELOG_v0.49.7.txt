@@ -1,0 +1,25 @@
+HOPELESS ENCOUNTERS v0.49.7 - PUBLIC BETA
+
+Core identity and recovery update.
+
+FIXED
+- Player commands now resolve the real human identity instead of an NPC that
+  shares the host Steam ID. This fixes the false "-1000 SHUT" faction state
+  and /hope rig failing to find a player's own grid when certain NPC frameworks
+  are present.
+- Added /hope repair for players affected by the older initialization issue.
+
+SAFE RECOVERY
+/hope repair only runs when every Hopeless faction is still at the exact
+unintroduced -1000 standing and the player's record has no offences or hot
+goods. It restores faction introductions only. It does NOT reset or change
+HopeCoin, balances, ledger history, jobs, rigs, stations, or earned records.
+
+SAFETY
+- Commands that require a player identity now stop with a clear error instead
+  of operating on an unresolved identity.
+- Updated the README, manual, and beta regression checklist.
+
+BETA NOTE
+This update focuses on the core economy and player loop. Some experimental
+encounter and presentation features remain beta and are still being refined.

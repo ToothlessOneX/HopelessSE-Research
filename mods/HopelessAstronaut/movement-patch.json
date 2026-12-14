@@ -1,0 +1,597 @@
+{
+  "_why": "The Hopeless movement set: 21 authored clips wired as discrete named states. DO NOT apply until every .mwm exists -- a state pointing at a missing model is a load failure, not a missing animation.",
+  "_apply": "python tools/mkcontroller.py build --base \"<SDK>/AnimationControllers/AC_Astronaut.sbc\" --subtype Hopeless_Astronaut --patch movement-patch.json --patch swim-patch-v2.json --out Data/AnimationControllers/AC_Hopeless.sbc; python tools/protect_swim_states.py Data/AnimationControllers/AC_Hopeless.sbc Data/AnimationControllers/AC_Hopeless.sbc",
+  "_speed_note": "Speed is CLIPS, not a blend parameter. A node's Speed is a literal in the sbc and a mod cannot write controller variables, so walk/run/sprint are three states entered by three named transitions. Cadence lives in the frame count: run_fast is 15 frames = 4.0 steps/s, which at MaxRunSpeed 6 m/s needs a 1.50 m stride instead of Keen's 2.1 m.",
+  "states": [
+    {
+      "stateMachine": "SMBody",
+      "name": "HopWalk",
+      "model": "Models\\Characters\\Animations\\Hopeless\\walk_mid.mwm",
+      "clip": "AnimStack::Take 001",
+      "loop": true,
+      "speed": 1.0
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "HopRun",
+      "model": "Models\\Characters\\Animations\\Hopeless\\run_fast.mwm",
+      "clip": "AnimStack::HopelessRun",
+      "loop": true,
+      "speed": 1.0
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "HopSprint",
+      "model": "Models\\Characters\\Animations\\Hopeless\\sprint.mwm",
+      "clip": "AnimStack::HopelessSprint",
+      "loop": true,
+      "speed": 1.0
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "HopCrouch",
+      "model": "Models\\Characters\\Animations\\Hopeless\\crouch_idle.mwm",
+      "clip": "AnimStack::Take 001",
+      "loop": true,
+      "speed": 1.0
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "HopCrouchWalk",
+      "model": "Models\\Characters\\Animations\\Hopeless\\crouch_walk.mwm",
+      "clip": "AnimStack::Take 001",
+      "loop": true,
+      "speed": 1.0
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "HopStrafeL",
+      "model": "Models\\Characters\\Animations\\Hopeless\\strafe_left.mwm",
+      "clip": "AnimStack::Take 001",
+      "loop": true,
+      "speed": 1.0
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "HopStrafeR",
+      "model": "Models\\Characters\\Animations\\Hopeless\\strafe_right.mwm",
+      "clip": "AnimStack::Take 001",
+      "loop": true,
+      "speed": 1.0
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "HopTurnL",
+      "model": "Models\\Characters\\Animations\\Hopeless\\turn_left.mwm",
+      "clip": "AnimStack::Take 001",
+      "loop": false,
+      "speed": 1.0
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "HopTurnR",
+      "model": "Models\\Characters\\Animations\\Hopeless\\turn_right.mwm",
+      "clip": "AnimStack::Take 001",
+      "loop": false,
+      "speed": 1.0
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "HopJump",
+      "model": "Models\\Characters\\Animations\\Hopeless\\jump_start.mwm",
+      "clip": "AnimStack::Take 001",
+      "loop": false,
+      "speed": 1.0
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "HopFall",
+      "model": "Models\\Characters\\Animations\\Hopeless\\fall_loop.mwm",
+      "clip": "AnimStack::Take 001",
+      "loop": true,
+      "speed": 1.0
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "HopLand",
+      "model": "Models\\Characters\\Animations\\Hopeless\\land_soft.mwm",
+      "clip": "AnimStack::Take 001",
+      "loop": false,
+      "speed": 1.0
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "HopRoll",
+      "model": "Models\\Characters\\Animations\\Hopeless\\land_roll.mwm",
+      "clip": "AnimStack::Take 001",
+      "loop": false,
+      "speed": 1.0
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "HopWall",
+      "model": "Models\\Characters\\Animations\\Hopeless\\wall_brace.mwm",
+      "clip": "AnimStack::Take 001",
+      "loop": true,
+      "speed": 1.0
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "HopStepUp",
+      "model": "Models\\Characters\\Animations\\Hopeless\\step_up.mwm",
+      "clip": "AnimStack::Take 001",
+      "loop": false,
+      "speed": 1.0
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "HopVault",
+      "model": "Models\\Characters\\Animations\\Hopeless\\vault.mwm",
+      "clip": "AnimStack::Take 001",
+      "loop": false,
+      "speed": 1.0
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "HopMantle",
+      "model": "Models\\Characters\\Animations\\Hopeless\\mantle.mwm",
+      "clip": "AnimStack::Take 001",
+      "loop": false,
+      "speed": 1.0
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "HopLedgeDrop",
+      "model": "Models\\Characters\\Animations\\Hopeless\\ledge_drop.mwm",
+      "clip": "AnimStack::Take 001",
+      "loop": false,
+      "speed": 1.0
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "HopGap",
+      "model": "Models\\Characters\\Animations\\Hopeless\\gap_jump.mwm",
+      "clip": "AnimStack::Take 001",
+      "loop": false,
+      "speed": 1.0
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "HopSwimUp",
+      "model": "Models\\Characters\\Animations\\Hopeless\\swim_up.mwm",
+      "clip": "AnimStack::Take 001",
+      "loop": true,
+      "speed": 1.0
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "HopSwimDown",
+      "model": "Models\\Characters\\Animations\\Hopeless\\swim_down.mwm",
+      "clip": "AnimStack::Take 001",
+      "loop": true,
+      "speed": 1.0
+    }
+  ],
+  "transitions": [
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_walk",
+      "from": "Any",
+      "to": "HopWalk",
+      "timeInSec": 0.25,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_run",
+      "from": "Any",
+      "to": "HopRun",
+      "timeInSec": 0.25,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_sprint",
+      "from": "Any",
+      "to": "HopSprint",
+      "timeInSec": 0.25,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_crouch",
+      "from": "Any",
+      "to": "HopCrouch",
+      "timeInSec": 0.25,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_crouch_walk",
+      "from": "Any",
+      "to": "HopCrouchWalk",
+      "timeInSec": 0.25,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_strafe_l",
+      "from": "Any",
+      "to": "HopStrafeL",
+      "timeInSec": 0.25,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_strafe_r",
+      "from": "Any",
+      "to": "HopStrafeR",
+      "timeInSec": 0.25,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_turn_l",
+      "from": "Any",
+      "to": "HopTurnL",
+      "timeInSec": 0.18,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_turn_l_end",
+      "from": "HopTurnL",
+      "to": "Idle",
+      "timeInSec": 0.22,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_turn_r",
+      "from": "Any",
+      "to": "HopTurnR",
+      "timeInSec": 0.18,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_turn_r_end",
+      "from": "HopTurnR",
+      "to": "Idle",
+      "timeInSec": 0.22,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_jump",
+      "from": "Any",
+      "to": "HopJump",
+      "timeInSec": 0.18,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_jump_end",
+      "from": "HopJump",
+      "to": "HopFall",
+      "timeInSec": 0.22,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_fall",
+      "from": "Any",
+      "to": "HopFall",
+      "timeInSec": 0.25,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_land",
+      "from": "Any",
+      "to": "HopLand",
+      "timeInSec": 0.18,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_land_end",
+      "from": "HopLand",
+      "to": "Idle",
+      "timeInSec": 0.22,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_roll",
+      "from": "Any",
+      "to": "HopRoll",
+      "timeInSec": 0.18,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_roll_end",
+      "from": "HopRoll",
+      "to": "Idle",
+      "timeInSec": 0.22,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_wall",
+      "from": "Any",
+      "to": "HopWall",
+      "timeInSec": 0.25,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_step_up",
+      "from": "Any",
+      "to": "HopStepUp",
+      "timeInSec": 0.18,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_step_up_end",
+      "from": "HopStepUp",
+      "to": "Idle",
+      "timeInSec": 0.22,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_vault",
+      "from": "Any",
+      "to": "HopVault",
+      "timeInSec": 0.18,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_vault_end",
+      "from": "HopVault",
+      "to": "Idle",
+      "timeInSec": 0.22,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_mantle",
+      "from": "Any",
+      "to": "HopMantle",
+      "timeInSec": 0.18,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_mantle_end",
+      "from": "HopMantle",
+      "to": "Idle",
+      "timeInSec": 0.22,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_ledge_drop",
+      "from": "Any",
+      "to": "HopLedgeDrop",
+      "timeInSec": 0.18,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_ledge_drop_end",
+      "from": "HopLedgeDrop",
+      "to": "HopFall",
+      "timeInSec": 0.22,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_gap",
+      "from": "Any",
+      "to": "HopGap",
+      "timeInSec": 0.18,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_gap_end",
+      "from": "HopGap",
+      "to": "HopFall",
+      "timeInSec": 0.22,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_swim_up",
+      "from": "Any",
+      "to": "HopSwimUp",
+      "timeInSec": 0.25,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_swim_down",
+      "from": "Any",
+      "to": "HopSwimDown",
+      "timeInSec": 0.25,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_walk_end",
+      "from": "HopWalk",
+      "to": "Idle",
+      "timeInSec": 0.15,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_run_end",
+      "from": "HopRun",
+      "to": "Idle",
+      "timeInSec": 0.15,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_sprint_end",
+      "from": "HopSprint",
+      "to": "Idle",
+      "timeInSec": 0.15,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_crouch_end",
+      "from": "HopCrouch",
+      "to": "Idle",
+      "timeInSec": 0.15,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_crouch_walk_end",
+      "from": "HopCrouchWalk",
+      "to": "Idle",
+      "timeInSec": 0.15,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_fall_end",
+      "from": "HopFall",
+      "to": "Idle",
+      "timeInSec": 0.15,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_strafe_l_end",
+      "from": "HopStrafeL",
+      "to": "Idle",
+      "timeInSec": 0.15,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_strafe_r_end",
+      "from": "HopStrafeR",
+      "to": "Idle",
+      "timeInSec": 0.15,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_wall_end",
+      "from": "HopWall",
+      "to": "Idle",
+      "timeInSec": 0.15,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_swim_up_end",
+      "from": "HopSwimUp",
+      "to": "SwimIdle",
+      "timeInSec": 0.15,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    },
+    {
+      "stateMachine": "SMBody",
+      "name": "hop_swim_down_end",
+      "from": "HopSwimDown",
+      "to": "SwimIdle",
+      "timeInSec": 0.15,
+      "sync": "Restart",
+      "curve": "Smooth",
+      "conditions": []
+    }
+  ]
+}

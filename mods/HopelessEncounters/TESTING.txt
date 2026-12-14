@@ -1,0 +1,402 @@
+HOPELESS ENCOUNTERS - TEST PASS
+==============================================================================
+v0.51.1  -  PUBLIC BETA
+
+  Run in order. Each phase assumes the one before it passed. If a phase
+  fails, stop there and report it - a failure early on makes everything
+  after it meaningless.
+
+  Where a check is EXPECTED TO BE WEAK, it says so. This is a beta and the
+  honest thing is to point at the thin ice rather than let you find it.
+
+
+PHASE 0 - BEFORE YOU TYPE ANYTHING
+==============================================================================
+
+TWO THINGS WILL BITE YOU FIRST.
+
+1.  AN OLD CONFIG FILE WINS.
+
+    The file on disk is authoritative. A config written by an older version
+    is migrated forward, but a config you have edited keeps your edits -
+    which is correct, and also means a stale file can make a new feature
+    look broken.
+
+    For a clean test, delete it and let it regenerate:
+
+        Saves\<world>\Storage\HopelessEncounters_HopelessEnc\
+            HopelessEncounters.xml
+
+    A fresh v0.51.1 config has 75 rules. Anything less means it is old.
+    /hope status prints the count.
+
+2.  EXPERIMENTAL MODE MUST BE ON.
+
+    Game options, not mod options. Scripted mods do not run without it and
+    the failure looks exactly like the mod doing nothing.
+
+
+PHASE 1 - IT LOADED
+==============================================================================
+
+Load a world with this mod ticked. Before typing anything, open:
+
+    %AppData%\SpaceEngineers\SpaceEngineers.log
+
+Search [HopelessEnc]. You want, in roughly this order:
+
+    Info: Bridge initialized. Context=Singleplayer
+    Info: Config loaded ... (75 rule(s))
+    Info: SelfTest: 84/84 passed.
+    Info: War declared: ...          x4
+    Info: Holding for world settle ...
+
+  PASS   all five kinds of line present, zero Error lines
+  FAIL   MOD_CRITICAL_ERROR popup, or no "Bridge initialized"
+             -> the scripts are not compiling. Check there are exactly
+                twenty-one .cs files and no strays, and that Data\
+                carries HopelessBots.sbc and HopelessBehaviors.sbc.
+  FAIL   SelfTest reports fewer than 42 passed
+             -> paste the failing probe lines. Each one names an API and
+                an exception. This is the single most useful thing you can
+                report.
+
+Then in chat:
+
+    /hope version       should say 0.41.0
+    /hope selftest      70/70
+    /hope status        75 rules, four budgets, and a holding message
+
+
+PHASE 2 - THE STARTUP HOLD
+==============================================================================
+
+Nothing should spawn for the first 60 seconds. This is deliberate: a
+procedural generator places planets during or shortly after session start,
+and this mod surveys once and sites everything against that survey.
+
+    /hope status        says it is holding, and why
+    /hope planets       the survey it is working from
+
+  PASS   holding message present, then it clears, then spawns begin
+  PASS   /hope planets lists the planets in the world
+  FAIL   spawns before the hold clears
+  FAIL   /hope planets is empty in a world that has planets
+             -> /hope planets refresh. If that fixes it, report it: the
+                re-check should have caught it without you asking.
+
+
+PHASE 3 - ENCOUNTERS SPAWN
+==============================================================================
+
+Fly around in space for ten minutes, or force the issue:
+
+    /hope tick                  run a scheduler tick now
+    /hope spawn SpaceWreck      force one, ignoring all gating
+    /hope status                budgets and cooldowns
+
+  PASS   /hope spawn puts something in front of you and logs the prefab
+  PASS   /hope status shows traffic and landmark counts climbing
+  PASS   beacons are readable from a distance and say something
+  FAIL   "No safe placement after N attempts" repeatedly
+             -> report the rejection reason. It is printed with the line.
+  FAIL   a spawned grid explodes immediately
+             -> report the prefab name and the environment
+
+
+PHASE 4 - PLANETARY PLACEMENT
+==============================================================================
+
+Land on a planet. Wait for stations to be sited, or force one:
+
+    /hope spawn PlanetaryTradePost
+
+Then WALK TO IT and look at the bottom of it.
+
+  PASS   the hull sits on the ground with its lowest block clear
+  PASS   the log says "settled at Nm altitude, Nm under the hull"
+  FAIL   any part of it is buried - a ladder that runs into dirt is the
+         canonical symptom
+             -> report the log line. The placement measures where the hull
+                actually landed and lifts it; if it could not, it says so
+                and that message is the report.
+
+This is a REGRESSION CHECK. Every planetary station in a previous build was
+buried, the worst by 55 m, because the placement predicted an altitude the
+spawner does not honour. It now measures instead. If burial is back, that
+is a serious regression.
+
+
+PHASE 5 - PLANETARY TRAFFIC
+==============================================================================
+
+New in this version and the least proven part of it.
+
+Stand on a planet for ten to fifteen minutes and look up.
+
+    /hope traffic       what is in the air, and how high
+    /hope spawn PlanetaryTransport
+    /hope spawn PlanetaryPatrol
+    /hope spawn HighAltitudeConvoy
+
+  PASS   /hope traffic lists live aircraft with a measured height close to
+         their held altitude
+  PASS   they move, in a straight level line, nose first
+  PASS   they climb over a ridge rather than into it
+  PASS   an empty sky is EXPLAINED by /hope traffic rather than silent
+  FAIL   an aircraft sinks steadily and hits the ground
+             -> report its rule name and its held altitude
+  FAIL   an aircraft tumbles or slides sideways
+  FAIL   /hope traffic lists something whose measured height is nowhere
+         near its held altitude
+
+  ONE PILOT (v0.51.1): spawn a PlanetaryPatrol near a RaiderFlight or a
+  syndicate SmugglerRun, and watch the fight.
+  PASS   the log says "switched off N onboard pilot block(s)" for the patrol
+  PASS   the warden stays near its held altitude and fights with turrets
+  PASS   /hope traffic says onboard AI pilots are held off, with a count
+  FAIL   a warden climbs away after its target, tumbles, or falls with
+         fuel gone -> report the rule, the prefab and /hope traffic
+  THE CROWD (v0.51.1): load a world, leave it running for twenty minutes
+  near a staffed station, and watch the log.
+  PASS   "staffed: N arrived" appears ONCE per site, not every 30 seconds
+  PASS   /hope staff shows the same number on the books as standing up
+  PASS   a world made with an earlier build reports "surplus crew removed"
+         and thins out as sites are serviced
+  FAIL   the same site reports people arriving over and over
+             -> send the log; this is the bug this build was made for
+
+
+EXPECTED AND NOT A BUG:
+    - shooting one down works, and it falls
+    - converting one to a station stops the mod flying it, and it falls
+    - disabling the mod drops everything it was flying
+
+WEAK SPOT: a smuggler at 110 m and 70 m/s against very steep terrain. The
+altitude hold is allowed to pull up four times harder under 60 m of
+clearance, but a cliff can still win. If one hits a mountain, that is worth
+reporting with the planet and rough location.
+
+
+PHASE 5b - GROUND VEHICLES AND PERSONNEL
+==============================================================================
+
+New in v0.27.0 and, like the traffic before it, the least proven part.
+
+    /hope traffic               now also lists what is driving
+    /hope spawn GroundConvoy
+    /hope spawn WardenGroundPatrol
+    /hope spawn MiningCrawler
+    /hope spawn SyndicateRunner
+
+  PASS   the rover spawns sitting on its wheels, not buried, not on its side
+  PASS   it STARTS MOVING within a few seconds
+  PASS   /hope traffic lists it with a "m/s made" figure near what was asked
+  PASS   it steers - the front wheels visibly turn
+  PASS   it slows for a hard turn instead of rolling
+  FAIL   it sits there with its wheels turning
+             -> report the prefab. The log says at spawn whether anything
+                on it had powered suspensions; paste that line.
+  FAIL   it flips onto its roof on flat ground
+  FAIL   /hope traffic shows STUCK forever in open terrain
+             -> the stuck handler should turn it. Report the location.
+
+EXPECTED AND NOT A BUG:
+    - a rover stopping at a cliff it cannot climb, then turning
+    - "STUCK" appearing briefly while it works out of a ditch
+    - disabling the mod leaves rovers parked where they are, NOT falling.
+      That is the difference from the aircraft and it is deliberate.
+
+PERSONNEL
+
+    /hope spawn TradeOutpost
+    walk up to it and look for people
+
+  PASS   walking astronauts are standing around the station
+  PASS   /hope traffic reports how many people are out
+  PASS   they reappear after a save/reload - they do not persist, so the
+         mod respawns them, and an empty station after a reload is a bug
+  PASS   shooting one gets it replaced within a tick or two
+
+  THE WITNESS CHECK, which is the reason they exist:
+    1.  /hope record        note your standing with the station's faction
+    2.  grind a block off the station with NOBODY nearby
+    3.  /hope record        note the cost
+    4.  repeat next to two or three staff
+  PASS   the second offence costs MORE standing than the first
+  PASS   /hope record shows the witness count on the entry
+  FAIL   both cost the same
+             -> either WitnessMultiplier is 0 in your config, or the
+                witness lookup is not finding them. Report which.
+
+NOT PLAY-TESTED AT ALL: bots on a dedicated server. They are runtime
+entities and the spawn path is server-side, but nobody has run it.
+
+
+PHASE 6 - THE ECONOMY
+==============================================================================
+
+Find a station, or force one:
+
+    /hope spawn TradeOutpost
+    /hope economy       stations on the books, their stock and prices
+    /hope market        everything, with ranges
+    /hope shelf         the whole board of the one you are at
+
+Stand inside it and:
+
+    /hope balance
+    /hope buy Ingot/Iron 10
+    /hope sell Ore/Iron 100
+
+  PASS   /hope economy lists the station with a stock count
+  PASS   buying takes coins and puts REAL items somewhere you can reach
+  PASS   selling takes real items and pays coins
+  PASS   prices move over time, and restock over time
+  FAIL   "no station in reach" while standing inside one
+             -> report the distance and the station rule name
+  FAIL   items are taken but not paid for, or paid for and not delivered
+             -> this is the worst class of bug here. Report immediately
+                with /hope ledger output.
+
+SANITY CHECK ON PRICES. Platinum ore should cost far more than iron ore. A
+refined ingot should cost more than the ore it came from. A finished
+component should cost more than its ingots. If any of those is inverted,
+the recipe pricing has broken and it is worth reporting with the item names.
+
+
+PHASE 7 - HOPECOIN
+==============================================================================
+
+    /hope hopecoin      read what it tells a new player
+    /hope rig           on a grid with a reactor
+    /hope rigs          your rigs and their share
+    /hope supply        issuance and halving era
+    /hope ledger 20     the last transactions, and whether they verify
+
+  PASS   /hope rig accepts a powered grid and refuses an unpowered one
+  PASS   balance grows every 5 minutes while a rig runs
+  PASS   /hope ledger says the chain verifies
+  PASS   no single rig takes more than half an issuance
+  FAIL   the ledger reports a broken chain
+             -> report it with the full output. The self test proves the
+                tamper detection works, so a broken chain in play means
+                something wrote to it wrongly.
+
+
+PHASE 8 - CRIME
+==============================================================================
+
+THE LEAST PLAY-TESTED SYSTEM IN THE MOD. It passes a thorough harness. It
+has not had a long human session. Go slowly and report everything.
+
+    /hope record        should start clean
+
+Find an NPC hauler - /hope spawn PlanetaryTransport or TradeConvoy - and,
+one step at a time:
+
+  1.  Shoot it.
+        PASS   /hope record is still clean. An attack is not a crime.
+
+  2.  Grind a block off it.
+        PASS   record shows Vandalism, standing with its owner drops
+
+  3.  Take cargo out of its hold.
+        PASS   record shows Theft, and lists the lot as hot with a timer
+
+  4.  Try to sell that cargo to an honest station.
+        PASS   refused, and it says why
+
+  5.  Sell it to a BlackMarket station.
+        PASS   record shows Fencing; standing with the victim drops and
+               standing with the syndicate RISES
+
+  5b. Before committing any crime, fly up to a warden patrol and a
+      syndicate station at 0 standing and sit there.
+        PASS   nothing shoots you: not the turrets, not the crew
+        PASS   the log says "N turret(s) were set to fire on neutrals by
+               the prefab; they now fire on enemies only"
+        PASS   a pirate encounter still attacks on sight
+        FAIL   anything owned by HTCU, HMGD, HWDN or HSYN opens fire while
+               your standing with it is 0 or better and your heat is 0
+
+  6.  Keep going until heat passes 40.
+        PASS   wardens are dispatched and arrive within a few km of you
+        PASS   /hope record shows the heat and who wants you
+
+  7.  Die.
+        PASS   heat is UNCHANGED. Respawning is not an escape.
+
+  8.  /hope jobs, take one, complete it.
+        PASS   standing with that faction recovers
+
+  9.  /hope bribe, /hope fine, /hope licence
+        PASS   each takes coins and moves standing as documented
+
+  FAIL   any step where the record does not change when it should, or
+         changes when it should not
+  FAIL   wardens never arrive above the threshold
+  FAIL   death clears anything
+
+
+PHASE 9 - PLAYER SHOPS AND CARGO
+==============================================================================
+
+    Rename a cargo container to include [HOPE]
+    /hope shop          open your grid
+    /hope list Ingot/Iron 200
+    /hope shops         from another player, or another position
+
+  PASS   a purchase lands in the [HOPE] container when it is in reach
+  PASS   a sale is taken from it
+  PASS   a sorter can move items in and out of it normally
+  PASS   /hope shops lists the shop from within 2500 m
+
+NOT PLAY-TESTED: the sorter workflow. The reach logic has a harness; nobody
+has built a base around it. If it does not do what section 9 of MANUAL.txt
+describes, that is exactly the report wanted.
+
+
+PHASE 10 - MULTIPLAYER
+==============================================================================
+
+On a listen or dedicated server, with a non-admin player:
+
+  PASS   the non-admin can run all 33 player commands
+  PASS   /hope help hides the admin commands from them
+  PASS   the non-admin can rig, earn, buy, sell and be charged with crimes
+  PASS   /hope send moves coins between two players
+  FAIL   a player command refused for a non-admin
+             -> report which one. Nine of them were admin-only by mistake
+                until v0.26.0 and this is the check for that fix.
+
+
+PHASE 11 - RELOAD AND PERSISTENCE
+==============================================================================
+
+Save, quit to menu, load again.
+
+  PASS   /hope balance is what it was
+  PASS   /hope record is what it was
+  PASS   /hope economy still lists the same stations
+  PASS   airborne encounters are STILL FLYING - their course is saved, so
+         a reload must not drop them
+  PASS   /hope status shows the same live encounter count
+  FAIL   aircraft on the ground after a reload
+             -> this is a real bug; the cruise course is serialized
+                specifically to prevent it
+  FAIL   coins or stations lost
+
+
+WHAT TO PUT IN A REPORT
+==============================================================================
+
+    1.  /hope version
+    2.  /hope selftest       full output
+    3.  what you were doing
+    4.  what you expected
+    5.  what happened
+    6.  the [HopelessEnc] lines from SpaceEngineers.log around the moment
+
+Six lines of that is worth more than a paragraph of description, because
+the log usually says which of the eleven files was involved.

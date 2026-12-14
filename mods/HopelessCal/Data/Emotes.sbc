@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Definition xsi:type="MyObjectBuilder_EmoteDefinition">
+    <Id>
+      <TypeId>EmoteDefinition</TypeId>
+      <SubtypeId>Emote_HopelessCal01</SubtypeId>
+    </Id>
+    <DisplayName>Hopeless Cal01</DisplayName>
+    <Description>STEP-1 PIPELINE PROOF, not a shipping clip. Verifies ORIENTATION, SCALE, DEFORMATION and LAYER behaviour in one short loop. HANDEDNESS: left is +X. The serig README says 'left is -X'; the built rig and the SE-space signatures both disagree (CTL-ik_hand.L rests at +0.572, LeftLightDummy at +0.151). Authoring the left hand at -X put it 0.904 m from a 0.526 m arm, so the IK extended across the chest and fell 0.377 m short. Targets below are measured to sit at ~91% of arm extension so the pose is reachable, not clamped.</Description>
+    <ChatCommand>hopelesscal01</ChatCommand>
+    <ChatCommandName>Hopeless Cal01</ChatCommandName>
+    <ChatCommandDescription>Play the Hopeless_Cal01 animation</ChatCommandDescription>
+    <Priority>0</Priority>
+    <AnimationId Type="AnimationDefinition" Subtype="HopelessCal01" />
+    <AvailableInSurvival>true</AvailableInSurvival>
+  </Definition>
+  <Definition xsi:type="MyObjectBuilder_EmoteDefinition">
+    <Id>
+      <TypeId>EmoteDefinition</TypeId>
+      <SubtypeId>Emote_HopelessCal02</SubtypeId>
+    </Id>
+    <DisplayName>Hopeless Cal02</DisplayName>
+    <Description>Same animation as Cal01, full 25-tag container.</Description>
+    <ChatCommand>hopelesscal02</ChatCommand>
+    <ChatCommandName>Hopeless Cal02</ChatCommandName>
+    <ChatCommandDescription>Play Cal01 animation from a full-tag container</ChatCommandDescription>
+    <Priority>0</Priority>
+    <AnimationId Type="AnimationDefinition" Subtype="HopelessCal02" />
+    <AvailableInSurvival>true</AvailableInSurvival>
+  </Definition>
+</Definitions>

@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <!-- Hopeless Missile Controller (c) 2026 David Mulkey, Hopeless Engineering. Own sounds, made for this mod. -->
+  <Sounds>
+    <Sound>
+      <Id><TypeId>MyObjectBuilder_AudioDefinition</TypeId><SubtypeId>HM_Confirm</SubtypeId></Id>
+      <Category>HUD</Category>
+      <MaxDistance>30</MaxDistance>
+      <Volume>0.8</Volume>
+      <Waves><Wave Type="D3"><Start>Audio\HM_Confirm.wav</Start></Wave></Waves>
+    </Sound>
+    <Sound>
+      <Id><TypeId>MyObjectBuilder_AudioDefinition</TypeId><SubtypeId>HM_Launch</SubtypeId></Id>
+      <Category>SHIP</Category>
+      <MaxDistance>300</MaxDistance>
+      <Volume>1</Volume>
+      <Waves><Wave Type="D3"><Start>Audio\HM_Launch.wav</Start></Wave></Waves>
+    </Sound>
+    <Sound>
+      <Id><TypeId>MyObjectBuilder_AudioDefinition</TypeId><SubtypeId>HM_Ready</SubtypeId></Id>
+      <Category>SHIP</Category>
+      <MaxDistance>80</MaxDistance>
+      <Volume>0.8</Volume>
+      <Waves><Wave Type="D3"><Start>Audio\HM_Ready.wav</Start></Wave></Waves>
+    </Sound>
+  </Sounds>
+</Definitions>
